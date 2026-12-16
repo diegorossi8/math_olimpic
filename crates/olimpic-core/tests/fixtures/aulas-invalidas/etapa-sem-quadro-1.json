@@ -1,0 +1,37 @@
+{
+  "descricao": "escrever da exploração movidos para a âncora",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/2/passos",
+      "valor": [
+        {
+          "fala": "x"
+        },
+        {
+          "pausa": 20
+        }
+      ]
+    },
+    {
+      "op": "inserir",
+      "caminho": "/etapas/1/passos/2",
+      "valor": {
+        "escrever": "q-metodo-1"
+      }
+    },
+    {
+      "op": "inserir",
+      "caminho": "/etapas/1/passos/3",
+      "valor": {
+        "escrever": "q-metodo-2"
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "etapa-sem-quadro",
+      "caminho": "etapas[2]"
+    }
+  ]
+}

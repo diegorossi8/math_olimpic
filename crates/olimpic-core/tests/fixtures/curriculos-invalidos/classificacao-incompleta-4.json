@@ -1,0 +1,24 @@
+{
+  "descricao": "fonte com 0 questões (as classificadas ficam fora da faixa)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/fontes/3/questoes",
+      "valor": 0
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "classificacao-incompleta",
+      "caminho": "fontes[3].questoes"
+    },
+    {
+      "regra": "classificacao-incompleta",
+      "caminho": "classificacao[6].questao"
+    },
+    {
+      "regra": "classificacao-incompleta",
+      "caminho": "classificacao[7].questao"
+    }
+  ]
+}

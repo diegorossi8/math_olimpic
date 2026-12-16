@@ -1,0 +1,25 @@
+{
+  "descricao": "a mesma entrada apagada duas vezes no fim da aula",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/5/passos/-",
+      "valor": {
+        "apagar": "q-ancora-1"
+      }
+    },
+    {
+      "op": "inserir",
+      "caminho": "/etapas/5/passos/-",
+      "valor": {
+        "apagar": "q-ancora-1"
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "quadro-reescrito",
+      "caminho": "etapas[5].passos[7].apagar"
+    }
+  ]
+}

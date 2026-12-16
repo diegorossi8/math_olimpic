@@ -1,0 +1,16 @@
+{
+  "descricao": "duas questões com o mesmo id",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/id",
+      "valor": "minima-q1"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "id-duplicado",
+      "caminho": "questoes[1].id"
+    }
+  ]
+}

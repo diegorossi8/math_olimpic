@@ -1,0 +1,16 @@
+{
+  "descricao": "pergunta de saída na revisão",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/0/passos/1/pergunta/uso",
+      "valor": "saida"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "uso-fora-da-etapa",
+      "caminho": "etapas[0].passos[1].pergunta.uso"
+    }
+  ]
+}

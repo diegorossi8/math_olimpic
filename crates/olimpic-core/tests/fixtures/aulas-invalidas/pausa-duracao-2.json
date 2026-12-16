@@ -1,0 +1,18 @@
+{
+  "descricao": "pausa de 601 s",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/2/passos/1",
+      "valor": {
+        "pausa": 601
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "pausa-duracao",
+      "caminho": "etapas[2].passos[1].pausa"
+    }
+  ]
+}

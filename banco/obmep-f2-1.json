@@ -1,0 +1,1046 @@
+{
+  "versao_formato": 1,
+  "id": "obmep-f2-1",
+  "titulo": "Simulado 1 – OBMEP Nível 1, 2ª fase",
+  "simulado": "obmep-f2",
+  "questoes": [
+    {
+      "id": "obmep-f2-1-q1",
+      "estilo": "obmep-f2",
+      "topico": "logica-e-deducao",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 2,
+        "questao": 1,
+        "observacao": "Só a estrutura: quem responde sim ou não a uma série de perguntas sobre o que escolheu mente em todas ou diz a verdade em todas; uma pergunta cuja resposta verdadeira é a mesma para todas as escolhas revela se houve mentira."
+      },
+      "enunciado": "Téo faz cinco perguntas sobre um número, nesta ordem: 1. O número é par? 2. O número é maior que 10? 3. O número tem três algarismos? 4. O número é múltiplo de 3? 5. O número é múltiplo de 4? Lia responde a cada uma só com sim ou não e, antes de começar, decide uma única regra para todas as respostas: dizer sempre a verdade ou dar sempre o contrário da verdade; neste segundo caso, diz-se que ela mentiu. O número é um dos números do quadro, que Lia escolheu sem contar a Téo: 6, 8, 9, 10, 12, 14, 15, 20 e 30.",
+      "figura": "Números do quadro\n+----+----+----+\n|  6 |  8 |  9 |\n+----+----+----+\n| 10 | 12 | 14 |\n+----+----+----+\n| 15 | 20 | 30 |\n+----+----+----+",
+      "erros_previstos": [
+        {
+          "id": "e-diz-a-verdade",
+          "tipo": "leitura",
+          "descricao": "Responde 1: conta os sim das respostas verdadeiras para o 10 (só o par) e esquece que Lia resolveu dar o contrário da verdade.",
+          "origem": "Resolve as perguntas pela verdade e não volta à regra que o enunciado diz que Lia escolheu.",
+          "reacao": "Releia a regra de Lia: dar o contrário da verdade vale para todas as respostas."
+        },
+        {
+          "id": "e-pergunta-mais-repetida",
+          "tipo": "estrategia",
+          "descricao": "Responde 1: escolhe a pergunta cuja resposta verdadeira se repete em mais números do quadro (sim para 7 dos 9), sem conferir se serve para todos.",
+          "origem": "Confunde \"resposta que se repete muito\" com \"resposta sempre igual\".",
+          "reacao": "Uma pergunta só serve se a resposta verdadeira for a mesma para qualquer escolha possível."
+        },
+        {
+          "id": "e-so-uma-atitude",
+          "tipo": "estrategia",
+          "descricao": "Responde 1: supõe que Lia disse a verdade e só acha o 20, sem testar a hipótese de que ela mentiu.",
+          "origem": "Aceita a primeira atitude que dá um número e não testa a outra.",
+          "reacao": "Quando a regra pode ser de dois jeitos, teste os dois antes de concluir."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Lia escolheu o 10 e resolveu dar o contrário da verdade em todas as respostas. Quantas vezes ela respondeu sim?",
+              "resposta": {
+                "numerica": {
+                  "valor": "4",
+                  "erros": [
+                    {
+                      "valor": "1",
+                      "erro": "e-diz-a-verdade"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 4.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-respostas",
+                  "tipo": "justificativa",
+                  "descricao": "Escreve as cinco respostas dela, o contrário da verdade para o 10: não, sim, sim, sim, sim.",
+                  "pontos": 4,
+                  "erro": "e-diz-a-verdade"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Qual é a pergunta cuja resposta verdadeira é a mesma para todos os números do quadro? Responda com o número da pergunta e explique como a resposta de Lia a ela mostra se ela mentiu.",
+              "resposta": {
+                "numerica": {
+                  "valor": "3",
+                  "erros": [
+                    {
+                      "valor": "1",
+                      "erro": "e-pergunta-mais-repetida"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde que é a pergunta 3.",
+                  "pontos": 2
+                },
+                {
+                  "id": "b-sempre-nao",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que nenhum número do quadro tem três algarismos (o 30 tem dois), então a resposta verdadeira à pergunta 3 é sempre não.",
+                  "pontos": 3,
+                  "erro": "e-pergunta-mais-repetida"
+                },
+                {
+                  "id": "b-mentira",
+                  "tipo": "justificativa",
+                  "descricao": "Explica que, se Lia responder sim à pergunta 3, ela mentiu em todas as respostas, e se responder não, falou a verdade.",
+                  "pontos": 2
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Téo não ouviu a resposta da pergunta 3. Das outras quatro, Lia respondeu sim, sim, não e sim, nesta ordem, às perguntas 1, 2, 4 e 5. Em quantos números do quadro Lia pode ter pensado?",
+              "resposta": {
+                "numerica": {
+                  "valor": "2",
+                  "erros": [
+                    {
+                      "valor": "1",
+                      "erro": "e-so-uma-atitude"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 2.",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-verdade",
+                  "tipo": "justificativa",
+                  "descricao": "Testa a hipótese de que Lia disse a verdade: o número é par, maior que 10, não múltiplo de 3 e múltiplo de 4, e só o 20 serve.",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-mentira",
+                  "tipo": "justificativa",
+                  "descricao": "Testa também a hipótese de que Lia mentiu (inverte as quatro respostas): o número é ímpar, não passa de 10, é múltiplo de 3 e não de 4, e só o 9 serve; são dois números, 9 e 20.",
+                  "pontos": 3,
+                  "erro": "e-so-uma-atitude"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Para o 10, a verdade é sim, não, não, não, não. Dando o contrário, Lia responde não, sim, sim, sim, sim. Ela respondeu sim 4 vezes.",
+        "(b) Nenhum número do quadro tem três algarismos (o 30 tem dois), então a resposta verdadeira à pergunta 3 é sempre não. Se Lia responder sim a ela, mentiu em todas as respostas; se responder não, falou a verdade. É a pergunta 3.",
+        "(c) Se Lia disse a verdade, o número é par, maior que 10, não múltiplo de 3 e múltiplo de 4: só o 20 serve. Se mentiu, é ímpar, não passa de 10, é múltiplo de 3 e não de 4: só o 9 serve. Sem a resposta da pergunta 3, as duas atitudes são possíveis e Lia pode ter pensado em 2 números, 9 e 20."
+      ],
+      "ideia": "Uma pergunta de resposta fixa mostra a atitude; sem ela, teste a verdade e a mentira e junte o que cada uma deixa."
+    },
+    {
+      "id": "obmep-f2-1-q2",
+      "estilo": "obmep-f2",
+      "topico": "divisao-e-restos",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2021,
+        "fase": 2,
+        "questao": 2,
+        "observacao": "Só a estrutura: uma fila em que todo bloco de posições seguidas de tamanho fixo tem a mesma quantidade de cada tipo; a fila se repete com período igual ao tamanho do bloco e as perguntas são sobre contagem e posições distantes."
+      },
+      "enunciado": "Um varal tem 92 bandeirinhas, numeradas de 1 a 92 da esquerda para a direita. Cada bandeirinha é azul ou amarela. Em quaisquer 8 bandeirinhas seguidas, exatamente 4 são amarelas. As quatro primeiras bandeirinhas do varal são azuis.",
+      "erros_previstos": [
+        {
+          "id": "e-metade",
+          "tipo": "estrategia",
+          "descricao": "Responde 46: acha que metade das 92 bandeirinhas é azul.",
+          "origem": "Vê \"4 amarelas em 8\" e conclui que metade do varal é azul, sem tratar as 4 bandeirinhas que sobram depois dos grupos.",
+          "reacao": "A regra vale para blocos inteiros: veja o que sobra no fim antes de dividir ao meio."
+        },
+        {
+          "id": "e-so-os-grupos",
+          "tipo": "execucao",
+          "descricao": "Responde 44: conta 4 azuis em cada um dos 11 grupos de 8 bandeirinhas e esquece as 4 primeiras, que também são azuis.",
+          "origem": "Divide em grupos e não confere se a divisão cobre tudo.",
+          "reacao": "Depois de separar em grupos, some o que ficou de fora dos grupos."
+        },
+        {
+          "id": "e-ultima-e-amarela",
+          "tipo": "leitura",
+          "descricao": "Responde 92: acha que o varal termina em uma bandeirinha amarela.",
+          "origem": "Supõe a cor da última sem prolongar o padrão até o fim.",
+          "reacao": "Prolongue o padrão até o fim antes de afirmar qual é a cor da última."
+        },
+        {
+          "id": "e-primeira-do-bloco",
+          "tipo": "execucao",
+          "descricao": "Responde 85: dá a primeira bandeirinha do último grupo de amarelas, e não a última.",
+          "origem": "Acha o grupo certo, mas para antes de chegar ao fim do grupo.",
+          "reacao": "Releia a pergunta: ela pede o primeiro, o último ou o total?"
+        },
+        {
+          "id": "e-sem-periodo",
+          "tipo": "estrategia",
+          "descricao": "Dá cor às bandeirinhas uma a uma, sem ver que a cor se repete de 8 em 8.",
+          "origem": "Não percebe que a regra das 8 seguidas faz o padrão se repetir.",
+          "reacao": "Procure um padrão que se repete: ele evita contar um por um."
+        },
+        {
+          "id": "e-metade-do-trecho",
+          "tipo": "execucao",
+          "descricao": "Responde 10: acha que metade das 21 bandeirinhas do trecho é amarela, arredondando para baixo.",
+          "origem": "Aplica a regra das 8 seguidas a um trecho que não é um número exato de blocos.",
+          "reacao": "A regra de metade vale só para blocos inteiros: confira os pedaços que sobram nas pontas."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quantas bandeirinhas azuis há no varal?",
+              "resposta": {
+                "numerica": {
+                  "valor": "48",
+                  "erros": [
+                    {
+                      "valor": "46",
+                      "erro": "e-metade"
+                    },
+                    {
+                      "valor": "44",
+                      "erro": "e-so-os-grupos"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 48.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-grupos",
+                  "tipo": "justificativa",
+                  "descricao": "Separa as 4 primeiras (azuis) e as outras 88 em 11 grupos de 8 seguidas, cada um com 4 amarelas e 4 azuis: 11 × 4 = 44 azuis, e 4 + 44 = 48.",
+                  "pontos": 4,
+                  "erro": "e-so-os-grupos"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Qual é o número da última bandeirinha amarela do varal?",
+              "resposta": {
+                "numerica": {
+                  "valor": "88",
+                  "erros": [
+                    {
+                      "valor": "92",
+                      "erro": "e-ultima-e-amarela"
+                    },
+                    {
+                      "valor": "85",
+                      "erro": "e-primeira-do-bloco"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 88.",
+                  "pontos": 2
+                },
+                {
+                  "id": "b-periodo",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que, deslizando a janela de 8 bandeirinhas uma casa para a direita, a quantidade de amarelas não muda, então a que sai e a que entra têm a mesma cor: a cor se repete de 8 em 8, com as posições 1 a 4 azuis e 5 a 8 amarelas.",
+                  "pontos": 3,
+                  "erro": "e-sem-periodo"
+                },
+                {
+                  "id": "b-fim",
+                  "tipo": "justificativa",
+                  "descricao": "Vê que as bandeirinhas 89 a 92 repetem as cores de 1 a 4 (azuis) e que a última amarela é a 88.",
+                  "pontos": 2,
+                  "erro": "e-ultima-e-amarela"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Quantas bandeirinhas amarelas há da bandeirinha 30 até a bandeirinha 50, contando as duas?",
+              "resposta": {
+                "numerica": {
+                  "valor": "11",
+                  "erros": [
+                    {
+                      "valor": "10",
+                      "erro": "e-metade-do-trecho"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 11.",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-cores",
+                  "tipo": "justificativa",
+                  "descricao": "Usa a repetição de 8 em 8: são amarelas as bandeirinhas cujo número deixa resto 5, 6, 7 ou 0 na divisão por 8.",
+                  "pontos": 3,
+                  "erro": "e-sem-periodo"
+                },
+                {
+                  "id": "c-contagem",
+                  "tipo": "justificativa",
+                  "descricao": "Lista as amarelas do trecho (30 a 32, 37 a 40 e 45 a 48) e conta 11.",
+                  "pontos": 2,
+                  "erro": "e-metade-do-trecho"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Cada grupo de 8 bandeirinhas seguidas tem 4 amarelas e 4 azuis. As 4 primeiras são azuis, e as outras 88 formam 11 grupos de 8: 11 × 4 = 44 azuis. No total, 4 + 44 = 48 bandeirinhas azuis.",
+        "(b) A janela de 1 a 8 tem 4 amarelas e as 4 primeiras são azuis, então 5 a 8 são amarelas. Ao deslizar a janela uma casa para a direita, a quantidade de amarelas não muda: a que sai e a que entra têm a mesma cor. Assim o padrão azul, azul, azul, azul, amarela, amarela, amarela, amarela se repete de 8 em 8. Como 92 = 11 × 8 + 4, as bandeirinhas 89 a 92 são azuis, e a última amarela é a 88.",
+        "(c) São amarelas as bandeirinhas cujo número deixa resto 5, 6, 7 ou 0 na divisão por 8. De 30 a 50 são a 30, 31, 32, 37, 38, 39, 40, 45, 46, 47 e 48: 11 bandeirinhas amarelas."
+      ],
+      "ideia": "Uma regra que vale para toda janela de 8 faz as cores se repetirem de 8 em 8: use a repetição e os restos."
+    },
+    {
+      "id": "obmep-f2-1-q3",
+      "estilo": "obmep-f2",
+      "topico": "areas-por-decomposicao",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 2,
+        "questao": 3,
+        "observacao": "Só a estrutura: figura de quadrados e triângulos com lados paralelos aos lados ou às diagonais de um quadrado de medida dada; a área de cada região sai de decompor a figura em triângulos iguais."
+      },
+      "enunciado": "Nina tem um quadrado ABCD de lado 12 cm. Ela marca o ponto médio de cada lado de ABCD (o ponto que divide o lado em duas partes iguais) e liga esses pontos, um depois do outro, formando o quadrado inclinado. Depois marca o ponto médio de cada lado do quadrado inclinado e liga esses pontos, formando o quadrado do meio, que tem os lados paralelos aos de ABCD. Os 4 triângulos entre ABCD e o quadrado inclinado são verdes, os 4 triângulos entre o quadrado inclinado e o quadrado do meio são laranja, e o quadrado do meio é azul. Na figura, a região verde tem pontos, a laranja é deixada vazia e a azul tem #.",
+      "figura": "+-----------+-----------+\n|........./   \\.........|\n|......./       \\.......|\n|.....+-----------+.....|\n|.../ |###########| \\...|\n|./   |###########|   \\.|\n+     |###########|     +\n|.\\   |###########|   /.|\n|...\\ |###########| /...|\n|.....+-----------+.....|\n|.......\\       /.......|\n|.........\\   /.........|\n+-----------+-----------+",
+      "erros_previstos": [
+        {
+          "id": "e-lado-pela-metade",
+          "tipo": "conceito",
+          "descricao": "Responde 36: acha que o lado do quadrado inclinado mede 6 cm, a metade do lado de ABCD, e calcula 6 × 6.",
+          "origem": "Confunde a distância entre pontos médios de lados vizinhos com a metade do lado.",
+          "reacao": "Uma figura inclinada não tem a medida que parece: divida-a em partes que você conhece."
+        },
+        {
+          "id": "e-area-de-abcd",
+          "tipo": "leitura",
+          "descricao": "Responde 144: calcula a área de ABCD (12 × 12) em vez da do quadrado inclinado.",
+          "origem": "Usa o único número de medida que o enunciado dá, sem ver que a pergunta é sobre outra figura.",
+          "reacao": "Releia qual região a pergunta pede antes de calcular."
+        },
+        {
+          "id": "e-subtrai-do-grande",
+          "tipo": "estrategia",
+          "descricao": "Responde 108: tira o quadrado do meio da área de ABCD, 144 − 36, em vez de tirá-lo do quadrado inclinado.",
+          "origem": "Subtrai da figura maior em vez da figura que contém a região.",
+          "reacao": "Subtraia da figura que de fato contém a região pedida, e não da maior da imagem."
+        },
+        {
+          "id": "e-troca-as-regioes",
+          "tipo": "leitura",
+          "descricao": "Responde 72: dá a área da região verde (144 − 72) ou a do quadrado inclinado inteiro, em vez da área da região laranja.",
+          "origem": "Confunde as cores das regiões, ou toma o quadrado inclinado todo pela região laranja.",
+          "reacao": "Confira a cor da região na pergunta antes de fechar a conta."
+        },
+        {
+          "id": "e-um-passo-a-mais",
+          "tipo": "execucao",
+          "descricao": "Responde 9/4: divide 144 por 2 seis vezes, uma metade a mais do que a conta pede.",
+          "origem": "Conta uma metade para cada quadrado em vez de uma para cada passo entre dois quadrados.",
+          "reacao": "Conte os passos entre as figuras, e não as figuras."
+        },
+        {
+          "id": "e-um-passo-a-menos",
+          "tipo": "execucao",
+          "descricao": "Responde 9: divide 144 por 2 quatro vezes, uma metade a menos do que a conta pede.",
+          "origem": "Para de dividir antes de chegar à figura pedida.",
+          "reacao": "Confira se a conta chega até a figura que a pergunta pede."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Qual é a área do quadrado inclinado?",
+              "resposta": {
+                "numerica": {
+                  "valor": "72",
+                  "unidade": "centímetros quadrados",
+                  "erros": [
+                    {
+                      "valor": "36",
+                      "erro": "e-lado-pela-metade"
+                    },
+                    {
+                      "valor": "144",
+                      "erro": "e-area-de-abcd"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 72 centímetros quadrados.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-metade",
+                  "tipo": "justificativa",
+                  "descricao": "Calcula a área dos triângulos verdes (os lados do ângulo reto medem 6 cm: 6 × 6 ÷ 2 = 18 centímetros quadrados cada, 72 centímetros quadrados os quatro) e tira da área de ABCD: 144 − 72 = 72 centímetros quadrados.",
+                  "pontos": 4,
+                  "erro": "e-lado-pela-metade"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Qual é a área da região laranja?",
+              "resposta": {
+                "numerica": {
+                  "valor": "36",
+                  "unidade": "centímetros quadrados",
+                  "erros": [
+                    {
+                      "valor": "108",
+                      "erro": "e-subtrai-do-grande"
+                    },
+                    {
+                      "valor": "72",
+                      "erro": "e-troca-as-regioes"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 36 centímetros quadrados.",
+                  "pontos": 2
+                },
+                {
+                  "id": "b-meio",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que o quadrado do meio tem metade da área do quadrado inclinado (ligar os pontos médios dos lados de um quadrado dá outro de metade da área): 72 ÷ 2 = 36 centímetros quadrados.",
+                  "pontos": 3
+                },
+                {
+                  "id": "b-diferenca",
+                  "tipo": "justificativa",
+                  "descricao": "Obtém a região laranja tirando o quadrado do meio do quadrado inclinado: 72 − 36 = 36 centímetros quadrados.",
+                  "pontos": 2,
+                  "erro": "e-subtrai-do-grande"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Nina continua do mesmo jeito: em cada novo quadrado, liga os pontos médios dos lados e forma o quadrado seguinte. Contando ABCD como o 1º quadrado, o quadrado inclinado como o 2º e o quadrado do meio como o 3º, qual é a área do 6º quadrado?",
+              "resposta": {
+                "numerica": {
+                  "valor": "9/2",
+                  "unidade": "centímetros quadrados",
+                  "erros": [
+                    {
+                      "valor": "9/4",
+                      "erro": "e-um-passo-a-mais"
+                    },
+                    {
+                      "valor": "9",
+                      "erro": "e-um-passo-a-menos"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 4,5 centímetros quadrados (ou 9/2 centímetros quadrados).",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-metade",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que cada novo quadrado tem metade da área do anterior, como nos itens (a) e (b).",
+                  "pontos": 3
+                },
+                {
+                  "id": "c-conta",
+                  "tipo": "justificativa",
+                  "descricao": "Conta as metades certas: do 1º ao 6º quadrado são cinco, 144 → 72 → 36 → 18 → 9 → 4,5.",
+                  "pontos": 2,
+                  "erro": "e-um-passo-a-mais"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Cada triângulo verde tem os dois lados do ângulo reto com 6 cm, a metade de 12 cm: 6 × 6 ÷ 2 = 18 centímetros quadrados. Os quatro juntos têm 72 centímetros quadrados, e o quadrado inclinado tem 144 − 72 = 72 centímetros quadrados.",
+        "(b) Ligar os pontos médios dos lados de um quadrado forma um quadrado de metade da área, como se viu no item (a). Então o quadrado do meio tem 72 ÷ 2 = 36 centímetros quadrados, e a região laranja tem 72 − 36 = 36 centímetros quadrados.",
+        "(c) Cada novo quadrado tem metade da área do anterior: 144, 72, 36, 18, 9 e 4,5. O 6º quadrado tem 4,5 centímetros quadrados (9/2 centímetros quadrados)."
+      ],
+      "ideia": "Ligar os pontos médios dos lados de um quadrado dá outro quadrado com metade da área; repita a metade."
+    },
+    {
+      "id": "obmep-f2-1-q4",
+      "estilo": "obmep-f2",
+      "topico": "equacoes-e-balancas",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2025,
+        "fase": 2,
+        "questao": 4,
+        "observacao": "Só a estrutura: uma tabela em que cada casa é a soma do valor da sua linha com o da sua coluna; reconstruir casas pela diferença constante entre linhas e somar a tabela inteira contando quantas vezes cada valor entra."
+      },
+      "enunciado": "Uma lanchonete vende 2 sanduíches, o de queijo e o de frango, e 6 sucos: uva, laranja, caju, manga, limão e goiaba. Um combo é um sanduíche com um suco, e o preço do combo é a soma dos preços dos dois, sem desconto. O combo de queijo com uva custa 22 reais, o de queijo com laranja custa 25 reais e o de frango com uva custa 26 reais.",
+      "erros_previstos": [
+        {
+          "id": "e-diferenca-ao-contrario",
+          "tipo": "execucao",
+          "descricao": "Responde 23: tira 3 reais do combo de frango com uva (26 − 3) em vez de somar, ao trocar o suco de uva pelo de laranja.",
+          "origem": "Calcula a diferença entre os dois combos de queijo e a aplica no sentido errado.",
+          "reacao": "Antes de somar ou tirar, veja qual dos dois é o mais caro e use a diferença nesse sentido."
+        },
+        {
+          "id": "e-so-um-exemplo",
+          "tipo": "estrategia",
+          "descricao": "Testa com preços inventados (por exemplo, 14 e 18 reais para os sanduíches) e conclui que a igualdade vale sempre.",
+          "origem": "Acha que um caso que funciona explica por que funciona sempre.",
+          "reacao": "Um exemplo mostra que pode valer, mas só explica quando vale para quaisquer valores."
+        },
+        {
+          "id": "e-cada-sanduiche-uma-vez",
+          "tipo": "conceito",
+          "descricao": "Responde 124: conta cada sanduíche uma só vez na soma dos combos e cada suco duas vezes, (280 − 32) ÷ 2.",
+          "origem": "Não percebe quantas vezes cada preço entra na soma de todos os combos.",
+          "reacao": "Conte em quantos combos cada preço aparece antes de usar a soma total."
+        },
+        {
+          "id": "e-esquece-de-dividir",
+          "tipo": "execucao",
+          "descricao": "Responde 88: tira os sanduíches da soma (280 − 6 × 32) mas esquece que cada suco foi somado duas vezes.",
+          "origem": "Para a conta antes de desfazer todas as repetições.",
+          "reacao": "Confira se cada valor foi contado uma só vez no resultado final."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quanto custa o combo de frango com laranja?",
+              "resposta": {
+                "numerica": {
+                  "valor": "29",
+                  "unidade": "reais",
+                  "erros": [
+                    {
+                      "valor": "23",
+                      "erro": "e-diferenca-ao-contrario"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 29 reais.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-diferenca",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que o suco de laranja custa 3 reais a mais que o de uva (25 − 22), com qualquer sanduíche, e soma 3 ao combo de frango com uva: 26 + 3 = 29.",
+                  "pontos": 4,
+                  "erro": "e-diferenca-ao-contrario"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Escolha dois sucos diferentes. Explique por que os preços do combo de queijo com o primeiro suco e do combo de frango com o segundo suco, somados, dão o mesmo valor que os preços do combo de queijo com o segundo suco e do combo de frango com o primeiro suco, somados.",
+              "criterios": [
+                {
+                  "id": "b-mesmas-parcelas",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que as duas somas têm as mesmas quatro parcelas: o preço do queijo, o do frango e o dos dois sucos escolhidos, cada um uma vez.",
+                  "pontos": 4
+                },
+                {
+                  "id": "b-geral",
+                  "tipo": "justificativa",
+                  "descricao": "Deixa claro que isso vale para quaisquer preços e quaisquer dois sucos, sem depender de números de um exemplo.",
+                  "pontos": 3,
+                  "erro": "e-so-um-exemplo"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Somando os preços de todos os combos diferentes (cada sanduíche com cada suco), dá 280 reais. Os dois sanduíches juntos custam 32 reais. Quanto custam, juntos, os seis sucos?",
+              "resposta": {
+                "numerica": {
+                  "valor": "44",
+                  "unidade": "reais",
+                  "erros": [
+                    {
+                      "valor": "124",
+                      "erro": "e-cada-sanduiche-uma-vez"
+                    },
+                    {
+                      "valor": "88",
+                      "erro": "e-esquece-de-dividir"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 44 reais.",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-repeticoes",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que, na soma de todos os combos, cada sanduíche entra 6 vezes (uma por suco) e cada suco entra 2 vezes (uma por sanduíche).",
+                  "pontos": 3,
+                  "erro": "e-cada-sanduiche-uma-vez"
+                },
+                {
+                  "id": "c-conta",
+                  "tipo": "justificativa",
+                  "descricao": "Tira da soma o que vem dos sanduíches, 6 × 32 = 192, e divide o resto por 2: 280 − 192 = 88 e 88 ÷ 2 = 44.",
+                  "pontos": 2,
+                  "erro": "e-esquece-de-dividir"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) O combo de queijo com laranja custa 25 − 22 = 3 reais a mais que o de queijo com uva, então o suco de laranja custa 3 reais a mais que o de uva, com qualquer sanduíche. O combo de frango com laranja custa 26 + 3 = 29 reais.",
+        "(b) A primeira soma tem as parcelas queijo, primeiro suco, frango e segundo suco. A segunda tem queijo, segundo suco, frango e primeiro suco. São as mesmas quatro parcelas, em outra ordem, então as somas são iguais, quaisquer que sejam os preços.",
+        "(c) Na soma de todos os combos, cada sanduíche entra 6 vezes e cada suco entra 2 vezes. Os sanduíches somam 6 × 32 = 192 reais, e sobram 280 − 192 = 88 reais, que são os sucos contados duas vezes. Os seis sucos custam 88 ÷ 2 = 44 reais juntos."
+      ],
+      "ideia": "Em uma tabela de somas, cada preço entra em toda a sua linha ou coluna: conte quantas vezes e use as diferenças."
+    },
+    {
+      "id": "obmep-f2-1-q5",
+      "estilo": "obmep-f2",
+      "topico": "multiplos-e-divisores",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2025,
+        "fase": 2,
+        "questao": 6,
+        "observacao": "Só a estrutura: números escritos em ordem, linha por linha, numa grade; casas em posições relativas fixas diferem por quantias fixas, e um divisor comum de três delas tem de dividir essas diferenças."
+      },
+      "enunciado": "Um teatro tem 6 fileiras de poltronas, A, B, C, D, E e F, da frente para o fundo: a fileira A é a da frente e a F é a do fundo. Cada fileira tem 13 poltronas. As poltronas são numeradas de 1 a 78, fileira por fileira, a partir da A e, em cada fileira, da esquerda para a direita: a fileira A tem as poltronas de 1 a 13, a B tem as de 14 a 26, e assim por diante. Uma poltrona está atrás de outra quando está numa fileira mais perto do fundo.",
+      "erros_previstos": [
+        {
+          "id": "e-esquerda-vira-direita",
+          "tipo": "leitura",
+          "descricao": "Responde 54: soma 4 em vez de tirar 4, 24 + 26 + 4, ao ir para a esquerda.",
+          "origem": "Troca esquerda por direita.",
+          "reacao": "Esquerda e direita mudam o número em sentidos contrários: confira o sentido de cada passo."
+        },
+        {
+          "id": "e-uma-fileira-so",
+          "tipo": "execucao",
+          "descricao": "Responde 33: anda uma fileira atrás só, 24 + 13 − 4, em vez de duas.",
+          "origem": "Lê \"atrás\" sem olhar quantas fileiras o enunciado manda andar.",
+          "reacao": "Confira quantos passos o enunciado manda dar em cada direção."
+        },
+        {
+          "id": "e-so-uma-diferenca",
+          "tipo": "estrategia",
+          "descricao": "Responde 2: usa só a diferença de 30 entre o número de Gil e o de Hana e escolhe o menor divisor dela maior que 1.",
+          "origem": "Esquece que o número procurado tem de servir para os três números ao mesmo tempo.",
+          "reacao": "O número procurado tem de servir para todos os dados juntos: use cada diferença."
+        },
+        {
+          "id": "e-esquece-as-colunas",
+          "tipo": "leitura",
+          "descricao": "Responde 13: usa só os passos de fileira (13 e 26) e esquece os passos para o lado.",
+          "origem": "Calcula as diferenças só pelas fileiras e não pelos deslocamentos de poltrona.",
+          "reacao": "Cada movimento muda o número: conte os passos nas duas direções, não só numa."
+        },
+        {
+          "id": "e-ignora-as-bordas",
+          "tipo": "verificacao",
+          "descricao": "Responde 17: conta os múltiplos de 3 nas fileiras A a D e não confere se Hana e Ivo cabem na fileira.",
+          "origem": "Esquece que as poltronas dos outros dois têm de existir no teatro.",
+          "reacao": "Confira se tudo o que o enunciado descreve cabe no espaço disponível, inclusive nas pontas."
+        },
+        {
+          "id": "e-esquece-as-fileiras",
+          "tipo": "verificacao",
+          "descricao": "Responde 10: só confere as colunas e conta poltronas de Gil em fileiras em que Hana ficaria fora do teatro.",
+          "origem": "Confere um limite do teatro e esquece o outro.",
+          "reacao": "Confira todos os limites, um por um, antes de contar ou de escolher."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Rui está na poltrona 24. Vera está duas fileiras atrás de Rui e quatro poltronas à esquerda dele. Qual é o número da poltrona de Vera?",
+              "resposta": {
+                "numerica": {
+                  "valor": "46",
+                  "erros": [
+                    {
+                      "valor": "54",
+                      "erro": "e-esquerda-vira-direita"
+                    },
+                    {
+                      "valor": "33",
+                      "erro": "e-uma-fileira-so"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 46.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-fileira",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que cada fileira tem 13 poltronas: duas fileiras atrás somam 2 × 13 = 26 ao número, e quatro poltronas à esquerda tiram 4 (24 + 26 − 4 = 46).",
+                  "pontos": 4,
+                  "erro": "e-uma-fileira-so"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Hana está duas fileiras atrás de Gil e quatro poltronas à direita dele. Ivo está uma fileira atrás de Gil e quatro poltronas à esquerda dele. Ao dividir os números das poltronas de Gil, de Hana e de Ivo por um certo número maior que 1, não sobra resto em nenhuma divisão. Que número é esse?",
+              "resposta": {
+                "numerica": {
+                  "valor": "3",
+                  "erros": [
+                    {
+                      "valor": "2",
+                      "erro": "e-so-uma-diferenca"
+                    },
+                    {
+                      "valor": "13",
+                      "erro": "e-esquece-as-colunas"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 3.",
+                  "pontos": 2
+                },
+                {
+                  "id": "b-diferencas",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que o número de Hana é o de Gil mais 30 (26 + 4) e o de Ivo é o de Gil mais 9 (13 − 4).",
+                  "pontos": 3,
+                  "erro": "e-esquece-as-colunas"
+                },
+                {
+                  "id": "b-divisor",
+                  "tipo": "justificativa",
+                  "descricao": "Conclui que o número procurado divide 30 e 9, as diferenças, então é 3.",
+                  "pontos": 2,
+                  "erro": "e-so-uma-diferenca"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Ainda com os dados do item (b), em quantas poltronas diferentes Gil pode estar sentado?",
+              "resposta": {
+                "numerica": {
+                  "valor": "7",
+                  "erros": [
+                    {
+                      "valor": "17",
+                      "erro": "e-ignora-as-bordas"
+                    },
+                    {
+                      "valor": "10",
+                      "erro": "e-esquece-as-fileiras"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 7.",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-colunas",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que Gil fica entre a 5ª e a 9ª poltrona da fileira dele, para que Hana e Ivo tenham poltrona na fileira deles.",
+                  "pontos": 3,
+                  "erro": "e-ignora-as-bordas"
+                },
+                {
+                  "id": "c-fileiras",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que Gil fica numa das fileiras A a D, pois Hana precisa de duas fileiras atrás, e lista os múltiplos de 3 que servem (6, 9, 18, 21, 33, 45 e 48): são 7 poltronas.",
+                  "pontos": 2,
+                  "erro": "e-esquece-as-fileiras"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Cada fileira tem 13 poltronas. Duas fileiras atrás somam 2 × 13 = 26 ao número, e quatro poltronas à esquerda tiram 4: 24 + 26 − 4 = 46. Vera está na poltrona 46.",
+        "(b) Hana está duas fileiras atrás (26 a mais) e quatro poltronas à direita (4 a mais): o número dela é o de Gil mais 30. Ivo está uma fileira atrás (13 a mais) e quatro poltronas à esquerda (4 a menos): o número dele é o de Gil mais 9. Um número que divide os três divide também as diferenças, 30 e 9, e é maior que 1: só pode ser 3.",
+        "(c) Gil fica entre a 5ª e a 9ª poltrona da fileira dele, para que Hana e Ivo tenham lugar, e numa das fileiras A a D, pois Hana precisa de duas fileiras atrás. Os múltiplos de 3 que servem são 6, 9, 18, 21, 33, 45 e 48: são 7 poltronas."
+      ],
+      "ideia": "Cada passo na grade soma ou tira uma quantia fixa; um divisor comum de vários números divide as diferenças entre eles."
+    },
+    {
+      "id": "obmep-f2-1-q6",
+      "estilo": "obmep-f2",
+      "topico": "contagem-por-listagem",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 2,
+        "questao": 6,
+        "observacao": "Só a estrutura: tabela quadrada de casas marcadas ou não, com a regra de que as quantidades por linha são todas diferentes e as por coluna também; contar as tabelas que cumprem a regra, com e sem uma linha fixada."
+      },
+      "enunciado": "Um prédio tem 3 andares e cada andar tem 3 janelas, uma ao lado da outra, de modo que as janelas formam 3 colunas. Cada janela está acesa ou apagada. A fachada é variada quando os três andares têm quantidades diferentes de janelas acesas e as três colunas também têm quantidades diferentes de janelas acesas (uma quantidade pode ser zero). Na figura, o andar de cima é a primeira linha; # é janela acesa e . é janela apagada. A fachada da esquerda é variada, e a da direita não é.",
+      "figura": "Variada       Não variada\n  #..           ##.\n  ...           .##\n  ##.           #..",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-a-regra",
+          "tipo": "leitura",
+          "descricao": "Responde 9: acende todas as janelas, sem ver que os andares têm de ter quantidades diferentes.",
+          "origem": "Procura o maior número possível sem aplicar a regra da definição.",
+          "reacao": "Releia a definição: ela impõe limites que um desenho livre não respeita."
+        },
+        {
+          "id": "e-fixa-os-andares",
+          "tipo": "estrategia",
+          "descricao": "Responde 6: conta as fachadas com uma só ordem para os dois andares de baixo.",
+          "origem": "Esquece que os mesmos andares podem aparecer em outra ordem.",
+          "reacao": "Se a ordem importa, conte todas as ordens possíveis e não só a primeira em que pensou."
+        },
+        {
+          "id": "e-esquece-as-colunas",
+          "tipo": "leitura",
+          "descricao": "Responde 30: só aplica a regra dos andares e não a das colunas.",
+          "origem": "Confere só a primeira regra da definição.",
+          "reacao": "Confira se a contagem respeita todas as regras do enunciado, não só a primeira."
+        },
+        {
+          "id": "e-esquece-o-andar-apagado",
+          "tipo": "estrategia",
+          "descricao": "Responde 36: só conta as fachadas em que os andares têm 1, 2 e 3 janelas acesas e esquece as que têm um andar todo apagado.",
+          "origem": "Não considera o zero como uma das quantidades.",
+          "reacao": "Ao separar em casos, confira se faltou algum: o zero também é uma possibilidade."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Qual é o maior número de janelas acesas que uma fachada variada pode ter?",
+              "resposta": {
+                "numerica": {
+                  "valor": "6",
+                  "erros": [
+                    {
+                      "valor": "9",
+                      "erro": "e-esquece-a-regra"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 6.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-limite",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que os três andares têm quantidades diferentes entre 0 e 3, então somam no máximo 3 + 2 + 1 = 6.",
+                  "pontos": 2,
+                  "erro": "e-esquece-a-regra"
+                },
+                {
+                  "id": "a-exemplo",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra uma fachada variada com 6 janelas acesas (por exemplo, andares com 3, 2 e 1 janelas acesas, com colunas também com 3, 2 e 1).",
+                  "pontos": 2
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Quantas fachadas variadas têm as três janelas do andar de cima acesas?",
+              "resposta": {
+                "numerica": {
+                  "valor": "12",
+                  "erros": [
+                    {
+                      "valor": "6",
+                      "erro": "e-fixa-os-andares"
+                    },
+                    {
+                      "valor": "30",
+                      "erro": "e-esquece-as-colunas"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 12.",
+                  "pontos": 2
+                },
+                {
+                  "id": "b-andares",
+                  "tipo": "justificativa",
+                  "descricao": "Usa as colunas: com o andar de cima todo aceso, cada coluna tem ao menos 1 janela acesa, e como as colunas são diferentes elas têm 1, 2 e 3; os outros dois andares têm então 1 e 2 janelas acesas.",
+                  "pontos": 3,
+                  "erro": "e-esquece-as-colunas"
+                },
+                {
+                  "id": "b-conta",
+                  "tipo": "justificativa",
+                  "descricao": "Conta 6 fachadas para cada ordem dos dois andares de baixo e usa as duas ordens: 2 × 6 = 12.",
+                  "pontos": 2,
+                  "erro": "e-fixa-os-andares"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Quantas fachadas variadas existem ao todo?",
+              "resposta": {
+                "numerica": {
+                  "valor": "72",
+                  "erros": [
+                    {
+                      "valor": "36",
+                      "erro": "e-esquece-o-andar-apagado"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 72.",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-totais",
+                  "tipo": "justificativa",
+                  "descricao": "Separa os casos: com um andar todo aceso, os andares têm 1, 2 e 3 janelas acesas; sem andar todo aceso, têm 0, 1 e 2.",
+                  "pontos": 3,
+                  "erro": "e-esquece-o-andar-apagado"
+                },
+                {
+                  "id": "c-conta",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que cada caso tem 36 fachadas e soma: 36 + 36 = 72.",
+                  "pontos": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Os três andares têm quantidades diferentes de janelas acesas, entre 0 e 3, então somam no máximo 3 + 2 + 1 = 6. Existe fachada variada com 6: ### em cima, ##. no meio e #.. embaixo, com andares de 3, 2 e 1 acesas e colunas também de 3, 2 e 1. O maior número é 6.",
+        "(b) Com o andar de cima todo aceso, cada coluna tem ao menos 1 janela acesa. As colunas são diferentes, então têm 1, 2 e 3 acesas, e os outros dois andares juntos têm 3: um com 1 e outro com 2, em uma de duas ordens. Em cada ordem, a janela apagada do andar de 2 acesas pode ser qualquer das 3, e a acesa do andar de 1 fica em uma das 2 colunas em que o outro andar também está aceso: 3 × 2 = 6 fachadas. Com as duas ordens, 2 × 6 = 12 fachadas.",
+        "(c) Se um andar está todo aceso, as colunas têm ao menos 1 acesa e são diferentes: têm 1, 2 e 3, e os andares têm 1, 2 e 3. Se nenhum andar está todo aceso, as quantidades diferentes são 0, 1 e 2. No primeiro caso, os três andares podem ficar em 6 ordens, e cada ordem tem 6 fachadas, como no item (b): 6 × 6 = 36. Trocar acesa por apagada em toda janela leva um caso no outro, então o segundo também tem 36. Ao todo, 36 + 36 = 72 fachadas."
+      ],
+      "ideia": "Use as somas para reduzir os casos antes de contar: um andar todo aceso obriga as colunas a terem 1, 2 e 3."
+    }
+  ]
+}

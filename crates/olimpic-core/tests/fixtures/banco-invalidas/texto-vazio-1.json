@@ -1,0 +1,16 @@
+{
+  "descricao": "título só com espaços",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/titulo",
+      "valor": "   "
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "titulo"
+    }
+  ]
+}

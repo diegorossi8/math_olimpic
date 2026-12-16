@@ -1,0 +1,16 @@
+{
+  "descricao": "fonte da OBM com nível de outra prova",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/fontes/2/nivel",
+      "valor": "Nível 2"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "prova-invalida",
+      "caminho": "fontes[2].nivel"
+    }
+  ]
+}

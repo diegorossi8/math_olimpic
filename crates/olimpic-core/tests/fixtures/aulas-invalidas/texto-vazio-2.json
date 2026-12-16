@@ -1,0 +1,16 @@
+{
+  "descricao": "erro previsto sem reação (só espaços)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/erros_previstos/0/reacao",
+      "valor": "  "
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "erros_previstos[0].reacao"
+    }
+  ]
+}

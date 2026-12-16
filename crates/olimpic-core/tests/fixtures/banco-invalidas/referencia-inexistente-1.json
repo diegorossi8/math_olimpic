@@ -1,0 +1,20 @@
+{
+  "descricao": "alternativa aponta erro não declarado",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/gabarito/objetiva/alternativas/1/erro",
+      "valor": "e-nao"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "questoes[0].gabarito.objetiva.alternativas[1].erro"
+    },
+    {
+      "regra": "erro-previsto-sem-uso",
+      "caminho": "questoes[0].erros_previstos[0]"
+    }
+  ]
+}

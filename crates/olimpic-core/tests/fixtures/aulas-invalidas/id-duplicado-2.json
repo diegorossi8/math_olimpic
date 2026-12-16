@@ -1,0 +1,24 @@
+{
+  "descricao": "entrada do quadro com o id de uma região (a entrada vira inalcançável: colaterais)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/quadro/regioes/1/entradas/0/id",
+      "valor": "q-ancora"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "id-duplicado",
+      "caminho": "quadro.regioes[1].entradas[0].id"
+    },
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "etapas[2].passos[2].escrever"
+    },
+    {
+      "regra": "quadro-incompleto",
+      "caminho": "quadro.regioes[1].entradas[0]"
+    }
+  ]
+}

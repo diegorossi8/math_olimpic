@@ -1,0 +1,782 @@
+{
+  "versao_formato": 1,
+  "id": "cobrir-tabuleiros",
+  "titulo": "Cobrir tabuleiros: contar casas e pintar como xadrez",
+  "topico": "Quebra-cabeças visuais: cobrir tabuleiros com peças",
+  "plano": {
+    "ponto_central": "Para cobrir um tabuleiro sem sobrar casa e sem sobrepor peças, o número de casas tem de ser o das peças juntas; pintado como xadrez, cada dominó cobre uma casa clara e uma escura, então as duas cores têm de dar o mesmo número",
+    "ponto_dificil": "Achar que basta a área dar certo; achar que as cores sempre dão meio a meio; esquecer as casas já tiradas ou cobertas; responder casas quando a pergunta é peças ou jeitos",
+    "ponto_chave": "Contar as casas, pintar como xadrez e contar cada cor antes de tentar; para contar jeitos, decidir a peça da primeira casa e separar em casos",
+    "pre_requisito": "Paridade (aula do bloco de divisibilidade) e área de retângulo: fileiras vezes casas de cada fileira"
+  },
+  "referencias": [
+    {
+      "id": "ref-obm-2023-n1-q2",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "questao": 2,
+      "observacao": "Só a estrutura: um tabuleiro é coberto por peças retas de 3 casas, com algumas já colocadas, e o número de peças que faltam sai das casas livres. Aqui se pede só quantas peças faltam, sem a posição forçada de uma peça nem as maneiras de completar"
+    },
+    {
+      "id": "ref-opm-2022-q6",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2022,
+      "questao": 6,
+      "observacao": "Só a estrutura: os números de uma tabela são separados em pares de vizinhos, que são dominós na tabela, e com alguns pares já fixados o par de um número fica forçado. Aqui a tabela é menor e se pede só o par de um número"
+    },
+    {
+      "id": "ref-obmep-2023-n1-q9",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 1,
+      "questao": 9,
+      "observacao": "Só a estrutura: peças quadradas e triangulares, em que dois triângulos formam um quadrado, cobrem um tabuleiro usando todas, e a área do tabuleiro tem de ser a das peças. Aqui o tabuleiro é dado e se pergunta quantos triângulos há"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-outra-quantidade",
+      "tipo": "leitura",
+      "descricao": "Responde as casas quando a pergunta é de peças, ou as peças quando é de jeitos: 42 em vez de 21",
+      "origem": "Pega o número que já está à mão, as casas ou as peças, sem reler o que a pergunta pede",
+      "reacao": "Releia o que a pergunta pede: peças, casas ou jeitos, e de que tipo de peça."
+    },
+    {
+      "id": "e-so-area",
+      "tipo": "conceito",
+      "descricao": "Acha que basta a área dar certo: 12 dominós num tabuleiro que não tem cobertura",
+      "origem": "Vê que o número de casas é par e conclui que os dominós cabem, sem olhar as cores do xadrez",
+      "reacao": "A área pode dar certo e mesmo assim não caber: confira as cores do xadrez."
+    },
+    {
+      "id": "e-metade-das-casas",
+      "tipo": "conceito",
+      "descricao": "Acha que as duas cores sempre dão meio a meio: 12 em vez de 13",
+      "origem": "Divide as casas por 2 sem contar cada cor: quando o número de casas é ímpar ou faltam casas da mesma cor, uma cor passa da outra",
+      "reacao": "As cores nem sempre dão meio a meio: conte cada cor, olhando os cantos."
+    },
+    {
+      "id": "e-esquece-ocupadas",
+      "tipo": "execucao",
+      "descricao": "Esquece as casas já tiradas ou ocupadas: 18 em vez de 16",
+      "origem": "Conta o tabuleiro inteiro, sem descontar o que já saiu ou já foi coberto",
+      "reacao": "Antes de contar, risque o que já foi tirado ou já está ocupado."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "4 por 6 com dominós: quantos?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "12 dominós"
+          },
+          {
+            "id": "q-sem-cantos",
+            "texto": "4 por 4 sem os cantos escuros: 6 escuras e 8 claras"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "2 por 4: 3 + 2 = 5 jeitos"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-area",
+            "texto": "4 × 6 = 24; 24 ÷ 2 = 12"
+          },
+          {
+            "id": "q-fileiras",
+            "texto": "6 ÷ 2 = 3 por fileira; 4 × 3 = 12"
+          },
+          {
+            "id": "q-cores",
+            "texto": "12 escuras e 12 claras: 1 de cada por dominó"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "área certa não basta: veja as cores"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-vizinha",
+            "texto": "5 por 5 sem a vizinha do canto: 13 e 11"
+          },
+          {
+            "id": "q-var-l",
+            "texto": "peças em L: 12 ÷ 3 = 4"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "peças = casas ÷ casas de cada peça"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "dominó: 1 escura e 1 clara; cores diferentes, não dá"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-4-vezes-6",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 4 × 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "24"
+              }
+            },
+            "explicacao": "24: 4 × 5 = 20 e 20 + 4 = 24."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-6-por-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 6 ÷ 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "3"
+              }
+            },
+            "explicacao": "3: 2 + 2 + 2 = 6, então 6 ÷ 2 = 3."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-3-mais-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 3 + 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "5"
+              }
+            },
+            "explicacao": "5: depois do 3 vêm o 4 e o 5, então 3 + 2 = 5."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem já, já, num tabuleiro."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é cobrir tabuleiros com peças, sem sobrar casa e sem sobrepor."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Um tabuleiro de 4 por 6 tem 4 fileiras de 6 casas. Vamos cobri-lo com dominós."
+        },
+        {
+          "fala": "Dominó é uma peça de 2 casas vizinhas. Quantos dominós cobrem o tabuleiro todo?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe o tabuleiro no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: a área. O tabuleiro tem 4 × 6 = 24 casas."
+        },
+        {
+          "fala": "Cada dominó cobre 2 casas, então são 24 ÷ 2 = 12 dominós."
+        },
+        {
+          "escrever": "q-area"
+        },
+        {
+          "fala": "Segundo jeito: por fileiras. Numa fileira de 6 casas cabem 6 ÷ 2 = 3 dominós deitados."
+        },
+        {
+          "fala": "São 4 fileiras, então 4 × 3 = 12 dominós."
+        },
+        {
+          "escrever": "q-fileiras"
+        },
+        {
+          "fala": "Terceiro jeito: as cores. Pinte o tabuleiro como xadrez, com o canto de cima, à esquerda, escuro."
+        },
+        {
+          "fala": "Ficam 12 escuras e 12 claras. Cada dominó cobre uma de cada cor: são 12 dominós."
+        },
+        {
+          "escrever": "q-cores"
+        },
+        {
+          "fala": "Cuidado: a área dar certo não basta. Veja o que acontece quando faltam casas."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora, um caso em que não dá. No tabuleiro de 4 por 4, tire os dois cantos escuros, que são opostos."
+        },
+        {
+          "fala": "Sobram 16 − 2 = 14 casas, e pela área seriam 14 ÷ 2 = 7 dominós."
+        },
+        {
+          "fala": "Mas os dois cantos tirados têm a mesma cor: sobram 8 − 2 = 6 escuras e 8 claras."
+        },
+        {
+          "fala": "Sete dominós precisariam de 7 casas de cada cor. Não dá."
+        },
+        {
+          "escrever": "q-sem-cantos"
+        },
+        {
+          "fala": "Segundo exemplo: contar os jeitos de cobrir uma faixa de 2 por 4, com 2 fileiras de 4 casas."
+        },
+        {
+          "fala": "Se a primeira coluna leva um dominó em pé, sobra uma faixa de 2 por 3, que tem 3 jeitos."
+        },
+        {
+          "fala": "Se leva dois dominós deitados, sobra uma faixa de 2 por 2, com 2 jeitos. Então 3 + 2 = 5 jeitos."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com tabuleiros novos. Use o jeito que achar melhor."
+        },
+        {
+          "pergunta": {
+            "id": "ex-dominos",
+            "uso": "verificacao",
+            "enunciado": "Quantos dominós cobrem um tabuleiro de 6 por 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "21",
+                "erros": [
+                  {
+                    "valor": "42",
+                    "erro": "e-outra-quantidade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "21: o tabuleiro tem 6 × 7 = 42 casas, e 42 ÷ 2 = 21 dominós."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-escuras",
+            "uso": "verificacao",
+            "enunciado": "Num tabuleiro de 5 por 5 pintado como xadrez, com os cantos escuros, quantas casas são escuras?",
+            "resposta": {
+              "numerica": {
+                "valor": "13",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-metade-das-casas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "13: três fileiras têm 3 casas escuras e duas têm 2, então 9 + 4 = 13."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-sem-cantos",
+            "uso": "verificacao",
+            "enunciado": "Do tabuleiro de 6 por 6, pintado como xadrez com o canto de cima, à esquerda, escuro, tiram-se os dois cantos escuros. Quantas casas escuras sobram?",
+            "resposta": {
+              "numerica": {
+                "valor": "16",
+                "erros": [
+                  {
+                    "valor": "18",
+                    "erro": "e-esquece-ocupadas"
+                  },
+                  {
+                    "valor": "17",
+                    "erro": "e-metade-das-casas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "16: o tabuleiro tem 18 casas escuras, e os dois cantos tirados são escuros: 18 − 2 = 16."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-maneiras",
+            "uso": "verificacao",
+            "enunciado": "De quantos jeitos dá para cobrir uma faixa de 2 por 5 com dominós?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-outra-quantidade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8: a faixa de 2 por 4 tem 5 jeitos e a de 2 por 3 tem 3 jeitos, e 5 + 3 = 8."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, um tabuleiro maior. Use o jeito que achar melhor."
+        },
+        {
+          "pergunta": {
+            "id": "v-oito",
+            "uso": "variacao",
+            "enunciado": "Quantos dominós cobrem um tabuleiro de 8 por 8?",
+            "resposta": {
+              "numerica": {
+                "valor": "32",
+                "erros": [
+                  {
+                    "valor": "64",
+                    "erro": "e-outra-quantidade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "32: o tabuleiro tem 8 × 8 = 64 casas, e 64 ÷ 2 = 32 dominós.",
+            "variacao": {
+              "funcao": "Contar os dominós de um tabuleiro maior",
+              "muda": "o tamanho do tabuleiro",
+              "permanece": "dividir as casas pelas casas de cada peça",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora a peça muda: cada peça cobre 3 casas, em forma de L."
+        },
+        {
+          "pergunta": {
+            "id": "v-pecas-em-l",
+            "uso": "variacao",
+            "enunciado": "Peças em forma de L, com 3 casas cada, cobrem uma faixa de 2 por 6, sem sobrar casa e sem sobrepor. Cada L tem duas casas lado a lado e mais uma, em cima ou embaixo de uma delas. Quantas peças são precisas?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-outra-quantidade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: a faixa tem 2 × 6 = 12 casas, e 12 ÷ 3 = 4 peças.",
+            "variacao": {
+              "funcao": "Trocar a peça de 2 casas por uma de 3",
+              "muda": "a peça cobre 3 casas, e não 2",
+              "permanece": "dividir as casas pelas casas de cada peça",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-l"
+        },
+        {
+          "fala": "Agora o tabuleiro perde uma casa. Confira com cuidado antes de responder."
+        },
+        {
+          "pergunta": {
+            "id": "v-sem-vizinha",
+            "uso": "variacao",
+            "enunciado": "Um tabuleiro de 5 por 5 é pintado como xadrez, com os cantos escuros. Tira-se a casa ao lado de um canto. Quantos dominós cobrem o resto?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "12",
+                    "erro": "e-so-area"
+                  },
+                  {
+                    "texto": "24",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "texto": "Nenhum número: sobram 13 casas escuras e 11 claras"
+                  },
+                  {
+                    "texto": "11"
+                  },
+                  {
+                    "texto": "13"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum número: sobram 13 casas escuras e 11 claras, e cada dominó cobre uma de cada cor. Pela área daria 12, mas não dá.",
+            "variacao": {
+              "funcao": "Ver que a área pode dar certo e a cobertura não existir",
+              "muda": "uma casa clara sai do tabuleiro de 5 por 5",
+              "permanece": "cada dominó cobre uma casa de cada cor",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-vizinha"
+        },
+        {
+          "fala": "Agora o tabuleiro vira uma fileira só, e a pergunta é sobre jeitos."
+        },
+        {
+          "pergunta": {
+            "id": "v-uma-fileira",
+            "uso": "variacao",
+            "enunciado": "Uma faixa tem uma fileira só, de 10 casas. De quantos jeitos dá para cobri-la com dominós?",
+            "resposta": {
+              "numerica": {
+                "valor": "1",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-outra-quantidade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "1: os 5 dominós ficam todos deitados, um depois do outro, e só há 1 jeito.",
+            "variacao": {
+              "funcao": "Contar jeitos no caso mais simples",
+              "muda": "a faixa tem uma fileira só",
+              "permanece": "decidir a peça da primeira casa",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho de volta: dado o número de dominós, ache o tamanho do tabuleiro."
+        },
+        {
+          "pergunta": {
+            "id": "v-fileiras",
+            "uso": "variacao",
+            "enunciado": "Um tabuleiro de 3 fileiras iguais foi coberto por 12 dominós, sem sobrar casa. Quantas casas tem cada fileira?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-outra-quantidade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8: 12 dominós cobrem 12 × 2 = 24 casas, e 24 ÷ 3 = 8 casas em cada fileira.",
+            "variacao": {
+              "funcao": "Achar o tamanho do tabuleiro pelo número de peças",
+              "muda": "o que se pede (as casas de uma fileira)",
+              "permanece": "as casas são as peças vezes as casas de cada peça",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Um tabuleiro de M por N casas, com M × N par, foi coberto por dominós. O número de dominós é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "M × N",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "texto": "M + N"
+                  },
+                  {
+                    "texto": "M × N ÷ 2"
+                  },
+                  {
+                    "texto": "(M + N) ÷ 2"
+                  },
+                  {
+                    "texto": "M × N ÷ 4"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "M × N ÷ 2: o tabuleiro tem M × N casas, e cada dominó cobre 2 delas.",
+            "variacao": {
+              "funcao": "Generalizar a conta dos dominós",
+              "muda": "os números viram letras",
+              "permanece": "dividir as casas pelas casas de cada peça",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: o número de peças é o de casas dividido pelas casas de cada peça."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "No dominó, cada peça cobre uma casa escura e uma clara. Se as cores diferem, não dá."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-sete-por-quatro",
+            "uso": "verificacao",
+            "enunciado": "Quantos dominós cobrem um tabuleiro de 7 por 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "14",
+                "erros": [
+                  {
+                    "valor": "28",
+                    "erro": "e-outra-quantidade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "14: o tabuleiro tem 7 × 4 = 28 casas, e 28 ÷ 2 = 14 dominós."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-tres-por-dez",
+            "uso": "saida",
+            "enunciado": "Quantos dominós cobrem um tabuleiro de 3 por 10?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "30",
+                    "erro": "e-outra-quantidade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "15: o tabuleiro tem 3 × 10 = 30 casas, e 30 ÷ 2 = 15 dominós."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-escuras",
+            "uso": "saida",
+            "enunciado": "Num tabuleiro de 7 por 7 pintado como xadrez, com os cantos escuros, quantas casas são escuras?",
+            "resposta": {
+              "numerica": {
+                "valor": "25",
+                "erros": [
+                  {
+                    "valor": "24",
+                    "erro": "e-metade-das-casas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "25: quatro fileiras têm 4 casas escuras e três têm 3, então 16 + 9 = 25."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-maneiras",
+            "uso": "saida",
+            "enunciado": "De quantos jeitos dá para cobrir uma faixa de 2 por 6 com dominós?",
+            "resposta": {
+              "numerica": {
+                "valor": "13",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-outra-quantidade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "13: a faixa de 2 por 5 tem 8 jeitos e a de 2 por 4 tem 5 jeitos, e 8 + 5 = 13."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBM, da OPM e da OBMEP. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-faltam",
+            "uso": "pratica",
+            "enunciado": "Um tabuleiro de 4 por 9 vai ser coberto com peças retas de 3 casas, deitadas ou em pé. Já foram colocadas 5 peças, e dá para completar a cobertura. Quantas peças ainda faltam?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-esquece-ocupadas"
+                  },
+                  {
+                    "valor": "21",
+                    "erro": "e-outra-quantidade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "7: o tabuleiro tem 4 × 9 = 36 casas, as 5 peças cobrem 15 e sobram 21, e 21 ÷ 3 = 7 peças.",
+            "referencia": "ref-obm-2023-n1-q2",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-pares",
+            "uso": "pratica",
+            "enunciado": "Os números de 1 a 12 estão numa tabela de 3 fileiras de 4: 1 a 4 na de cima, 5 a 8 na do meio e 9 a 12 na de baixo. Você vai separar os 12 números em 6 pares, e cada par tem dois números vizinhos na tabela, lado a lado ou um em cima do outro. O 1 já está com o 5, e o 7 com o 11. Com que número fica o 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-esquece-ocupadas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "10: os vizinhos do 9 são o 5 e o 10, e o 5 já está com o 1, então o 9 fica com o 10.",
+            "referencia": "ref-opm-2022-q6",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-quadrados-e-triangulos",
+            "uso": "pratica",
+            "enunciado": "Você tem 14 peças: umas são quadrados, do tamanho de uma casa, e as outras são triângulos, metade de uma casa cortada na diagonal. Usando todas, sem sobrar e sem sobrepor, você cobre um tabuleiro de 2 por 5 casas. Quantos triângulos há?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-outra-quantidade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8: 14 quadrados cobririam 14 casas, 4 a mais que as 10 do tabuleiro, e cada triângulo no lugar de um quadrado tira meia casa, então 4 × 2 = 8 triângulos.",
+            "referencia": "ref-obmep-2023-n1-q9",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "alternativa vazia",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/gabarito/objetiva/alternativas/2/texto",
+      "valor": ""
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "questoes[0].gabarito.objetiva.alternativas[2].texto"
+    }
+  ]
+}

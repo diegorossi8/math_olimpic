@@ -1,0 +1,18 @@
+{
+  "descricao": "a mesma aula em dois tópicos",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/topicos/1/aulas",
+      "valor": [
+        "aula-a"
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "aula-repetida",
+      "caminho": "topicos[1].aulas[0]"
+    }
+  ]
+}

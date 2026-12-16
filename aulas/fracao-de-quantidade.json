@@ -1,0 +1,741 @@
+{
+  "versao_formato": 1,
+  "id": "fracao-de-quantidade",
+  "titulo": "Fração de uma quantidade: partes iguais de um todo",
+  "topico": "Frações: a fração de uma quantidade, o todo a partir da parte e a fração de uma fração",
+  "plano": {
+    "ponto_central": "A fração de uma quantidade: o denominador diz em quantas partes iguais o todo se divide e o numerador, quantas se pegam; três oitavos de 24 é 24 ÷ 8 × 3",
+    "ponto_dificil": "Dividir pelo numerador; responder a outra parte; no caminho inverso, aplicar a fração à parte dada; na fração de fração, aplicar a segunda ao todo",
+    "ponto_chave": "Desenhar a barra com as partes iguais e perguntar: fração de quê?",
+    "pre_requisito": "Divisão exata (bloco 1) e a aula mmc-e-mdc"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2025-n1-q6",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questao": 6,
+      "observacao": "Só a estrutura: um todo é cortado ao meio e depois sempre ao meio de um pedaço; os pedaços são metades de metades. Na aula, uma barra comida metade a metade e se pede o todo a partir do que sobra"
+    },
+    {
+      "id": "ref-obmep-2023-n1-q16",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 1,
+      "questao": 16,
+      "observacao": "Só a estrutura: uma fração de uma população tem uma propriedade e uma fração desses tem outra; acha-se a parte com a primeira e sem a segunda. Na aula, alunos e esporte, com o total dado"
+    },
+    {
+      "id": "ref-opm-2024-q5",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2024,
+      "questao": 5,
+      "observacao": "Só a estrutura: bolinhos iguais repartidos igualmente entre pessoas; cada uma recebe bolinhos ÷ pessoas, uma fração que pode passar de 1. Na aula, só a parte de cada criança"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-divide-pelo-numerador",
+      "tipo": "conceito",
+      "descricao": "Divide pelo numerador e multiplica pelo denominador (ex.: 45 em vez de 20 para dois terços de 30)",
+      "origem": "Acha que o número de cima diz em quantas partes o todo se corta",
+      "reacao": "Divida pelo denominador, o de baixo: ele diz em quantas partes o todo foi cortado."
+    },
+    {
+      "id": "e-pega-o-resto",
+      "tipo": "leitura",
+      "descricao": "Responde a outra parte (ex.: 16 em vez de 24 para três quintos de 40)",
+      "origem": "Acha a parte certa, mas não relê qual delas a pergunta pede",
+      "reacao": "Essa é a outra parte: leia de novo qual parte a pergunta pede."
+    },
+    {
+      "id": "e-inverso-multiplica",
+      "tipo": "conceito",
+      "descricao": "No caminho inverso, aplica a fração ao número dado (ex.: 18 em vez de 32 quando 24 são três quartos)",
+      "origem": "Não vê que o número dado já é a parte, e o todo é maior",
+      "reacao": "O número dado é a parte: divida pelo numerador e multiplique pelo denominador."
+    },
+    {
+      "id": "e-fracao-do-todo",
+      "tipo": "execucao",
+      "descricao": "Na fração de fração, aplica a segunda fração ao todo (ex.: 32 em vez de 24)",
+      "origem": "Esquece que a segunda fração é do pedaço achado pela primeira",
+      "reacao": "A segunda fração é do pedaço achado na primeira, não do total."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "24 lápis; 3/8 vermelhos"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "9"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "10 = 2/5 → 10 ÷ 2 = 5; 5 × 5 = 25"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "2/3 de 9 = 6 = 1/4 de 24"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-barras",
+            "texto": "24 ÷ 8 = 3; 3 × 3 = 9"
+          },
+          {
+            "id": "q-direta",
+            "texto": "24 × 3 = 72; 72 ÷ 8 = 9"
+          },
+          {
+            "id": "q-resto",
+            "texto": "5 × 3 = 15; 24 − 15 = 9"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "24 ÷ 3 × 8 = 64: não"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-25",
+            "texto": "25 ÷ 3 não é exato"
+          },
+          {
+            "id": "q-var-fracao",
+            "texto": "2/3 de 3/4 de 48"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "fração de Q: Q ÷ denominador × numerador"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "parte → todo: ÷ numerador × denominador"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-24-por-8",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 24 ÷ 8?",
+            "resposta": {
+              "numerica": {
+                "valor": "3"
+              }
+            },
+            "explicacao": "24 ÷ 8 = 3, porque 3 × 8 = 24."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-24-vezes-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 24 × 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "72"
+              }
+            },
+            "explicacao": "24 × 3 = 72, porque 24 + 24 + 24 = 72."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-5-vezes-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 5 × 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "5 × 3 = 15, porque 3 + 3 + 3 + 3 + 3 = 15."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem já, já, numa caixa de lápis."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o problema é uma caixa de lápis. A caixa tem 24 lápis."
+        },
+        {
+          "fala": "Três oitavos dos lápis são vermelhos."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O problema: quantos lápis vermelhos há na caixa?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe a caixa no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Numa fração, o número de baixo é o denominador: diz em quantas partes iguais o todo se corta."
+        },
+        {
+          "fala": "O número de cima é o numerador: diz quantas dessas partes você pega."
+        },
+        {
+          "fala": "Primeiro jeito: barras. Para três oitavos, corte em 8 partes iguais: 24 ÷ 8 = 3 lápis cada."
+        },
+        {
+          "fala": "O numerador manda pegar 3 partes: 3 × 3 = 9 lápis."
+        },
+        {
+          "escrever": "q-barras"
+        },
+        {
+          "fala": "Segundo jeito: a conta direta. Multiplique pelo numerador: 24 × 3 = 72."
+        },
+        {
+          "fala": "Depois divida pelo denominador: 72 ÷ 8 = 9."
+        },
+        {
+          "escrever": "q-direta"
+        },
+        {
+          "fala": "Terceiro jeito: pelo resto. Os outros lápis são cinco oitavos: 5 × 3 = 15."
+        },
+        {
+          "fala": "Do total, tire os outros: 24 − 15 = 9."
+        },
+        {
+          "escrever": "q-resto"
+        },
+        {
+          "fala": "Os três jeitos dão 9 lápis vermelhos."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Cuidado: o 3 de cima não divide. 24 ÷ 3 × 8 daria 64, mais que a caixa inteira."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Agora o caminho inverso. Noutra caixa, 10 lápis são dois quintos dela."
+        },
+        {
+          "fala": "Se dois quintos são 10, um quinto é 10 ÷ 2 = 5."
+        },
+        {
+          "fala": "A caixa inteira são 5 quintos: 5 × 5 = 25 lápis."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo, fração de fração: dois terços dos 9 vermelhos são apontados."
+        },
+        {
+          "fala": "Dois terços de 9: 9 ÷ 3 × 2 = 6. E 6 é um quarto dos 24: 24 ÷ 4 = 6."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema. Use os jeitos que vimos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-um-quinto",
+            "uso": "verificacao",
+            "enunciado": "Um álbum tem 40 figurinhas, e três quintos delas já estão coladas. Quantas figurinhas são um quinto do álbum?",
+            "resposta": {
+              "numerica": {
+                "valor": "8"
+              }
+            },
+            "explicacao": "8: um quinto do álbum é 40 ÷ 5 = 8 figurinhas."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-coladas",
+            "uso": "verificacao",
+            "enunciado": "Um álbum tem 40 figurinhas, e três quintos delas já estão coladas. Quantas figurinhas estão coladas?",
+            "resposta": {
+              "numerica": {
+                "valor": "24",
+                "erros": [
+                  {
+                    "valor": "16",
+                    "erro": "e-pega-o-resto"
+                  }
+                ]
+              }
+            },
+            "explicacao": "24: um quinto são 8 figurinhas, e três quintos são 3 × 8 = 24."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-faltam",
+            "uso": "verificacao",
+            "enunciado": "Um álbum tem 40 figurinhas, e três quintos delas já estão coladas. Quantas figurinhas faltam colar?",
+            "resposta": {
+              "numerica": {
+                "valor": "16",
+                "erros": [
+                  {
+                    "valor": "24",
+                    "erro": "e-pega-o-resto"
+                  }
+                ]
+              }
+            },
+            "explicacao": "16: faltam dois quintos, 2 × 8 = 16. Também dá para tirar: 40 − 24 = 16."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-todo",
+            "uso": "verificacao",
+            "enunciado": "Noutro álbum, 24 figurinhas coladas são três quartos dele. Quantas figurinhas tem esse álbum?",
+            "resposta": {
+              "numerica": {
+                "valor": "32",
+                "erros": [
+                  {
+                    "valor": "18",
+                    "erro": "e-inverso-multiplica"
+                  }
+                ]
+              }
+            },
+            "explicacao": "32: três quartos são 24, então um quarto é 24 ÷ 3 = 8, e o álbum tem 4 × 8 = 32 figurinhas."
+          }
+        },
+        {
+          "fala": "Conferindo: um quinto do primeiro álbum são 8 figurinhas, e o outro álbum tem 32."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-dois-tercos",
+            "uso": "variacao",
+            "enunciado": "Quanto são dois terços de 30?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "45",
+                    "erro": "e-divide-pelo-numerador"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20: um terço de 30 é 30 ÷ 3 = 10, e dois terços são 2 × 10 = 20.",
+            "variacao": {
+              "funcao": "Aplicar o método a outra fração e a outro todo",
+              "muda": "a fração e o todo",
+              "permanece": "dividir pelo denominador e multiplicar pelo numerador",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-fracao-de-fracao",
+            "uso": "variacao",
+            "enunciado": "Uma caixa tem 48 bombons. Três quartos deles são de chocolate e, desses, dois terços têm recheio. Quantos bombons têm recheio?",
+            "resposta": {
+              "numerica": {
+                "valor": "24",
+                "erros": [
+                  {
+                    "valor": "32",
+                    "erro": "e-fracao-do-todo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "24: três quartos de 48 são 36 bombons, e dois terços de 36 são 24.",
+            "variacao": {
+              "funcao": "Aplicar uma fração a uma parte já achada",
+              "muda": "a pergunta: duas frações seguidas",
+              "permanece": "cada fração se aplica à quantidade da etapa anterior",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: a segunda fração é de 36, e não de 48. Cada fração vale para o que veio antes."
+        },
+        {
+          "escrever": "q-var-fracao"
+        },
+        {
+          "pergunta": {
+            "id": "v-um-terco-de-25",
+            "uso": "variacao",
+            "enunciado": "Uma caixa tem 25 balas. Quantas balas são um terço delas, sem partir nenhuma?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "75",
+                    "erro": "e-divide-pelo-numerador"
+                  },
+                  {
+                    "texto": "8"
+                  },
+                  {
+                    "texto": "Nenhum número: 25 não se divide em 3 grupos iguais"
+                  },
+                  {
+                    "texto": "22"
+                  },
+                  {
+                    "texto": "9"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum número: 25 não se divide em 3 grupos iguais. 25 ÷ 3 não é exato: 3 × 8 = 24 e 3 × 9 = 27.",
+            "variacao": {
+              "funcao": "Dar um todo que o denominador não divide",
+              "muda": "o todo: 25, que não é múltiplo de 3",
+              "permanece": "dividir o todo em partes iguais",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: 25 ÷ 3 não é exato, então não há como separar um terço de balas inteiras."
+        },
+        {
+          "escrever": "q-var-25"
+        },
+        {
+          "pergunta": {
+            "id": "v-um-de-doze",
+            "uso": "variacao",
+            "enunciado": "Quantos ovos são um doze avos de 12 ovos?",
+            "resposta": {
+              "numerica": {
+                "valor": "1"
+              }
+            },
+            "explicacao": "1: 12 ÷ 12 = 1, e um doze avos pega só 1 dessas partes, 1 × 1 = 1 ovo.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: o denominador é o próprio total",
+              "muda": "o denominador: igual ao total",
+              "permanece": "dividir em partes iguais e pegar o numerador",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-todo",
+            "uso": "variacao",
+            "enunciado": "30 alunos são cinco sextos da turma. Quantos alunos tem a turma?",
+            "resposta": {
+              "numerica": {
+                "valor": "36",
+                "erros": [
+                  {
+                    "valor": "25",
+                    "erro": "e-inverso-multiplica"
+                  }
+                ]
+              }
+            },
+            "explicacao": "36: cinco sextos são 30, então um sexto é 30 ÷ 5 = 6, e a turma tem 6 × 6 = 36 alunos.",
+            "variacao": {
+              "funcao": "Inverter: a parte é dada e a pergunta é o todo",
+              "muda": "o que se dá e o que se pede",
+              "permanece": "a fração liga a parte ao todo",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Para achar a fração de numerador N e denominador D de uma quantidade Q, faz-se",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Q ÷ N × D",
+                    "erro": "e-divide-pelo-numerador"
+                  },
+                  {
+                    "texto": "Q × N − D"
+                  },
+                  {
+                    "texto": "Q − N ÷ D"
+                  },
+                  {
+                    "texto": "Q ÷ D × N"
+                  },
+                  {
+                    "texto": "Q ÷ D + N"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Q ÷ D × N: divide-se Q em D partes iguais e pegam-se N delas.",
+            "variacao": {
+              "funcao": "Generalizar para qualquer fração de qualquer quantidade",
+              "muda": "os números viram letras: Q, N e D",
+              "permanece": "dividir pelo denominador e multiplicar pelo numerador",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: divida pelo denominador e multiplique pelo numerador."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "No caminho inverso, é o contrário: divida pelo numerador e multiplique pelo denominador."
+        },
+        {
+          "fala": "Em toda conta, pergunte: fração de quê?"
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-tres-quartos",
+            "uso": "verificacao",
+            "enunciado": "Quanto são três quartos de 36?",
+            "resposta": {
+              "numerica": {
+                "valor": "27",
+                "erros": [
+                  {
+                    "valor": "48",
+                    "erro": "e-divide-pelo-numerador"
+                  }
+                ]
+              }
+            },
+            "explicacao": "27: um quarto de 36 é 36 ÷ 4 = 9, e três quartos são 3 × 9 = 27."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-dois-quintos",
+            "uso": "saida",
+            "enunciado": "Quanto são dois quintos de 30?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "75",
+                    "erro": "e-divide-pelo-numerador"
+                  }
+                ]
+              }
+            },
+            "explicacao": "12: um quinto de 30 é 30 ÷ 5 = 6, e dois quintos são 2 × 6 = 12."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-sobra",
+            "uso": "saida",
+            "enunciado": "A Bia tinha 32 reais e gastou três oitavos. Quantos reais sobraram?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-pega-o-resto"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20: um oitavo de 32 é 4, o gasto foi 3 × 4 = 12, e sobraram 32 − 12 = 20 reais."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-todo",
+            "uso": "saida",
+            "enunciado": "14 páginas são dois sétimos de um livro. Quantas páginas tem o livro?",
+            "resposta": {
+              "numerica": {
+                "valor": "49",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-inverso-multiplica"
+                  }
+                ]
+              }
+            },
+            "explicacao": "49: dois sétimos são 14, então um sétimo é 14 ÷ 2 = 7, e o livro tem 7 × 7 = 49 páginas."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e da OPM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-chocolate",
+            "uso": "pratica",
+            "enunciado": "O Davi comeu metade de uma barra de chocolate; depois, metade do que sobrou; depois, de novo metade do que sobrou. Sobraram 4 quadradinhos. Quantos quadradinhos tinha a barra?",
+            "resposta": {
+              "numerica": {
+                "valor": "32"
+              }
+            },
+            "explicacao": "32: de trás para frente, 4 × 2 × 2 × 2 = 32, porque cada vez sobra só a metade.",
+            "referencia": "ref-obmep-2025-n1-q6",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-esporte",
+            "uso": "pratica",
+            "enunciado": "Numa escola, três quartos dos alunos que fazem esporte jogam futebol. Os que fazem esporte são dois quintos dos 600 alunos. Quantos fazem esporte e não jogam futebol?",
+            "resposta": {
+              "numerica": {
+                "valor": "60"
+              }
+            },
+            "explicacao": "60: dois quintos de 600 são 240, três quartos de 240 são 180, e 240 − 180 = 60 alunos.",
+            "referencia": "ref-obmep-2023-n1-q16",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-bolos",
+            "uso": "pratica",
+            "enunciado": "5 bolos iguais vão ser repartidos igualmente entre 3 crianças. Que fração de um bolo cada criança recebe?",
+            "resposta": {
+              "numerica": {
+                "valor": "5/3"
+              }
+            },
+            "explicacao": "5/3: cada bolo é cortado em 3 pedaços, e cada criança recebe 5 pedaços de um terço, isto é, 5 ÷ 3 = 5/3 de bolo.",
+            "referencia": "ref-opm-2024-q5",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

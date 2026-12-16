@@ -1,0 +1,1405 @@
+{
+  "versao_formato": 1,
+  "id": "obmep-f1-2",
+  "titulo": "Simulado 2 – OBMEP Nível 1, 1ª fase",
+  "simulado": "obmep-f1",
+  "questoes": [
+    {
+      "id": "obmep-f1-2-q01",
+      "estilo": "obmep-f1",
+      "topico": "equacoes-e-balancas",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2019,
+        "fase": 1,
+        "questao": 1,
+        "observacao": "Só a estrutura: uma igualdade com uma conta de cada lado e um número escondido; achar o número para ela valer."
+      },
+      "enunciado": "Um adesivo cobre um número na igualdade 5 + 4 × 6 = 60 − ?, em que o ? marca o adesivo. A igualdade está certa e o adesivo esconde um só número. Qual é esse número?",
+      "erros_previstos": [
+        {
+          "id": "e-ordem-das-contas",
+          "tipo": "execucao",
+          "descricao": "Responde 6: soma 5 + 4 e multiplica por 6, obtendo 54, e então faz 60 − 54.",
+          "origem": "Faz as contas na ordem em que aparecem, sem fazer a multiplicação primeiro.",
+          "reacao": "Multiplicação vem antes de soma e subtração. Refaça a conta respeitando essa ordem."
+        },
+        {
+          "id": "e-responde-o-lado",
+          "tipo": "leitura",
+          "descricao": "Responde 29: calcula o lado esquerdo, 5 + 4 × 6, e para aí.",
+          "origem": "Para ao achar o valor de um lado e esquece que ele ainda é o resultado do outro lado.",
+          "reacao": "Esse é o valor de um dos lados. O número escondido é o que falta no outro lado."
+        },
+        {
+          "id": "e-soma-em-vez-de-tirar",
+          "tipo": "conceito",
+          "descricao": "Responde 89: lê 60 − ? = 29 e calcula 60 + 29, como se o número escondido fosse somado.",
+          "origem": "Troca a subtração por soma ao isolar o número escondido.",
+          "reacao": "Confira a sua resposta: ponha-a no lugar do número e veja se os dois lados ficam iguais."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "6",
+              "erro": "e-ordem-das-contas"
+            },
+            {
+              "texto": "25"
+            },
+            {
+              "texto": "29",
+              "erro": "e-responde-o-lado"
+            },
+            {
+              "texto": "31"
+            },
+            {
+              "texto": "89",
+              "erro": "e-soma-em-vez-de-tirar"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "O número escondido é 31.",
+        "Do lado esquerdo, a multiplicação vem primeiro: 4 × 6 = 24, e 5 + 24 = 29.",
+        "Então 60 − ? = 29. O número escondido é o que falta tirar de 60 para chegar a 29: 60 − 29 = 31.",
+        "Conferindo: 60 − 31 = 29, e os dois lados ficam iguais."
+      ],
+      "ideia": "Calcule o lado que está completo e ache o que falta no outro lado para igualar."
+    },
+    {
+      "id": "obmep-f1-2-q02",
+      "estilo": "obmep-f1",
+      "topico": "quebra-cabecas-visuais",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2025,
+        "fase": 1,
+        "questao": 2,
+        "observacao": "Só a estrutura: carros numa grade que só andam na própria direção; menor número de movimentos de outros carros para liberar a saída de um deles."
+      },
+      "enunciado": "O estacionamento da figura é uma grade de 5 × 5 casas. Cada letra é um carro, que ocupa as casas marcadas com a letra dele, e o ponto é uma casa vazia. Os carros B, E e A estão em pé e só andam para cima e para baixo; os carros X, C, D e F estão deitados e só andam para a esquerda e para a direita. Um movimento é um carro andar quantas casas quiser em uma direção, sem passar por cima de outro carro. O carro X sai pela direita da 3ª linha quando todas as casas entre ele e a borda direita estão vazias. Contando só os movimentos dos outros carros (os do X não contam), qual é o menor número de movimentos para o X poder sair?",
+      "figura": ".B.CC\n.BEA.\nXXEA.\n..DDD\n..FF.",
+      "erros_previstos": [
+        {
+          "id": "e-so-os-da-frente",
+          "tipo": "estrategia",
+          "descricao": "Responde 2: conta só os carros E e A, que estão na frente do X, um movimento para cada um.",
+          "origem": "Conta só quem bloqueia a linha do X, sem ver que esses carros também podem estar presos por outros.",
+          "reacao": "Quem bloqueia o caminho pode estar preso por outro: veja se há espaço livre para ele sair."
+        },
+        {
+          "id": "e-conta-a-saida",
+          "tipo": "leitura",
+          "descricao": "Responde 5: soma ao total o movimento em que o X sai, que não devia entrar na conta.",
+          "origem": "Conta também o último movimento, o do próprio X.",
+          "reacao": "Releia o que a pergunta manda contar e deixe de fora o que ela exclui."
+        },
+        {
+          "id": "e-move-todos",
+          "tipo": "estrategia",
+          "descricao": "Responde 6: conta um movimento para cada carro que não é o X.",
+          "origem": "Acha que todos os outros carros precisam andar.",
+          "reacao": "Nem todas as peças precisam andar: mexa só nas que realmente atrapalham."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "2",
+              "erro": "e-so-os-da-frente"
+            },
+            {
+              "texto": "4"
+            },
+            {
+              "texto": "5",
+              "erro": "e-conta-a-saida"
+            },
+            {
+              "texto": "6",
+              "erro": "e-move-todos"
+            },
+            {
+              "texto": "7"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "O menor número de movimentos é 4.",
+        "Para o X sair, o E e o A precisam deixar a 3ª linha. O E sobe uma casa, porque a casa em cima dele está vazia.",
+        "O A não pode subir, porque o C está em cima dele e não consegue sair dali: ele só anda para a esquerda, e o B está no caminho. Então o A tem de descer duas casas, e para isso o D e o F precisam sair da coluna dele.",
+        "O D anda duas casas para a esquerda, para sair da coluna do A, o F anda uma casa para a esquerda e o A desce duas casas. São 4 movimentos, E, D, F e A, e o X sai.",
+        "Menos de 4 não dá: o E e o A precisam andar, e o A só desce se o D e o F saírem da frente dele."
+      ],
+      "ideia": "Quem bloqueia o X pode estar preso por outros carros: siga a cadeia de bloqueios e conte cada movimento necessário."
+    },
+    {
+      "id": "obmep-f1-2-q03",
+      "estilo": "obmep-f1",
+      "topico": "divisao-e-restos",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 1,
+        "questao": 2,
+        "observacao": "Só a estrutura: um objeto gira um passo por vez num ciclo de posições; depois de muitos passos, achar o que fica em cada posição."
+      },
+      "enunciado": "Um cata-vento tem 6 pás, nesta ordem no sentido horário (o dos ponteiros do relógio) a partir da pá de cima: azul, verde, roxa, laranja, rosa e cinza. Cada sopro gira o cata-vento um sexto de volta no sentido horário: cada pá passa para o lugar da pá que vinha logo depois dela nessa ordem, e a cinza vai para o lugar da azul. Depois de 95 sopros, que pá fica em cima?",
+      "erros_previstos": [
+        {
+          "id": "e-conta-a-partida",
+          "tipo": "execucao",
+          "descricao": "Responde roxa: faz 94 giros em vez de 95, porque conta a posição de partida como o 1º sopro.",
+          "origem": "Conta o estado inicial como se já fosse um sopro.",
+          "reacao": "Releia o que a pergunta manda contar: o ponto de partida ainda não é uma das mudanças."
+        },
+        {
+          "id": "e-sentido-trocado",
+          "tipo": "conceito",
+          "descricao": "Responde cinza: gira o cata-vento para o outro lado, no sentido anti-horário.",
+          "origem": "Troca o sentido do giro e anda na ordem da lista a partir da pá de cima, em vez de voltar nela.",
+          "reacao": "Confira o sentido do movimento: andar para a frente e andar para trás dão resultados diferentes."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "verde"
+            },
+            {
+              "texto": "roxa",
+              "erro": "e-conta-a-partida"
+            },
+            {
+              "texto": "laranja"
+            },
+            {
+              "texto": "rosa"
+            },
+            {
+              "texto": "cinza",
+              "erro": "e-sentido-trocado"
+            }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "Em cima fica a pá verde.",
+        "A cada 6 sopros o cata-vento volta à posição de partida.",
+        "95 = 6 × 15 + 5. Depois de 90 sopros tudo está como no começo, e restam 5 sopros.",
+        "Conferindo pelos 5 sopros, em cima ficam, em ordem, a cinza, a rosa, a laranja, a roxa e a verde.",
+        "Cinco sopros no sentido horário deixam em cima a mesma pá de um sopro no sentido contrário: a que vem logo depois da azul na lista, a verde."
+      ],
+      "ideia": "O cata-vento se repete a cada 6 sopros: só importa o resto da divisão de 95 por 6."
+    },
+    {
+      "id": "obmep-f1-2-q04",
+      "estilo": "obmep-f1",
+      "topico": "quebra-cabecas-visuais",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2023,
+        "fase": 1,
+        "questao": 3,
+        "observacao": "Só a estrutura: uma figura de arcos cortada ao meio por uma reta; dada a metade de um lado, achar a outra metade."
+      },
+      "enunciado": "Uma ferrovia forma uma única volta fechada e cruza uma estrada reta em 8 pontos, numerados de 1 a 8 de oeste para leste. Em cada ponto passa um trilho que vem do norte da estrada e um que vai para o sul, e os trilhos nunca se cruzam. Ao norte, os trilhos ligam os pontos 1 e 6, 2 e 3, 4 e 5, 7 e 8. Ao sul, um trilho liga o ponto 1 ao ponto 8. Escreva cada ligação com um hífen: 2-3 é o trilho entre os pontos 2 e 3. Quais são as outras três ligações ao sul?",
+      "erros_previstos": [
+        {
+          "id": "e-repete-o-norte",
+          "tipo": "conceito",
+          "descricao": "Marca 2-3, 4-5 e 6-7 (ou 2-3, 4-7 e 5-6): liga ao sul dois pontos que já estão ligados ao norte, e eles fecham uma volta pequena.",
+          "origem": "Liga ao sul pontos que já estão ligados ao norte, sem ver que isso fecha uma volta só com eles.",
+          "reacao": "Repetir uma ligação já feita desperdiça uma escolha: confira se a sua ideia não repete nada."
+        },
+        {
+          "id": "e-fecha-volta-antes",
+          "tipo": "verificacao",
+          "descricao": "Marca 2-5, 3-4 e 6-7: nenhum trilho se cruza, mas o percurso fecha duas voltas separadas.",
+          "origem": "Confere só os cruzamentos, e não se o percurso passa por todos os pontos numa volta só.",
+          "reacao": "Siga o seu caminho com o dedo, do começo ao fim, e veja se ele fecha antes da hora."
+        },
+        {
+          "id": "e-trilhos-se-cruzam",
+          "tipo": "verificacao",
+          "descricao": "Marca 2-6, 3-4 e 5-7: o percurso passa por todos os pontos, mas os trilhos 2-6 e 5-7 se cruzam.",
+          "origem": "Confere só se a volta é única, e esquece que os trilhos não podem se cruzar.",
+          "reacao": "Confira todas as condições do enunciado, uma a uma, antes de marcar."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "2-3, 4-5, 6-7",
+              "erro": "e-repete-o-norte"
+            },
+            {
+              "texto": "2-3, 4-7, 5-6",
+              "erro": "e-repete-o-norte"
+            },
+            {
+              "texto": "2-5, 3-4, 6-7",
+              "erro": "e-fecha-volta-antes"
+            },
+            {
+              "texto": "2-6, 3-4, 5-7",
+              "erro": "e-trilhos-se-cruzam"
+            },
+            {
+              "texto": "2-7, 3-4, 5-6"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "As outras ligações ao sul são 2-7, 3-4, 5-6.",
+        "Siga o percurso a partir do ponto 1: ao norte ele vai ao 6; ao sul, o 6 liga ao 5; ao norte, o 5 liga ao 4; ao sul, o 4 liga ao 3; ao norte, o 3 liga ao 2; ao sul, o 2 liga ao 7; ao norte, o 7 liga ao 8; ao sul, o 8 volta ao 1.",
+        "O percurso passou pelos 8 pontos e fechou numa volta só, e nenhum trilho cruza outro.",
+        "Nas outras alternativas algo falha: as duas primeiras repetem ao sul um trilho do norte (2-3 ou 4-5) e fecham uma volta pequena; 2-5, 3-4, 6-7 fecham duas voltas separadas; em 2-6, 3-4, 5-7 os trilhos 2-6 e 5-7 se cruzam."
+      ],
+      "ideia": "Siga o percurso com o dedo: uma volta única passa por todos os pontos, alternando norte e sul."
+    },
+    {
+      "id": "obmep-f1-2-q05",
+      "estilo": "obmep-f1",
+      "topico": "logica-e-deducao",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 1,
+        "questao": 4,
+        "observacao": "Só a estrutura: objetos numa grade que devem ficar com uma quantidade certa por linha e por coluna; menor número de mudanças."
+      },
+      "enunciado": "Num canteiro de 5 × 5 casas há 10 vasos, mostrados na figura (V é um vaso e o ponto é uma casa vazia). Mudar um vaso de lugar é tirá-lo de uma casa e pô-lo em qualquer casa vazia. Quantas mudanças, no mínimo, são necessárias para deixar todas as linhas e todas as colunas com 2 vasos cada uma?",
+      "figura": "VV.V.\nV.V.V\n...V.\n.V...\n.V.V.",
+      "erros_previstos": [
+        {
+          "id": "e-cada-vaso-conserta-linha-e-coluna",
+          "tipo": "conceito",
+          "descricao": "Responde 2: divide por 2 o total de sobras (2 em linhas e 2 em colunas), como se toda mudança acertasse uma linha e uma coluna ao mesmo tempo.",
+          "origem": "Supõe que cada vaso tirado de uma linha com vaso demais também sai de uma coluna com vaso demais.",
+          "reacao": "Teste a sua ideia numa mudança de verdade: veja se ela acerta mesmo o que você espera."
+        },
+        {
+          "id": "e-sobras",
+          "tipo": "estrategia",
+          "descricao": "Responde 4: soma as sobras de linhas e de colunas, uma mudança para cada sobra.",
+          "origem": "Conta uma mudança para cada sobra, sem notar que uma mudança pode resolver duas.",
+          "reacao": "Veja se uma mesma mudança pode resolver mais de um problema ao mesmo tempo."
+        },
+        {
+          "id": "e-conta-linhas-e-colunas-erradas",
+          "tipo": "leitura",
+          "descricao": "Responde 8: soma as 4 linhas e as 4 colunas que não têm 2 vasos.",
+          "origem": "Conta os lugares que estão errados, em vez de contar as mudanças.",
+          "reacao": "Conte o que a pergunta pede, as mudanças, e não os lugares que estão errados."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "1"
+            },
+            {
+              "texto": "2",
+              "erro": "e-cada-vaso-conserta-linha-e-coluna"
+            },
+            {
+              "texto": "3"
+            },
+            {
+              "texto": "4",
+              "erro": "e-sobras"
+            },
+            {
+              "texto": "8",
+              "erro": "e-conta-linhas-e-colunas-erradas"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "O menor número de mudanças é 3.",
+        "A 1ª e a 2ª linhas têm 3 vasos, um a mais, e a 3ª e a 4ª têm 1, um a menos. Na 2ª e na 4ª colunas há 3 vasos, e na 3ª e na 5ª só 1.",
+        "Com 2 mudanças, cada vaso tirado teria de sair de uma linha e de uma coluna com vaso demais ao mesmo tempo. Mas a 2ª linha só tem vasos na 1ª, na 3ª e na 5ª colunas, e nenhuma delas tem vaso demais. Então 2 mudanças não bastam.",
+        "Com 3 dá certo: tire os vasos da 1ª linha e 4ª coluna, da 2ª linha e 5ª coluna e da 5ª linha e 2ª coluna, e ponha-os na 3ª linha e 3ª coluna, na 4ª linha e 5ª coluna e na 5ª linha e 5ª coluna. Agora toda linha e toda coluna têm 2 vasos."
+      ],
+      "ideia": "Cada mudança tira de um lugar com sobra e põe onde falta: procure os vasos que resolvem linha e coluna juntos."
+    },
+    {
+      "id": "obmep-f1-2-q06",
+      "estilo": "obmep-f1",
+      "topico": "perimetro-e-area",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 1,
+        "questao": 5,
+        "observacao": "Só a estrutura: quadrados encostados com áreas dadas; achar os lados pelas áreas e o perímetro da figura toda."
+      },
+      "enunciado": "Três quadrados são empilhados. O 1º, de área 64 centímetros quadrados, está no chão. O 2º, de área 25 centímetros quadrados, fica sobre o 1º, com o lado esquerdo alinhado ao lado esquerdo do 1º. O 3º, de área 9 centímetros quadrados, fica sobre o 2º, com o lado direito alinhado ao lado direito do 2º. Qual é o perímetro, em centímetros, do contorno de fora da figura formada?",
+      "erros_previstos": [
+        {
+          "id": "e-desconta-so-uma-vez",
+          "tipo": "conceito",
+          "descricao": "Responde 56: soma os perímetros dos três quadrados e tira cada trecho encostado uma vez só (64 − 5 − 3).",
+          "origem": "Tira só um dos dois pedaços de contorno que ficam escondidos em cada encontro.",
+          "reacao": "Onde duas partes se encostam, o trecho some das duas: desconte os dois lados."
+        },
+        {
+          "id": "e-soma-os-perimetros",
+          "tipo": "conceito",
+          "descricao": "Responde 64: soma os perímetros dos três quadrados, 32 + 20 + 12, sem descontar os trechos encostados.",
+          "origem": "Esquece que o trecho encostado fica por dentro da figura.",
+          "reacao": "Os trechos em que as partes se encostam ficam por dentro: eles não fazem parte do contorno."
+        },
+        {
+          "id": "e-soma-as-areas",
+          "tipo": "leitura",
+          "descricao": "Responde 98: soma as áreas, 64 + 25 + 9, em vez de medir o contorno.",
+          "origem": "Confunde área com perímetro.",
+          "reacao": "Perímetro é a medida do contorno, em comprimento. Não confunda com área."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "48"
+            },
+            {
+              "texto": "56",
+              "erro": "e-desconta-so-uma-vez"
+            },
+            {
+              "texto": "64",
+              "erro": "e-soma-os-perimetros"
+            },
+            {
+              "texto": "72"
+            },
+            {
+              "texto": "98",
+              "erro": "e-soma-as-areas"
+            }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "O perímetro é 48 cm.",
+        "Os lados dos quadrados são 8 cm, 5 cm e 3 cm, porque 8 × 8 = 64, 5 × 5 = 25 e 3 × 3 = 9.",
+        "Os perímetros somam 4 × 8 + 4 × 5 + 4 × 3 = 64 cm.",
+        "O 2º quadrado encosta no 1º por 5 cm, e o 3º encosta no 2º por 3 cm. Cada encontro esconde o trecho nos dois quadrados, então saem 2 × 5 + 2 × 3 = 16 cm.",
+        "O contorno mede 64 − 16 = 48 cm.",
+        "Conferindo: empurrando os degraus do contorno para as bordas, ele tem o mesmo comprimento do contorno de um retângulo de 8 cm por 16 cm (a altura é 8 + 5 + 3): 2 × (8 + 16) = 48 cm."
+      ],
+      "ideia": "Onde duas figuras se encostam, o trecho some do contorno das duas: desconte-o duas vezes."
+    },
+    {
+      "id": "obmep-f1-2-q07",
+      "estilo": "obmep-f1",
+      "topico": "logica-e-deducao",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 1,
+        "questao": 7,
+        "observacao": "Só a estrutura: mapa de regiões vizinhas; menor número de cores para que vizinhas fiquem com cores diferentes."
+      },
+      "enunciado": "Um mapa de 5 × 5 casas tem seis regiões, cada uma marcada por uma letra (figura). Duas regiões são vizinhas quando têm um lado de casa em comum; encostar só pela ponta não conta. A região M é vizinha de todas as outras, e as outras cinco, P, Q, R, S e T, formam uma roda em volta de M: cada uma é vizinha da seguinte (P e Q, Q e R, R e S, S e T, T e P) e de nenhuma outra região da roda. Qual é o menor número de cores para pintar o mapa de modo que regiões vizinhas tenham cores diferentes?",
+      "figura": "PPQQQ\nPMMMR\nPMMMR\nTMMMR\nTTSSS",
+      "erros_previstos": [
+        {
+          "id": "e-anel-em-duas-cores",
+          "tipo": "conceito",
+          "descricao": "Responde 3: pinta a roda alternando duas cores e dá a terceira à região do meio.",
+          "origem": "Alterna duas cores em volta, sem ver que com 5 regiões, um número ímpar, a última repete a cor da primeira.",
+          "reacao": "Teste a sua ideia até o fim: veja se, ao fechar o ciclo, o último repete o primeiro."
+        },
+        {
+          "id": "e-uma-por-regiao",
+          "tipo": "conceito",
+          "descricao": "Responde 6: usa uma cor para cada região do mapa.",
+          "origem": "Acha que regiões diferentes sempre precisam de cores diferentes.",
+          "reacao": "Só quem é vizinho precisa ser diferente: o que está longe pode se repetir."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "3",
+              "erro": "e-anel-em-duas-cores"
+            },
+            {
+              "texto": "4"
+            },
+            {
+              "texto": "5"
+            },
+            {
+              "texto": "6",
+              "erro": "e-uma-por-regiao"
+            },
+            {
+              "texto": "7"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "O menor número de cores é 4.",
+        "A região M é vizinha das outras cinco, então tem uma cor que nenhuma delas pode usar.",
+        "As cinco da roda formam uma volta em que cada uma é vizinha da seguinte. Com 2 cores alternadas, a volta só fecha se o número de regiões for par, e são 5: a 1ª e a 5ª ficariam com a mesma cor, sendo vizinhas. Então a roda pede pelo menos 3 cores.",
+        "Essas 3 cores não servem a M, que precisa da sua própria cor: no mínimo 4 cores.",
+        "Com 4 dá certo: P azul, Q verde, R azul, S verde, T amarela e M vermelha."
+      ],
+      "ideia": "Quem é vizinho de todos precisa de uma cor só dele, e uma volta de regiões em número ímpar pede 3 cores."
+    },
+    {
+      "id": "obmep-f1-2-q08",
+      "estilo": "obmep-f1",
+      "topico": "areas-por-decomposicao",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 1,
+        "questao": 8,
+        "observacao": "Só a estrutura: retângulo dividido por pontos médios e pelas diagonais dos retângulos menores; área de duas partes sombreadas."
+      },
+      "enunciado": "O retângulo ABCD mede 8 cm de largura por 6 cm de altura, com A em cima à esquerda, B em cima à direita, C embaixo à direita e D embaixo à esquerda. O ponto E é o meio do lado AB e o ponto F é o meio do lado DC, e o segmento EF divide o retângulo em dois retângulos menores. No retângulo AEFD, as diagonais AF e ED se cruzam em P. No retângulo EBCF, as diagonais EC e BF se cruzam em Q. Estão sombreados o triângulo APD e o losango PEQF (de vértices P, E, Q e F, nessa ordem). Qual é a área sombreada, em centímetros quadrados?",
+      "erros_previstos": [
+        {
+          "id": "e-losango-como-um-triangulo",
+          "tipo": "conceito",
+          "descricao": "Responde 12: acha 6 para o triângulo APD e dá o mesmo valor, 6, ao losango, como se ele fosse um só triângulo igual.",
+          "origem": "Trata o losango como um triângulo, sem ver que ele tem dois.",
+          "reacao": "Veja de quantas partes a região é feita, e não só o nome que ela tem."
+        },
+        {
+          "id": "e-esquece-a-metade",
+          "tipo": "execucao",
+          "descricao": "Responde 36: faz base × altura, 6 × 2 = 12, para cada um dos três triângulos, sem dividir por 2.",
+          "origem": "Esquece que a área do triângulo é a metade de base × altura.",
+          "reacao": "Nessa área falta dividir por 2: confira a fórmula que você usou."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "9"
+            },
+            {
+              "texto": "12",
+              "erro": "e-losango-como-um-triangulo"
+            },
+            {
+              "texto": "15"
+            },
+            {
+              "texto": "18"
+            },
+            {
+              "texto": "36",
+              "erro": "e-esquece-a-metade"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "A área sombreada é 18 centímetros quadrados.",
+        "O segmento EF mede 6 cm, a altura do retângulo. O ponto P fica no centro do retângulo AEFD, que tem 4 cm de largura, então P está a 2 cm do lado AD e a 2 cm do segmento EF. O ponto Q está do mesmo modo a 2 cm de EF.",
+        "O triângulo APD tem base AD = 6 cm e altura 2 cm: área 6 × 2 ÷ 2 = 6.",
+        "O segmento EF divide o losango PEQF em dois triângulos, PEF e QEF. Cada um tem base EF = 6 cm e altura 2 cm: área 6 × 2 ÷ 2 = 6.",
+        "O total é 6 + 6 + 6 = 18 centímetros quadrados.",
+        "Conferindo: cada retângulo menor, de área 24, é dividido pelas diagonais em 4 triângulos de área 6, e o sombreado ocupa 3 deles."
+      ],
+      "ideia": "Divida a figura em triângulos de mesma base e mesma altura e conte quantos estão sombreados."
+    },
+    {
+      "id": "obmep-f1-2-q09",
+      "estilo": "obmep-f1",
+      "topico": "logica-e-deducao",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 1,
+        "questao": 9,
+        "observacao": "Só a estrutura: elementos vizinhos entre si, cada um com quantos vizinhos têm uma marca; contar as marcas."
+      },
+      "enunciado": "Sete casas ficam em volta de uma praça, no sentido horário, e cada uma tem um cartaz com um número: 0, 2, 1, 1, 1, 0 e 1. Algumas casas têm um cachorro. O número do cartaz de cada casa diz quantas das suas duas vizinhas, a que vem antes e a que vem depois na volta, têm cachorro; o cachorro da própria casa não conta. Quantas casas têm cachorro?",
+      "erros_previstos": [
+        {
+          "id": "e-conta-casas-com-numero",
+          "tipo": "leitura",
+          "descricao": "Responde 5: conta as casas cujo cartaz não é 0, como se cada uma delas tivesse cachorro.",
+          "origem": "Confunde o número do cartaz, que fala das vizinhas, com o cachorro da própria casa.",
+          "reacao": "Releia a regra: o que está escrito fala de outros, não de quem o carrega."
+        },
+        {
+          "id": "e-soma-os-numeros",
+          "tipo": "conceito",
+          "descricao": "Responde 6: soma todos os números dos cartazes.",
+          "origem": "Não vê que cada cachorro é contado duas vezes, uma por cada vizinha.",
+          "reacao": "Veja quantas vezes cada coisa entra na conta: ela pode ser contada mais de uma vez."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "0"
+            },
+            {
+              "texto": "1"
+            },
+            {
+              "texto": "3"
+            },
+            {
+              "texto": "5",
+              "erro": "e-conta-casas-com-numero"
+            },
+            {
+              "texto": "6",
+              "erro": "e-soma-os-numeros"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "Há 3 casas com cachorro.",
+        "Cada cachorro é contado pelos cartazes das duas casas vizinhas a ele, uma de cada lado.",
+        "Somando os números dos cartazes, 0 + 2 + 1 + 1 + 1 + 0 + 1 = 6, cada cachorro foi contado 2 vezes.",
+        "Então há 6 ÷ 2 = 3 casas com cachorro.",
+        "Isso é possível: com cachorro nas 1ª, 3ª e 4ª casas, os cartazes mostram exatamente 0, 2, 1, 1, 1, 0 e 1."
+      ],
+      "ideia": "Cada cachorro é contado duas vezes, uma por vizinha: divida a soma por 2."
+    },
+    {
+      "id": "obmep-f1-2-q10",
+      "estilo": "obmep-f1",
+      "topico": "divisao-e-restos",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 1,
+        "questao": 11,
+        "observacao": "Só a estrutura: um padrão que se repete em ciclo; achar o que cai numa posição dada contando a partir de um ponto."
+      },
+      "enunciado": "Um painel eletrônico repete sempre a mesma sequência de mensagens: Oferta por 20 segundos, Bom dia por 10 segundos, Aberto por 15 segundos, Promoção por 10 segundos e Bem-vindo por 25 segundos, e volta à Oferta. O painel foi ligado às 9h00 mostrando a Oferta. Que mensagem ele mostra às 9h21?",
+      "erros_previstos": [
+        {
+          "id": "e-quociente-no-lugar-do-resto",
+          "tipo": "conceito",
+          "descricao": "Responde Oferta: divide 1260 segundos por 80 e usa o quociente, 15, como o instante dentro da sequência.",
+          "origem": "Usa o quociente em vez do resto da divisão.",
+          "reacao": "O que sobra depois dos grupos completos é o resto, e não o número de grupos."
+        },
+        {
+          "id": "e-duracoes-iguais",
+          "tipo": "leitura",
+          "descricao": "Responde Promoção: toma as 5 mensagens como se durassem o mesmo tempo, 16 segundos cada.",
+          "origem": "Divide os 80 segundos em partes iguais, ignorando que cada mensagem tem a sua duração.",
+          "reacao": "Leia o valor de cada parte: partes diferentes não podem ser tratadas como iguais."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "Oferta",
+              "erro": "e-quociente-no-lugar-do-resto"
+            },
+            {
+              "texto": "Bom dia"
+            },
+            {
+              "texto": "Aberto"
+            },
+            {
+              "texto": "Promoção",
+              "erro": "e-duracoes-iguais"
+            },
+            {
+              "texto": "Bem-vindo"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "Às 9h21 o painel mostra Bem-vindo.",
+        "Uma sequência completa dura 20 + 10 + 15 + 10 + 25 = 80 segundos.",
+        "De 9h00 a 9h21 passam 21 × 60 = 1260 segundos, e 1260 = 15 × 80 + 60: são 15 sequências completas e mais 60 segundos.",
+        "Nos 60 segundos que sobram: a Oferta vai até 20 s, o Bom dia até 30 s, o Aberto até 45 s, a Promoção até 55 s, e de 55 s a 80 s aparece Bem-vindo. O segundo 60 cai em Bem-vindo."
+      ],
+      "ideia": "Só o resto da divisão pelo tempo da sequência importa: veja em que mensagem ele cai."
+    },
+    {
+      "id": "obmep-f1-2-q11",
+      "estilo": "obmep-f1",
+      "topico": "quebra-cabecas-visuais",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2023,
+        "fase": 1,
+        "questao": 11,
+        "observacao": "Só a estrutura: uma folha retangular cortada em duas peças; dada uma, achar a outra entre figuras com peças giradas."
+      },
+      "enunciado": "Uma folha retangular de 4 × 5 casas, colorida de um só lado, foi cortada em duas peças ao longo das linhas da grade. Uma delas é a peça P da figura (# é uma casa da peça e o ponto é uma casa que não é dela). As peças podem ser giradas sobre a mesa, mas não viradas do avesso, porque o lado colorido fica para cima. Nas alternativas, cada peça está desenhada com # e pontos, uma linha depois da outra, separadas por barras. Qual das peças completa a folha junto com a peça P?",
+      "figura": "###\n#.#\n#..\n##.",
+      "erros_previstos": [
+        {
+          "id": "e-quase-encaixa",
+          "tipo": "verificacao",
+          "descricao": "Escolhe uma peça de formato parecido ao que falta: com ela e a peça P, sempre sobra uma casa sobreposta.",
+          "origem": "Compara só o formato geral, sem testar casa por casa se a peça encaixa.",
+          "reacao": "Encaixe de verdade: confira casa por casa se as duas peças preenchem a folha sem sobrar nem faltar."
+        },
+        {
+          "id": "e-vira-a-peca",
+          "tipo": "conceito",
+          "descricao": "Escolhe a peça que só encaixa se for virada do avesso, o que não vale, porque o lado colorido fica para cima.",
+          "origem": "Esquece que as peças podem ser giradas, mas não viradas.",
+          "reacao": "Releia o que se pode fazer com as peças: girar e virar do avesso são movimentos diferentes."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "####/####/..##/.##."
+            },
+            {
+              "texto": "###./##../###./####",
+              "erro": "e-quase-encaixa"
+            },
+            {
+              "texto": "###/#.#/#.#/#.#/###"
+            },
+            {
+              "texto": ".###/####/#.##/..##",
+              "erro": "e-vira-a-peca"
+            },
+            {
+              "texto": ".#../##.#/####/####",
+              "erro": "e-quase-encaixa"
+            }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "A outra peça é a ####/####/..##/.##.",
+        "A folha tem 20 casas e a peça P tem 8, então a outra peça tem 12 casas. As cinco alternativas têm 12 casas, então é preciso testar o encaixe.",
+        "Ponha a peça P na folha como no desenho, encostada no canto de cima à esquerda: ela ocupa as 3 primeiras colunas. As 12 casas que sobram formam a figura ..##/#.##/####/.###.",
+        "Essa figura é a alternativa ####/####/..##/.##. girada um quarto de volta no sentido horário, então ela completa a folha.",
+        "As outras não servem: a segunda e a quinta quase encaixam, mas sempre fica uma casa sobreposta; a terceira não encaixa; a quarta só encaixa virada do avesso, o que não vale."
+      ],
+      "ideia": "Encaixe a peça dada na folha e olhe o formato que sobra: ele pode aparecer girado."
+    },
+    {
+      "id": "obmep-f1-2-q12",
+      "estilo": "obmep-f1",
+      "topico": "divisao-e-restos",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 1,
+        "questao": 12,
+        "observacao": "Só a estrutura: um robô repete uma sequência de passos e giros; achar onde ele está depois de muitos passos."
+      },
+      "enunciado": "Um robô anda numa grade de quadradinhos de 1 m, com o norte para cima. Ele sai de um ponto O, virado para o norte, e repete sem parar: anda 1 m e vira à esquerda; anda 1 m e vira à esquerda; anda 1 m e vira à direita; anda 1 m e vira à direita. Esquerda e direita são as do próprio robô. Onde ele está depois de andar 250 m, em relação ao ponto O?",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-o-deslocamento",
+          "tipo": "conceito",
+          "descricao": "Responde 1 m a oeste e 1 m ao norte: acha que a cada 4 m o robô volta ao ponto O e olha só os 2 m que sobram.",
+          "origem": "Supõe que a sequência fecha uma volta, sem ver que cada repetição o desloca.",
+          "reacao": "Veja se, ao fim de uma repetição, tudo voltou mesmo ao ponto onde começou."
+        },
+        {
+          "id": "e-um-metro-por-repeticao",
+          "tipo": "execucao",
+          "descricao": "Responde 63 m a oeste e 1 m ao norte: conta só 1 m de deslocamento a cada repetição, em vez de 2 m.",
+          "origem": "Calcula errado quanto o robô se desloca em cada repetição.",
+          "reacao": "Siga uma repetição inteira no papel e meça o que mudou antes de multiplicar."
+        },
+        {
+          "id": "e-esquece-o-resto",
+          "tipo": "execucao",
+          "descricao": "Responde 124 m a oeste: considera só as 62 repetições completas e esquece os 2 m que sobram.",
+          "origem": "Ignora o resto da divisão de 250 por 4.",
+          "reacao": "O que sobra da divisão também conta: continue a partir dele."
+        },
+        {
+          "id": "e-conta-a-partida",
+          "tipo": "execucao",
+          "descricao": "Responde 125 m a oeste: usa 251 m de caminho, contando o ponto O como um passo.",
+          "origem": "Conta o ponto O como se fosse um passo.",
+          "reacao": "Conte os passos dados, e não os lugares por onde passou: a partida não é um passo."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "1 m a oeste e 1 m ao norte do ponto O",
+              "erro": "e-esquece-o-deslocamento"
+            },
+            {
+              "texto": "63 m a oeste e 1 m ao norte do ponto O",
+              "erro": "e-um-metro-por-repeticao"
+            },
+            {
+              "texto": "124 m a oeste do ponto O",
+              "erro": "e-esquece-o-resto"
+            },
+            {
+              "texto": "125 m a oeste do ponto O",
+              "erro": "e-conta-a-partida"
+            },
+            {
+              "texto": "125 m a oeste e 1 m ao norte do ponto O"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "O robô está a 125 m a oeste e 1 m ao norte do ponto O.",
+        "Em cada repetição, de 4 m, o robô sobe 1 m, anda 1 m para oeste, desce 1 m e anda 1 m para oeste, e fica virado para o norte de novo. Então ele se desloca 2 m para oeste.",
+        "250 = 4 × 62 + 2: são 62 repetições completas e mais 2 m.",
+        "As 62 repetições levam o robô a 62 × 2 = 124 m a oeste do ponto O, na mesma linha dele e virado para o norte.",
+        "Os 2 m finais começam uma nova repetição: 1 m para o norte e 1 m para oeste. No total, 124 + 1 = 125 m a oeste e 1 m ao norte do ponto O."
+      ],
+      "ideia": "A sequência se repete e leva o robô 2 m para oeste a cada 4 m: conte as repetições completas e continue com o resto."
+    },
+    {
+      "id": "obmep-f1-2-q13",
+      "estilo": "obmep-f1",
+      "topico": "perimetro-e-area",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 1,
+        "questao": 13,
+        "observacao": "Só a estrutura: dois móveis andam na mesma velocidade por contornos que se sobrepõem em parte; quanto tempo ficam lado a lado."
+      },
+      "enunciado": "Dois carrinhos de brinquedo andam lado a lado quando percorrem, no mesmo minuto, o mesmo trecho de trilho. Durante quantos minutos, ao todo, os dois carrinhos andam lado a lado? Um piso retangular de 6 m por 4 m é dividido em ladrilhos de 1 m, e a figura mostra uma ilha de ladrilhos: os marcados com # fazem parte dela e os marcados com ponto, não. Na 1ª linha, a ilha tem todos os ladrilhos menos o 4º; na 2ª, todos; na 3ª, os 5 da direita; e, na 4ª, os 4 da direita. Há trilhos em todo o contorno do piso e em todo o contorno da ilha. Os dois carrinhos saem juntos do canto de baixo à direita do piso, no sentido horário, a 1 m por minuto: o 1º segue o contorno do piso e o 2º segue o contorno da ilha, e cada um para ao voltar ao canto de partida.",
+      "figura": "###.##\n######\n.#####\n..####",
+      "erros_previstos": [
+        {
+          "id": "e-ate-separar",
+          "tipo": "conceito",
+          "descricao": "Responde 4: conta só o tempo até eles se separarem pela primeira vez.",
+          "origem": "Acha que depois que se separam eles não voltam a andar lado a lado.",
+          "reacao": "Depois de se separarem, os dois podem voltar a coincidir: acompanhe os dois até o fim."
+        },
+        {
+          "id": "e-conta-o-contorno-comum",
+          "tipo": "conceito",
+          "descricao": "Responde 15: soma o comprimento de todos os trechos de trilho que o piso e a ilha têm em comum.",
+          "origem": "Soma os trechos em comum sem ver se eles passam por eles ao mesmo tempo.",
+          "reacao": "Passar pelo mesmo lugar não basta: veja se os dois chegam a ele no mesmo instante."
+        },
+        {
+          "id": "e-todo-o-caminho",
+          "tipo": "leitura",
+          "descricao": "Responde 20: toma a volta inteira do 1º carrinho, como se os dois andassem lado a lado o tempo todo.",
+          "origem": "Esquece que o caminho do 2º carrinho é diferente do caminho do 1º.",
+          "reacao": "Compare, instante a instante, onde cada um está, e não só o tempo total de cada um."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "4",
+              "erro": "e-ate-separar"
+            },
+            {
+              "texto": "8"
+            },
+            {
+              "texto": "9"
+            },
+            {
+              "texto": "15",
+              "erro": "e-conta-o-contorno-comum"
+            },
+            {
+              "texto": "20",
+              "erro": "e-todo-o-caminho"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "Os dois carrinhos andam lado a lado durante 9 minutos.",
+        "O 1º dá uma volta de 20 m, e o 2º uma de 22 m. Nos 4 primeiros minutos os dois andam juntos pela borda de baixo, para a esquerda.",
+        "Depois o 2º contorna as pontas da ilha: 1 m para cima, 1 m para a esquerda, 1 m para cima e 1 m para a esquerda, e chega ao lado esquerdo do piso no minuto 8. O 1º, andando 6 m pela borda de baixo e mais 2 m para cima, chega ao mesmo ponto no mesmo minuto 8.",
+        "Do minuto 8 ao minuto 13 os dois andam juntos de novo: sobem 2 m pelo lado esquerdo e vão 3 m para a direita pela borda de cima, 5 minutos.",
+        "No minuto 13 o 2º desce pelo recorte da borda de cima, e esse desvio o atrasa 2 minutos em relação ao 1º: dali em diante os dois nunca estão no mesmo ponto ao mesmo tempo.",
+        "O total é 4 + 5 = 9 minutos."
+      ],
+      "ideia": "Dois caminhos podem passar pelo mesmo trecho em minutos diferentes: confira em que minuto cada carrinho chega."
+    },
+    {
+      "id": "obmep-f1-2-q14",
+      "estilo": "obmep-f1",
+      "topico": "equacoes-e-balancas",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 1,
+        "questao": 14,
+        "observacao": "Só a estrutura: lugares em ordem numa rua reta e um percurso de ida e volta com total dado; relacionar o total andado com a distância entre pontos do meio de trechos."
+      },
+      "enunciado": "Qual é a distância, em metros, entre o ponto do meio do trecho da padaria até a feira e o ponto do meio do trecho do posto até a banca? Na rua da feira, de uma ponta à outra, ficam nesta ordem a padaria, a feira, o posto e a banca. Seu Heitor fez este roteiro, sempre pela rua: 1) saiu da padaria; 2) parou no posto; 3) parou na feira; 4) parou na banca; 5) voltou à padaria. Ele andou 2400 m ao todo.",
+      "erros_previstos": [
+        {
+          "id": "e-divide-por-tres",
+          "tipo": "conceito",
+          "descricao": "Responde 800: divide os 2400 m por 3, os três trechos entre os quatro lugares.",
+          "origem": "Conta os 3 intervalos entre os lugares e divide o total por esse número.",
+          "reacao": "Veja em quantas partes o todo se divide de verdade, antes de dividir."
+        },
+        {
+          "id": "e-divide-por-dois",
+          "tipo": "conceito",
+          "descricao": "Responde 1200: toma a metade do percurso como se fosse a distância entre os pontos do meio.",
+          "origem": "Esquece que os pontos pedidos ficam no meio de trechos, e a distância entre eles é a metade de novo.",
+          "reacao": "O que se pede fica no meio de uma parte: lembre-se de dividir ao meio mais uma vez."
+        },
+        {
+          "id": "e-total-e-a-distancia",
+          "tipo": "leitura",
+          "descricao": "Responde 2400: dá o total andado como se fosse a distância pedida.",
+          "origem": "Confunde o que foi andado ao todo com a distância entre dois pontos.",
+          "reacao": "Releia a pergunta e confira qual número ela pede."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "300"
+            },
+            {
+              "texto": "600"
+            },
+            {
+              "texto": "800",
+              "erro": "e-divide-por-tres"
+            },
+            {
+              "texto": "1200",
+              "erro": "e-divide-por-dois"
+            },
+            {
+              "texto": "2400",
+              "erro": "e-total-e-a-distancia"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "A distância é 600 m.",
+        "Chame de 1º trecho o da padaria à feira, de 2º o da feira ao posto e de 3º o do posto à banca.",
+        "Veja quantas vezes Seu Heitor anda em cada trecho: a ida da padaria ao posto passa pelo 1º e pelo 2º, a volta do posto à feira passa pelo 2º, a ida da feira à banca passa pelo 2º e pelo 3º, e a volta da banca à padaria passa pelos três.",
+        "Então o 1º e o 3º trechos são andados 2 vezes cada um, e o 2º trecho 4 vezes: 2 × (1º) + 4 × (2º) + 2 × (3º) = 2400. Dividindo por 2, (1º) + 2 × (2º) + (3º) = 1200.",
+        "Do meio do 1º trecho ao meio do 3º, a distância é a metade do 1º, mais o 2º inteiro, mais a metade do 3º, ou seja, ((1º) + 2 × (2º) + (3º)) ÷ 2 = 1200 ÷ 2 = 600 m."
+      ],
+      "ideia": "Conte quantas vezes cada trecho da rua é percorrido: o total andado vira a soma que a pergunta pede."
+    },
+    {
+      "id": "obmep-f1-2-q15",
+      "estilo": "obmep-f1",
+      "topico": "visao-espacial",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2023,
+        "fase": 1,
+        "questao": 15,
+        "observacao": "Só a estrutura: pilhas de cubos com faces à mostra de uma cor e faces escondidas de cor livre; quantos cubos podem ter todas as faces da mesma cor."
+      },
+      "enunciado": "No máximo quantos cubos de uma construção podem ter as seis faces amarelas? A construção é feita de cubos iguais, e a figura é o mapa dela visto de cima: cada número é a quantidade de cubos empilhados naquela casa de um quadro de 4 × 4 casas (são 43 cubos). Uma face está à mostra quando não encosta em outro cubo nem no chão, inclusive as que olham para fora da construção. Toda face de cima à mostra é amarela e toda face de lado à mostra é verde; as faces que não estão à mostra podem ter qualquer cor.",
+      "figura": "2 3 3 2\n3 1 4 3\n3 4 2 3\n2 3 3 2",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-os-escondidos",
+          "tipo": "estrategia",
+          "descricao": "Responde 2: conta só os cubos que se enxergam de cima e esquece os que ficam embaixo de outros.",
+          "origem": "Só olha os cubos que aparecem de cima.",
+          "reacao": "O que não aparece também conta: veja todos os que cumprem a regra, vistos ou não."
+        },
+        {
+          "id": "e-so-os-escondidos",
+          "tipo": "conceito",
+          "descricao": "Responde 3: conta só os cubos que ficam por baixo de outros, e esquece os de cima, que também servem.",
+          "origem": "Acha que só um cubo totalmente escondido pode ter as seis faces amarelas.",
+          "reacao": "Uma face à mostra pode ter a cor pedida: confira, face por face, o que a regra exige."
+        },
+        {
+          "id": "e-todos-os-do-meio",
+          "tipo": "conceito",
+          "descricao": "Responde 11: conta todos os cubos das 4 pilhas do meio.",
+          "origem": "Acha que estar no meio já basta para ficar protegido.",
+          "reacao": "Estar no meio não protege tudo: confira os lados, camada por camada."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "2",
+              "erro": "e-esquece-os-escondidos"
+            },
+            {
+              "texto": "3",
+              "erro": "e-so-os-escondidos"
+            },
+            {
+              "texto": "4"
+            },
+            {
+              "texto": "5"
+            },
+            {
+              "texto": "11",
+              "erro": "e-todos-os-do-meio"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "No máximo 5 cubos podem ter as seis faces amarelas.",
+        "Para isso, nenhuma face de lado do cubo pode estar à mostra: os 4 lados dele têm de encostar em outros cubos.",
+        "Toda pilha da borda tem um lado voltado para fora, então nenhum cubo dela serve. Só importam as 4 pilhas do meio, que têm 1, 4, 4 e 2 cubos.",
+        "Um cubo de um certo nível só encosta nos 4 lados se as 4 pilhas vizinhas têm pelo menos aquele número de cubos.",
+        "A pilha de 1 cubo tem vizinhas de 3, 3, 4 e 4 cubos: o cubo dela serve. Cada pilha de 4 cubos tem uma vizinha com só 1 ou 2 cubos, então só o cubo de baixo serve. A pilha de 2 cubos tem vizinhas de 4, 3, 4 e 3 cubos, e os dois cubos servem.",
+        "No total, 1 + 1 + 1 + 2 = 5 cubos: 3 estão escondidos por inteiro e 2 aparecem só pela face de cima, que é amarela."
+      ],
+      "ideia": "Um cubo pode ser todo amarelo se nenhuma face de lado aparece: veja o que cada pilha vizinha esconde."
+    },
+    {
+      "id": "obmep-f1-2-q16",
+      "estilo": "obmep-f1",
+      "topico": "areas-por-decomposicao",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2025,
+        "fase": 1,
+        "questao": 15,
+        "observacao": "Só a estrutura: quadrado cortado em peças de formas simples (triângulos e trapézio, como num Tangram); área de algumas peças juntas."
+      },
+      "enunciado": "O quadrado ABCD tem 12 cm de lado, com A em cima à esquerda, B em cima à direita, C embaixo à direita e D embaixo à esquerda. A diagonal AC o divide em dois triângulos. No triângulo ABC, o segmento que liga o meio de AB ao meio de BC separa um triângulo P, junto ao canto B, e um trapézio Q. No triângulo ACD, o segmento do canto D ao meio de AC separa dois triângulos, R e S. Qual é a área, em centímetros quadrados, das peças P, R e S juntas?",
+      "erros_previstos": [
+        {
+          "id": "e-ponto-medio-como-metade",
+          "tipo": "conceito",
+          "descricao": "Responde 108: toma o triângulo P como metade do triângulo ABC, 36, em vez de 18, e soma 36 + 36 + 36.",
+          "origem": "Acha que o segmento entre dois pontos médios corta o triângulo ao meio.",
+          "reacao": "Calcule a área da parte, em vez de supor que ela é a metade do todo."
+        },
+        {
+          "id": "e-soma-todas",
+          "tipo": "leitura",
+          "descricao": "Responde 144: soma as áreas das quatro peças, que é a área do quadrado inteiro.",
+          "origem": "Soma tudo, sem separar as peças que a pergunta pede.",
+          "reacao": "Releia quais partes a pergunta pede: somar tudo não responde."
+        },
+        {
+          "id": "e-esquece-a-metade",
+          "tipo": "execucao",
+          "descricao": "Responde 180: faz base × altura nos triângulos, sem dividir por 2 (36 + 72 + 72).",
+          "origem": "Usa base × altura como área do triângulo.",
+          "reacao": "Nessa área falta dividir por 2: confira a fórmula que você usou."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "90"
+            },
+            {
+              "texto": "108",
+              "erro": "e-ponto-medio-como-metade"
+            },
+            {
+              "texto": "126"
+            },
+            {
+              "texto": "144",
+              "erro": "e-soma-todas"
+            },
+            {
+              "texto": "180",
+              "erro": "e-esquece-a-metade"
+            }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "As peças P, R e S juntas têm 90 centímetros quadrados.",
+        "O quadrado tem 12 × 12 = 144 de área, e cada metade, 72.",
+        "No triângulo P, os dois lados que saem do canto B medem 6 cm, a metade de 12, então a área é 6 × 6 ÷ 2 = 18.",
+        "O segmento de D ao meio de AC divide o triângulo ACD em dois triângulos com a mesma base (as duas metades de AC) e a mesma altura (a distância de D a AC): R e S têm a mesma área, 72 ÷ 2 = 36 cada um.",
+        "Juntas, 18 + 36 + 36 = 90 centímetros quadrados.",
+        "Conferindo: o trapézio Q tem 72 − 18 = 54, e 144 − 54 = 90."
+      ],
+      "ideia": "O segmento até o ponto médio de um lado divide o triângulo em duas partes de mesma área; entre pontos médios, não."
+    },
+    {
+      "id": "obmep-f1-2-q17",
+      "estilo": "obmep-f1",
+      "topico": "logica-e-deducao",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2019,
+        "fase": 1,
+        "questao": 16,
+        "observacao": "Só a estrutura: livros numa estante, com capas e miolo de espessuras dadas e um deles virado de cabeça para baixo; distância entre duas páginas."
+      },
+      "enunciado": "Os volumes I, II e III de uma coleção estão em pé numa estante, nessa ordem da esquerda para a direita, com a lombada virada para quem olha, e encostados uns nos outros. Num volume em pé, a 1ª página fica do lado direito e a última do lado esquerdo; de cabeça para baixo, é o contrário. Cada capa tem 2 mm de espessura e o miolo, com as páginas, tem 30 mm. O volume I está de cabeça para baixo, e os outros dois, não. Despreze a espessura de cada folha. Qual é a distância, em milímetros, entre a 1ª página do volume I e a 1ª página do volume III?",
+      "erros_previstos": [
+        {
+          "id": "e-primeira-a-esquerda",
+          "tipo": "leitura",
+          "descricao": "Responde 38: lê o lado da 1ª página ao contrário, à esquerda nos volumes em pé e à direita no I.",
+          "origem": "Inverte o lado em que fica a 1ª página.",
+          "reacao": "Releia o que o enunciado diz sobre a posição de cada coisa antes de medir."
+        },
+        {
+          "id": "e-ignora-a-virada",
+          "tipo": "leitura",
+          "descricao": "Responde 68: trata o volume I como se estivesse em pé, com a 1ª página do lado direito.",
+          "origem": "Esquece que o volume I está de cabeça para baixo.",
+          "reacao": "Confira a posição de cada coisa antes de medir: alguma pode estar virada."
+        },
+        {
+          "id": "e-esquece-as-capas",
+          "tipo": "execucao",
+          "descricao": "Responde 90: usa só os 30 mm dos miolos e esquece as capas de 2 mm.",
+          "origem": "Esquece a espessura das capas.",
+          "reacao": "Confira se somou tudo o que fica entre os dois pontos, sem deixar nada de fora."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "38",
+              "erro": "e-primeira-a-esquerda"
+            },
+            {
+              "texto": "64"
+            },
+            {
+              "texto": "68",
+              "erro": "e-ignora-a-virada"
+            },
+            {
+              "texto": "90",
+              "erro": "e-esquece-as-capas"
+            },
+            {
+              "texto": "98"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "A distância é 98 mm.",
+        "Cada volume tem 2 + 30 + 2 = 34 mm de espessura.",
+        "O volume I ocupa de 0 a 34 mm. Ele está de cabeça para baixo, então a 1ª página fica do lado esquerdo, depois da capa de 2 mm: a 2 mm do começo da fila.",
+        "O volume III ocupa de 68 mm a 102 mm e está em pé, então a 1ª página fica do lado direito, antes da capa de 2 mm: a 102 − 2 = 100 mm.",
+        "A distância é 100 − 2 = 98 mm."
+      ],
+      "ideia": "Marque a posição de cada 1ª página numa régua, de acordo com o lado em que ela fica."
+    },
+    {
+      "id": "obmep-f1-2-q18",
+      "estilo": "obmep-f1",
+      "topico": "equacoes-e-balancas",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2025,
+        "fase": 1,
+        "questao": 18,
+        "observacao": "Só a estrutura: faixa de duas linhas em que todas as janelas de 2 × 2 casas têm a mesma soma; achar números escondidos."
+      },
+      "enunciado": "Na faixa da figura, de 2 linhas e 5 colunas, três números estão escondidos e marcados com ?. As quatro janelas de 2 × 2 casas vizinhas (colunas 1 e 2, 2 e 3, 3 e 4, 4 e 5) têm a mesma soma. Qual é a soma dos três números escondidos?",
+      "figura": " 6 11  ?  8 10\n 9  8 12  ?  ?",
+      "erros_previstos": [
+        {
+          "id": "e-colunas-todas-iguais",
+          "tipo": "conceito",
+          "descricao": "Responde 15 (ou 27): supõe que toda coluna soma o mesmo que uma coluna já completa, a 1ª (15) ou a 2ª (19), e acha 3 + 7 + 5 = 15 ou 7 + 11 + 9 = 27.",
+          "origem": "Acha que, se as janelas somam o mesmo, todas as colunas também somam o mesmo.",
+          "reacao": "Confira a sua ideia contra uma coluna que já está completa."
+        },
+        {
+          "id": "e-responde-a-janela",
+          "tipo": "leitura",
+          "descricao": "Responde 34: dá a soma de uma janela, e não a soma dos números escondidos.",
+          "origem": "Responde um dado do enunciado em vez do que se pede.",
+          "reacao": "Releia a pergunta: veja qual valor ela pede e se o seu é esse."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "15",
+              "erro": "e-colunas-todas-iguais"
+            },
+            {
+              "texto": "17"
+            },
+            {
+              "texto": "19"
+            },
+            {
+              "texto": "27",
+              "erro": "e-colunas-todas-iguais"
+            },
+            {
+              "texto": "34",
+              "erro": "e-responde-a-janela"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "A soma é 19.",
+        "A 1ª janela (colunas 1 e 2) está completa: 6 + 11 + 9 + 8 = 34. Então toda janela soma 34.",
+        "A janela das colunas 2 e 3 tem 11 + 8 + 12 = 31 sem o escondido, então o escondido da 3ª coluna, em cima, é 34 − 31 = 3.",
+        "A das colunas 3 e 4 tem 3 + 12 + 8 = 23 sem o escondido de baixo, na 4ª coluna, que é 34 − 23 = 11.",
+        "A das colunas 4 e 5 tem 8 + 10 + 11 = 29 sem o escondido de baixo, na 5ª coluna, que é 34 − 29 = 5.",
+        "A soma dos três é 3 + 11 + 5 = 19."
+      ],
+      "ideia": "Comece pela janela já completa para saber a soma e vá completando as outras, uma por uma."
+    },
+    {
+      "id": "obmep-f1-2-q19",
+      "estilo": "obmep-f1",
+      "topico": "logica-e-deducao",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 1,
+        "questao": 19,
+        "observacao": "Só a estrutura: duas pessoas sabem, cada uma, um atributo de um objeto escolhido; falas de \"não sei\" e \"agora sei\" determinam o objeto."
+      },
+      "enunciado": "Nove cartas têm figuras coloridas: círculo azul, círculo verde, quadrado azul, quadrado verde, triângulo azul, triângulo amarelo, estrela azul, coração verde e coração amarelo. A professora escolheu uma carta e contou só a cor ao Nuno e só a forma à Sara. Os dois conhecem as nove cartas e ouvem tudo o que o outro diz. Nuno diz: \"Não sei qual é a carta, e sei que a Sara também não sabe.\" Sara diz: \"Agora eu sei.\" Nuno diz: \"Agora eu também sei.\" Qual é a carta?",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-a-ultima-fala",
+          "tipo": "estrategia",
+          "descricao": "Marca círculo verde (ou quadrado verde): para depois da fala da Sara e esquece que a última fala do Nuno ainda elimina cartas.",
+          "origem": "Deixa de usar a última fala.",
+          "reacao": "Use todas as informações, na ordem: a última também elimina possibilidades."
+        },
+        {
+          "id": "e-ignora-o-sei-que-ela-nao-sabe",
+          "tipo": "leitura",
+          "descricao": "Marca estrela azul: ignora a segunda parte da 1ª fala e acha que a Sara sabe porque a estrela é a única carta com aquela forma.",
+          "origem": "Lê só o \"não sei\" e não usa o \"sei que a Sara também não sabe\".",
+          "reacao": "Cada parte de uma informação conta: use todas as partes."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "círculo verde",
+              "erro": "e-esquece-a-ultima-fala"
+            },
+            {
+              "texto": "quadrado verde",
+              "erro": "e-esquece-a-ultima-fala"
+            },
+            {
+              "texto": "triângulo azul"
+            },
+            {
+              "texto": "triângulo amarelo"
+            },
+            {
+              "texto": "estrela azul",
+              "erro": "e-ignora-o-sei-que-ela-nao-sabe"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "A carta é o triângulo amarelo.",
+        "Nuno diz que não sabe qual é a carta: isso vale para qualquer cor, porque toda cor aparece em mais de uma carta. Mas ele também sabe que a Sara não sabe, então nenhuma carta da cor dele tem forma única. A estrela só aparece em uma carta, a estrela azul; se a cor fosse azul, a carta poderia ser essa e a Sara saberia. Então a cor não é azul: sobram círculo verde, quadrado verde, coração verde, triângulo amarelo e coração amarelo.",
+        "Sara diz que agora sabe: entre essas cinco, a forma dela só aparece em uma carta. Isso vale para círculo, quadrado e triângulo, mas não para o coração, que aparece verde e amarelo. Sobram círculo verde, quadrado verde e triângulo amarelo.",
+        "Nuno diz que agora também sabe: se a cor fosse verde, ainda restariam duas cartas, círculo e quadrado; só com a cor amarela resta uma. Então a carta é o triângulo amarelo."
+      ],
+      "ideia": "Vá riscando as cartas que não combinam com cada fala, uma de cada vez, e use todas as falas."
+    },
+    {
+      "id": "obmep-f1-2-q20",
+      "estilo": "obmep-f1",
+      "topico": "simetria-e-transformacoes",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2019,
+        "fase": 1,
+        "questao": 20,
+        "observacao": "Só a estrutura: papel quadrado dobrado na diagonal e depois com as pontas dobradas para dentro; área da figura vista de cima."
+      },
+      "enunciado": "Uma folha quadrada de papel, de 10 cm de lado, é dobrada ao longo de uma diagonal e vira um triângulo ABD, com o ângulo reto em A e os catetos AB e AD de 10 cm cada. Depois, a ponta B é dobrada para dentro do triângulo ao longo de uma linha perpendicular a AB, a 2 cm de B. Em seguida, a ponta D é dobrada para dentro ao longo de uma linha perpendicular a AD, a 4 cm de D. As partes dobradas caem sobre o triângulo e não se tocam. Qual é a área, em centímetros quadrados, da figura vista de cima no fim?",
+      "erros_previstos": [
+        {
+          "id": "e-tira-duas-vezes",
+          "tipo": "conceito",
+          "descricao": "Responde 30: tira as pontas dobradas e ainda tira de novo a mesma área, a da parte que ficou por cima (50 − 4 − 16).",
+          "origem": "Desconta a ponta e também a parte dobrada, que já está dentro da figura.",
+          "reacao": "O que fica por cima de outra parte não muda a área vista: conte cada pedaço uma vez."
+        },
+        {
+          "id": "e-esquece-uma-ponta",
+          "tipo": "estrategia",
+          "descricao": "Responde 42: tira só a ponta de D e esquece a ponta de B.",
+          "origem": "Esquece de descontar uma das pontas.",
+          "reacao": "Confira quantas dobras o enunciado manda fazer e se você usou todas."
+        },
+        {
+          "id": "e-so-a-diagonal",
+          "tipo": "estrategia",
+          "descricao": "Responde 50: dá a área do triângulo, sem as dobras das pontas.",
+          "origem": "Para depois da primeira dobra.",
+          "reacao": "Siga todas as etapas do enunciado: o resultado é o último, não o primeiro."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "30",
+              "erro": "e-tira-duas-vezes"
+            },
+            {
+              "texto": "40"
+            },
+            {
+              "texto": "42",
+              "erro": "e-esquece-uma-ponta"
+            },
+            {
+              "texto": "46"
+            },
+            {
+              "texto": "50",
+              "erro": "e-so-a-diagonal"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "A área é 40 centímetros quadrados.",
+        "O triângulo é metade do quadrado: 10 × 10 ÷ 2 = 50.",
+        "Como o triângulo é metade de um quadrado, os ângulos em B e em D são de 45°, e a ponta cortada por uma linha perpendicular a um cateto tem os dois catetos iguais.",
+        "A ponta de B tem catetos de 2 cm e 2 cm: área 2 × 2 ÷ 2 = 2. A ponta de D tem catetos de 4 cm e 4 cm: área 4 × 4 ÷ 2 = 8.",
+        "Cada ponta dobrada cai sobre o triângulo e deixa de aparecer no contorno: a figura vista de cima perde essas duas pontas, e a parte dobrada fica por cima, sem acrescentar área.",
+        "A área é 50 − 2 − 8 = 40 centímetros quadrados."
+      ],
+      "ideia": "A parte dobrada para dentro sai do contorno e fica por cima: desconte cada ponta uma só vez."
+    }
+  ]
+}

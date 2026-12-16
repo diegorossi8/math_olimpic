@@ -1,0 +1,1233 @@
+{
+  "versao_formato": 1,
+  "id": "galinhas-e-coelhos",
+  "titulo": "Galinhas e coelhos: quatro métodos",
+  "topico": "Problemas-tipo: galinhas e coelhos (dois tipos, dois totais)",
+  "plano": {
+    "ponto_central": "Com dois tipos e dois totais, suponha todos de um tipo e divida o que falta pela diferença que cada troca causa; tabela, Sunzi e álgebra fazem a mesma conta",
+    "ponto_dificil": "Saber por que se divide por 2, e não por 4, e qual tipo a conta acha: supondo todos galinhas, acham-se os coelhos; supondo todos coelhos, as galinhas",
+    "ponto_chave": "Ver a mesma conta nos quatro métodos: 70 + 2c = 94 é supor todos galinhas com letra; 140 − 2g = 94 é supor todos coelhos",
+    "pre_requisito": "Multiplicar por 2 e por 4, subtrair e dividir por 2 com números até 150; diferença entre duas quantidades"
+  },
+  "referencias": [
+    {
+      "id": "ref-obm-2014-n1-q7",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2014,
+      "fase": 1,
+      "questao": 7,
+      "observacao": "Só a estrutura: dois tipos de moeda com a quantidade total e o valor total conhecidos; pede a quantidade de um dos tipos"
+    },
+    {
+      "id": "ref-obmep-2012-n1-q1",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2012,
+      "fase": 1,
+      "questao": 1,
+      "observacao": "Só a estrutura: moedas de dois valores, com o valor total e a quantidade de um tipo dados; pede o outro: dado um resultado, achar o resto"
+    },
+    {
+      "id": "ref-obm-2023-n1-q1",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "questao": 1,
+      "observacao": "Só a estrutura: pontos ganhos por vitória e perdidos por derrota em um total de partidas; peso negativo e saldo que pode ser impossível"
+    },
+    {
+      "id": "ref-obmep-2005-n1-q10",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2005,
+      "fase": 1,
+      "questao": 10,
+      "observacao": "Só a estrutura: pontuação com pesos diferentes para vitória, empate e derrota em um número fixo de jogos"
+    },
+    {
+      "id": "ref-obmep-2008-n1-q10",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2008,
+      "fase": 1,
+      "questao": 10,
+      "observacao": "Só a estrutura: três tipos de ser com número de pés diferentes, dois totais conhecidos (cabeças e pés)"
+    },
+    {
+      "id": "ref-obmep-2025-n1-q1",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questao": 1,
+      "observacao": "Só a estrutura: um único total e dois tipos de valor; contar de quantas maneiras o total pode ser formado"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-so-um-total",
+      "tipo": "estrategia",
+      "descricao": "Usa só um dos totais: divide as patas por 4 ou por 2 (94 ÷ 4 = 23,5; 94 ÷ 2 = 47) e para aí",
+      "origem": "Não percebe que os dois totais (cabeças e patas) precisam ser usados juntos",
+      "reacao": "Você usou só um dos totais. Use os dois: suponha todos de um tipo e veja quanto falta ou sobra."
+    },
+    {
+      "id": "e-esquece-dividir",
+      "tipo": "execucao",
+      "descricao": "Acha o que falta (94 − 70 = 24) e responde isso, sem dividir pelo que cada troca acrescenta",
+      "origem": "Pula o último passo da conta depois de achar o que falta",
+      "reacao": "Falta dividir: o que falta ou sobra vem de várias trocas. Divida por quanto cada troca muda o total."
+    },
+    {
+      "id": "e-outra-quantidade",
+      "tipo": "verificacao",
+      "descricao": "Faz a conta certa, mas responde a outra quantidade: galinhas no lugar de coelhos, acertos no lugar de erros",
+      "origem": "Não volta à pergunta depois da conta",
+      "reacao": "Releia a pergunta: se você supôs todos de um tipo, a divisão conta o outro tipo."
+    },
+    {
+      "id": "e-diferenca-errada",
+      "tipo": "conceito",
+      "descricao": "Divide pela diferença errada: usa sempre 2, ou o valor de um tipo só, em vez de quanto o total muda a cada troca (4 − 3 = 1; 5 − (−2) = 7)",
+      "origem": "Decorou \"divide por 2\" sem entender de onde vem o 2",
+      "reacao": "Quanto o total muda quando você troca um tipo pelo outro? Divida por essa diferença."
+    },
+    {
+      "id": "e-aceita-invalida",
+      "tipo": "verificacao",
+      "descricao": "Aceita um resultado que não pode ser quantidade: não inteiro (12,5), negativo (−5) ou maior que o total de cabeças",
+      "origem": "Não confere se a resposta faz sentido no problema",
+      "reacao": "Meio animal ou animal negativo não existe. Confira: patas pares, entre 2 e 4 vezes as cabeças."
+    },
+    {
+      "id": "e-ignora-condicao",
+      "tipo": "leitura",
+      "descricao": "Não usa uma condição do enunciado, como \"pelo menos um de cada tipo\"",
+      "origem": "Lê depressa e não marca as condições (exame do enunciado, metodologia 3.1)",
+      "reacao": "Volte ao enunciado e marque as condições, como pelo menos um de cada tipo."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problemas",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "35 cabeças e 94 patas"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "galinha: 2 patas; coelho: 4 patas"
+          },
+          {
+            "id": "q-ancora-3",
+            "texto": "23 galinhas e 12 coelhos: 46 + 48 = 94"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "20 cabeças, 56 patas: 12 galinhas, 8 coelhos"
+          }
+        ]
+      },
+      {
+        "id": "q-coelhos",
+        "titulo": "Coelhos primeiro",
+        "entradas": [
+          {
+            "id": "q-c-tabela",
+            "texto": "tabela: 70, 72, 74... 92, 94: 12 trocas"
+          },
+          {
+            "id": "q-c-suposicao",
+            "texto": "todos galinhas: (94 − 70) ÷ 2 = 12 coelhos"
+          },
+          {
+            "id": "q-c-sunzi",
+            "texto": "Sunzi: 94 ÷ 2 = 47; 47 − 35 = 12 coelhos"
+          },
+          {
+            "id": "q-c-algebra",
+            "texto": "c coelhos: 70 + 2c = 94, logo c = 12"
+          }
+        ]
+      },
+      {
+        "id": "q-galinhas",
+        "titulo": "Galinhas primeiro",
+        "entradas": [
+          {
+            "id": "q-g-tabela",
+            "texto": "tabela: 140, 138, 136... 96, 94: 23 trocas"
+          },
+          {
+            "id": "q-g-suposicao",
+            "texto": "todos coelhos: (140 − 94) ÷ 2 = 23 galinhas"
+          },
+          {
+            "id": "q-g-sunzi",
+            "texto": "Sunzi: 35 × 2 = 70; 70 − 47 = 23 galinhas"
+          },
+          {
+            "id": "q-g-algebra",
+            "texto": "g galinhas: 140 − 2g = 94, logo g = 23"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Variações e síntese",
+        "entradas": [
+          {
+            "id": "q-var-diferenca",
+            "texto": "divide-se pela diferença: 2, 1 ou 7"
+          },
+          {
+            "id": "q-var-impossivel",
+            "texto": "patas ímpares ou fora de 70 a 140: impossível"
+          },
+          {
+            "id": "q-sint-formulas",
+            "texto": "c = (p − 2n) ÷ 2 e g = (4n − p) ÷ 2"
+          },
+          {
+            "id": "q-sint-condicao",
+            "texto": "só se p é par e 2n ≤ p ≤ 4n"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r1",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 35 × 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "70"
+              }
+            },
+            "explicacao": "35 × 2 = 70: 30 × 2 = 60 e 5 × 2 = 10."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-35-vezes-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 35 × 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "140"
+              }
+            },
+            "explicacao": "35 × 4 = 140: 35 × 2 = 70 e 70 × 2 = 140."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-metade-de-94",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 94 ÷ 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "47"
+              }
+            },
+            "explicacao": "94 ÷ 2 = 47: metade de 80 é 40 e metade de 14 é 7."
+          }
+        },
+        {
+          "fala": "Guarde 70, 140 e 47: são as contas de um problema de mais de 1.500 anos."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Este problema está num livro chinês antigo, o Sunzi Suanjing. Lá eram faisões; aqui, galinhas."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Numa gaiola há galinhas e coelhos: 35 cabeças e 94 patas. Quantos são de cada tipo?"
+        },
+        {
+          "fala": "Vou resolver de quatro jeitos: primeiro achando os coelhos, depois achando as galinhas."
+        },
+        {
+          "fala": "Só depois vem a sua vez de responder. Por enquanto, é só acompanhar e anotar."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "O primeiro jeito é a tabela. Com 35 galinhas e nenhum coelho, 35 vezes 2 dá 70 patas."
+        },
+        {
+          "fala": "Troco uma galinha por um coelho: 34 galinhas e 1 coelho dão 72 patas. Cada troca soma 2."
+        },
+        {
+          "fala": "Outra troca: 33 galinhas e 2 coelhos, 74 patas. Depois 32 e 3, 76 patas. Depois 31 e 4, 78."
+        },
+        {
+          "fala": "Vou somando 2: 80, 82, 84. Após 8 trocas, 27 galinhas e 8 coelhos: 54 mais 32 dá 86 patas."
+        },
+        {
+          "fala": "Sigo: 88, 90, 92. Cada linha tem um coelho a mais e uma galinha a menos."
+        },
+        {
+          "fala": "Na linha seguinte fecha: 23 galinhas e 12 coelhos, 94 patas. Contei uma troca de cada vez."
+        },
+        {
+          "escrever": "q-c-tabela"
+        },
+        {
+          "fala": "Foram 12 trocas, uma por linha: 12 coelhos. E 35 menos 12 dá 23 galinhas."
+        },
+        {
+          "fala": "O segundo jeito é a suposição: sem contar linhas, finjo todos galinhas e corrijo de uma vez."
+        },
+        {
+          "fala": "Todos galinhas dão 70 patas; faltam 24. Cada coelho tem 2 a mais: 24 dividido por 2, 12 coelhos."
+        },
+        {
+          "escrever": "q-c-suposicao"
+        },
+        {
+          "fala": "Cuidado: não se divide por 4. Cada troca soma só 2 patas, a diferença entre 4 e 2."
+        },
+        {
+          "fala": "O terceiro jeito é o de Sunzi: cada animal levanta metade das patas. Ficam 47 patas no chão."
+        },
+        {
+          "fala": "Cada galinha apoia 1 pata e cada coelho, 2. Tirando 1 por cabeça, 47 menos 35: sobram 12 coelhos."
+        },
+        {
+          "escrever": "q-c-sunzi"
+        },
+        {
+          "fala": "O quarto jeito é a álgebra: chamo os coelhos de c. Então as galinhas são 35 menos c."
+        },
+        {
+          "fala": "As galinhas têm 70 menos 2c patas. Somando 4c dos coelhos: 70 mais 2c, igual a 94."
+        },
+        {
+          "fala": "Então 2c é 24 e c é 12. Viu o 70 e o 2? É a suposição de todos galinhas, agora com letra."
+        },
+        {
+          "escrever": "q-c-algebra"
+        },
+        {
+          "fala": "Agora o contrário: vamos achar primeiro as galinhas, pelos mesmos quatro jeitos."
+        },
+        {
+          "fala": "Na tabela, começo com 35 coelhos: 140 patas. Cada coelho trocado por galinha tira 2 patas."
+        },
+        {
+          "fala": "Troco um: 34 coelhos e 1 galinha, 138 patas. Depois 33 e 2, 136. Depois 32 e 3, 134."
+        },
+        {
+          "fala": "Sigo tirando 2: 132, 130, 128, 126, 124, 122."
+        },
+        {
+          "fala": "Após 10 trocas, 25 coelhos e 10 galinhas: 100 mais 20 dá 120 patas."
+        },
+        {
+          "fala": "Depois 118, 116, 114, 112, 110, 108."
+        },
+        {
+          "fala": "Após 17 trocas, 18 coelhos e 17 galinhas: 72 mais 34 dá 106. Depois 104, 102, 100, 98, 96."
+        },
+        {
+          "fala": "A linha seguinte, 23 galinhas e 12 coelhos, é 94."
+        },
+        {
+          "escrever": "q-g-tabela"
+        },
+        {
+          "fala": "Foram 23 trocas, uma por linha: 23 galinhas. E 35 menos 23 dá 12 coelhos."
+        },
+        {
+          "fala": "Na suposição, finjo que todos são coelhos: 140 patas, 46 a mais. Cada galinha tem 2 a menos: 23."
+        },
+        {
+          "escrever": "q-g-suposicao"
+        },
+        {
+          "fala": "Repare: supor todos coelhos dá primeiro as galinhas. A conta acha o tipo que você não supôs."
+        },
+        {
+          "fala": "Em Sunzi, com metade das patas, 35 coelhos apoiariam 70. Há só 47: faltam 23, uma por galinha."
+        },
+        {
+          "escrever": "q-g-sunzi"
+        },
+        {
+          "fala": "Com g galinhas, há 35 menos g coelhos: 140 menos 4g patas. Somando 2g, 140 menos 2g é 94."
+        },
+        {
+          "fala": "Então 2g é 46 e g é 23. O 140 é a suposição de todos coelhos."
+        },
+        {
+          "escrever": "q-g-algebra"
+        },
+        {
+          "fala": "Oito caminhos, a mesma resposta: 23 galinhas e 12 coelhos. Confira: 46 patas mais 48 dá 94."
+        },
+        {
+          "escrever": "q-ancora-3"
+        },
+        {
+          "fala": "Mais um exemplo: 20 cabeças e 56 patas. Todos galinhas dão 40; faltam 16, então 8 coelhos."
+        },
+        {
+          "fala": "Ou todos coelhos: 80 patas, 24 a mais, então 12 galinhas. Fecha: 8 mais 12 dá 20."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez. Uma gaiola tem 15 cabeças e 44 patas. Use cada jeito que vimos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-tabela",
+            "uso": "verificacao",
+            "enunciado": "Uma gaiola tem 15 cabeças e 44 patas. Na tabela, a primeira linha é 15 galinhas e nenhum coelho, com 30 patas. Quantas trocas de galinha por coelho levam a 44 patas?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "8",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "valor": "14",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "valor": "22",
+                    "erro": "e-so-um-total"
+                  },
+                  {
+                    "valor": "11",
+                    "erro": "e-so-um-total"
+                  },
+                  {
+                    "valor": "3,5",
+                    "erro": "e-diferenca-errada"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Da 1ª linha (30 patas) até 44 faltam 14; cada troca soma 2: 14 ÷ 2 = 7 trocas, ou 7 coelhos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-supor-coelhos",
+            "uso": "verificacao",
+            "enunciado": "Na mesma gaiola, com 15 cabeças e 44 patas, suponha que todos são coelhos. Quantas galinhas há?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "7",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "valor": "16",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "valor": "11",
+                    "erro": "e-so-um-total"
+                  },
+                  {
+                    "valor": "22",
+                    "erro": "e-so-um-total"
+                  },
+                  {
+                    "valor": "4",
+                    "erro": "e-diferenca-errada"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Todos coelhos: 15 × 4 = 60. Sobram 60 − 44 = 16; cada galinha tem 2 a menos: 8 galinhas, 7 coelhos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-sunzi",
+            "uso": "verificacao",
+            "enunciado": "Na mesma gaiola, com 15 cabeças e 44 patas, use o método de Sunzi: cada animal levanta metade das patas. Quantos coelhos há?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "22",
+                    "erro": "e-so-um-total"
+                  },
+                  {
+                    "valor": "8",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "valor": "11",
+                    "erro": "e-so-um-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Metade das patas: 44 ÷ 2 = 22. Tirando 1 por cabeça, 22 − 15 = 7 coelhos (e 8 galinhas)."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-equacao",
+            "uso": "verificacao",
+            "enunciado": "Na mesma gaiola (15 cabeças e 44 patas), chame de c o número de coelhos. Qual equação está certa?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "30 + 2c = 44"
+                  },
+                  {
+                    "texto": "2c + 4c = 44"
+                  },
+                  {
+                    "texto": "15 + 2c = 44"
+                  },
+                  {
+                    "texto": "60 − 2c = 44",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "texto": "2 × 15 + 4c = 44"
+                  }
+                ],
+                "correta": "A"
+              }
+            },
+            "explicacao": "As 15 − c galinhas têm 30 − 2c patas; com as 4c dos coelhos: 30 + 2c = 44, e c = 7."
+          }
+        },
+        {
+          "fala": "Conferindo a gaiola: 8 galinhas têm 16 patas, 7 coelhos têm 28, e 16 mais 28 dá 44."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v1",
+            "uso": "variacao",
+            "enunciado": "Na mesma gaiola continuam 35 cabeças, mas agora há 100 patas. Quantos coelhos há?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "20",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "valor": "30",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "valor": "25",
+                    "erro": "e-so-um-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "35 × 2 = 70; faltam 100 − 70 = 30; 30 ÷ 2 = 15 coelhos e 20 galinhas.",
+            "variacao": {
+              "funcao": "Fixar a relação: cada 2 patas a mais é 1 coelho a mais",
+              "muda": "o total de patas (94 → 100)",
+              "permanece": "as 35 cabeças, os animais e o método",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-inv",
+            "uso": "variacao",
+            "enunciado": "Numa gaiola com galinhas e coelhos há 12 coelhos e, ao todo, 94 patas. Quantas cabeças há na gaiola?",
+            "resposta": {
+              "numerica": {
+                "valor": "35",
+                "erros": [
+                  {
+                    "valor": "23",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "valor": "58",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "valor": "23,5",
+                    "erro": "e-so-um-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Coelhos: 12 × 4 = 48 patas. Sobram 94 − 48 = 46, ou 23 galinhas. Cabeças: 23 + 12 = 35.",
+            "referencia": "ref-obmep-2012-n1-q1",
+            "variacao": {
+              "funcao": "Inverter: dada a resposta (12 coelhos), recuperar um dado (as cabeças)",
+              "muda": "o que se pede: as cabeças viram a incógnita",
+              "permanece": "os animais, as 94 patas e a relação entre cabeças e patas",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v2",
+            "uso": "variacao",
+            "enunciado": "Num estacionamento há motos e carros: 35 veículos e 94 rodas. Quantos carros há?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "6",
+                    "erro": "e-diferenca-errada"
+                  },
+                  {
+                    "texto": "12"
+                  },
+                  {
+                    "texto": "23",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "texto": "24",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "texto": "47",
+                    "erro": "e-so-um-total"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Moto faz o papel da galinha e carro, o do coelho: os mesmos números dão 12 carros e 23 motos.",
+            "variacao": {
+              "funcao": "Mostrar a mesma estrutura em outra história",
+              "muda": "o contexto: animais viram veículos",
+              "permanece": "os números 35 e 94, os pesos 2 e 4 e o método",
+              "categorias": [
+                "mudanca_de_contexto"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v3",
+            "uso": "variacao",
+            "enunciado": "Num estacionamento há triciclos e carros: 35 veículos e 120 rodas. Quantos carros há?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "7,5",
+                    "erro": "e-diferenca-errada"
+                  },
+                  {
+                    "valor": "5",
+                    "erro": "e-diferenca-errada"
+                  },
+                  {
+                    "valor": "20",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "valor": "30",
+                    "erro": "e-so-um-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Todos triciclos: 105 rodas. Faltam 15, e cada carro soma só 4 − 3 = 1: 15 carros e 20 triciclos.",
+            "variacao": {
+              "funcao": "Mostrar que se divide pela diferença entre os pesos, que aqui é 1",
+              "muda": "um dos pesos (3 rodas no lugar de 2) e, por isso, o total de rodas (120)",
+              "permanece": "a história de veículos e o método da suposição",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v4",
+            "uso": "variacao",
+            "enunciado": "Numa prova de 20 questões, cada acerto vale 5 pontos e cada erro tira 2 pontos. Ana respondeu todas e fez 72 pontos. Quantas questões ela errou?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "4"
+                  },
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "14",
+                    "erro": "e-diferenca-errada"
+                  },
+                  {
+                    "texto": "16",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "texto": "28",
+                    "erro": "e-esquece-dividir"
+                  }
+                ],
+                "correta": "A"
+              }
+            },
+            "explicacao": "Acertando todas: 100. Sobram 28; cada erro muda 5 − (−2) = 7: 28 ÷ 7 = 4 erros e 16 acertos.",
+            "referencia": "ref-obm-2023-n1-q1",
+            "variacao": {
+              "funcao": "Mostrar que a diferença unitária pode vir de um peso negativo: 5 − (−2) = 7",
+              "muda": "o contexto (prova) e o sinal de um dos pesos (−2)",
+              "permanece": "dois tipos, dois totais e a suposição",
+              "categorias": [
+                "nao_padrao",
+                "mudanca_de_contexto"
+              ],
+              "padrao": "fusao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-diferenca"
+        },
+        {
+          "fala": "E se os números não fecharem? Às vezes a resposta certa é: não existe."
+        },
+        {
+          "pergunta": {
+            "id": "v5",
+            "uso": "variacao",
+            "enunciado": "Numa gaiola há galinhas e coelhos: 35 cabeças e 95 patas. Quantos coelhos há?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "12",
+                    "erro": "e-aceita-invalida"
+                  },
+                  {
+                    "texto": "12,5",
+                    "erro": "e-aceita-invalida"
+                  },
+                  {
+                    "texto": "23,75",
+                    "erro": "e-so-um-total"
+                  },
+                  {
+                    "texto": "25",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "texto": "Nenhum número serve: com 35 cabeças, o total de patas é par"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Galinhas e coelhos têm patas em número par, então o total é par. 95 é ímpar: não há resposta.",
+            "variacao": {
+              "funcao": "Raciocinar sobre restrições: a paridade decide se há solução",
+              "muda": "o total de patas fica ímpar (95)",
+              "permanece": "as 35 cabeças, os animais e o método",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v6",
+            "uso": "variacao",
+            "enunciado": "Numa gaiola há galinhas e coelhos: 35 cabeças e 60 patas. Quantos coelhos há?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "−5",
+                    "erro": "e-aceita-invalida"
+                  },
+                  {
+                    "texto": "0"
+                  },
+                  {
+                    "texto": "5",
+                    "erro": "e-aceita-invalida"
+                  },
+                  {
+                    "texto": "15",
+                    "erro": "e-so-um-total"
+                  },
+                  {
+                    "texto": "Nenhum: 35 animais têm pelo menos 70 patas"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "35 animais têm de 70 (todos galinhas) a 140 patas (todos coelhos). 60 é pouco: daria −5 coelhos.",
+            "variacao": {
+              "funcao": "Achar o intervalo de validade do modelo: de 70 a 140 patas",
+              "muda": "o total de patas cai abaixo do mínimo (60)",
+              "permanece": "as 35 cabeças, os animais e o método",
+              "categorias": [
+                "caso_limite",
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-impossivel"
+        },
+        {
+          "fala": "Último item: troque os números por letras, n cabeças e p patas. Que conta dá os coelhos?"
+        },
+        {
+          "pergunta": {
+            "id": "v7",
+            "uso": "variacao",
+            "enunciado": "Numa gaiola há n cabeças e p patas, só de galinhas e coelhos. Qual expressão dá o número de coelhos?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "p ÷ 4",
+                    "erro": "e-so-um-total"
+                  },
+                  {
+                    "texto": "(p − 2n) ÷ 2"
+                  },
+                  {
+                    "texto": "p − 2n",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "texto": "(4n − p) ÷ 2",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "texto": "(p − n) ÷ 2"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Todas galinhas: 2n patas. Faltam p − 2n, 2 por coelho: (p − 2n) ÷ 2. E (4n − p) ÷ 2 dá as galinhas.",
+            "variacao": {
+              "funcao": "Generalizar: do caso à fórmula e às condições em que ela vale",
+              "muda": "os números viram letras (n e p)",
+              "permanece": "a estrutura dois tipos, dois totais e a suposição",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: suponha todos de um tipo, veja quanto falta e divida pela diferença que cada troca faz."
+        },
+        {
+          "fala": "Com n cabeças e p patas: coelhos, p menos 2n, dividido por 2; galinhas, 4n menos p, por 2."
+        },
+        {
+          "escrever": "q-sint-formulas"
+        },
+        {
+          "fala": "As fórmulas só valem se as patas forem pares e ficarem entre o dobro e o quádruplo das cabeças."
+        },
+        {
+          "escrever": "q-sint-condicao"
+        },
+        {
+          "pergunta": {
+            "id": "sv1",
+            "uso": "verificacao",
+            "enunciado": "Numa gaiola há 10 cabeças, só de galinhas e coelhos. Qual destes totais de patas é possível?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "18",
+                    "erro": "e-aceita-invalida"
+                  },
+                  {
+                    "texto": "25",
+                    "erro": "e-aceita-invalida"
+                  },
+                  {
+                    "texto": "30"
+                  },
+                  {
+                    "texto": "41",
+                    "erro": "e-aceita-invalida"
+                  },
+                  {
+                    "texto": "42",
+                    "erro": "e-aceita-invalida"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Com 10 cabeças, as patas são pares e vão de 20 a 40. Só 30 serve: 5 galinhas e 5 coelhos."
+          }
+        },
+        {
+          "fala": "Qual jeito usar? Tabela para poucos animais; suposição e Sunzi são rápidos; a álgebra, sempre."
+        },
+        {
+          "fala": "E lembre: supor todos galinhas acha os coelhos; supor todos coelhos acha as galinhas."
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você! São três perguntas de saída, e só vale a primeira tentativa de cada uma."
+        },
+        {
+          "pergunta": {
+            "id": "s1",
+            "uso": "saida",
+            "enunciado": "Num estacionamento há motos e carros: 40 veículos e 130 rodas. Quantos carros há?",
+            "resposta": {
+              "numerica": {
+                "valor": "25",
+                "erros": [
+                  {
+                    "valor": "15",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "valor": "50",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "valor": "32,5",
+                    "erro": "e-so-um-total"
+                  },
+                  {
+                    "valor": "65",
+                    "erro": "e-so-um-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Todas motos: 80 rodas. Faltam 130 − 80 = 50; cada carro soma 2: 25 carros e 15 motos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s2",
+            "uso": "saida",
+            "enunciado": "Num sítio há patos e ovelhas: 30 cabeças e 130 patas. Quantas ovelhas há?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "25"
+                  },
+                  {
+                    "texto": "32,5",
+                    "erro": "e-so-um-total"
+                  },
+                  {
+                    "texto": "35",
+                    "erro": "e-aceita-invalida"
+                  },
+                  {
+                    "texto": "70",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "texto": "Nenhum número: 30 animais têm no máximo 120 patas"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "No máximo 30 × 4 = 120 patas. 130 passa disso: daria 35 ovelhas, mais que os 30 animais."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s3",
+            "uso": "saida",
+            "enunciado": "Numa prova de 25 questões, cada acerto vale 4 pontos e cada erro tira 1 ponto. Bruno respondeu todas e fez 60 pontos. Quantas questões ele acertou?",
+            "resposta": {
+              "numerica": {
+                "valor": "17",
+                "erros": [
+                  {
+                    "valor": "8",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "valor": "15",
+                    "erro": "e-diferenca-errada"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Acertando todas: 100. Sobram 40; cada erro muda 4 − (−1) = 5: 8 erros e 17 acertos."
+          }
+        },
+        {
+          "fala": "Agora, cinco problemas no estilo da OBMEP e da OBM. Use o jeito que quiser e confira cada resposta."
+        },
+        {
+          "pergunta": {
+            "id": "p1",
+            "uso": "pratica",
+            "enunciado": "O cofrinho de Júlia tem 18 moedas de 10 centavos ou de 25 centavos, R$ 3,00 ao todo. Quantas moedas de 25 centavos há no cofrinho?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "8"
+                  },
+                  {
+                    "texto": "10",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "texto": "12",
+                    "erro": "e-so-um-total"
+                  },
+                  {
+                    "texto": "60",
+                    "erro": "e-diferenca-errada"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Todas de 10: 180 centavos. Faltam 120; cada troca por uma de 25 soma 15: 8 moedas de 25.",
+            "referencia": "ref-obm-2014-n1-q7",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p2",
+            "uso": "pratica",
+            "enunciado": "Num jogo de 30 rodadas sem empates, Caio ganha 3 figurinhas em cada rodada que vence e dá 2 figurinhas em cada rodada que perde. No fim, ele tinha 25 figurinhas a mais do que no início. Quantas rodadas ele venceu?",
+            "resposta": {
+              "numerica": {
+                "valor": "17",
+                "erros": [
+                  {
+                    "valor": "13",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "valor": "65",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "valor": "32,5",
+                    "erro": "e-diferenca-errada"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Vencendo todas: +90. Foi +25: sobram 65; cada derrota muda 3 − (−2) = 5: 13 derrotas, 17 vitórias.",
+            "referencia": "ref-obm-2023-n1-q1",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p3",
+            "uso": "pratica",
+            "enunciado": "Num campeonato, vitória vale 3 pontos, empate vale 1 e derrota não vale ponto. Um time jogou 18 partidas, não perdeu nenhuma e fez 40 pontos. Quantas partidas ele venceu?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "7",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "texto": "9"
+                  },
+                  {
+                    "texto": "11"
+                  },
+                  {
+                    "texto": "14",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "texto": "Nenhum número: 40 não é múltiplo de 3",
+                    "erro": "e-so-um-total"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Vencendo as 18: 54 pontos. Sobram 14; cada empate tira 3 − 1 = 2: 7 empates e 11 vitórias.",
+            "referencia": "ref-obmep-2005-n1-q10",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p4",
+            "uso": "pratica",
+            "enunciado": "Numa garagem há bicicletas, triciclos e carros: 20 veículos e 62 rodas. Há tantas bicicletas quanto triciclos. Quantos carros há?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "4"
+                  },
+                  {
+                    "texto": "6",
+                    "erro": "e-outra-quantidade"
+                  },
+                  {
+                    "texto": "8"
+                  },
+                  {
+                    "texto": "12"
+                  },
+                  {
+                    "texto": "18",
+                    "erro": "e-esquece-dividir"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Todos carros: 80 rodas, 18 a mais. Trocar 2 carros por bicicleta e triciclo tira 3: 6 pares, 8 carros.",
+            "referencia": "ref-obmep-2008-n1-q10",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p5",
+            "uso": "pratica",
+            "enunciado": "Num cercado há galinhas e coelhos, pelo menos um de cada tipo, e 28 patas ao todo. Quantas são as possibilidades para o número de coelhos?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "4"
+                  },
+                  {
+                    "texto": "5"
+                  },
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "7",
+                    "erro": "e-ignora-condicao"
+                  },
+                  {
+                    "texto": "8",
+                    "erro": "e-ignora-condicao"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Coelhos de 1 a 6 (com 7 não sobra galinha); as galinhas completam as 28 patas. São 6 casos.",
+            "referencia": "ref-obmep-2025-n1-q1",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

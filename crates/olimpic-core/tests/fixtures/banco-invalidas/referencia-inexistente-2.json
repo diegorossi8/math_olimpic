@@ -1,0 +1,20 @@
+{
+  "descricao": "critério aponta erro não declarado",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/0/criterios/1/erro",
+      "valor": "e-nao"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "questoes[1].gabarito.discursiva.itens[0].criterios[1].erro"
+    },
+    {
+      "regra": "erro-previsto-sem-uso",
+      "caminho": "questoes[1].erros_previstos[0]"
+    }
+  ]
+}

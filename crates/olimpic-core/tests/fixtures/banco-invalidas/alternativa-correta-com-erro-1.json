@@ -1,0 +1,16 @@
+{
+  "descricao": "a correta aponta um erro",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/questoes/0/gabarito/objetiva/alternativas/0/erro",
+      "valor": "e-ordem"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "alternativa-correta-com-erro",
+      "caminho": "questoes[0].gabarito.objetiva.alternativas[0].erro"
+    }
+  ]
+}

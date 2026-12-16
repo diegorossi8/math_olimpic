@@ -1,0 +1,18 @@
+{
+  "descricao": "apagar entrada que não existe",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/5/passos/-",
+      "valor": {
+        "apagar": "q-nao-existe"
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "etapas[5].passos[6].apagar"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "descricao": "pergunta sem gabarito (sem `resposta`)",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/etapas/1/passos/2/pergunta/resposta"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "json",
+      "caminho": "etapas[1].passos[2].pergunta"
+    }
+  ]
+}

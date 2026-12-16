@@ -1,0 +1,845 @@
+{
+  "versao_formato": 1,
+  "id": "perimetro-e-area",
+  "titulo": "Perímetro e área: contar lados e quadradinhos",
+  "topico": "Perímetro e área: figuras de quadradinhos e retângulos",
+  "plano": {
+    "ponto_central": "Área é quanto cabe dentro (conte os quadradinhos; no retângulo, lado × lado) e perímetro é o comprimento da volta (some os lados da borda); quando duas peças se encostam, o lado colado fica dentro: some 4 lados por quadradinho e tire 2 por colagem",
+    "ponto_dificil": "Tirar o lado colado só uma vez; confundir área e perímetro; empurrar os degraus de uma figura com reentrância ou buraco; achar que a área de um quadradinho é o lado",
+    "ponto_chave": "Perímetro = 4 × quadradinhos − 2 × colagens; empurrar os degraus para fora só quando a borda não volta para dentro",
+    "pre_requisito": "Tabuada e contas de cabeça (aulas de operações e cálculo esperto)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2024-n1-q16",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 1,
+      "questao": 16,
+      "observacao": "Só a estrutura: figura de quatro quadrados iguais encostados, alguns deslocados; o perímetro é a soma dos perímetros menos duas vezes os trechos encostados. Aqui são três quadrados numa fileira e um em cima, deslocado meio lado"
+    },
+    {
+      "id": "ref-obmep-2025-n1-q9",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questao": 9,
+      "observacao": "Só a estrutura: folha retangular de perímetro conhecido dobrada ao meio de dois jeitos; o perímetro de um dobrado dá os lados. Aqui o perímetro de um dobrado leva aos lados, e pede-se a área"
+    },
+    {
+      "id": "ref-obm-2026-n1-q1",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2026,
+      "questao": 1,
+      "observacao": "Só a estrutura: retângulo dividido em retângulos de mesma área por cortes que alternam em pé e deitados; as medidas saem da área de cada parte, e pede-se o perímetro de uma delas. Aqui é uma horta em 4 canteiros, com os cortes em outra ordem, e o perímetro do canteiro em pé"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-area-e-perimetro",
+      "tipo": "leitura",
+      "descricao": "Responde a área quando a pergunta é o perímetro, ou o contrário: 28 em vez de 24",
+      "origem": "Troca o que a pergunta mede, a volta ou o que cabe dentro",
+      "reacao": "Perímetro é a volta, em lados; área é o que cabe dentro, em quadradinhos."
+    },
+    {
+      "id": "e-sem-tirar-colados",
+      "tipo": "conceito",
+      "descricao": "Soma os lados de todas as peças sem tirar os colados: 7 × 4 × 2 = 56 em vez de 24",
+      "origem": "Trata cada quadradinho como se estivesse sozinho, sem ver que os lados colados ficam dentro",
+      "reacao": "Lado colado fica dentro da figura: ele não é borda e sai da conta."
+    },
+    {
+      "id": "e-tira-uma-vez",
+      "tipo": "execucao",
+      "descricao": "Tira cada colagem uma vez só: (28 − 8) × 2 = 40 em vez de 24",
+      "origem": "Tira o lado colado de uma peça e esquece o da outra",
+      "reacao": "Cada colagem esconde dois lados, um de cada peça: tire 2 por colagem."
+    },
+    {
+      "id": "e-empurra-reentrancia",
+      "tipo": "conceito",
+      "descricao": "Empurra os degraus numa figura com reentrância ou buraco: 12 em vez de 16",
+      "origem": "Usa a borda do retângulo em volta, que ignora o que entra na figura",
+      "reacao": "Empurrar os degraus só vale sem reentrância nem buraco: conte cada lado da borda."
+    },
+    {
+      "id": "e-area-com-lado",
+      "tipo": "execucao",
+      "descricao": "Usa o lado do quadradinho como a área dele: 7 × 2 = 14 em vez de 28",
+      "origem": "Esquece de multiplicar o lado por ele mesmo",
+      "reacao": "A área de cada quadradinho é lado vezes lado, e não o lado."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "5 quadradinhos de 3 cm: 3 na fileira, 2 em cima do meio"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "perímetro 36 cm"
+          },
+          {
+            "id": "q-extremos",
+            "texto": "menor: bloco 2 × 3 sem canto, 10 × 3 = 30"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "7 × 3: área 21; 2 × (7 + 3) = 20"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-borda",
+            "texto": "12 lados × 3 = 36"
+          },
+          {
+            "id": "q-pecas",
+            "texto": "5 × 4 = 20; 20 − 8 = 12"
+          },
+          {
+            "id": "q-degraus",
+            "texto": "quadrado 3 por 3: 2 × (3 + 3) = 12"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "área: 5 × 9 = 45 cm quadrados"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-anel",
+            "texto": "buraco: borda de fora 12 + de dentro 4"
+          },
+          {
+            "id": "q-var-u",
+            "texto": "U: empurrar daria 12, mas são 16"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "área: conte quadradinhos; retângulo: lado × lado"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "perímetro = 4 × peças − 2 × colagens; empurrar só sem reentrância"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-5-vezes-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 5 × 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "20"
+              }
+            },
+            "explicacao": "20: 5 × 4 = 20."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-20-menos-8",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 20 − 8?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "12: 20 − 8 = 12, porque 8 + 12 = 20."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-7-mais-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 7 + 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "10"
+              }
+            },
+            "explicacao": "10: 7 + 3 = 10."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem já, já, na borda de uma figura."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é medir figuras de quadradinhos. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Perímetro é o comprimento da volta em torno da figura. Área é quanto cabe dentro."
+        },
+        {
+          "fala": "Cinco quadradinhos de 3 centímetros de lado: três lado a lado, numa fileira."
+        },
+        {
+          "fala": "Em cima do quadradinho do meio, mais dois, um sobre o outro."
+        },
+        {
+          "fala": "Qual é o perímetro da figura?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe a figura no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: andar na borda. Dando a volta, você conta 12 lados de quadradinho."
+        },
+        {
+          "fala": "Cada lado tem 3 centímetros: 12 × 3 = 36 centímetros."
+        },
+        {
+          "escrever": "q-borda"
+        },
+        {
+          "fala": "Segundo jeito: peças menos colagens. Os 5 quadradinhos têm 5 × 4 = 20 lados."
+        },
+        {
+          "fala": "Colagem é onde dois quadradinhos se encostam. Há 4 colagens aqui."
+        },
+        {
+          "fala": "Cada colagem esconde 2 lados: 4 × 2 = 8."
+        },
+        {
+          "fala": "Então a borda tem 20 − 8 = 12 lados, e 12 × 3 = 36 centímetros."
+        },
+        {
+          "escrever": "q-pecas"
+        },
+        {
+          "fala": "Terceiro jeito: empurrar os degraus para fora, até a borda virar a de um quadrado."
+        },
+        {
+          "fala": "Esse quadrado é de 3 por 3 quadradinhos: 2 × (3 + 3) = 12 lados."
+        },
+        {
+          "fala": "Isso vale porque a borda dessa figura não volta para dentro."
+        },
+        {
+          "escrever": "q-degraus"
+        },
+        {
+          "fala": "Cuidado: área não é perímetro. Cada quadradinho tem 3 × 3 = 9 centímetros quadrados."
+        },
+        {
+          "fala": "A figura toda tem 5 × 9 = 45 centímetros quadrados, e isso mede o que cabe dentro."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Os três jeitos deram o mesmo perímetro: 36 centímetros."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "E o outro extremo: o menor perímetro com os mesmos 5 quadradinhos."
+        },
+        {
+          "fala": "Um bloco de 2 por 3 sem um canto tem 10 lados: 10 × 3 = 30 centímetros."
+        },
+        {
+          "fala": "A figura da âncora já tem o maior perímetro possível, 12 lados."
+        },
+        {
+          "escrever": "q-extremos"
+        },
+        {
+          "fala": "Segundo exemplo: um retângulo de 7 por 3 metros."
+        },
+        {
+          "fala": "A área é 7 × 3 = 21 metros quadrados. O perímetro é 2 × (7 + 3) = 20 metros."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, num problema novo: 7 quadradinhos de 2 centímetros de lado."
+        },
+        {
+          "fala": "Uma fileira de 4 e, em cima dela, encostada à esquerda, uma fileira de 3."
+        },
+        {
+          "pergunta": {
+            "id": "ex-area",
+            "uso": "verificacao",
+            "enunciado": "Sete quadradinhos de 2 centímetros de lado formam uma figura: uma fileira de 4 e, em cima dela, encostada à esquerda, uma fileira de 3. Qual é a área da figura, em centímetros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "28",
+                "erros": [
+                  {
+                    "valor": "14",
+                    "erro": "e-area-com-lado"
+                  },
+                  {
+                    "valor": "24",
+                    "erro": "e-area-e-perimetro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "28: cada quadradinho tem 2 × 2 = 4 centímetros quadrados, e 7 × 4 = 28."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-perimetro",
+            "uso": "verificacao",
+            "enunciado": "Na figura de 7 quadradinhos de 2 centímetros de lado, com uma fileira de 4 e, em cima dela, encostada à esquerda, uma fileira de 3, qual é o perímetro, em centímetros?",
+            "resposta": {
+              "numerica": {
+                "valor": "24",
+                "erros": [
+                  {
+                    "valor": "56",
+                    "erro": "e-sem-tirar-colados"
+                  },
+                  {
+                    "valor": "40",
+                    "erro": "e-tira-uma-vez"
+                  },
+                  {
+                    "valor": "28",
+                    "erro": "e-area-e-perimetro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "24: 7 × 4 = 28 lados, menos 2 × 8 = 16 pelas 8 colagens, dão 12 lados, e 12 × 2 = 24 centímetros."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-escada",
+            "uso": "verificacao",
+            "enunciado": "Uma escada de 10 quadradinhos de 1 metro tem 4 na fileira de baixo e, em cima, 3, depois 2 e depois 1, todas encostadas à esquerda. Qual é o perímetro, em metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "16",
+                "erros": [
+                  {
+                    "valor": "40",
+                    "erro": "e-sem-tirar-colados"
+                  },
+                  {
+                    "valor": "28",
+                    "erro": "e-tira-uma-vez"
+                  },
+                  {
+                    "valor": "10",
+                    "erro": "e-area-e-perimetro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "16: empurrando os degraus, a borda vira a de um quadrado de 4 por 4, e 2 × (4 + 4) = 16 metros."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-menor-seis",
+            "uso": "verificacao",
+            "enunciado": "Juntando 6 quadradinhos de 1 metro, lado com lado, qual é o menor perímetro possível, em metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "24",
+                    "erro": "e-sem-tirar-colados"
+                  }
+                ]
+              }
+            },
+            "explicacao": "10: o menor perímetro é o do retângulo de 2 por 3, 2 × (2 + 3) = 10 metros."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, outra figura: um L."
+        },
+        {
+          "pergunta": {
+            "id": "v-ele",
+            "uso": "variacao",
+            "enunciado": "4 quadradinhos de 5 centímetros de lado formam um L: três empilhados e um ao lado do de baixo. Qual é o perímetro, em centímetros?",
+            "resposta": {
+              "numerica": {
+                "valor": "50",
+                "erros": [
+                  {
+                    "valor": "80",
+                    "erro": "e-sem-tirar-colados"
+                  },
+                  {
+                    "valor": "65",
+                    "erro": "e-tira-uma-vez"
+                  },
+                  {
+                    "valor": "100",
+                    "erro": "e-area-e-perimetro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "50: 4 × 4 = 16 lados, menos 2 × 3 = 6 pelas 3 colagens, dão 10 lados, e 10 × 5 = 50 centímetros.",
+            "variacao": {
+              "funcao": "Aplicar peças menos colagens a outra figura",
+              "muda": "a figura e o lado: um L de 4 quadradinhos de 5 centímetros",
+              "permanece": "4 lados por peça, menos 2 por colagem",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora uma figura com um buraco no meio."
+        },
+        {
+          "pergunta": {
+            "id": "v-anel",
+            "uso": "variacao",
+            "enunciado": "8 quadradinhos de 2 metros de lado formam um quadrado de 3 por 3 sem o do meio, que fica vazio. Qual é o perímetro, em metros, contando a borda de fora e a de dentro?",
+            "resposta": {
+              "numerica": {
+                "valor": "32",
+                "erros": [
+                  {
+                    "valor": "24",
+                    "erro": "e-empurra-reentrancia"
+                  },
+                  {
+                    "valor": "64",
+                    "erro": "e-sem-tirar-colados"
+                  }
+                ]
+              }
+            },
+            "explicacao": "32: a borda de fora tem 12 lados e a de dentro, 4; 12 + 4 = 16 lados, e 16 × 2 = 32 metros.",
+            "variacao": {
+              "funcao": "Ver o que muda quando a figura tem um buraco",
+              "muda": "a figura: um anel de quadradinhos, com um buraco",
+              "permanece": "o perímetro é a volta, e agora há duas voltas",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-anel"
+        },
+        {
+          "fala": "Agora uma figura em forma de U."
+        },
+        {
+          "pergunta": {
+            "id": "v-u",
+            "uso": "variacao",
+            "enunciado": "7 quadradinhos de 1 metro de lado formam um U: uma fileira de 3 e, em cima de cada ponta, uma coluna de 2. Qual é o perímetro, em metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "16",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-empurra-reentrancia"
+                  },
+                  {
+                    "valor": "28",
+                    "erro": "e-sem-tirar-colados"
+                  },
+                  {
+                    "valor": "22",
+                    "erro": "e-tira-uma-vez"
+                  }
+                ]
+              }
+            },
+            "explicacao": "16: 7 × 4 = 28 lados, menos 2 × 6 = 12 pelas 6 colagens, dão 16 metros; empurrar os degraus daria 12, mas o U tem reentrância.",
+            "variacao": {
+              "funcao": "Achar uma figura em que empurrar os degraus falha",
+              "muda": "a figura: um U, com um vão",
+              "permanece": "peças menos colagens",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-u"
+        },
+        {
+          "fala": "Agora o caso limite: todos os quadradinhos numa fileira só."
+        },
+        {
+          "pergunta": {
+            "id": "v-fila-dez",
+            "uso": "variacao",
+            "enunciado": "10 quadradinhos de 1 metro de lado numa fileira só. Qual é o perímetro, em metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "22",
+                "erros": [
+                  {
+                    "valor": "40",
+                    "erro": "e-sem-tirar-colados"
+                  },
+                  {
+                    "valor": "31",
+                    "erro": "e-tira-uma-vez"
+                  },
+                  {
+                    "valor": "10",
+                    "erro": "e-area-e-perimetro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "22: 10 × 4 = 40 lados, menos 2 × 9 = 18 pelas 9 colagens, dão 22 metros; também 2 × (10 + 1) = 22.",
+            "variacao": {
+              "funcao": "Ver a figura mais comprida possível",
+              "muda": "a figura: uma fileira só",
+              "permanece": "peças menos colagens",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho inverso: você sabe a área e o perímetro e descobre um lado."
+        },
+        {
+          "pergunta": {
+            "id": "v-lado-maior",
+            "uso": "variacao",
+            "enunciado": "Um retângulo tem área de 36 metros quadrados e perímetro de 26 metros, com lados inteiros. Quanto mede o lado maior, em metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "9"
+              }
+            },
+            "explicacao": "9: os dois lados somam 26 ÷ 2 = 13 e multiplicam 36; 4 + 9 = 13 e 4 × 9 = 36, então o maior é 9.",
+            "variacao": {
+              "funcao": "Inverter: dados a área e o perímetro, achar os lados",
+              "muda": "o que se pede (o lado, e não o perímetro)",
+              "permanece": "o retângulo e as duas medidas",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Uma figura de Q quadradinhos de lado 1, com C colagens de lado inteiro entre eles, tem perímetro",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "2 × Q + 2"
+                  },
+                  {
+                    "texto": "4 × Q − 2 × C"
+                  },
+                  {
+                    "texto": "4 × Q − C",
+                    "erro": "e-tira-uma-vez"
+                  },
+                  {
+                    "texto": "Q + C"
+                  },
+                  {
+                    "texto": "4 × Q",
+                    "erro": "e-sem-tirar-colados"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "4 × Q − 2 × C: cada quadradinho traz 4 lados, e cada colagem esconde 2.",
+            "variacao": {
+              "funcao": "Generalizar o perímetro de uma figura de quadradinhos",
+              "muda": "os números viram letras",
+              "permanece": "4 lados por peça, menos 2 por colagem",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: área é o que cabe dentro. No retângulo, é lado vezes lado."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Perímetro é a volta: 4 lados por quadradinho, menos 2 por colagem."
+        },
+        {
+          "fala": "E só empurre os degraus quando a borda não volta para dentro."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-oito-por-seis",
+            "uso": "verificacao",
+            "enunciado": "Qual é o perímetro, em metros, de um retângulo de 8 por 6 metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "28",
+                "erros": [
+                  {
+                    "valor": "48",
+                    "erro": "e-area-e-perimetro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "28: 2 × (8 + 6) = 28 metros."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-area",
+            "uso": "saida",
+            "enunciado": "Qual é a área de um retângulo de 8 por 5 centímetros, em centímetros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "40",
+                "erros": [
+                  {
+                    "valor": "26",
+                    "erro": "e-area-e-perimetro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "40: 8 × 5 = 40 centímetros quadrados."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-cruz",
+            "uso": "saida",
+            "enunciado": "Cinco quadradinhos de 5 centímetros de lado formam uma cruz: um no meio e um encostado em cada lado dele. Qual é o perímetro, em centímetros?",
+            "resposta": {
+              "numerica": {
+                "valor": "60",
+                "erros": [
+                  {
+                    "valor": "100",
+                    "erro": "e-sem-tirar-colados"
+                  },
+                  {
+                    "valor": "80",
+                    "erro": "e-tira-uma-vez"
+                  },
+                  {
+                    "valor": "125",
+                    "erro": "e-area-e-perimetro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "60: 5 × 4 = 20 lados, menos 2 × 4 = 8 pelas 4 colagens, dão 12 lados, e 12 × 5 = 60 centímetros."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-doze",
+            "uso": "saida",
+            "enunciado": "Com 12 quadradinhos de 1 metro de lado você monta um retângulo. Qual é o maior perímetro possível, em metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "26",
+                "erros": [
+                  {
+                    "valor": "48",
+                    "erro": "e-sem-tirar-colados"
+                  }
+                ]
+              }
+            },
+            "explicacao": "26: o retângulo mais comprido, 1 por 12, tem 2 × (1 + 12) = 26 metros."
+          }
+        },
+        {
+          "fala": "Agora, três problemas de prova. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-deslocados",
+            "uso": "pratica",
+            "enunciado": "Três quadrados de 4 centímetros de lado estão lado a lado, encostados. Um quarto quadrado igual fica em cima, encostado, com metade sobre o quadrado do meio e metade sobre o da direita. Qual é o perímetro da figura, em centímetros?",
+            "resposta": {
+              "numerica": {
+                "valor": "40",
+                "erros": [
+                  {
+                    "valor": "64",
+                    "erro": "e-sem-tirar-colados"
+                  },
+                  {
+                    "valor": "52",
+                    "erro": "e-tira-uma-vez"
+                  }
+                ]
+              }
+            },
+            "explicacao": "40: os 4 quadrados somam 4 × 16 = 64 centímetros; as colagens medem 4 + 4 + 2 + 2 = 12, e 64 − 2 × 12 = 40.",
+            "referencia": "ref-obmep-2024-n1-q16",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-guardanapo",
+            "uso": "pratica",
+            "enunciado": "Um guardanapo retangular tem perímetro de 44 centímetros. Dobrado ao meio de um dos jeitos, o retângulo dobrado tem perímetro de 32 centímetros. Qual é a área do guardanapo aberto, em centímetros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "120",
+                "erros": [
+                  {
+                    "valor": "34",
+                    "erro": "e-area-e-perimetro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "120: 44 ÷ 2 = 22 e 32 ÷ 2 = 16; a diferença, 6, é metade de um lado, que mede 12; o outro mede 22 − 12 = 10, e 12 × 10 = 120.",
+            "referencia": "ref-obmep-2025-n1-q9",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-canteiros",
+            "uso": "pratica",
+            "enunciado": "Uma horta retangular de 18 por 16 metros é dividida em 4 canteiros de mesma área: primeiro, uma faixa deitada, encostada embaixo, de toda a largura; no que sobra, uma faixa em pé, encostada à direita, de toda a altura que sobrou; o resto é cortado em dois por um corte deitado. Qual é o perímetro, em metros, do canteiro em pé?",
+            "resposta": {
+              "numerica": {
+                "valor": "36",
+                "erros": [
+                  {
+                    "valor": "72",
+                    "erro": "e-area-e-perimetro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "36: cada canteiro tem área 288 ÷ 4 = 72; a faixa deitada tem altura 72 ÷ 18 = 4, a em pé tem largura 72 ÷ (16 − 4) = 6 e altura 16 − 4 = 12: 2 × (6 + 12) = 36.",
+            "referencia": "ref-obm-2026-n1-q1",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

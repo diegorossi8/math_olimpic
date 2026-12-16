@@ -1,0 +1,18 @@
+{
+  "descricao": "s3 com 6 alternativas",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/5/passos/2/pergunta/resposta/multipla_escolha/alternativas/-",
+      "valor": {
+        "texto": "45 e 5"
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "alternativas",
+      "caminho": "etapas[5].passos[2].pergunta.resposta.multipla_escolha.alternativas"
+    }
+  ]
+}

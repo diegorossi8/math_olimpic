@@ -1,0 +1,20 @@
+{
+  "descricao": "síntese sem passos (e sem a região dela no quadro)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/4/passos",
+      "valor": []
+    },
+    {
+      "op": "remover",
+      "caminho": "/quadro/regioes/3"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "etapa-vazia",
+      "caminho": "etapas[4].passos"
+    }
+  ]
+}

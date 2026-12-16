@@ -1,0 +1,16 @@
+{
+  "descricao": "classificação aponta um tópico que não existe",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/classificacao/0/topico",
+      "valor": "nao-existe"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "classificacao[0].topico"
+    }
+  ]
+}

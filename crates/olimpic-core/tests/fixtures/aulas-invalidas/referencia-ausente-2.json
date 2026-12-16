@@ -1,0 +1,44 @@
+{
+  "descricao": "nenhuma referência declarada (âncora e as três práticas sem)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/referencias",
+      "valor": []
+    },
+    {
+      "op": "remover",
+      "caminho": "/etapas/1/passos/2/pergunta/referencia"
+    },
+    {
+      "op": "remover",
+      "caminho": "/etapas/5/passos/3/pergunta/referencia"
+    },
+    {
+      "op": "remover",
+      "caminho": "/etapas/5/passos/4/pergunta/referencia"
+    },
+    {
+      "op": "remover",
+      "caminho": "/etapas/5/passos/5/pergunta/referencia"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-ausente",
+      "caminho": "etapas[1].passos[2].pergunta"
+    },
+    {
+      "regra": "referencia-ausente",
+      "caminho": "etapas[5].passos[3].pergunta"
+    },
+    {
+      "regra": "referencia-ausente",
+      "caminho": "etapas[5].passos[4].pergunta"
+    },
+    {
+      "regra": "referencia-ausente",
+      "caminho": "etapas[5].passos[5].pergunta"
+    }
+  ]
+}

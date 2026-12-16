@@ -1,0 +1,789 @@
+{
+  "versao_formato": 1,
+  "id": "cortar-e-completar",
+  "titulo": "Cortar e completar: a área do que sobra",
+  "topico": "Áreas por decomposição: cortar, completar e tirar o que sobra",
+  "plano": {
+    "ponto_central": "A área de uma figura difícil é a de uma figura fácil em volta (retângulo, quadrado) menos os pedaços que sobram, ou a soma dos pedaços em que ela se corta; cada pedaço conta uma vez só",
+    "ponto_dificil": "Esquecer a metade nos triângulos de fora; esquecer um triângulo de fora; tomar o lado do quadrado inclinado como a diferença dos lados; contar duas vezes a parte sobreposta; achar que área igual é peça igual",
+    "ponto_chave": "Desenhar o retângulo em volta, listar os pedaços de fora e conferir que cobrem tudo uma vez",
+    "pre_requisito": "Aula area-do-triangulo (o triângulo como metade do retângulo)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2022-n1-f2-q4",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 2,
+      "questao": 4,
+      "observacao": "Só a estrutura: quatro triângulos retângulos iguais montam um quadrado com um buraco quadrado no meio; a área do quadrado é a dos triângulos mais a do buraco. Aqui são tapetes de lados 5 e 12 já postos, com o vão do meio dado, e pede-se a área do salão"
+    },
+    {
+      "id": "ref-obmep-2022-n1-q13",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 1,
+      "questao": 13,
+      "observacao": "Só a estrutura: faixas que saem das bordas cobrem um retângulo e se sobrepõem perto dos cantos; a parte descoberta é o retângulo menos as faixas, sem contar duas vezes as partes sobrepostas. Aqui são duas cortinas e uma persiana numa janela, com as larguras dadas"
+    },
+    {
+      "id": "ref-canguru-2025-e-q16",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2025,
+      "questao": 16,
+      "observacao": "Só a estrutura: três peças retangulares já usadas e um quadrado a montar; a quarta peça sai da área que falta e de onde ela cabe. Aqui é uma tábua de 7 por 7, com outras peças, e a resposta é outra"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-sem-metade",
+      "tipo": "conceito",
+      "descricao": "Conta cada triângulo de fora como um retângulo: 36 em vez de 68",
+      "origem": "Esquece que o triângulo de fora é só metade do retângulo de seus lados",
+      "reacao": "O triângulo é metade de um retângulo: divida por 2."
+    },
+    {
+      "id": "e-esquece-um-triangulo",
+      "tipo": "execucao",
+      "descricao": "Tira só 3 triângulos de fora do quadrado grande: 76 em vez de 68",
+      "origem": "Perde a conta de um dos pedaços de fora",
+      "reacao": "Conte os triângulos de fora um a um: há um em cada canto."
+    },
+    {
+      "id": "e-lado-inclinado",
+      "tipo": "conceito",
+      "descricao": "Toma o lado inclinado como 10 − 2 = 8: 64 em vez de 68",
+      "origem": "Acha que o lado do quadrado inclinado é a diferença dos lados do quadrado grande",
+      "reacao": "O lado inclinado é maior que a diferença dos lados: ache a área por pedaços."
+    },
+    {
+      "id": "e-conta-duas-vezes",
+      "tipo": "execucao",
+      "descricao": "Soma a parte comum duas vezes: 50 em vez de 46",
+      "origem": "Soma as áreas das peças sem tirar o que se sobrepõe",
+      "reacao": "Onde duas peças se sobrepõem, a área vale uma vez só: não conte em dobro."
+    },
+    {
+      "id": "e-so-a-area",
+      "tipo": "conceito",
+      "descricao": "Escolhe a placa só pela área: 4 por 3 em vez de 6 por 2",
+      "origem": "Confunde área igual com peça que cabe",
+      "reacao": "Área igual não basta: a peça tem de caber no buraco, com as medidas certas."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "quadrado 7 × 7, pontos a 3"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "25"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "49 − 37 = 12; 12 ÷ 4 = 3 → a 1 do canto"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "48 − 6 = 42; 32 + 10 = 42"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-tirar",
+            "texto": "3 × 4 ÷ 2 = 6; 49 − 24 = 25"
+          },
+          {
+            "id": "q-juntar",
+            "texto": "2 × 12 = 24; 49 − 24 = 25"
+          },
+          {
+            "id": "q-dentro",
+            "texto": "4 × 6 + 1 = 25"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "lado ≠ 7 − 3: 16 não"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-sobre",
+            "texto": "25 + 25 − 4 = 46"
+          },
+          {
+            "id": "q-var-meio",
+            "texto": "pontos no meio: metade, 32"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "área = figura em volta − pedaços de fora"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "cada pedaço conta uma vez"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-7-vezes-7",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 7 × 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "49"
+              }
+            },
+            "explicacao": "49: 7 × 7 = 49."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-3-vezes-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 3 × 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "12: 3 × 4 = 12."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-4-vezes-6",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 4 × 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "24"
+              }
+            },
+            "explicacao": "24: 4 × 6 = 24."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem num quadrado inclinado."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é achar áreas difíceis, cortando e completando a figura."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Pense num quadrado de 7 por 7 centímetros. Em cada lado, vamos marcar um ponto."
+        },
+        {
+          "fala": "No lado de baixo, o ponto fica a 3 centímetros do canto da esquerda."
+        },
+        {
+          "fala": "No da direita, a 3 do canto de baixo. No de cima, a 3 do canto da direita."
+        },
+        {
+          "fala": "No da esquerda, a 3 do canto de cima. Ligando os 4 pontos, sai um quadrado inclinado."
+        },
+        {
+          "fala": "Qual é a área do quadrado inclinado?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe o quadrado no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: completar e tirar. O quadrado grande tem 7 × 7 = 49 centímetros quadrados."
+        },
+        {
+          "fala": "Em cada canto sobra um triângulo de fora, com ângulo reto e lados 3 e 4 junto a ele."
+        },
+        {
+          "fala": "Cada um tem 3 × 4 ÷ 2 = 6. Os quatro juntos têm 4 × 6 = 24."
+        },
+        {
+          "fala": "Tirando do quadrado grande: 49 − 24 = 25 centímetros quadrados."
+        },
+        {
+          "escrever": "q-tirar"
+        },
+        {
+          "fala": "Segundo jeito: juntar os triângulos. Dois, encostados pelo lado inclinado, formam um retângulo."
+        },
+        {
+          "fala": "Ele tem 3 × 4 = 12. Os quatro triângulos dão dois retângulos: 2 × 12 = 24, e de novo 49 − 24 = 25."
+        },
+        {
+          "escrever": "q-juntar"
+        },
+        {
+          "fala": "Terceiro jeito: por dentro. O quadrado inclinado se corta em 4 triângulos iguais aos de fora."
+        },
+        {
+          "fala": "Eles têm 4 × 6 = 24, e sobra um quadradinho no meio, de lado 4 − 3 = 1. Então 24 + 1 = 25."
+        },
+        {
+          "escrever": "q-dentro"
+        },
+        {
+          "fala": "Cuidado: o lado inclinado não é 7 − 3 = 4. Se fosse, a área seria 4 × 4 = 16."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Os três jeitos deram a mesma área: 25 centímetros quadrados."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "E o caminho de volta: o quadrado inclinado tem 37 centímetros quadrados. Onde está o ponto?"
+        },
+        {
+          "fala": "Os quatro triângulos somam 49 − 37 = 12, e cada um tem 12 ÷ 4 = 3."
+        },
+        {
+          "fala": "Um triângulo de área 3 tem lados 1 e 6, porque 1 × 6 ÷ 2 = 3. O ponto está a 1 do canto, ou a 6."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo: retângulo de 8 por 6 metros, sem um pedaço de 3 por 2 no canto de cima, à direita."
+        },
+        {
+          "fala": "Completando: 8 × 6 = 48 e 3 × 2 = 6, então 48 − 6 = 42 metros quadrados."
+        },
+        {
+          "fala": "Ou cortando em dois retângulos: 8 × 4 = 32 e 5 × 2 = 10, e 32 + 10 = 42."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, num problema novo: um quadrado de 10 por 10 metros."
+        },
+        {
+          "fala": "Os pontos ficam a 2 metros de um canto em cada lado, girando sempre para o mesmo lado."
+        },
+        {
+          "pergunta": {
+            "id": "ex-um-triangulo",
+            "uso": "verificacao",
+            "enunciado": "Num quadrado de 10 por 10 metros, em cada lado marca-se um ponto a 2 metros de um canto, sempre girando no mesmo sentido: no lado de baixo, a 2 do canto da esquerda; no da direita, a 2 do canto de baixo; no de cima, a 2 do canto da direita; no da esquerda, a 2 do canto de cima. Ligando os 4 pontos, sai um quadrado inclinado, e sobram 4 triângulos de fora. Qual é a área, em metros quadrados, de um dos triângulos de fora?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "16",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8: o triângulo de fora tem lados 2 e 8 junto ao ângulo reto; 2 × 8 = 16 e 16 ÷ 2 = 8."
+          }
+        },
+        {
+          "fala": "Agora, o quadrado inclinado inteiro."
+        },
+        {
+          "pergunta": {
+            "id": "ex-inclinado",
+            "uso": "verificacao",
+            "enunciado": "Num quadrado de 10 por 10 metros, em cada lado marca-se um ponto a 2 metros de um canto, sempre girando no mesmo sentido: no lado de baixo, a 2 do canto da esquerda; no da direita, a 2 do canto de baixo; no de cima, a 2 do canto da direita; no da esquerda, a 2 do canto de cima. Ligando os 4 pontos, sai um quadrado inclinado, e sobram 4 triângulos de fora. Qual é a área do quadrado inclinado, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "68",
+                "erros": [
+                  {
+                    "valor": "36",
+                    "erro": "e-sem-metade"
+                  },
+                  {
+                    "valor": "76",
+                    "erro": "e-esquece-um-triangulo"
+                  },
+                  {
+                    "valor": "64",
+                    "erro": "e-lado-inclinado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "68: os 4 triângulos de fora têm 4 × 8 = 32, e 100 − 32 = 68."
+          }
+        },
+        {
+          "fala": "Agora, dois triângulos juntos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-dois-triangulos",
+            "uso": "verificacao",
+            "enunciado": "Num quadrado de 10 por 10 metros, os pontos ficam a 2 metros de um canto, em cada lado, e cada triângulo de fora tem lados 2 e 8 junto ao ângulo reto. Dois triângulos de fora, encostados pelo lado inclinado, formam um retângulo. Qual é a área dele, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "16"
+              }
+            },
+            "explicacao": "16: o retângulo tem lados 2 e 8, e 2 × 8 = 16; são os dois triângulos de 8."
+          }
+        },
+        {
+          "fala": "Agora, o quadrado inclinado cortado por dentro."
+        },
+        {
+          "pergunta": {
+            "id": "ex-meio",
+            "uso": "verificacao",
+            "enunciado": "Num quadrado de 10 por 10 metros, os pontos ficam a 2 metros de um canto, em cada lado, e o quadrado inclinado tem 68 metros quadrados. Ele se corta em 4 triângulos iguais aos triângulos de fora, de lados 2 e 8, e um quadrado no meio. Qual é a área do quadrado do meio, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "36"
+              }
+            },
+            "explicacao": "36: o lado do quadrado do meio é 8 − 2 = 6, e 6 × 6 = 36; confere: 4 × 8 + 36 = 68."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, outra figura difícil: um retângulo com um pedaço retangular tirado."
+        },
+        {
+          "pergunta": {
+            "id": "v-ele",
+            "uso": "variacao",
+            "enunciado": "Um retângulo de 9 por 5 metros perde um retângulo de 3 por 2 metros, tirado do canto de cima, à direita. Qual é a área da figura que sobra, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "39"
+              }
+            },
+            "explicacao": "39: 9 × 5 = 45 e o pedaço tirado tem 3 × 2 = 6; 45 − 6 = 39.",
+            "variacao": {
+              "funcao": "Completar o retângulo e tirar o que falta",
+              "muda": "a figura: um retângulo sem um pedaço",
+              "permanece": "a área é a da figura em volta menos o pedaço que sobra",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora, um triângulo dentro de um retângulo."
+        },
+        {
+          "pergunta": {
+            "id": "v-tri",
+            "uso": "variacao",
+            "enunciado": "Num retângulo de 6 por 4 metros, um triângulo tem uma ponta no canto de baixo, à esquerda, outra no lado direito, a 2 metros do canto de baixo, e outra no lado de cima, a 2 metros do canto da esquerda. Qual é a área do triângulo, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "10"
+              }
+            },
+            "explicacao": "10: o retângulo tem 6 × 4 = 24; os três pedaços de fora têm 6, 4 e 4; 24 − 6 − 4 − 4 = 10.",
+            "variacao": {
+              "funcao": "Achar a área de um triângulo inclinado pelos pedaços de fora",
+              "muda": "a figura: um triângulo com pontas nos lados",
+              "permanece": "área = retângulo em volta menos os pedaços de fora",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora duas peças se sobrepõem: ficam uma em cima da outra, com uma parte comum."
+        },
+        {
+          "pergunta": {
+            "id": "v-sobreposicao",
+            "uso": "variacao",
+            "enunciado": "Dois quadrados de 5 por 5 centímetros ficam um em cima do outro, e a parte que os dois têm em comum é um quadrado de 2 por 2 centímetros. Qual é a área coberta pelos dois, em centímetros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "46",
+                "erros": [
+                  {
+                    "valor": "50",
+                    "erro": "e-conta-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "46: cada quadrado tem 5 × 5 = 25; somando, 25 + 25 = 50, mas a parte comum de 2 × 2 = 4 foi contada duas vezes; 50 − 4 = 46.",
+            "variacao": {
+              "funcao": "Ver o que muda quando as peças se sobrepõem",
+              "muda": "as peças se cobrem numa parte comum",
+              "permanece": "somar as peças e tirar o que foi contado em dobro",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-sobre"
+        },
+        {
+          "fala": "Agora o caso limite: os pontos ficam no meio de cada lado."
+        },
+        {
+          "pergunta": {
+            "id": "v-meio",
+            "uso": "variacao",
+            "enunciado": "Num quadrado de 8 por 8 centímetros, marca-se o meio de cada lado, e ligam-se os 4 pontos em volta, formando um quadrado inclinado. Qual é a área dele, em centímetros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "32",
+                "erros": [
+                  {
+                    "valor": "0",
+                    "erro": "e-sem-metade"
+                  },
+                  {
+                    "valor": "40",
+                    "erro": "e-esquece-um-triangulo"
+                  },
+                  {
+                    "valor": "16",
+                    "erro": "e-lado-inclinado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "32: cada triângulo de fora tem lados 4 e 4, com 4 × 4 ÷ 2 = 8; 64 − 4 × 8 = 32.",
+            "variacao": {
+              "funcao": "Ver o caso em que o ponto fica no meio do lado",
+              "muda": "o ponto: o meio de cada lado",
+              "permanece": "área = quadrado grande menos os 4 triângulos de fora",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-meio"
+        },
+        {
+          "fala": "Agora o caminho inverso: você sabe a área que sobrou e descobre o pedaço tirado."
+        },
+        {
+          "pergunta": {
+            "id": "v-lado-tirado",
+            "uso": "variacao",
+            "enunciado": "Um quadrado de 9 por 9 metros perdeu um quadrado do canto e ficou com 72 metros quadrados. Quanto mede o lado do quadrado tirado, em metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "3"
+              }
+            },
+            "explicacao": "3: o quadrado tirado tem 81 − 72 = 9 metros quadrados, e 3 × 3 = 9.",
+            "variacao": {
+              "funcao": "Inverter: dada a área que sobrou, achar o pedaço tirado",
+              "muda": "o que se pede: o lado do quadrado tirado",
+              "permanece": "a área é a da figura em volta menos o pedaço tirado",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Num quadrado de lado L, com os pontos a D do canto em cada lado, a área do quadrado inclinado é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "L × L − 4 × D × (L − D)",
+                    "erro": "e-sem-metade"
+                  },
+                  {
+                    "texto": "(L − D) × (L − D)",
+                    "erro": "e-lado-inclinado"
+                  },
+                  {
+                    "texto": "L × L − 2 × D × (L − D)"
+                  },
+                  {
+                    "texto": "L × L − 3 × D × (L − D) ÷ 2",
+                    "erro": "e-esquece-um-triangulo"
+                  },
+                  {
+                    "texto": "L × L − 4 × D × D"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "L × L − 2 × D × (L − D): cada triângulo de fora tem D × (L − D) ÷ 2, e são 4.",
+            "variacao": {
+              "funcao": "Generalizar a área do quadrado inclinado",
+              "muda": "os números viram letras",
+              "permanece": "o quadrado grande menos os 4 triângulos de fora",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: a área de uma figura difícil é a da figura fácil em volta, menos os pedaços de fora."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Cada pedaço conta uma vez só, e os pedaços têm de cobrir tudo, sem faltar nem sobrar."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-ele",
+            "uso": "verificacao",
+            "enunciado": "Um retângulo de 12 por 5 metros perde um quadrado de 2 por 2 metros, tirado do canto de cima, à direita. Qual é a área da figura que sobra, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "56"
+              }
+            },
+            "explicacao": "56: 12 × 5 = 60 e o pedaço tirado tem 2 × 2 = 4; 60 − 4 = 56."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-inclinado",
+            "uso": "saida",
+            "enunciado": "Num quadrado de 6 por 6 metros, em cada lado marca-se um ponto a 1 metro de um canto, sempre girando no mesmo sentido: no lado de baixo, a 1 do canto da esquerda; no da direita, a 1 do canto de baixo; no de cima, a 1 do canto da direita; no da esquerda, a 1 do canto de cima. Ligando os 4 pontos, sai um quadrado inclinado, e sobram 4 triângulos de fora. Qual é a área do quadrado inclinado, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "26",
+                "erros": [
+                  {
+                    "valor": "16",
+                    "erro": "e-sem-metade"
+                  },
+                  {
+                    "valor": "25",
+                    "erro": "e-lado-inclinado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "26: dois triângulos de fora formam um retângulo de 1 por 5, com 5; os quatro triângulos têm 2 × 5 = 10, e 36 − 10 = 26."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-ele",
+            "uso": "saida",
+            "enunciado": "Um retângulo de 10 por 7 metros perde um retângulo de 4 por 3 metros, tirado do canto de cima, à direita. Qual é a área da figura que sobra, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "58"
+              }
+            },
+            "explicacao": "58: 10 × 7 = 70 e o pedaço tirado tem 4 × 3 = 12; 70 − 12 = 58."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-sobrepostos",
+            "uso": "saida",
+            "enunciado": "Dois retângulos de 6 por 4 centímetros ficam um em cima do outro, e a parte que os dois têm em comum é um quadrado de 2 por 2 centímetros. Qual é a área coberta pelos dois, em centímetros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "44",
+                "erros": [
+                  {
+                    "valor": "48",
+                    "erro": "e-conta-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "44: cada retângulo tem 6 × 4 = 24; 24 + 24 = 48, menos a parte comum de 2 × 2 = 4, que foi contada duas vezes; 48 − 4 = 44."
+          }
+        },
+        {
+          "fala": "Agora, três problemas de prova. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-tapetes",
+            "uso": "pratica",
+            "enunciado": "Um salão quadrado foi coberto com quatro tapetes iguais, em forma de triângulo com um ângulo reto. Os lados desse ângulo reto medem 5 e 12 metros, e o lado maior de cada tapete está encostado numa parede, um tapete em cada parede, girando em volta do centro. No meio sobra descoberto um quadrado de 7 por 7 metros. Qual é a área do salão, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "169",
+                "erros": [
+                  {
+                    "valor": "289",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "169: cada tapete tem 5 × 12 ÷ 2 = 30, os quatro têm 4 × 30 = 120, e com o quadrado do meio, 120 + 49 = 169.",
+            "referencia": "ref-obmep-2022-n1-f2-q4",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-cortinas",
+            "uso": "pratica",
+            "enunciado": "A janela de uma casinha de bonecas tem 30 centímetros de largura e 20 de altura. Uma cortina de 8 centímetros de largura cobre a faixa da esquerda, de cima a baixo; outra, de 7, a da direita; e uma persiana cobre os 5 centímetros de cima, de ponta a ponta. Quantos centímetros quadrados da janela ficam descobertos?",
+            "resposta": {
+              "numerica": {
+                "valor": "225",
+                "erros": [
+                  {
+                    "valor": "150",
+                    "erro": "e-conta-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "225: 600 − 160 − 140 − 150 = 150, mas os cruzamentos, 40 e 35, foram tirados duas vezes; 150 + 40 + 35 = 225.",
+            "referencia": "ref-obmep-2022-n1-q13",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-tabua",
+            "uso": "pratica",
+            "enunciado": "A Bia quer cobrir uma tábua quadrada de 7 por 7 com quatro placas retangulares, sem sobrar nem sobrepor. Ela já tem placas de 7 por 2, de 6 por 3 e de 5 por 1. Qual deve ser a quarta placa?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "5 por 2"
+                  },
+                  {
+                    "texto": "4 por 3",
+                    "erro": "e-so-a-area"
+                  },
+                  {
+                    "texto": "6 por 2"
+                  },
+                  {
+                    "texto": "12 por 1",
+                    "erro": "e-so-a-area"
+                  },
+                  {
+                    "texto": "7 por 1"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "6 por 2: faltam 49 − 14 − 18 − 5 = 12, e ela cabe: 7 por 2 embaixo, 6 por 3 e 6 por 2 em cima, 5 por 1 em pé. A de 4 por 3 não cabe.",
+            "referencia": "ref-canguru-2025-e-q16",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

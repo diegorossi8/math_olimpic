@@ -1,0 +1,21 @@
+{
+  "descricao": "revisão de 4 para 1 e síntese de 3 para 1 minuto: soma 35, abaixo de 40",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/0/minutos",
+      "valor": 1
+    },
+    {
+      "op": "trocar",
+      "caminho": "/etapas/4/minutos",
+      "valor": 1
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "aula-duracao",
+      "caminho": "etapas"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "descricao": "etapa de variação repetida",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/-",
+      "valor": {
+        "etapa": "variacao",
+        "minutos": 1,
+        "passos": [
+          {
+            "fala": "x"
+          }
+        ]
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "etapas-ordem",
+      "caminho": "etapas"
+    }
+  ]
+}

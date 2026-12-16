@@ -1,0 +1,792 @@
+{
+  "versao_formato": 1,
+  "id": "soma-dos-algarismos",
+  "titulo": "Soma dos algarismos: o menor e o maior número",
+  "topico": "Sistema decimal e algarismos: soma dos algarismos",
+  "plano": {
+    "ponto_central": "Para o menor número com uma soma de algarismos dada, use o menor número de algarismos e ponha os 9 no fim; para o maior com uma quantidade fixa de algarismos, ponha os 9 no começo",
+    "ponto_dificil": "Menos algarismos dão um número menor, e quem decide a comparação é o 1º algarismo, que não pode ser 0",
+    "ponto_chave": "Dividir a soma por 9: o quociente diz quantos 9 e o resto vai na frente (25 = 2 × 9 + 7, então 799)",
+    "pre_requisito": "Valor posicional, comparar números e divisão com resto"
+  },
+  "referencias": [
+    {
+      "id": "ref-obm-2024-n1-q1",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "questao": 1,
+      "observacao": "Só a estrutura: soma dos algarismos de um número com uma condição; o menor número acima de um dado que tem a propriedade"
+    },
+    {
+      "id": "ref-obm-2026-n1-q2",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2026,
+      "questao": 2,
+      "observacao": "Só a estrutura: a maior soma dos algarismos de um número até um limite dado"
+    },
+    {
+      "id": "ref-obm-2022-n1-q2",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "questao": 2,
+      "observacao": "Só a estrutura: números de 3 algarismos com uma condição sobre os algarismos; existência e os maiores. Aqui o item aproveita só a ideia de contar os números que cumprem a condição"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-esquece-o-resto",
+      "tipo": "execucao",
+      "descricao": "Divide a soma por 9, acha 2 noves e esquece o resto: diz que bastam 2 algarismos (22 ÷ 9 = 2)",
+      "origem": "Para no quociente da divisão e não olha o resto",
+      "reacao": "O resto também vira algarismo. 22 = 2 × 9 + 4 pede mais um algarismo, o 4."
+    },
+    {
+      "id": "e-ordem-das-casas",
+      "tipo": "conceito",
+      "descricao": "Põe os 9 do lado errado: 994 no lugar de 499 para o menor número, ou 499 para o maior",
+      "origem": "Confunde menor com maior: o 9 na frente faz o número crescer",
+      "reacao": "Confira a ordem: o menor número tem os 9 no fim, e o maior tem os 9 no começo."
+    },
+    {
+      "id": "e-algarismos-demais",
+      "tipo": "estrategia",
+      "descricao": "Usa mais algarismos que o necessário: 1.399 no lugar de 499 (soma 22)",
+      "origem": "Começa pelo 1 e completa depois, sem contar quantos algarismos bastam",
+      "reacao": "Menos algarismos dão número menor. Veja quantos 9 cabem antes de escolher os algarismos."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "menor número com soma dos algarismos 25"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "799"
+          },
+          {
+            "id": "q-maior",
+            "texto": "maior de 3 algarismos: 997"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "soma 20: menor 299, maior 992"
+          }
+        ]
+      },
+      {
+        "id": "q-menor",
+        "titulo": "Menor número",
+        "entradas": [
+          {
+            "id": "q-quantos",
+            "texto": "2 algarismos somam até 18: 25 pede 3"
+          },
+          {
+            "id": "q-primeiro",
+            "texto": "1º algarismo: 25 − 18 = 7, logo 799"
+          },
+          {
+            "id": "q-divisao",
+            "texto": "25 = 2 × 9 + 7: o 7 e dois 9"
+          },
+          {
+            "id": "q-lista",
+            "texto": "1º até 6: no máximo 6 + 9 + 9 = 24"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-diferentes",
+            "texto": "soma 25, todos diferentes: 1.789"
+          },
+          {
+            "id": "q-var-resto-zero",
+            "texto": "soma 18 = 2 × 9: 99"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "menor: poucos algarismos, 9 no fim"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "maior: 9 no começo"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-7-9-9",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 7 + 9 + 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "25"
+              }
+            },
+            "explicacao": "7 + 9 = 16 e 16 + 9 = 25."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-quantos-9",
+            "uso": "verificacao",
+            "enunciado": "Quantas vezes o 9 cabe inteiro em 25?",
+            "resposta": {
+              "numerica": {
+                "valor": "2"
+              }
+            },
+            "explicacao": "9 × 2 = 18 e 9 × 3 = 27, que passa de 25. Cabe 2 vezes."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-resto",
+            "uso": "verificacao",
+            "enunciado": "Qual é o resto de 25 ÷ 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "7"
+              }
+            },
+            "explicacao": "25 = 2 × 9 + 7: sobram 7 depois de tirar 18."
+          }
+        },
+        {
+          "fala": "Guarde 25, 2 e 7: são as peças do problema de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje vamos brincar com a soma dos algarismos. A de 358 é 3 + 5 + 8 = 16."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O problema: qual é o menor número cuja soma dos algarismos é 25?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, teste números no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: contar os algarismos. Cada algarismo vale no máximo 9."
+        },
+        {
+          "fala": "Dois algarismos somam no máximo 18, e 18 é menos que 25. Então precisamos de 3 algarismos."
+        },
+        {
+          "escrever": "q-quantos"
+        },
+        {
+          "fala": "Menos algarismos dão número menor, então 3 algarismos ganham de qualquer número de 4."
+        },
+        {
+          "fala": "Agora o 1º algarismo, que decide qual número é menor. Ele deve ser o menor possível."
+        },
+        {
+          "fala": "Os outros dois valem 9 + 9 = 18, o máximo. Então o 1º é 25 − 18 = 7, e o número é 799."
+        },
+        {
+          "escrever": "q-primeiro"
+        },
+        {
+          "fala": "Segundo jeito: a divisão. 25 = 2 × 9 + 7."
+        },
+        {
+          "fala": "Dois 9 vão atrás e o resto 7 vai na frente: 799."
+        },
+        {
+          "escrever": "q-divisao"
+        },
+        {
+          "fala": "Terceiro jeito: a lista. Com 1º algarismo de 1 a 6, o máximo é 6 + 9 + 9 = 24, pouco."
+        },
+        {
+          "fala": "Só com 7 na frente a soma chega a 25: 799 é o menor."
+        },
+        {
+          "escrever": "q-lista"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora o outro extremo: o maior número de 3 algarismos com soma 25."
+        },
+        {
+          "fala": "Agora o 9 vai no começo: 9 + 9 + 7 = 25, e o número é 997."
+        },
+        {
+          "escrever": "q-maior"
+        },
+        {
+          "fala": "E o menor de 4 algarismos com soma 25? O 1º é 1, e os outros somam 24: 6 + 9 + 9."
+        },
+        {
+          "fala": "O número é 1.699, maior que 799: mais algarismos, número maior."
+        },
+        {
+          "fala": "Segundo exemplo: soma 20. Como 20 = 2 × 9 + 2, o menor número é 299."
+        },
+        {
+          "fala": "O maior de 3 algarismos com soma 20 tem os 9 no começo: 992."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outra soma: 22. Use os jeitos que vimos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-quantos",
+            "uso": "verificacao",
+            "enunciado": "Quantos algarismos tem o menor número cuja soma dos algarismos é 22?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-esquece-o-resto"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Dois algarismos somam no máximo 18, que é menos que 22. Precisam de 3 algarismos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-menor",
+            "uso": "verificacao",
+            "enunciado": "Qual é o menor número cuja soma dos algarismos é 22?",
+            "resposta": {
+              "numerica": {
+                "valor": "499",
+                "erros": [
+                  {
+                    "valor": "994",
+                    "erro": "e-ordem-das-casas"
+                  },
+                  {
+                    "valor": "1399",
+                    "erro": "e-algarismos-demais"
+                  }
+                ]
+              }
+            },
+            "explicacao": "22 = 2 × 9 + 4: o 4 vai na frente e os dois 9 vêm atrás. O número é 499."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-maior",
+            "uso": "verificacao",
+            "enunciado": "Qual é o maior número de 3 algarismos cuja soma dos algarismos é 22?",
+            "resposta": {
+              "numerica": {
+                "valor": "994",
+                "erros": [
+                  {
+                    "valor": "499",
+                    "erro": "e-ordem-das-casas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os 9 vão no começo: 9 + 9 + 4 = 22, e o número é 994."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-inversa",
+            "uso": "verificacao",
+            "enunciado": "O menor número com uma certa soma dos algarismos é 599. Qual é essa soma?",
+            "resposta": {
+              "numerica": {
+                "valor": "23"
+              }
+            },
+            "explicacao": "5 + 9 + 9 = 23. E 599 é mesmo o menor: 23 = 2 × 9 + 5, com o 5 na frente."
+          }
+        },
+        {
+          "fala": "Conferindo a soma 22: o menor é 499 e o maior de 3 algarismos é 994."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-soma-30",
+            "uso": "variacao",
+            "enunciado": "Qual é o menor número cuja soma dos algarismos é 30?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "399"
+                  },
+                  {
+                    "texto": "3.999"
+                  },
+                  {
+                    "texto": "6.699"
+                  },
+                  {
+                    "texto": "9.993",
+                    "erro": "e-ordem-das-casas"
+                  },
+                  {
+                    "texto": "39.999"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "30 = 3 × 9 + 3: o 3 vai na frente e três 9 vêm atrás. O número é 3.999.",
+            "variacao": {
+              "funcao": "Fixar o método com uma soma maior, que pede 4 algarismos",
+              "muda": "a soma (25 vira 30)",
+              "permanece": "dividir por 9 e pôr o resto na frente",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-diferentes",
+            "uso": "variacao",
+            "enunciado": "Qual é o menor número cuja soma dos algarismos é 25 e cujos algarismos são todos diferentes?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "789"
+                  },
+                  {
+                    "texto": "799"
+                  },
+                  {
+                    "texto": "1.699"
+                  },
+                  {
+                    "texto": "1.789"
+                  },
+                  {
+                    "texto": "9.871",
+                    "erro": "e-ordem-das-casas"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Com 3 algarismos diferentes, a maior soma é 9 + 8 + 7 = 24, que não chega a 25. Com 4: 1 + 7 + 8 + 9 = 25, e o menor é 1.789.",
+            "variacao": {
+              "funcao": "Acrescentar uma condição que impede repetir o 9",
+              "muda": "a condição: algarismos todos diferentes",
+              "permanece": "a soma 25 e a busca pelo menor número",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: a condição trocou 799 por 1.789. Menos algarismos nem sempre é possível."
+        },
+        {
+          "escrever": "q-var-diferentes"
+        },
+        {
+          "pergunta": {
+            "id": "v-maior-com-soma-menor",
+            "uso": "variacao",
+            "enunciado": "Qual destes pares de números, o maior primeiro, mostra que um número maior pode ter soma dos algarismos menor?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "55 e 46"
+                  },
+                  {
+                    "texto": "91 e 19"
+                  },
+                  {
+                    "texto": "199 e 99"
+                  },
+                  {
+                    "texto": "200 e 199"
+                  },
+                  {
+                    "texto": "300 e 30"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "O par 200 e 199 serve: 200 é maior, mas a soma 2 é menor que 1 + 9 + 9 = 19.",
+            "variacao": {
+              "funcao": "Mostrar, com um contraexemplo, que maior não quer dizer soma maior",
+              "muda": "a pergunta: achar um par que desmente a ideia",
+              "permanece": "a soma dos algarismos e a comparação",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-soma-18",
+            "uso": "variacao",
+            "enunciado": "Qual é o menor número cuja soma dos algarismos é 18?",
+            "resposta": {
+              "numerica": {
+                "valor": "99",
+                "erros": [
+                  {
+                    "valor": "189",
+                    "erro": "e-algarismos-demais"
+                  },
+                  {
+                    "valor": "990",
+                    "erro": "e-ordem-das-casas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "18 = 2 × 9 + 0: não há algarismo para pôr na frente, só dois 9. O número é 99.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: o resto da divisão é zero",
+              "muda": "a soma (18 é múltiplo de 9)",
+              "permanece": "o método da divisão por 9",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: com resto 0 não entra algarismo na frente. Um zero na frente não vale."
+        },
+        {
+          "escrever": "q-var-resto-zero"
+        },
+        {
+          "pergunta": {
+            "id": "v-de-993",
+            "uso": "variacao",
+            "enunciado": "O número 993 é o maior de 3 algarismos com a sua soma dos algarismos. Qual é o menor número com essa mesma soma?",
+            "resposta": {
+              "numerica": {
+                "valor": "399"
+              }
+            },
+            "explicacao": "9 + 9 + 3 = 21. Com soma 21, o menor número é 399: 21 = 2 × 9 + 3.",
+            "variacao": {
+              "funcao": "Inverter: dado o maior, achar o menor com a mesma soma",
+              "muda": "o que se dá e o que se pede: do maior para o menor",
+              "permanece": "a soma dos algarismos",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Uma soma S é 9 × q + r, com r de 1 a 8. Qual é o menor número cuja soma dos algarismos é S?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "q noves seguidos de r",
+                    "erro": "e-ordem-das-casas"
+                  },
+                  {
+                    "texto": "q seguido de r"
+                  },
+                  {
+                    "texto": "r seguido de q"
+                  },
+                  {
+                    "texto": "r seguido de q noves"
+                  },
+                  {
+                    "texto": "q noves"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "São q + 1 algarismos: o resto r vai na frente e os q noves atrás. O número é r seguido de q noves.",
+            "variacao": {
+              "funcao": "Generalizar o método para qualquer soma",
+              "muda": "a soma vira S = 9 × q + r",
+              "permanece": "os 9 no fim e o resto na frente",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: para o menor número, poucos algarismos e os 9 no fim."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Para o maior com certa quantidade de algarismos, os 9 vão no começo."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-maior-4-algarismos",
+            "uso": "verificacao",
+            "enunciado": "Qual é o maior número de 4 algarismos cuja soma dos algarismos é 30?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "3.999",
+                    "erro": "e-ordem-das-casas"
+                  },
+                  {
+                    "texto": "8.994"
+                  },
+                  {
+                    "texto": "9.930"
+                  },
+                  {
+                    "texto": "9.990"
+                  },
+                  {
+                    "texto": "9.993"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Os 9 vão no começo: 9 + 9 + 9 + 3 = 30, e o maior número é 9.993."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-soma-26",
+            "uso": "saida",
+            "enunciado": "Qual é o menor número cuja soma dos algarismos é 26?",
+            "resposta": {
+              "numerica": {
+                "valor": "899",
+                "erros": [
+                  {
+                    "valor": "998",
+                    "erro": "e-ordem-das-casas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "26 = 2 × 9 + 8: o 8 vai na frente e os dois 9 vêm atrás. O número é 899."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-maior-17",
+            "uso": "saida",
+            "enunciado": "Qual é o maior número de 3 algarismos cuja soma dos algarismos é 17?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "89",
+                    "erro": "e-ordem-das-casas"
+                  },
+                  {
+                    "texto": "908"
+                  },
+                  {
+                    "texto": "962"
+                  },
+                  {
+                    "texto": "971"
+                  },
+                  {
+                    "texto": "980"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "9 + 8 = 17 e sobra 0: o maior número é 980, com o 9 na frente."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-soma-27",
+            "uso": "saida",
+            "enunciado": "Qual é o menor número cuja soma dos algarismos é 27?",
+            "resposta": {
+              "numerica": {
+                "valor": "999"
+              }
+            },
+            "explicacao": "27 = 3 × 9: três 9 e nada na frente. O número é 999."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-depois-de-2030",
+            "uso": "pratica",
+            "enunciado": "Qual é o menor número maior que 2.030 cuja soma dos algarismos é 16?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "2.036"
+                  },
+                  {
+                    "texto": "2.059"
+                  },
+                  {
+                    "texto": "2.068"
+                  },
+                  {
+                    "texto": "2.095"
+                  },
+                  {
+                    "texto": "2.149"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Nos números 20 B C, B + C = 14. Com B menor que 5, C passaria de 9. O menor B possível é 5, com C = 9: 2.059.",
+            "referencia": "ref-obm-2024-n1-q1",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-ate-2026",
+            "uso": "pratica",
+            "enunciado": "Entre os números de 1 a 2.026, qual é a maior soma dos algarismos de um deles?",
+            "resposta": {
+              "numerica": {
+                "valor": "28"
+              }
+            },
+            "explicacao": "1.999 tem soma 1 + 9 + 9 + 9 = 28, e nenhum número até 2.026 passa disso.",
+            "referencia": "ref-obm-2026-n1-q2",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-quantos-25",
+            "uso": "pratica",
+            "enunciado": "Quantos números de 3 algarismos têm soma dos algarismos 25?",
+            "resposta": {
+              "numerica": {
+                "valor": "6"
+              }
+            },
+            "explicacao": "Dois 9 e um 7 formam 3 números, e um 9 com dois 8 formam outros 3. São 6.",
+            "referencia": "ref-obm-2022-n1-q2",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "descricao": "valor de erro que o gabarito aceita",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/0/resposta/numerica/erros",
+      "valor": [
+        {
+          "valor": "12",
+          "erro": "e-x"
+        }
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "resposta-numerica",
+      "caminho": "questoes[1].gabarito.discursiva.itens[0].resposta.numerica.erros[0].valor"
+    }
+  ]
+}

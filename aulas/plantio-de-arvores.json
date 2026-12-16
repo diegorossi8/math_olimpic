@@ -1,0 +1,772 @@
+{
+  "versao_formato": 1,
+  "id": "plantio-de-arvores",
+  "titulo": "Plantio de árvores: pontos, intervalos e pontas",
+  "topico": "Problemas-tipo: plantio de árvores (intervalos e extremos)",
+  "plano": {
+    "ponto_central": "Primeiro conte os intervalos (comprimento ÷ distância); depois olhe as pontas: numa fila com as duas pontas há um ponto a mais que intervalos, sem as pontas, um a menos, e numa volta fechada, o mesmo número",
+    "ponto_dificil": "Lembrar que 60 ÷ 5 = 12 conta intervalos, e não árvores; nos cantos e nas voltas, não contar o mesmo ponto duas vezes; em tempo (badaladas, andares), dividir pelos intervalos",
+    "ponto_chave": "Desenhar um caso pequeno (15 metros: 4 árvores e 3 intervalos) e copiar a regra para o caso grande",
+    "pre_requisito": "Divisão exata, múltiplos de um número e contar de 1 em 1"
+  },
+  "referencias": [
+    {
+      "id": "ref-canguru-2022-e-q13",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2022,
+      "questao": 13,
+      "observacao": "Só a estrutura: um tapete quadrado com duas fileiras de bolinhas ao longo de cada lado, todas com o mesmo número de bolinhas; contar o total da moldura"
+    },
+    {
+      "id": "ref-obmep-2024-n1-q11",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 1,
+      "questao": 11,
+      "observacao": "Só a estrutura: pontos numa volta fechada, um ponto novo em cada intervalo, depois outro em cada intervalo entre cores diferentes; numa volta, intervalos = pontos"
+    },
+    {
+      "id": "ref-obmep-2024-n1-q9",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 1,
+      "questao": 9,
+      "observacao": "Só a estrutura: piso retangular de ladrilhos de 1 metro; contar os vértices internos onde se juntam 4 ladrilhos, (comprimento − 1) × (largura − 1)"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-intervalos-como-pontos",
+      "tipo": "conceito",
+      "descricao": "Conta os intervalos e diz que são os pontos: 12 árvores no lugar de 13 numa fila com as duas pontas",
+      "origem": "Para em 60 ÷ 5 = 12 e não vê que a divisão conta os espaços, e não as árvores",
+      "reacao": "Essa divisão conta os espaços entre as árvores, não as árvores. Olhe as pontas."
+    },
+    {
+      "id": "e-pontas-sem-olhar",
+      "tipo": "leitura",
+      "descricao": "Soma ou tira 1 sem ver se é fila com pontas, fila sem pontas ou volta: 13 numa volta",
+      "origem": "Aplica sempre a mesma regra decorada, sem olhar a figura do problema",
+      "reacao": "Antes de somar ou tirar 1, veja: é fila com pontas, sem pontas ou volta?"
+    },
+    {
+      "id": "e-canto-duas-vezes",
+      "tipo": "execucao",
+      "descricao": "No quadrado ou no retângulo, conta o canto nos dois lados: 20 vasos no lugar de 16",
+      "origem": "Soma os lados inteiros, e cada canto entra em dois lados",
+      "reacao": "Cada canto é de dois lados e você o contou duas vezes. Tire os repetidos."
+    },
+    {
+      "id": "e-tempo-por-ponto",
+      "tipo": "conceito",
+      "descricao": "Em problemas de tempo, divide o tempo pelo número de pontos: 6 ÷ 4 = 1,5 no lugar de 6 ÷ 3 = 2",
+      "origem": "Trata badaladas e andares como árvores, mas o tempo corre nos intervalos",
+      "reacao": "O tempo corre entre uma badalada e a seguinte. Divida pelos intervalos."
+    },
+    {
+      "id": "e-inverso-sem-menos-um",
+      "tipo": "estrategia",
+      "descricao": "No caminho inverso, multiplica os pontos pela distância: 13 × 5 = 65 no lugar de 12 × 5 = 60",
+      "origem": "Usa o número de árvores como se fosse o de intervalos",
+      "reacao": "São 13 árvores, mas só 12 espaços entre elas. Tire 1 antes de multiplicar."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "rua de 60 metros, árvore a cada 5 metros, nas duas pontas"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "60 ÷ 5 = 12 intervalos → 13 árvores"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "13 árvores → (13 − 1) × 5 = 60 metros"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "4 badaladas, 6 segundos: 6 ÷ 3 = 2; 7 badaladas: 12"
+          }
+        ]
+      },
+      {
+        "id": "q-pontas",
+        "titulo": "Pontas",
+        "entradas": [
+          {
+            "id": "q-caso-pequeno",
+            "texto": "15 metros: 0, 5, 10, 15 → 3 intervalos, 4 árvores"
+          },
+          {
+            "id": "q-fila",
+            "texto": "fila com as pontas: 12 + 1 = 13"
+          },
+          {
+            "id": "q-sem-pontas",
+            "texto": "sem as pontas: 12 − 1 = 11"
+          },
+          {
+            "id": "q-volta",
+            "texto": "em volta: 12 árvores"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-quadrado",
+            "texto": "4 × 5 − 4 = 16: cada canto conta uma vez"
+          },
+          {
+            "id": "q-var-62",
+            "texto": "62 ÷ 5 não é exata: não dá"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "conte os intervalos: comprimento ÷ distância"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "fila com pontas: +1; sem pontas: −1; volta: igual"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três perguntas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-60-por-5",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 60 ÷ 5?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "5 × 12 = 60, então 60 ÷ 5 = 12."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-marcas-da-regua",
+            "uso": "verificacao",
+            "enunciado": "Numa régua, quantas marcas de centímetro há do 0 ao 3, contando as duas pontas?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "As marcas são 0, 1, 2 e 3: são 4 marcas."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-espacos-entre-postes",
+            "uso": "verificacao",
+            "enunciado": "Quatro postes em fila: quantos espaços há entre eles?",
+            "resposta": {
+              "numerica": {
+                "valor": "3"
+              }
+            },
+            "explicacao": "Entre o 1º e o 2º, o 2º e o 3º, o 3º e o 4º: são 3 espaços."
+          }
+        },
+        {
+          "fala": "Guarde 12, 4 e 3: são as peças do problema de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é plantar árvores em fila. Uma rua reta tem 60 metros."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Vão plantar uma árvore a cada 5 metros, com árvore nas duas pontas. Quantas árvores?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe a rua e as árvores no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: um caso pequeno. Com 15 metros, as árvores ficam em 0, 5, 10 e 15."
+        },
+        {
+          "fala": "São 3 intervalos entre as árvores e 4 árvores: um ponto a mais que os intervalos."
+        },
+        {
+          "escrever": "q-caso-pequeno"
+        },
+        {
+          "fala": "Segundo jeito: a conta direta. Primeiro os intervalos: 60 ÷ 5 = 12."
+        },
+        {
+          "fala": "Com árvore nas duas pontas, soma 1: 12 + 1 = 13 árvores."
+        },
+        {
+          "escrever": "q-fila"
+        },
+        {
+          "fala": "Terceiro jeito: a lista. As árvores ficam em 0, 5, 10 e assim por diante, até 60."
+        },
+        {
+          "fala": "São os múltiplos de 5 até 60, contando o zero: 60 ÷ 5 + 1 = 13."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora a rua sem árvores nas pontas, porque há um muro em cada ponta."
+        },
+        {
+          "fala": "Saem as duas árvores das pontas, mas os intervalos são os mesmos: 12 − 1 = 11 árvores."
+        },
+        {
+          "escrever": "q-sem-pontas"
+        },
+        {
+          "fala": "Em volta de uma praça redonda de 60 metros, o ponto de partida é o de chegada: 12 árvores."
+        },
+        {
+          "escrever": "q-volta"
+        },
+        {
+          "fala": "Agora o caminho inverso: 13 árvores a cada 5 metros, em fila e com as pontas."
+        },
+        {
+          "fala": "Há 12 espaços de 5 metros: (13 − 1) × 5 = 60 metros. E não 13 × 5 = 65."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo, com tempo: um relógio bate 4 badaladas em 6 segundos."
+        },
+        {
+          "fala": "São 3 intervalos: 6 ÷ 3 = 2 segundos cada. A conta 6 ÷ 4 = 1,5 está errada."
+        },
+        {
+          "fala": "Para 7 badaladas são 6 intervalos: 6 × 2 = 12 segundos."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema: uma cerca de 48 metros e um poste a cada 4 metros."
+        },
+        {
+          "pergunta": {
+            "id": "ex-intervalos",
+            "uso": "verificacao",
+            "enunciado": "Uma cerca mede 48 metros e terá um poste a cada 4 metros. Quantos intervalos há entre os postes?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "48 ÷ 4 = 12: a cerca tem 12 intervalos de 4 metros."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-postes-com-pontas",
+            "uso": "verificacao",
+            "enunciado": "A cerca é reta, mede 48 metros e terá um poste a cada 4 metros, com poste nas duas pontas. Quantos postes?",
+            "resposta": {
+              "numerica": {
+                "valor": "13",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-intervalos-como-pontos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "São 48 ÷ 4 = 12 intervalos e, com as duas pontas, 12 + 1 = 13 postes."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-postes-em-volta",
+            "uso": "verificacao",
+            "enunciado": "Outra cerca de 48 metros fecha uma volta em torno de um canteiro, com um poste a cada 4 metros. Quantos postes?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "13",
+                    "erro": "e-pontas-sem-olhar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Na volta, o ponto de partida é o de chegada: os 48 ÷ 4 = 12 intervalos têm 12 postes."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-comprimento",
+            "uso": "verificacao",
+            "enunciado": "Com 9 postes a cada 4 metros, em fila e com postes nas pontas, qual é o comprimento da cerca em metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "32",
+                "erros": [
+                  {
+                    "valor": "36",
+                    "erro": "e-inverso-sem-menos-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "9 postes têm 9 − 1 = 8 intervalos, e 8 × 4 = 32 metros. Não são 9 × 4 = 36."
+          }
+        },
+        {
+          "fala": "Conferindo: 48 ÷ 4 = 12 intervalos, 13 postes na fila e 12 na volta."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-sem-pontas",
+            "uso": "variacao",
+            "enunciado": "Uma rua de 60 metros terá uma árvore a cada 5 metros, mas sem árvores nas pontas. Quantas árvores?",
+            "resposta": {
+              "numerica": {
+                "valor": "11",
+                "erros": [
+                  {
+                    "valor": "13",
+                    "erro": "e-pontas-sem-olhar"
+                  },
+                  {
+                    "valor": "12",
+                    "erro": "e-intervalos-como-pontos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "São 60 ÷ 5 = 12 intervalos. Sem as duas pontas, 12 − 1 = 11 árvores.",
+            "variacao": {
+              "funcao": "Fixar o método olhando as pontas",
+              "muda": "as pontas (sem árvores)",
+              "permanece": "contar os intervalos e depois ajustar as pontas",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-quadrado",
+            "uso": "variacao",
+            "enunciado": "Um canteiro quadrado tem 5 vasos em cada lado, com um vaso em cada canto. Quantos vasos há ao todo?",
+            "resposta": {
+              "numerica": {
+                "valor": "16",
+                "erros": [
+                  {
+                    "valor": "20",
+                    "erro": "e-canto-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4 lados com 5 vasos dão 4 × 5 = 20, mas cada canto foi contado duas vezes: 20 − 4 = 16 vasos.",
+            "variacao": {
+              "funcao": "Passar da fila para uma figura fechada com cantos",
+              "muda": "a fila vira um quadrado",
+              "permanece": "contar pontos sem repetir nenhum",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: nos cantos, o mesmo ponto serve a dois lados. Conte cada canto uma vez só."
+        },
+        {
+          "escrever": "q-var-quadrado"
+        },
+        {
+          "pergunta": {
+            "id": "v-62-metros",
+            "uso": "variacao",
+            "enunciado": "Uma rua de 62 metros terá uma árvore a cada 5 metros, com árvores nas duas pontas. Quantas árvores?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "13"
+                  },
+                  {
+                    "texto": "Nenhum: 62 não é múltiplo de 5, então não dá para ter árvore nas duas pontas"
+                  },
+                  {
+                    "texto": "12",
+                    "erro": "e-intervalos-como-pontos"
+                  },
+                  {
+                    "texto": "14"
+                  },
+                  {
+                    "texto": "12,4"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "62 ÷ 5 = 12,4 não é exata: a última árvore não cai na ponta de 62 metros. Não dá para plantar assim.",
+            "variacao": {
+              "funcao": "Mostrar uma rua em que a divisão não é exata",
+              "muda": "o comprimento (60 vira 62)",
+              "permanece": "uma árvore a cada 5 metros, com as duas pontas",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Quando a divisão não é exata, as duas pontas não ficam com árvore. O problema não tem resposta."
+        },
+        {
+          "escrever": "q-var-62"
+        },
+        {
+          "pergunta": {
+            "id": "v-uma-so-distancia",
+            "uso": "variacao",
+            "enunciado": "Uma rua de 5 metros terá uma árvore a cada 5 metros, mas sem árvores nas pontas. Quantas árvores?",
+            "resposta": {
+              "numerica": {
+                "valor": "0",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-pontas-sem-olhar"
+                  },
+                  {
+                    "valor": "1",
+                    "erro": "e-intervalos-como-pontos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Há 5 ÷ 5 = 1 intervalo. Sem as duas pontas, 1 − 1 = 0, nenhuma árvore: não sobra lugar nenhum.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: um único intervalo",
+              "muda": "o comprimento (60 vira 5)",
+              "permanece": "contar os intervalos e tirar as pontas",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-badaladas",
+            "uso": "variacao",
+            "enunciado": "Entre a primeira e a última badalada de um relógio passaram 10 segundos, com 2 segundos entre uma badalada e a seguinte. Quantas badaladas ele deu?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-intervalos-como-pontos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os 10 segundos têm 10 ÷ 2 = 5 intervalos, e 5 + 1 = 6 badaladas.",
+            "variacao": {
+              "funcao": "Inverter: do tempo e do espaçamento, achar o número de pontos",
+              "muda": "o que se dá e o que se pede",
+              "permanece": "o número de pontos é o de intervalos mais 1",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Uma fila com as pontas, uma fila sem as pontas e uma volta fechada têm n intervalos cada uma. Quantos pontos têm, nessa ordem?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "n, n e n",
+                    "erro": "e-intervalos-como-pontos"
+                  },
+                  {
+                    "texto": "n + 1, n + 1 e n + 1",
+                    "erro": "e-pontas-sem-olhar"
+                  },
+                  {
+                    "texto": "n, n − 1 e n + 1"
+                  },
+                  {
+                    "texto": "n + 1, n e n − 1"
+                  },
+                  {
+                    "texto": "n + 1, n − 1 e n"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "A resposta é n + 1, n − 1 e n: a fila com as pontas tem n + 1, a sem as pontas, n − 1, e a volta, n.",
+            "variacao": {
+              "funcao": "Generalizar a regra das pontas para qualquer número de intervalos",
+              "muda": "os números viram n",
+              "permanece": "contar os intervalos e olhar as pontas",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: primeiro conte os intervalos, dividindo o comprimento pela distância."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Depois olhe as pontas: fila com pontas soma 1, sem pontas tira 1, e na volta fica igual."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-pista-redonda",
+            "uso": "verificacao",
+            "enunciado": "Uma pista redonda de 360 metros terá uma bandeira a cada 24 metros. Quantas bandeiras?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "16",
+                    "erro": "e-pontas-sem-olhar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "360 ÷ 24 = 15 intervalos, e numa volta há tantas bandeiras quanto intervalos: 15."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-ponte",
+            "uso": "saida",
+            "enunciado": "Uma ponte de 91 metros terá um poste a cada 7 metros, com poste nas duas pontas. Quantos postes?",
+            "resposta": {
+              "numerica": {
+                "valor": "14",
+                "erros": [
+                  {
+                    "valor": "13",
+                    "erro": "e-intervalos-como-pontos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "91 ÷ 7 = 13 intervalos e, com as duas pontas, 13 + 1 = 14 postes."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-andares-do-primeiro",
+            "uso": "saida",
+            "enunciado": "A Bia sobe do primeiro ao terceiro andar em 30 segundos. No mesmo ritmo, em quantos segundos ela sobe do primeiro ao nono andar?",
+            "resposta": {
+              "numerica": {
+                "valor": "120",
+                "erros": [
+                  {
+                    "valor": "90",
+                    "erro": "e-tempo-por-ponto"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Do primeiro ao terceiro andar são 2 lances: 30 ÷ 2 = 15 segundos cada. Do primeiro ao nono, 8 lances: 8 × 15 = 120 segundos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-retangulo",
+            "uso": "saida",
+            "enunciado": "Um terreno retangular de 30 metros por 20 metros terá uma estaca a cada 5 metros em volta, com estaca em cada canto. Quantas estacas?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "24",
+                    "erro": "e-canto-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O contorno mede 30 + 20 + 30 + 20 = 100 metros, e 100 ÷ 5 = 20 intervalos. Numa volta, são 20 estacas."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo do Canguru e da OBMEP. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-moldura",
+            "uso": "pratica",
+            "enunciado": "Uma moldura quadrada de botões tem duas fileiras ao longo de cada lado, e cada fileira de fora tem 9 botões, contando os dos cantos. Quantos botões há na moldura?",
+            "resposta": {
+              "numerica": {
+                "valor": "56",
+                "erros": [
+                  {
+                    "valor": "72",
+                    "erro": "e-canto-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O quadrado de 9 por 9 tem 81 botões, e o miolo vazio é de 5 por 5 = 25. Sobram 81 − 25 = 56 botões.",
+            "referencia": "ref-canguru-2022-e-q13",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-guardanapos",
+            "uso": "pratica",
+            "enunciado": "Em volta de uma mesa redonda há 40 pratos. Entre cada dois pratos vizinhos põe-se um copo. Depois, entre cada prato e cada copo vizinhos põe-se um guardanapo. Quantos guardanapos?",
+            "resposta": {
+              "numerica": {
+                "valor": "80",
+                "erros": [
+                  {
+                    "valor": "79",
+                    "erro": "e-pontas-sem-olhar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Pratos e copos são 40 + 40 = 80 objetos em volta. Numa volta, os espaços são tantos quanto os objetos: 80 guardanapos.",
+            "referencia": "ref-obmep-2024-n1-q11",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-pinos",
+            "uso": "pratica",
+            "enunciado": "Um piso de 12 metros por 8 metros é coberto por lajotas quadradas de 1 metro de lado. Em cada ponto onde se encontram 4 lajotas põe-se um pino. Quantos pinos?",
+            "resposta": {
+              "numerica": {
+                "valor": "77",
+                "erros": [
+                  {
+                    "valor": "117",
+                    "erro": "e-pontas-sem-olhar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os pontos de encontro de 4 lajotas ficam por dentro, sem as bordas: (12 − 1) × (8 − 1) = 11 × 7 = 77 pinos.",
+            "referencia": "ref-obmep-2024-n1-q9",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "alternativa repetida",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/gabarito/objetiva/alternativas/2/texto",
+      "valor": "48"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "alternativas",
+      "caminho": "questoes[0].gabarito.objetiva.alternativas[2].texto"
+    }
+  ]
+}

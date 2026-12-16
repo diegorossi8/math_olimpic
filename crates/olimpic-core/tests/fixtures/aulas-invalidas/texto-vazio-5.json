@@ -1,0 +1,18 @@
+{
+  "descricao": "fala vazia",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/0/passos/0",
+      "valor": {
+        "fala": " "
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "etapas[0].passos[0].fala"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "lista sem questões",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes",
+      "valor": []
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "lista-vazia",
+      "caminho": "questoes"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "descricao": "etapa de síntese removida (com a região do quadro dela) (a soma cai para 37: colateral aula-duracao)",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/etapas/4"
+    },
+    {
+      "op": "remover",
+      "caminho": "/quadro/regioes/3"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "etapas-ordem",
+      "caminho": "etapas"
+    },
+    {
+      "regra": "aula-duracao",
+      "caminho": "etapas"
+    }
+  ]
+}

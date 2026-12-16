@@ -1,0 +1,850 @@
+{
+  "versao_formato": 1,
+  "id": "padroes-e-sequencias",
+  "titulo": "Padrões: achar a regra e pular para longe",
+  "topico": "Padrões e sequências",
+  "plano": {
+    "ponto_central": "Numa sequência que cresce sempre o mesmo tanto, o termo da posição n é o primeiro mais (n − 1) vezes a diferença; nas figuras, separe a peça que aparece uma vez só das peças que se repetem",
+    "ponto_dificil": "Somar a diferença n vezes em vez de n − 1, esquecer a peça inicial e achar que dobrar a figura dobra os palitos",
+    "ponto_chave": "Montar a tabela das 3 primeiras figuras, ver quanto cresce e conferir a regra na figura 1 e na 2",
+    "pre_requisito": "Tabuada; somar e multiplicar números até 100; ler uma tabela"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2019-n1-q15",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "fase": 1,
+      "questao": 15,
+      "observacao": "Só a estrutura: figuras de bolinhas em forma de letra que crescem a mesma quantidade a cada figura; contar as bolinhas de uma figura distante pela regra"
+    },
+    {
+      "id": "ref-obmep-2022-n1-q2",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 1,
+      "questao": 2,
+      "observacao": "Só a estrutura: quadriculados n × n feitos de palitos; contar os palitos de um quadriculado maior pelas linhas deitadas e pelas em pé"
+    },
+    {
+      "id": "ref-obmep-2019-n1-q14",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "fase": 1,
+      "questao": 14,
+      "observacao": "Só a estrutura: diferença entre a soma dos ímpares e a dos pares de 1 até um número ímpar; agrupar vizinhos que diferem 1 e não esquecer o número que sobra"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-n-em-vez-de-n-menos-1",
+      "tipo": "execucao",
+      "descricao": "Soma a diferença n vezes, e não n − 1 (ex.: 4 + 20 × 3 = 64 para 20 quadrados)",
+      "origem": "Conta os quadrados e esquece que o primeiro já vem pronto: até a posição n são n − 1 passos",
+      "reacao": "Você contou um passo a mais. Até a posição n são n − 1 passos: o primeiro termo já está pronto."
+    },
+    {
+      "id": "e-passos-em-vez-de-posicao",
+      "tipo": "execucao",
+      "descricao": "No caminho inverso, entrega o número de passos e não a posição (ex.: 145 ÷ 5 = 29 em vez de 30)",
+      "origem": "Para na divisão e esquece de somar 1: n − 1 passos levam à posição n",
+      "reacao": "Você achou o número de passos. A posição é um a mais: o primeiro termo não gasta passo."
+    },
+    {
+      "id": "e-esquece-o-inicio",
+      "tipo": "conceito",
+      "descricao": "Usa só a diferença vezes n e esquece a parte que aparece uma vez só (ex.: 3 × 20 = 60)",
+      "origem": "Trata a regra como uma tabuada e esquece o palito do começo, que não se repete",
+      "reacao": "Falta a parte que aparece uma vez só. Confira nos primeiros casos: o valor sai certo?"
+    },
+    {
+      "id": "e-figuras-separadas",
+      "tipo": "estrategia",
+      "descricao": "Conta cada figura como se estivesse sozinha, sem o que as vizinhas têm em comum (ex.: 4 × 20 = 80)",
+      "origem": "Esquece que figuras vizinhas dividem uma parte, que conta uma vez só",
+      "reacao": "O que as vizinhas dividem conta uma vez só. Veja quanto cada figura nova acrescenta de verdade."
+    },
+    {
+      "id": "e-proporcional",
+      "tipo": "conceito",
+      "descricao": "Acha que dobrar a figura dobra o total (ex.: 2 × 31 = 62 para 20 quadrados)",
+      "origem": "Supõe que o total e a posição crescem na mesma proporção, sem contar o que a regra soma só uma vez",
+      "reacao": "Dobrar a posição não dobra o total: o que aparece uma vez só não dobra. Confira com a tabela."
+    },
+    {
+      "id": "e-inverso-sem-tirar",
+      "tipo": "estrategia",
+      "descricao": "No caminho inverso, divide sem tirar a parte inicial (ex.: 51 ÷ 2 = 25,5 triângulos)",
+      "origem": "Desfaz só a multiplicação e esquece de tirar a parte do começo",
+      "reacao": "Primeiro tire a parte do começo, depois divida. Confira: refaça a conta com a sua resposta."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "quadrados de palitos: 1 → 4, 2 → 7, 3 → 10"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "20 quadrados: 61 palitos"
+          },
+          {
+            "id": "q-inversa",
+            "texto": "91 palitos: (91 − 1) ÷ 3 = 30 quadrados"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "7, 12, 17, 22, ...: posição 40 → 7 + 39 × 5 = 202"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos e um cuidado",
+        "entradas": [
+          {
+            "id": "q-tabela",
+            "texto": "+3 a cada quadrado: 4 + 19 × 3 = 61"
+          },
+          {
+            "id": "q-separar",
+            "texto": "1 palito + 3 por quadrado: 1 + 3 × 20 = 61"
+          },
+          {
+            "id": "q-direcoes",
+            "texto": "deitados 2 × 20 = 40; em pé 21; 40 + 21 = 61"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "10 quadrados: 31 palitos; 2 × 31 = 62 não serve para 20"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-pulos",
+            "texto": "pulos 3, 1, 1: cada bloco avança 5 → 25 em 15 pulos"
+          },
+          {
+            "id": "q-var-50",
+            "texto": "50 − 1 = 49: não é múltiplo de 3"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "termo = primeiro + (posição − 1) × diferença"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "confira a regra nas primeiras figuras"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-19-vezes-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 19 × 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "57"
+              }
+            },
+            "explicacao": "19 × 3 = 57: 10 × 3 = 30 e 9 × 3 = 27, que somam 57."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-4-mais-57",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 4 + 57?",
+            "resposta": {
+              "numerica": {
+                "valor": "61"
+              }
+            },
+            "explicacao": "4 + 57 = 61."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-90-por-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 90 ÷ 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "30"
+              }
+            },
+            "explicacao": "90 ÷ 3 = 30, porque 30 × 3 = 90."
+          }
+        },
+        {
+          "fala": "Guarde 57, 61 e 30: são as peças do problema de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o problema é de palitos. A Lia monta uma fila de quadrados, lado a lado."
+        },
+        {
+          "fala": "Um quadrado usa 4 palitos, dois quadrados usam 7 e três quadrados usam 10."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O problema: quantos palitos são precisos para 20 quadrados?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe os quadrados no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: a tabela. Com 1, 2 e 3 quadrados, os palitos são 4, 7 e 10."
+        },
+        {
+          "fala": "Cada quadrado novo põe 3 palitos, porque divide um lado com o quadrado da frente."
+        },
+        {
+          "fala": "Do quadrado 1 ao 20 são 19 passos de 3 palitos: 19 × 3 = 57."
+        },
+        {
+          "fala": "Somando o começo: 4 + 57 = 61. Ou seja, 4 + 19 × 3 = 61 palitos."
+        },
+        {
+          "escrever": "q-tabela"
+        },
+        {
+          "fala": "Segundo jeito: separar a peça que aparece uma vez só, o palito em pé do começo."
+        },
+        {
+          "fala": "Cada quadrado traz 3 palitos, e no começo há 1 palito em pé. Então 1 + 3 × 20 = 61."
+        },
+        {
+          "escrever": "q-separar"
+        },
+        {
+          "fala": "Terceiro jeito: contar por direção. Deitados são 2 por quadrado: 2 × 20 = 40."
+        },
+        {
+          "fala": "Em pé são 21, um a mais que os quadrados. Então 40 + 21 = 61."
+        },
+        {
+          "escrever": "q-direcoes"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Cuidado: 10 quadrados usam 31 palitos, mas 20 quadrados não usam 2 × 31 = 62."
+        },
+        {
+          "fala": "Dobrar a fila não dobra os palitos: o palito do começo conta uma vez só."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Agora o caminho inverso. Com 91 palitos, quantos quadrados? Tire o palito do começo."
+        },
+        {
+          "fala": "Sobram 90 palitos, que são 90 ÷ 3 = 30 grupos de 3."
+        },
+        {
+          "fala": "Ou seja, (91 − 1) ÷ 3 = 30 quadrados."
+        },
+        {
+          "escrever": "q-inversa"
+        },
+        {
+          "fala": "Segundo exemplo, só com números: 7, 12, 17, 22 e assim por diante. Qual é o termo 40?"
+        },
+        {
+          "fala": "A diferença é 5. Do termo 1 ao 40 são 39 passos: 7 + 39 × 5 = 202."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outra fila: triângulos de palitos. Use os jeitos que vimos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-diferenca",
+            "uso": "verificacao",
+            "enunciado": "Numa fila de triângulos de palitos, 1 triângulo usa 3 palitos, 2 usam 5 e 3 usam 7. A cada triângulo novo, quantos palitos a mais?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-figuras-separadas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "De 3 para 5 e de 5 para 7: cada triângulo novo põe 2 palitos, porque divide um lado com o anterior."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-triangulos-15",
+            "uso": "verificacao",
+            "enunciado": "Numa fila de triângulos de palitos, 1 triângulo usa 3 palitos, 2 usam 5 e 3 usam 7. Quantos palitos são precisos para 15 triângulos?",
+            "resposta": {
+              "numerica": {
+                "valor": "31",
+                "erros": [
+                  {
+                    "valor": "30",
+                    "erro": "e-esquece-o-inicio"
+                  },
+                  {
+                    "valor": "45",
+                    "erro": "e-figuras-separadas"
+                  },
+                  {
+                    "valor": "33",
+                    "erro": "e-n-em-vez-de-n-menos-1"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Do triângulo 1 ao 15 são 14 passos de 2: 3 + 14 × 2 = 31. Também: 1 + 2 × 15 = 31."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-conta",
+            "uso": "verificacao",
+            "enunciado": "Numa fila de triângulos de palitos, 1 triângulo usa 3 palitos, 2 usam 5 e 3 usam 7. Qual conta dá os palitos de n triângulos?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "3 × n",
+                    "erro": "e-figuras-separadas"
+                  },
+                  {
+                    "texto": "2 × n",
+                    "erro": "e-esquece-o-inicio"
+                  },
+                  {
+                    "texto": "2 × n + 1"
+                  },
+                  {
+                    "texto": "3 + 2 × n",
+                    "erro": "e-n-em-vez-de-n-menos-1"
+                  },
+                  {
+                    "texto": "n + 2"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "2 × n + 1: cada triângulo traz 2 palitos e há 1 palito do começo. Com n = 2: 2 × 2 + 1 = 5."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-inversa",
+            "uso": "verificacao",
+            "enunciado": "Numa fila de triângulos de palitos, 1 triângulo usa 3 palitos, 2 usam 5 e 3 usam 7. Com 51 palitos, quantos triângulos se formam?",
+            "resposta": {
+              "numerica": {
+                "valor": "25",
+                "erros": [
+                  {
+                    "valor": "17",
+                    "erro": "e-figuras-separadas"
+                  },
+                  {
+                    "valor": "25,5",
+                    "erro": "e-inverso-sem-tirar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Tire o palito do começo: 51 − 1 = 50, e 50 ÷ 2 = 25 triângulos."
+          }
+        },
+        {
+          "fala": "Conferindo: 15 triângulos usam 31 palitos, e 51 palitos formam 25 triângulos."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-casinhas",
+            "uso": "variacao",
+            "enunciado": "Casinhas de palitos (um quadrado com telhado) em fila, lado a lado: 1 casinha usa 6 palitos, 2 usam 11 e 3 usam 16. Quantos palitos para 10 casinhas?",
+            "resposta": {
+              "numerica": {
+                "valor": "51",
+                "erros": [
+                  {
+                    "valor": "60",
+                    "erro": "e-figuras-separadas"
+                  },
+                  {
+                    "valor": "56",
+                    "erro": "e-n-em-vez-de-n-menos-1"
+                  },
+                  {
+                    "valor": "50",
+                    "erro": "e-esquece-o-inicio"
+                  },
+                  {
+                    "valor": "52",
+                    "erro": "e-proporcional"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Cada casinha nova põe 5 palitos: 6 + 9 × 5 = 51.",
+            "variacao": {
+              "funcao": "Aplicar o método a outra figura, com outros números",
+              "muda": "a figura (casinhas no lugar de quadrados)",
+              "permanece": "achar quanto cada figura nova põe e separar a peça inicial",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-pulos",
+            "uso": "variacao",
+            "enunciado": "Um sapo começa no 0 da reta e pula sempre 3 casas, depois 1 casa, depois 1 casa, e repete essa ordem. Com quantos pulos ele chega ao 25?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "Cada bloco de 3 pulos avança 3 + 1 + 1 = 5. Para chegar ao 25 são 5 blocos, ou 5 × 3 = 15 pulos.",
+            "variacao": {
+              "funcao": "Trocar a regra: o avanço não é sempre o mesmo, mas se repete em bloco",
+              "muda": "a regra: três pulos diferentes que se repetem",
+              "permanece": "descobrir o que acontece em cada bloco e pular de bloco em bloco",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: o avanço mudou de pulo em pulo, mas cada bloco de 3 pulos avança sempre 5."
+        },
+        {
+          "escrever": "q-var-pulos"
+        },
+        {
+          "pergunta": {
+            "id": "v-50-palitos",
+            "uso": "variacao",
+            "enunciado": "Numa fila de quadrados de palitos, 1 quadrado usa 4 palitos, 2 usam 7 e 3 usam 10. Quantos quadrados se formam com exatamente 50 palitos, sem sobrar nenhum?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "12",
+                    "erro": "e-figuras-separadas"
+                  },
+                  {
+                    "texto": "16",
+                    "erro": "e-inverso-sem-tirar"
+                  },
+                  {
+                    "texto": "17"
+                  },
+                  {
+                    "texto": "Nenhum: 50 − 1 = 49 não é múltiplo de 3"
+                  },
+                  {
+                    "texto": "49"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Nenhum: 50 − 1 = 49 não é múltiplo de 3. Tirando o palito do começo, sobram 49, e não dá para formar quadrados completos.",
+            "variacao": {
+              "funcao": "Perguntar por um total que a fila não alcança",
+              "muda": "o total pedido: 50 palitos, que nenhuma fila fecha",
+              "permanece": "a regra da fila e o caminho inverso",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: tirando o palito do começo, o resto precisa ser múltiplo de 3."
+        },
+        {
+          "escrever": "q-var-50"
+        },
+        {
+          "pergunta": {
+            "id": "v-ultimo-antes-de-mil",
+            "uso": "variacao",
+            "enunciado": "Na sequência 7, 12, 17, 22 e assim por diante, qual é o maior termo menor que 1.000?",
+            "resposta": {
+              "numerica": {
+                "valor": "997",
+                "erros": [
+                  {
+                    "valor": "995",
+                    "erro": "e-esquece-o-inicio"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os termos são 7 + 5 × k. Com k = 198, 7 + 5 × 198 = 997, e o próximo, 1.002, passa de 1.000.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: o último termo antes de um limite",
+              "muda": "o que se pede: o último termo antes de 1.000, e não uma posição",
+              "permanece": "a regra da sequência",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-posicao-do-152",
+            "uso": "variacao",
+            "enunciado": "Na sequência 7, 12, 17, 22 e assim por diante, em que posição aparece o 152?",
+            "resposta": {
+              "numerica": {
+                "valor": "30",
+                "erros": [
+                  {
+                    "valor": "29",
+                    "erro": "e-passos-em-vez-de-posicao"
+                  },
+                  {
+                    "valor": "30,4",
+                    "erro": "e-inverso-sem-tirar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "152 − 7 = 145 e 145 ÷ 5 = 29 passos. O 152 está na posição 30.",
+            "variacao": {
+              "funcao": "Inverter: dado o termo, achar a posição",
+              "muda": "o que se dá e o que se pede: o termo vira dado e a posição vira pergunta",
+              "permanece": "a mesma sequência e a regra",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Uma sequência começa em P e cresce D a cada termo. O termo da posição n é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "P × D × n"
+                  },
+                  {
+                    "texto": "P + (n − 1) × D"
+                  },
+                  {
+                    "texto": "n × D",
+                    "erro": "e-esquece-o-inicio"
+                  },
+                  {
+                    "texto": "P + n × D",
+                    "erro": "e-n-em-vez-de-n-menos-1"
+                  },
+                  {
+                    "texto": "n × P",
+                    "erro": "e-figuras-separadas"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "P + (n − 1) × D: do termo 1 ao termo n são n − 1 passos de D.",
+            "variacao": {
+              "funcao": "Generalizar a regra para qualquer sequência que cresce sempre o mesmo",
+              "muda": "os números viram letras: o primeiro termo P e a diferença D",
+              "permanece": "o primeiro termo mais n − 1 passos iguais",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: o termo da posição n é o primeiro mais n − 1 vezes a diferença."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Confira a regra nas primeiras figuras. Dobrar a figura não dobra os palitos."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-posicao-10",
+            "uso": "verificacao",
+            "enunciado": "Na sequência 4, 11, 18, 25 e assim por diante, qual é o termo da posição 10?",
+            "resposta": {
+              "numerica": {
+                "valor": "67",
+                "erros": [
+                  {
+                    "valor": "74",
+                    "erro": "e-n-em-vez-de-n-menos-1"
+                  },
+                  {
+                    "valor": "70",
+                    "erro": "e-esquece-o-inicio"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença é 7. Da posição 1 à 10 são 9 passos: 4 + 9 × 7 = 67."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-hexagonos",
+            "uso": "saida",
+            "enunciado": "Uma fila de hexágonos de palitos, lado a lado: 1 hexágono usa 6 palitos e 2 usam 11. Quantos palitos para 14 hexágonos?",
+            "resposta": {
+              "numerica": {
+                "valor": "71",
+                "erros": [
+                  {
+                    "valor": "84",
+                    "erro": "e-figuras-separadas"
+                  },
+                  {
+                    "valor": "70",
+                    "erro": "e-esquece-o-inicio"
+                  },
+                  {
+                    "valor": "76",
+                    "erro": "e-n-em-vez-de-n-menos-1"
+                  },
+                  {
+                    "valor": "72",
+                    "erro": "e-proporcional"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Cada hexágono novo põe 5 palitos: 6 + 13 × 5 = 71."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-posicao-25",
+            "uso": "saida",
+            "enunciado": "Na sequência 9, 13, 17 e assim por diante, qual é o termo da posição 25?",
+            "resposta": {
+              "numerica": {
+                "valor": "105",
+                "erros": [
+                  {
+                    "valor": "109",
+                    "erro": "e-n-em-vez-de-n-menos-1"
+                  },
+                  {
+                    "valor": "100",
+                    "erro": "e-esquece-o-inicio"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença é 4. Da posição 1 à 25 são 24 passos: 9 + 24 × 4 = 105."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-com-76",
+            "uso": "saida",
+            "enunciado": "Numa fila de quadrados de palitos, 1 quadrado usa 4 palitos e 2 usam 7. Quantos quadrados se formam com 76 palitos?",
+            "resposta": {
+              "numerica": {
+                "valor": "25",
+                "erros": [
+                  {
+                    "valor": "19",
+                    "erro": "e-figuras-separadas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Tire o palito do começo: 76 − 1 = 75, e 75 ÷ 3 = 25 quadrados."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-cruz",
+            "uso": "pratica",
+            "enunciado": "Figuras de bolinhas em forma de cruz: uma bolinha no meio e quatro braços iguais. A figura 1 tem braços de 1 bolinha (5 bolinhas no total), a figura 2 tem braços de 2 (9 bolinhas) e a figura 3 tem braços de 3 (13 bolinhas). Quantas bolinhas tem a figura 18?",
+            "resposta": {
+              "numerica": {
+                "valor": "73",
+                "erros": [
+                  {
+                    "valor": "90",
+                    "erro": "e-figuras-separadas"
+                  },
+                  {
+                    "valor": "72",
+                    "erro": "e-esquece-o-inicio"
+                  },
+                  {
+                    "valor": "77",
+                    "erro": "e-n-em-vez-de-n-menos-1"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Cada figura nova põe 4 bolinhas: 5 + 17 × 4 = 73. Outro jeito: 1 no meio e 4 × 18 = 72 nos braços, que dá 73.",
+            "referencia": "ref-obmep-2019-n1-q15",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-grade",
+            "uso": "pratica",
+            "enunciado": "Com palitos, monta-se uma grade quadrada de quadradinhos: a de 1 × 1 usa 4 palitos e a de 2 × 2 usa 12. Quantos palitos usa a grade de 7 × 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "112",
+                "erros": [
+                  {
+                    "valor": "196",
+                    "erro": "e-figuras-separadas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Há 8 linhas deitadas de 7 palitos e 8 em pé: 8 × 7 = 56 e 56 + 56 = 112.",
+            "referencia": "ref-obmep-2022-n1-q2",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-impares-menos-pares",
+            "uso": "pratica",
+            "enunciado": "Qual é a soma dos números ímpares de 1 a 301 menos a soma dos números pares de 2 a 300?",
+            "resposta": {
+              "numerica": {
+                "valor": "151",
+                "erros": [
+                  {
+                    "valor": "150",
+                    "erro": "e-esquece-o-inicio"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Junte cada ímpar com o par anterior: 3 − 2, 5 − 4 e assim até 301 − 300. São 150 pares de vizinhos, cada um dá 1, e sobra o 1: 150 + 1 = 151.",
+            "referencia": "ref-obmep-2019-n1-q14",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

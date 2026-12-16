@@ -1,0 +1,16 @@
+{
+  "descricao": "unidade declarada e vazia",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/0/resposta/numerica/unidade",
+      "valor": " "
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "questoes[1].gabarito.discursiva.itens[0].resposta.numerica.unidade"
+    }
+  ]
+}

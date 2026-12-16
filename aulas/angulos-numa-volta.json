@@ -1,0 +1,837 @@
+{
+  "versao_formato": 1,
+  "id": "angulos-numa-volta",
+  "titulo": "Ângulos numa volta: relógio, rodas e giros",
+  "topico": "Figuras planas e ângulos: a volta inteira, a meia-volta e o ângulo reto",
+  "plano": {
+    "ponto_central": "Uma volta inteira tem 360 graus; dividida em partes iguais, cada parte tem 360 dividido pelo número de partes; meia-volta é 180 e um quarto de volta, o ângulo reto, é 90; no relógio, de um número ao seguinte são 360 ÷ 12 = 30 graus",
+    "ponto_dificil": "Contar as marcas (números, cabines) em vez dos espaços entre elas; responder o ângulo do lado maior; tomar 180 como a volta inteira; trocar direita e esquerda nos giros",
+    "ponto_chave": "Contar os espaços; olhar os dois lados da volta e ficar com o que não passa de 180; virar à direita é ir no sentido dos ponteiros",
+    "pre_requisito": "Multiplicar e dividir por 30, 60 e 90 de cabeça (aulas de operações e cálculo esperto)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2024-n1-q5",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 1,
+      "questao": 5,
+      "observacao": "Só a estrutura: de uma janela se vê um quarto de uma roda-gigante com cabines igualmente espaçadas, uma em cada ponta desse quarto; contam-se os espaços do quarto e multiplica-se pelo número de pedaços iguais que cabem na volta. Aqui são os raios de uma roda de bicicleta e uma fatia de 120 graus"
+    },
+    {
+      "id": "ref-obmep-2019-n1-q3",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "fase": 1,
+      "questao": 3,
+      "observacao": "Só a estrutura: quem anda começa num sentido e encontra placas que mandam virar 90 graus à esquerda ou à direita; acha-se o sentido depois da última placa. Aqui uma pessoa segue ordens de virar um quarto de volta"
+    },
+    {
+      "id": "ref-canguru-2023-e-q3",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2023,
+      "questao": 3,
+      "observacao": "Só a estrutura: dois pontos de uma circunferência marcada com números giram juntos em volta do centro e continuam separados pelo mesmo número de espaços; acha-se o par que pode aparecer. Aqui são duas pessoas que andam juntas numa mesa redonda de 12 cadeiras"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-conta-marcas",
+      "tipo": "conceito",
+      "descricao": "Conta as marcas em vez dos espaços: entre a cabine 1 e a 8 de uma roda de 20, 8 × 18 = 144 em vez de 7 × 18 = 126",
+      "origem": "Conta os números (ou as cabines) de uma ponta à outra, e entre n marcas há n − 1 espaços",
+      "reacao": "Conte os espaços entre as marcas, e não as marcas: são sempre um a menos."
+    },
+    {
+      "id": "e-lado-maior",
+      "tipo": "leitura",
+      "descricao": "Responde o ângulo do lado maior: entre a cabine 1 e a 15 de uma roda de 20, 252 em vez de 108",
+      "origem": "Mede o ângulo pelo lado que a contagem pegou primeiro e esquece que existe o outro lado da volta",
+      "reacao": "Há dois ângulos, um de cada lado. O menor é o que não passa de 180 graus."
+    },
+    {
+      "id": "e-volta-de-180",
+      "tipo": "conceito",
+      "descricao": "Toma 180 como a volta inteira: 180 ÷ 20 = 9 em vez de 360 ÷ 20 = 18",
+      "origem": "Confunde a meia-volta com a volta inteira",
+      "reacao": "Uma volta inteira tem 360 graus; 180 é só meia-volta."
+    },
+    {
+      "id": "e-sentido-trocado",
+      "tipo": "execucao",
+      "descricao": "Troca direita e esquerda nos giros: o robô que vira 3 vezes à direita, virado para o norte, fica \"Para o leste\" em vez de \"Para o oeste\"",
+      "origem": "Vira para o lado errado a cada ordem, porque não liga direita ao sentido dos ponteiros",
+      "reacao": "Direita é o sentido dos ponteiros do relógio; esquerda, o contrário."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "4 horas: menor ângulo dos ponteiros?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "120°"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "150°: 150 ÷ 30 = 5 espaços → 5 h ou 7 h"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "24 cabines: 360 ÷ 24 = 15°; 6 × 15 = 90°"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-espacos",
+            "texto": "360 ÷ 12 = 30; 4 espaços: 4 × 30 = 120"
+          },
+          {
+            "id": "q-outro-lado",
+            "texto": "8 × 30 = 240; 360 − 240 = 120"
+          },
+          {
+            "id": "q-reto",
+            "texto": "12 a 3: 90°; 90 + 30 = 120"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "5 números, mas 4 espaços"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-robo",
+            "texto": "3 viradas à direita = 1 à esquerda"
+          },
+          {
+            "id": "q-var-45",
+            "texto": "hora em ponto: múltiplo de 30; 45 não dá"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "volta 360°; N partes iguais: 360 ÷ N cada"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "conte espaços, não marcas; fique com o lado até 180°"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-360-por-12",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 360 ÷ 12?",
+            "resposta": {
+              "numerica": {
+                "valor": "30"
+              }
+            },
+            "explicacao": "30: 12 × 30 = 360, então 360 ÷ 12 = 30."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-8-vezes-30",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 8 × 30?",
+            "resposta": {
+              "numerica": {
+                "valor": "240"
+              }
+            },
+            "explicacao": "240: 8 × 3 = 24, e com o zero, 8 × 30 = 240."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-360-por-24",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 360 ÷ 24?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "15: 24 × 15 = 360, então 360 ÷ 24 = 15."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem já, já, num relógio e numa roda-gigante."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto são os ângulos: quanto se gira numa volta. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Pense num relógio de ponteiros. Às 4 horas em ponto, um ponteiro aponta o 12 e o outro, o 4."
+        },
+        {
+          "fala": "Qual é o menor ângulo entre o ponteiro das horas e o dos minutos?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe um relógio no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: espaços de 30 graus. O relógio tem 12 números, e a volta tem 360 graus."
+        },
+        {
+          "fala": "De um número ao seguinte são 360 ÷ 12 = 30 graus. Do 12 ao 4 são 4 espaços: 4 × 30 = 120."
+        },
+        {
+          "escrever": "q-espacos"
+        },
+        {
+          "fala": "Segundo jeito: o outro lado. Do 4 até o 12, seguindo o relógio, são 8 espaços: 8 × 30 = 240."
+        },
+        {
+          "fala": "A volta tem 360, e 360 − 240 = 120. O menor dos dois lados é 120 graus."
+        },
+        {
+          "escrever": "q-outro-lado"
+        },
+        {
+          "fala": "Terceiro jeito: o ângulo reto. Do 12 ao 3 é um quarto de volta, que tem 90 graus."
+        },
+        {
+          "fala": "Do 3 ao 4 há mais um espaço de 30 graus: 90 + 30 = 120."
+        },
+        {
+          "escrever": "q-reto"
+        },
+        {
+          "fala": "Cuidado: do 12 ao 4 aparecem 5 números, o 12, o 1, o 2, o 3 e o 4, mas só 4 espaços."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Os três jeitos deram o mesmo ângulo: 120 graus."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "E o caminho inverso? Que hora em ponto forma um ângulo de 150 graus?"
+        },
+        {
+          "fala": "150 ÷ 30 = 5 espaços: são 5 horas, ou 7 horas, contando pelo outro lado."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo: uma roda-gigante com 24 cabines igualmente espaçadas."
+        },
+        {
+          "fala": "Entre duas cabines vizinhas, 360 ÷ 24 = 15 graus."
+        },
+        {
+          "fala": "Da primeira cabine até a que está 6 espaços adiante: 6 × 15 = 90 graus."
+        },
+        {
+          "fala": "Esse é um quarto de volta. Virar à direita é girar um quarto de volta, no sentido dos ponteiros."
+        },
+        {
+          "fala": "Quatro viradas iguais, cada uma de um quarto de volta, completam a volta inteira."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, num problema novo: uma roda-gigante de 20 cabines igualmente espaçadas."
+        },
+        {
+          "fala": "As cabines são numeradas de 1 a 20, em ordem, em volta do centro da roda."
+        },
+        {
+          "pergunta": {
+            "id": "ex-entre-vizinhas",
+            "uso": "verificacao",
+            "enunciado": "Qual é o ângulo, em graus, no centro da roda, entre duas cabines vizinhas?",
+            "resposta": {
+              "numerica": {
+                "valor": "18",
+                "erros": [
+                  {
+                    "valor": "9",
+                    "erro": "e-volta-de-180"
+                  }
+                ]
+              }
+            },
+            "explicacao": "18: a volta tem 360 graus e 360 ÷ 20 = 18 graus entre vizinhas."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-cabine-8",
+            "uso": "verificacao",
+            "enunciado": "E qual é o menor ângulo entre a cabine 1 e a cabine 8, em graus?",
+            "resposta": {
+              "numerica": {
+                "valor": "126",
+                "erros": [
+                  {
+                    "valor": "144",
+                    "erro": "e-conta-marcas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "126: da cabine 1 à 8 são 7 espaços, e 7 × 18 = 126 graus, que não passa de 180."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-cabine-15",
+            "uso": "verificacao",
+            "enunciado": "Qual é o menor ângulo, em graus, entre a cabine 1 e a cabine 15?",
+            "resposta": {
+              "numerica": {
+                "valor": "108",
+                "erros": [
+                  {
+                    "valor": "252",
+                    "erro": "e-lado-maior"
+                  },
+                  {
+                    "valor": "126",
+                    "erro": "e-conta-marcas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "108: de 1 a 15 são 14 espaços e 14 × 18 = 252, que passa de 180; pelo outro lado, 360 − 252 = 108."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-angulo-reto",
+            "uso": "verificacao",
+            "enunciado": "Contando os espaços entre cabines a partir da cabine 1, qual é o menor número de espaços que forma um ângulo reto?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-conta-marcas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5: um ângulo reto tem 90 graus e 90 ÷ 18 = 5 espaços; a cabine 6 é a que fica nesse ponto."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, o mesmo relógio, em outra hora."
+        },
+        {
+          "pergunta": {
+            "id": "v-duas-horas",
+            "uso": "variacao",
+            "enunciado": "Às 2 horas em ponto, qual é o menor ângulo entre os ponteiros, em graus?",
+            "resposta": {
+              "numerica": {
+                "valor": "60",
+                "erros": [
+                  {
+                    "valor": "90",
+                    "erro": "e-conta-marcas"
+                  },
+                  {
+                    "valor": "300",
+                    "erro": "e-lado-maior"
+                  }
+                ]
+              }
+            },
+            "explicacao": "60: do 12 ao 2 são 2 espaços de 30 graus, e 2 × 30 = 60.",
+            "variacao": {
+              "funcao": "Aplicar o mesmo método a outra hora",
+              "muda": "a hora: 2 em vez de 4",
+              "permanece": "contar os espaços e multiplicar por 30",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o giro: um robô que vira de um quarto de volta em um quarto de volta."
+        },
+        {
+          "pergunta": {
+            "id": "v-robo",
+            "uso": "variacao",
+            "enunciado": "Um robô está virado para o norte e vira à direita 3 vezes, um quarto de volta de cada vez. Para que lado ele fica virado?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Para o leste",
+                    "erro": "e-sentido-trocado"
+                  },
+                  {
+                    "texto": "Para o sul"
+                  },
+                  {
+                    "texto": "Para o oeste"
+                  },
+                  {
+                    "texto": "Para o norte"
+                  },
+                  {
+                    "texto": "Para o nordeste"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Para o oeste: 3 viradas à direita, de um quarto de volta, levam do norte ao leste, depois ao sul e ao oeste.",
+            "variacao": {
+              "funcao": "Girar várias vezes para o mesmo lado",
+              "muda": "o objeto: giros de um quarto de volta, e não ângulos de relógio",
+              "permanece": "a volta inteira tem 4 quartos",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-robo"
+        },
+        {
+          "fala": "Agora um pedido diferente: um ângulo de 45 graus no relógio."
+        },
+        {
+          "pergunta": {
+            "id": "v-quarenta-e-cinco",
+            "uso": "variacao",
+            "enunciado": "Em que hora em ponto os ponteiros de um relógio formam um ângulo de 45 graus?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "1 hora"
+                  },
+                  {
+                    "texto": "2 horas"
+                  },
+                  {
+                    "texto": "3 horas"
+                  },
+                  {
+                    "texto": "Nenhuma: em hora em ponto o ângulo é múltiplo de 30"
+                  },
+                  {
+                    "texto": "9 horas"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Nenhuma: em hora em ponto o ângulo é múltiplo de 30, e 45 não é; 1 hora dá 30, 2 dão 60 e 3 dão 90.",
+            "variacao": {
+              "funcao": "Mostrar que o pedido não tem solução",
+              "muda": "o ângulo pedido: 45 graus",
+              "permanece": "o relógio e as horas em ponto",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-45"
+        },
+        {
+          "fala": "Agora uma hora especial do relógio."
+        },
+        {
+          "pergunta": {
+            "id": "v-seis-horas",
+            "uso": "variacao",
+            "enunciado": "Às 6 horas em ponto, qual é o ângulo entre os ponteiros, em graus?",
+            "resposta": {
+              "numerica": {
+                "valor": "180",
+                "erros": [
+                  {
+                    "valor": "210",
+                    "erro": "e-conta-marcas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "180: os dois lados têm 6 espaços, e 6 × 30 = 180 graus, uma meia-volta.",
+            "variacao": {
+              "funcao": "Ver o caso em que os dois lados são iguais",
+              "muda": "a hora: 6, a mais distante do 12",
+              "permanece": "contar os espaços e multiplicar por 30",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho inverso: você sabe o ângulo e descobre quantas cabines."
+        },
+        {
+          "pergunta": {
+            "id": "v-dez-cabines",
+            "uso": "variacao",
+            "enunciado": "Numa roda com cabines igualmente espaçadas, o ângulo entre vizinhas é 36 graus. Quantas cabines tem a roda?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-volta-de-180"
+                  }
+                ]
+              }
+            },
+            "explicacao": "10: a volta tem 360 graus, e 360 ÷ 36 = 10 cabines.",
+            "variacao": {
+              "funcao": "Inverter: dado o ângulo, achar o número de cabines",
+              "muda": "o que se pede (as cabines, e não o ângulo)",
+              "permanece": "a volta inteira dividida em partes iguais",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Numa roda com N cabines igualmente espaçadas, o ângulo entre duas cabines separadas por K espaços, com K até a metade de N, é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "360 ÷ N × (K + 1)",
+                    "erro": "e-conta-marcas"
+                  },
+                  {
+                    "texto": "360 ÷ N × K"
+                  },
+                  {
+                    "texto": "360 × K"
+                  },
+                  {
+                    "texto": "180 ÷ N × K",
+                    "erro": "e-volta-de-180"
+                  },
+                  {
+                    "texto": "360 − 360 ÷ N × K",
+                    "erro": "e-lado-maior"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "360 ÷ N × K: cada espaço tem 360 ÷ N graus, e o ângulo é de K espaços.",
+            "variacao": {
+              "funcao": "Generalizar a medida do ângulo numa roda",
+              "muda": "os números viram letras",
+              "permanece": "contar os espaços e multiplicar pelo ângulo de um espaço",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: a volta inteira tem 360 graus, e cada parte igual é 360 dividido pelo número de partes."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Dois cuidados: conte os espaços, e não as marcas, e fique com o lado que não passa de 180 graus."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-onze-horas",
+            "uso": "verificacao",
+            "enunciado": "Às 11 horas em ponto, qual é o menor ângulo entre os ponteiros, em graus?",
+            "resposta": {
+              "numerica": {
+                "valor": "30",
+                "erros": [
+                  {
+                    "valor": "60",
+                    "erro": "e-conta-marcas"
+                  },
+                  {
+                    "valor": "330",
+                    "erro": "e-lado-maior"
+                  }
+                ]
+              }
+            },
+            "explicacao": "30: do 11 ao 12 há 1 espaço, e 1 × 30 = 30 graus; pelo outro lado seriam 330."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-nove-horas",
+            "uso": "saida",
+            "enunciado": "Às 9 horas em ponto, qual é o menor ângulo entre os ponteiros, em graus?",
+            "resposta": {
+              "numerica": {
+                "valor": "90",
+                "erros": [
+                  {
+                    "valor": "120",
+                    "erro": "e-conta-marcas"
+                  },
+                  {
+                    "valor": "270",
+                    "erro": "e-lado-maior"
+                  }
+                ]
+              }
+            },
+            "explicacao": "90: do 12 ao 9 são 9 espaços, 270 graus; pelo outro lado são 3 espaços, e 3 × 30 = 90."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-carrossel",
+            "uso": "saida",
+            "enunciado": "Um carrossel tem 36 cavalinhos igualmente espaçados em volta do centro. Qual é o ângulo, em graus, entre dois cavalinhos vizinhos?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-volta-de-180"
+                  }
+                ]
+              }
+            },
+            "explicacao": "10: a volta tem 360 graus, e 360 ÷ 36 = 10 graus entre vizinhos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-cavalinho-30",
+            "uso": "saida",
+            "enunciado": "Num carrossel de 36 cavalinhos igualmente espaçados, numerados de 1 a 36 em ordem, qual é o menor ângulo, em graus, entre o cavalinho 1 e o cavalinho 30?",
+            "resposta": {
+              "numerica": {
+                "valor": "70",
+                "erros": [
+                  {
+                    "valor": "290",
+                    "erro": "e-lado-maior"
+                  },
+                  {
+                    "valor": "80",
+                    "erro": "e-conta-marcas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "70: de 1 a 30 são 29 espaços, mais que a metade; pelo outro lado são 7 espaços, e 7 × 10 = 70."
+          }
+        },
+        {
+          "fala": "Agora, três problemas de prova. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-raios",
+            "uso": "pratica",
+            "enunciado": "Uma roda de bicicleta tem raios igualmente espaçados. Um adesivo cobre a roda inteira, menos uma fatia de 120 graus, com a ponta no centro. Nessa fatia aparecem 5 raios, um em cada borda. Quantos raios tem a roda?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "15",
+                    "erro": "e-conta-marcas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "12: 5 raios, um em cada borda, são 4 espaços em 120 graus; cada espaço tem 120 ÷ 4 = 30 graus, e 360 ÷ 30 = 12 raios.",
+            "referencia": "ref-obmep-2024-n1-q5",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-giros",
+            "uso": "pratica",
+            "enunciado": "A Lia está virada para o leste e segue 7 ordens, nesta ordem: direita, esquerda, esquerda, direita, esquerda, esquerda, esquerda. Cada ordem é virar um quarto de volta para aquele lado. Para que lado ela fica virada?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Para o norte",
+                    "erro": "e-sentido-trocado"
+                  },
+                  {
+                    "texto": "Para o oeste"
+                  },
+                  {
+                    "texto": "Para o mesmo lado do começo"
+                  },
+                  {
+                    "texto": "Para o nordeste"
+                  },
+                  {
+                    "texto": "Para o sul"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Para o sul: são 2 direitas e 5 esquerdas, e sobram 3 viradas à esquerda; do leste, para a esquerda, vêm norte, oeste e sul.",
+            "referencia": "ref-obmep-2019-n1-q3",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-mesa",
+            "uso": "pratica",
+            "enunciado": "Doze cadeiras numeradas de 1 a 12 ficam em volta de uma mesa redonda. Bia senta na cadeira 2 e Caio na 9. Os dois levantam, andam o mesmo número de cadeiras, no mesmo sentido, e sentam de novo. Onde podem estar Bia e Caio?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Bia na 4 e Caio na 11"
+                  },
+                  {
+                    "texto": "Bia na 3 e Caio na 11",
+                    "erro": "e-conta-marcas"
+                  },
+                  {
+                    "texto": "Bia na 5 e Caio na 11"
+                  },
+                  {
+                    "texto": "Bia na 6 e Caio na 11"
+                  },
+                  {
+                    "texto": "Bia na 1 e Caio na 10"
+                  }
+                ],
+                "correta": "A"
+              }
+            },
+            "explicacao": "Bia na 4 e Caio na 11: da cadeira 2 à 9 são 7 cadeiras, e da 4 à 11 também; os dois andam juntos 2 cadeiras.",
+            "referencia": "ref-canguru-2023-e-q3",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,864 @@
+{
+  "versao_formato": 1,
+  "id": "pilhas-e-camadas",
+  "titulo": "Pilhas e camadas: o que está por cima",
+  "topico": "Quebra-cabeças visuais: pilhas, camadas e ordem de colocação",
+  "plano": {
+    "ponto_central": "Numa pilha, uma peça só sai quando nada está apoiado nela: para pegar uma peça, é preciso tirar tudo o que está apoiado nela, e tudo o que está apoiado nessas, até o topo; peças coladas umas sobre as outras foram postas na ordem inversa da que se tira",
+    "ponto_dificil": "Tirar só as peças que encostam; contar a própria peça; tirar peças que não estão no caminho; contar a ordem de cima para baixo",
+    "ponto_chave": "Subir pelos apoios e listar cada peça uma vez; tirar camada por camada só o que está no caminho",
+    "pre_requisito": "Tabelas e ordens (bloco de lógica) e listagem organizada (bloco de contagem I)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2023-n1-q1",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 1,
+      "questao": 1,
+      "observacao": "Só a estrutura: uma pirâmide de peças, cada uma apoiada em duas da fileira de baixo, e para pegar uma peça da fileira de baixo tiram-se todas as que se apoiam nela, direta ou indiretamente. Aqui as peças são copos, a pirâmide tem outro número de fileiras e se pede o segundo copo de baixo"
+    },
+    {
+      "id": "ref-canguru-2022-e-q4",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2022,
+      "questao": 4,
+      "observacao": "Só a estrutura: caixas empilhadas, algumas apoiadas em duas, e o menor número de caixas a tirar antes de abrir uma caixa de baixo. Aqui a pilha é dada só pelos apoios: há só 3 caixas no chão, 3 delas se apoiam direto na caixa pedida e uma caixa não está em cima dela"
+    },
+    {
+      "id": "ref-obmep-2023-n1-q4",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 1,
+      "questao": 4,
+      "observacao": "Só a estrutura: cartões colados um por vez, uns cobrindo outros, e pela ordem de quem cobre quem acha-se o cartão colado numa certa posição. Aqui as coberturas vêm em frases e se pede o quarto cartão colado"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-so-de-cima",
+      "tipo": "conceito",
+      "descricao": "Tira só as peças que encostam na pedida: 2 em vez de 6",
+      "origem": "Acha que só atrapalha quem está encostado, e esquece as peças apoiadas nessas",
+      "reacao": "Não basta tirar as que encostam: o que está em cima delas também sai."
+    },
+    {
+      "id": "e-conta-a-propria",
+      "tipo": "execucao",
+      "descricao": "Conta a peça pedida junto com as que saem antes: 7 em vez de 6",
+      "origem": "Soma 1 por causa da peça que quer pegar, que não sai antes de si mesma",
+      "reacao": "Cuidado com a peça pedida: ela fica fora da conta das que saem e das que ficam."
+    },
+    {
+      "id": "e-mesma-ordem",
+      "tipo": "conceito",
+      "descricao": "Acha que se tira na mesma ordem em que se pôs, ou conta a ordem de cima para baixo: \"O sol\" em vez de \"A lua\"",
+      "origem": "Esquece que quem foi posto por último é o primeiro a sair, e lê a ordem ao contrário",
+      "reacao": "Quem foi posto por último sai primeiro: a ordem de tirar é a inversa."
+    },
+    {
+      "id": "e-tira-tudo",
+      "tipo": "estrategia",
+      "descricao": "Tira também as peças que não estão no caminho: 9 em vez de 6",
+      "origem": "Sem separar o que está em cima do que está do lado, conta todas as outras peças",
+      "reacao": "Só sai o que está em cima, no caminho: as outras ficam no lugar."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "8 caixas: abrir a de botões"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "5 caixas antes"
+          },
+          {
+            "id": "q-livres",
+            "texto": "livres já: tecidos, lãs, colas"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "azul, amarelo, verde, vermelho: 4 − 3 + 1 = 2"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-subir",
+            "texto": "linhas, agulhas; tecidos, fitas; lãs: 2 + 2 + 1 = 5"
+          },
+          {
+            "id": "q-camadas",
+            "texto": "tecidos e lãs → linhas e fitas → agulhas"
+          },
+          {
+            "id": "q-ficam",
+            "texto": "8 − 1 = 7; ficam 1 + 2 = 3; 8 − 3 = 5"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "não só as que encostam"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-ciclo",
+            "texto": "coberturas em volta: nenhuma ordem"
+          },
+          {
+            "id": "q-var-pratos",
+            "texto": "9 pratos: o 3º posto é o 7º a sair"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "para pegar: tudo o que está em cima, subindo pelos apoios"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "a ordem de pôr é a inversa da de tirar"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-8-menos-1",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 8 − 1?",
+            "resposta": {
+              "numerica": {
+                "valor": "7"
+              }
+            },
+            "explicacao": "7: tirando 1 de 8, sobram 7."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-1-mais-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 1 + 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "3"
+              }
+            },
+            "explicacao": "3: 1 + 2 = 3."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-4-menos-3-mais-1",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 4 − 3 + 1?",
+            "resposta": {
+              "numerica": {
+                "valor": "2"
+              }
+            },
+            "explicacao": "2: 4 − 3 = 1 e 1 + 1 = 2."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem já, já, num armário de caixas."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é pegar uma peça no meio de uma pilha: o que precisa sair antes?"
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Num armário há 8 caixas. A de botões e a de tesouras estão no chão."
+        },
+        {
+          "fala": "A de linhas e a de agulhas estão apoiadas na de botões."
+        },
+        {
+          "fala": "A de tecidos está apoiada na de linhas e na de agulhas."
+        },
+        {
+          "fala": "A de fitas está apoiada na de agulhas, a de lãs na de fitas, e a de colas na de tesouras."
+        },
+        {
+          "fala": "Quantas caixas, no mínimo, você precisa tirar antes de abrir a de botões?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe a pilha no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: subir pelos apoios. Na de botões se apoiam a de linhas e a de agulhas: 2 caixas."
+        },
+        {
+          "fala": "Nelas se apoiam a de tecidos e a de fitas: mais 2. Na de fitas se apoia a de lãs: mais 1."
+        },
+        {
+          "fala": "Então saem 2 + 2 + 1 = 5 caixas antes de abrir a de botões."
+        },
+        {
+          "escrever": "q-subir"
+        },
+        {
+          "fala": "Segundo jeito: camada por camada. Primeiro saem as livres do caminho: tecidos e lãs."
+        },
+        {
+          "fala": "Depois saem linhas e fitas. Por fim sai a de agulhas, e a de botões fica livre: foram 5 caixas."
+        },
+        {
+          "escrever": "q-camadas"
+        },
+        {
+          "fala": "Terceiro jeito: pelo que fica. Das 8 caixas, 8 − 1 = 7 não são a de botões."
+        },
+        {
+          "fala": "Dessas 7, a de tesouras e a de colas não estão em cima dela. Com a de botões, ficam 1 + 2 = 3."
+        },
+        {
+          "fala": "Se 3 caixas ficam no lugar, as outras saem: 8 − 3 = 5 caixas."
+        },
+        {
+          "escrever": "q-ficam"
+        },
+        {
+          "fala": "Cuidado: tirar só as 2 que encostam na de botões não basta. A de tecidos está sobre as duas."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora o outro extremo: que caixas dá para tirar já, sem mexer em nenhuma outra?"
+        },
+        {
+          "fala": "São as que não têm nada em cima: tecidos, lãs e colas, 3 caixas."
+        },
+        {
+          "escrever": "q-livres"
+        },
+        {
+          "fala": "Segundo exemplo: a ordem de colagem. Quatro cartões foram colados, um por vez."
+        },
+        {
+          "fala": "O verde cobre o azul e o amarelo. O amarelo cobre o azul. O vermelho cobre o verde."
+        },
+        {
+          "fala": "Quem está coberto foi colado antes: a ordem foi azul, amarelo, verde e vermelho."
+        },
+        {
+          "fala": "O verde foi o terceiro colado e é o segundo de cima para baixo: 4 − 3 + 1 = 2."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outra pilha: caixotes numa feira. Ela tem 10 caixotes."
+        },
+        {
+          "fala": "Os de maçã, banana e coco estão no chão. O de pera está apoiado no de maçã."
+        },
+        {
+          "fala": "O de uva, nos de maçã e banana. O de kiwi, nos de banana e coco. O de manga, nos de pera e uva."
+        },
+        {
+          "fala": "O de figo, nos de uva e kiwi. O de limão, nos de manga e figo. O de caju, no de kiwi."
+        },
+        {
+          "pergunta": {
+            "id": "ex-banana",
+            "uso": "verificacao",
+            "enunciado": "Numa feira, os caixotes de maçã, banana e coco estão no chão. O de pera está apoiado no de maçã; o de uva, nos de maçã e banana; o de kiwi, nos de banana e coco; o de manga, nos de pera e uva; o de figo, nos de uva e kiwi; o de limão, nos de manga e figo; o de caju, no de kiwi. Quantos caixotes, no mínimo, você tira antes de pegar o de banana?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-so-de-cima"
+                  },
+                  {
+                    "valor": "7",
+                    "erro": "e-conta-a-propria"
+                  },
+                  {
+                    "valor": "9",
+                    "erro": "e-tira-tudo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: sobre o de banana estão uva e kiwi, depois manga, figo e caju, e por fim limão: 2 + 3 + 1 = 6."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-livres",
+            "uso": "verificacao",
+            "enunciado": "Numa feira, os caixotes de maçã, banana e coco estão no chão. O de pera está apoiado no de maçã; o de uva, nos de maçã e banana; o de kiwi, nos de banana e coco; o de manga, nos de pera e uva; o de figo, nos de uva e kiwi; o de limão, nos de manga e figo; o de caju, no de kiwi. Quantos caixotes dá para tirar já, sem mexer em nenhum outro?",
+            "resposta": {
+              "numerica": {
+                "valor": "2"
+              }
+            },
+            "explicacao": "2: só o de limão e o de caju não têm nada em cima."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-ficam-coco",
+            "uso": "verificacao",
+            "enunciado": "Numa feira, os caixotes de maçã, banana e coco estão no chão. O de pera está apoiado no de maçã; o de uva, nos de maçã e banana; o de kiwi, nos de banana e coco; o de manga, nos de pera e uva; o de figo, nos de uva e kiwi; o de limão, nos de manga e figo; o de caju, no de kiwi. Para pegar o de coco, quantos caixotes não precisam sair do lugar, sem contar o de coco?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-conta-a-propria"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5: sobre o de coco estão kiwi, figo, caju e limão, que saem, e dos 10 caixotes 10 − 1 − 4 = 5 ficam."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-segundo-adesivo",
+            "uso": "verificacao",
+            "enunciado": "Cinco adesivos foram colados um por vez: a lua cobre a estrela; a nuvem cobre a estrela e a lua; o sol cobre a lua e a nuvem; o raio cobre o sol. Qual foi o segundo adesivo colado?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "A lua"
+                  },
+                  {
+                    "texto": "O sol",
+                    "erro": "e-mesma-ordem"
+                  },
+                  {
+                    "texto": "A estrela"
+                  },
+                  {
+                    "texto": "A nuvem"
+                  },
+                  {
+                    "texto": "Não dá para saber"
+                  }
+                ],
+                "correta": "A"
+              }
+            },
+            "explicacao": "A lua: a estrela foi colada primeiro, depois a lua, a nuvem, o sol e o raio."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, outra pilha, com outras caixas. Use o jeito que achar melhor."
+        },
+        {
+          "pergunta": {
+            "id": "v-tres-caixas",
+            "uso": "variacao",
+            "enunciado": "A caixa azul e a branca estão no chão. A vermelha está apoiada na azul; a verde, na azul e na branca; a preta, na vermelha e na verde; a roxa, na branca. Quantas caixas, no mínimo, saem antes de abrir a azul?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-so-de-cima"
+                  },
+                  {
+                    "valor": "4",
+                    "erro": "e-conta-a-propria"
+                  },
+                  {
+                    "valor": "5",
+                    "erro": "e-tira-tudo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: sobre a azul estão a vermelha e a verde, e depois a preta: 2 + 1 = 3.",
+            "variacao": {
+              "funcao": "Achar o que sai antes numa pilha nova",
+              "muda": "as caixas e os apoios",
+              "permanece": "subir pelos apoios",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora a pergunta muda: em vez do que sai, conte as ordens possíveis de colagem."
+        },
+        {
+          "pergunta": {
+            "id": "v-ordens",
+            "uso": "variacao",
+            "enunciado": "Quatro adesivos foram colados um por vez. O raio cobre a lua e a estrela, e a nuvem cobre a estrela. Não há outras coberturas. Em quantas ordens diferentes eles podem ter sido colados?",
+            "resposta": {
+              "numerica": {
+                "valor": "5"
+              }
+            },
+            "explicacao": "5: com o raio por último, há 3 ordens; com o raio em terceiro, a nuvem é a última e há 2 ordens; 3 + 2 = 5.",
+            "variacao": {
+              "funcao": "Contar as ordens possíveis de colagem",
+              "muda": "pede-se quantas ordens servem, e não qual foi",
+              "permanece": "quem cobre foi colado depois",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora confira com cuidado as coberturas desses três cartões."
+        },
+        {
+          "pergunta": {
+            "id": "v-ciclo",
+            "uso": "variacao",
+            "enunciado": "Três cartões foram colados um por vez: o azul cobre o verde, o verde cobre o roxo e o roxo cobre o azul. Qual foi colado primeiro?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O azul"
+                  },
+                  {
+                    "texto": "O verde"
+                  },
+                  {
+                    "texto": "O roxo"
+                  },
+                  {
+                    "texto": "Nenhum: as coberturas dão uma volta"
+                  },
+                  {
+                    "texto": "Qualquer um dos três"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Nenhum: as coberturas dão uma volta, e cada cartão cobre outro, então nenhum pode ser o primeiro.",
+            "variacao": {
+              "funcao": "Ver uma pilha impossível de colar",
+              "muda": "as coberturas dão uma volta",
+              "permanece": "quem cobre foi colado depois",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-ciclo"
+        },
+        {
+          "fala": "Agora uma pilha simples: só pratos, um sobre o outro."
+        },
+        {
+          "pergunta": {
+            "id": "v-pratos",
+            "uso": "variacao",
+            "enunciado": "7 pratos estão empilhados, um sobre o outro. Quantos você tira antes de pegar o prato de baixo?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "1",
+                    "erro": "e-so-de-cima"
+                  },
+                  {
+                    "valor": "7",
+                    "erro": "e-conta-a-propria"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: os 6 pratos de cima saem, um depois do outro, e só então se pega o de baixo.",
+            "variacao": {
+              "funcao": "Pegar a peça de baixo de uma pilha simples",
+              "muda": "a pilha é uma coluna só",
+              "permanece": "tudo o que está em cima sai",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho de volta: da ordem em que foi posto para a ordem em que sai."
+        },
+        {
+          "pergunta": {
+            "id": "v-nono-prato",
+            "uso": "variacao",
+            "enunciado": "Numa pilha de 9 pratos, o prato azul foi o terceiro a ser posto. Ao desempilhar a pilha toda, em que posição o azul sai? Conte o primeiro a sair como 1.",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-mesma-ordem"
+                  }
+                ]
+              }
+            },
+            "explicacao": "7: quem foi posto por último sai primeiro, então o azul sai na posição 9 − 3 + 1 = 7.",
+            "variacao": {
+              "funcao": "Passar da ordem de pôr para a de tirar",
+              "muda": "o que se pede: a posição na saída",
+              "permanece": "a ordem de pôr é a inversa da de tirar",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-pratos"
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Numa pilha de P pratos, o prato posto na posição K sai, ao desempilhar, na posição",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "K",
+                    "erro": "e-mesma-ordem"
+                  },
+                  {
+                    "texto": "P − K"
+                  },
+                  {
+                    "texto": "P − K + 1"
+                  },
+                  {
+                    "texto": "P + K"
+                  },
+                  {
+                    "texto": "P − K − 1"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "P − K + 1: o primeiro posto sai por último e o último posto sai primeiro, então a posição é P − K + 1.",
+            "variacao": {
+              "funcao": "Generalizar a posição de saída",
+              "muda": "os números viram letras",
+              "permanece": "a ordem de pôr é a inversa da de tirar",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: para pegar uma peça, tire tudo o que está em cima dela, subindo pelos apoios."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "E a ordem de pôr é a inversa da de tirar: o primeiro posto é o último a sair."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-latas",
+            "uso": "verificacao",
+            "enunciado": "Seis latas formam uma pirâmide: 3 embaixo, 2 no meio e 1 em cima, cada uma apoiada em duas de baixo. Quantas latas você tira antes de pegar a do meio da fileira de baixo?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-so-de-cima"
+                  },
+                  {
+                    "valor": "4",
+                    "erro": "e-conta-a-propria"
+                  },
+                  {
+                    "valor": "5",
+                    "erro": "e-tira-tudo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: sobre a do meio da fileira de baixo estão as 2 do meio, e depois a de cima: 2 + 1 = 3."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-reguas",
+            "uso": "saida",
+            "enunciado": "Numa papelaria, as caixas de lápis e de réguas estão no chão; a de borrachas está apoiada na de lápis; a de gizes, nas de lápis e de réguas; a de clipes, na de réguas; a de pincéis, nas de borrachas e de gizes; a de grampos, na de pincéis. Quantas caixas, no mínimo, saem antes de abrir a de réguas?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-so-de-cima"
+                  },
+                  {
+                    "valor": "5",
+                    "erro": "e-conta-a-propria"
+                  },
+                  {
+                    "valor": "6",
+                    "erro": "e-tira-tudo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: sobre a de réguas estão gizes e clipes, e depois pincéis e grampos: 2 + 1 + 1 = 4."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-livres",
+            "uso": "saida",
+            "enunciado": "Numa papelaria, as caixas de lápis e de réguas estão no chão; a de borrachas está apoiada na de lápis; a de gizes, nas de lápis e de réguas; a de clipes, na de réguas; a de pincéis, nas de borrachas e de gizes; a de grampos, na de pincéis. Quantas caixas dá para tirar já, sem mexer em nenhuma outra?",
+            "resposta": {
+              "numerica": {
+                "valor": "2"
+              }
+            },
+            "explicacao": "2: só a de clipes e a de grampos não têm nada em cima."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-segundo",
+            "uso": "saida",
+            "enunciado": "Quatro adesivos foram colados um por vez: o peixe cobre o barco; a âncora cobre o barco e o peixe; a gaivota cobre o peixe e a âncora. Qual foi o segundo colado?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O peixe"
+                  },
+                  {
+                    "texto": "A âncora",
+                    "erro": "e-mesma-ordem"
+                  },
+                  {
+                    "texto": "O barco"
+                  },
+                  {
+                    "texto": "A gaivota"
+                  },
+                  {
+                    "texto": "Não dá para saber"
+                  }
+                ],
+                "correta": "A"
+              }
+            },
+            "explicacao": "O peixe: o barco foi colado primeiro, depois o peixe, a âncora e a gaivota."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-copos",
+            "uso": "pratica",
+            "enunciado": "Numa festa, 21 copos formam uma pirâmide de 6 fileiras: 6 embaixo, depois 5, 4, 3, 2 e 1. Cada copo de cima está apoiado em dois copos da fileira logo abaixo. Quantos copos você tira antes de pegar o segundo da fileira de baixo, contando da esquerda?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-so-de-cima"
+                  },
+                  {
+                    "valor": "10",
+                    "erro": "e-conta-a-propria"
+                  },
+                  {
+                    "valor": "20",
+                    "erro": "e-tira-tudo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "9: sobre o segundo copo de baixo há 2 copos, depois 2, 2, 2 e 1, e 2 + 2 + 2 + 2 + 1 = 9.",
+            "referencia": "ref-obmep-2023-n1-q1",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-galpao",
+            "uso": "pratica",
+            "enunciado": "Num galpão, as caixas de ferramentas, de tintas e de pregos estão no chão. A de lonas está apoiada nas de ferramentas e de tintas; a de cordas, na de tintas; a de telhas, nas de tintas e de pregos; a de sacos, na de ferramentas; a de baldes, nas de lonas e de cordas; a de vassouras, nas de cordas e de telhas; a de escadas, nas de baldes e de vassouras. Quantas caixas, no mínimo, saem antes de abrir a de tintas?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-so-de-cima"
+                  },
+                  {
+                    "valor": "7",
+                    "erro": "e-conta-a-propria"
+                  },
+                  {
+                    "valor": "9",
+                    "erro": "e-tira-tudo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: sobre a de tintas estão lonas, cordas e telhas, depois baldes e vassouras, e por fim escadas: 3 + 2 + 1 = 6.",
+            "referencia": "ref-canguru-2022-e-q4",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-cartoes",
+            "uso": "pratica",
+            "enunciado": "Seis cartões foram colados um por vez. O rosa cobre o cinza; o vinho cobre o bege; o cinza cobre o branco; o lilás cobre o rosa e o branco; o bege cobre o lilás e o cinza. Qual foi o quarto cartão colado?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O lilás"
+                  },
+                  {
+                    "texto": "O rosa",
+                    "erro": "e-mesma-ordem"
+                  },
+                  {
+                    "texto": "O bege"
+                  },
+                  {
+                    "texto": "O cinza"
+                  },
+                  {
+                    "texto": "Não dá para saber"
+                  }
+                ],
+                "correta": "A"
+              }
+            },
+            "explicacao": "O lilás: a ordem de colagem foi branco, cinza, rosa, lilás, bege e vinho, e o quarto colado foi o lilás.",
+            "referencia": "ref-obmep-2023-n1-q4",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

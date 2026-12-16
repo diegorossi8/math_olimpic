@@ -1,0 +1,16 @@
+{
+  "descricao": "texto de alternativa vazio",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/3/passos/3/pergunta/resposta/multipla_escolha/alternativas/1/texto",
+      "valor": ""
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "etapas[3].passos[3].pergunta.resposta.multipla_escolha.alternativas[1].texto"
+    }
+  ]
+}

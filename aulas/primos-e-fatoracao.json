@@ -1,0 +1,812 @@
+{
+  "versao_formato": 1,
+  "id": "primos-e-fatoracao",
+  "titulo": "Primos e fatoração: os tijolos dos números",
+  "topico": "Primos e fatoração",
+  "plano": {
+    "ponto_central": "Todo número maior que 1 é um produto de primos, de um jeito só; a fatoração mostra se ele é quadrado perfeito (cada primo aparece um número par de vezes) e quantos divisores tem (para cada primo, de 0 até o número de vezes em que aparece, e se multiplicam as escolhas)",
+    "ponto_dificil": "Parar a árvore num número que não é primo (4, 9, 15), perder um fator, completar só um dos primos sem par e esquecer a escolha de 0 vezes ao contar os divisores",
+    "ponto_chave": "Escrever a fatoração em fila, com os primos iguais juntos, e marcar os pares",
+    "pre_requisito": "Tabuada, critérios de divisibilidade e divisores em pares (aulas anteriores)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2019-n1-q7",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "fase": 1,
+      "questao": 7,
+      "observacao": "Só a estrutura: casas preenchidas com números primos e o produto de cada linha e de cada coluna dado; fatorar os produtos e cruzar os fatores nas casas comuns"
+    },
+    {
+      "id": "ref-obmep-2025-n1-q16",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questao": 16,
+      "observacao": "Só a estrutura: um produto de números seguidos, em que se olha quantas vezes cada primo aparece para chegar a um quadrado perfeito"
+    },
+    {
+      "id": "ref-obm-2024-n1-q4",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "questao": 4,
+      "observacao": "Só a estrutura: uma sequência em que, a cada passo, se fatora o número e se monta o seguinte a partir dos primos da fatoração; a prova conta os termos até a regra de parada, e a aula pergunta as trocas"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-fator-nao-primo",
+      "tipo": "conceito",
+      "descricao": "Para a árvore num número que não é primo: 2 × 2 × 4 × 3 × 5 para 240, ou acha que 49 é primo",
+      "origem": "Acha que terminou quando os fatores ficaram pequenos, sem conferir se ainda se dividem",
+      "reacao": "Confira cada número: ainda dá para dividir por um primo menor? Então ele não é primo."
+    },
+    {
+      "id": "e-perde-um-fator",
+      "tipo": "execucao",
+      "descricao": "Perde um fator na escada ou na árvore: 2 × 2 × 2 × 3 × 5 para 240, ou 98 vira 2 × 7",
+      "origem": "Esquece de repetir o mesmo primo quando ele divide mais de uma vez",
+      "reacao": "Falta um fator. Multiplique tudo de volta: tem de dar o número de partida."
+    },
+    {
+      "id": "e-completa-um-so",
+      "tipo": "estrategia",
+      "descricao": "Para virar quadrado, completa só um dos primos sem par: 240 × 5 = 1.200 ou 240 × 3 = 720",
+      "origem": "Resolve o primeiro primo sem par e para, sem olhar os outros",
+      "reacao": "Sobra um primo sem par. Cada primo tem de aparecer um número par de vezes."
+    },
+    {
+      "id": "e-esquece-o-zero",
+      "tipo": "conceito",
+      "descricao": "No número de divisores, multiplica as vezes sem somar 1: 4 × 1 × 1 = 4 para 240",
+      "origem": "Esquece a escolha de usar o primo 0 vezes",
+      "reacao": "Some 1 a cada quantidade de vezes: o zero também é uma escolha. Depois multiplique."
+    },
+    {
+      "id": "e-soma-as-escolhas",
+      "tipo": "conceito",
+      "descricao": "Soma as escolhas em vez de multiplicar: 5 + 2 + 2 = 9 para 240",
+      "origem": "Confunde escolhas que se combinam com opções que se somam",
+      "reacao": "As escolhas de cada primo se combinam: multiplique, e não some."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "180 × ? = quadrado perfeito"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "180 × 5 = 900 = 30 × 30"
+          },
+          {
+            "id": "q-divisores",
+            "texto": "divisores de 180: 3 × 3 × 2 = 18"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "1.001 = 7 × 11 × 13"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-arvore",
+            "texto": "180 = 18 × 10 = 2 × 9 × 2 × 5 = 2 × 2 × 3 × 3 × 5"
+          },
+          {
+            "id": "q-pares",
+            "texto": "pares: (2 × 2) e (3 × 3); sobra o 5"
+          },
+          {
+            "id": "q-escada",
+            "texto": "180, 90, 45, 15, 5, 1: divide por 2, 2, 3, 3, 5"
+          },
+          {
+            "id": "q-testar",
+            "texto": "360, 540, 720: não; 900 = 30 × 30"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-cubo",
+            "texto": "cubo: trios → 12 × 18 = 216 = 6 × 6 × 6"
+          },
+          {
+            "id": "q-var-51",
+            "texto": "51 é ímpar: um primo seria 2, e 49 = 7 × 7"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "fatore até sobrarem só primos; para quadrado, cada primo um número par de vezes"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "divisores: para cada primo, (vezes + 1) escolhas; multiplique"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-18-vezes-10",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 18 × 10?",
+            "resposta": {
+              "numerica": {
+                "valor": "180"
+              }
+            },
+            "explicacao": "18 × 10 = 180: é o 18 com um zero no fim."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-45-por-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 45 ÷ 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "45 ÷ 3 = 15, porque 3 × 15 = 45."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-30-vezes-30",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 30 × 30?",
+            "resposta": {
+              "numerica": {
+                "valor": "900"
+              }
+            },
+            "explicacao": "30 × 30 = 900, porque 3 × 3 = 9 e sobram dois zeros."
+          }
+        },
+        {
+          "fala": "Guarde 180, 15 e 900: vamos usá-los já já."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto são os números primos e a fatoração. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Qual o menor número positivo que, vezes 180, dá um quadrado perfeito?"
+        },
+        {
+          "fala": "Quadrado perfeito é um número que é outro número vezes ele mesmo, como 900 = 30 × 30."
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe a árvore no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: a árvore de fatores. Abro o 180 até só sobrarem números primos."
+        },
+        {
+          "fala": "180 = 18 × 10 = 2 × 9 × 2 × 5. O 9 ainda não é primo: 9 = 3 × 3."
+        },
+        {
+          "fala": "Agora só tem primos: 180 = 2 × 2 × 3 × 3 × 5. Junto em pares: (2 × 2) e (3 × 3)."
+        },
+        {
+          "escrever": "q-arvore"
+        },
+        {
+          "fala": "O 5 fica sozinho, então falta outro 5. Multiplico: 180 × 5 = 900, e 900 = 30 × 30."
+        },
+        {
+          "escrever": "q-pares"
+        },
+        {
+          "fala": "Segundo jeito: a escada de divisões. Divido pelo menor primo que couber, até chegar a 1."
+        },
+        {
+          "fala": "180 ÷ 2 = 90, 90 ÷ 2 = 45, 45 ÷ 3 = 15, 15 ÷ 3 = 5 e 5 ÷ 5 = 1."
+        },
+        {
+          "fala": "Os primos que usei foram 2, 2, 3, 3 e 5: os mesmos da árvore."
+        },
+        {
+          "escrever": "q-escada"
+        },
+        {
+          "fala": "Terceiro jeito: testar múltiplos de 180. Tenho 360, 540 e 720: nenhum é quadrado perfeito."
+        },
+        {
+          "fala": "O seguinte é 900 = 30 × 30, e 900 ÷ 180 = 5. O número procurado é o 5."
+        },
+        {
+          "escrever": "q-testar"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Quantos divisores tem 180? Para cada primo da fatoração, conto quantas vezes ele entra."
+        },
+        {
+          "fala": "O 2 entra 0, 1 ou 2 vezes: 3 escolhas. O 3 também: 3. O 5 entra 0 ou 1 vez: 2 escolhas."
+        },
+        {
+          "fala": "Multiplicando as escolhas: 3 × 3 × 2 = 18 divisores."
+        },
+        {
+          "escrever": "q-divisores"
+        },
+        {
+          "fala": "Segundo exemplo: fatorar 1.001. Ele não é múltiplo de 2, 3 nem 5, pelos critérios."
+        },
+        {
+          "fala": "Testando o 7: 1.001 ÷ 7 = 143. E 143 = 11 × 13, dois números primos."
+        },
+        {
+          "fala": "Então 1.001 = 7 × 11 × 13."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro número: o 240."
+        },
+        {
+          "pergunta": {
+            "id": "ex-fatoracao",
+            "uso": "verificacao",
+            "enunciado": "Qual é a fatoração de 240 em primos?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "2 × 2 × 4 × 3 × 5",
+                    "erro": "e-fator-nao-primo"
+                  },
+                  {
+                    "texto": "2 × 2 × 2 × 3 × 5",
+                    "erro": "e-perde-um-fator"
+                  },
+                  {
+                    "texto": "2 × 2 × 2 × 2 × 3 × 5"
+                  },
+                  {
+                    "texto": "2 × 2 × 2 × 2 × 15",
+                    "erro": "e-fator-nao-primo"
+                  },
+                  {
+                    "texto": "2 × 2 × 2 × 2 × 3 × 3 × 5"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "2 × 2 × 2 × 2 × 3 × 5: a escada de 240 dá 120, 60, 30, 15, 5 e 1, só com primos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-quadrado",
+            "uso": "verificacao",
+            "enunciado": "Qual é o menor número pelo qual se multiplica 240 para obter um quadrado perfeito?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-completa-um-so"
+                  },
+                  {
+                    "valor": "5",
+                    "erro": "e-completa-um-so"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Só o 3 e o 5 estão sozinhos, então faltam 3 × 5 = 15."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-menor-quadrado",
+            "uso": "verificacao",
+            "enunciado": "Qual é o menor quadrado perfeito que é múltiplo de 240?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "1.200",
+                    "erro": "e-completa-um-so"
+                  },
+                  {
+                    "texto": "720",
+                    "erro": "e-completa-um-so"
+                  },
+                  {
+                    "texto": "2.400"
+                  },
+                  {
+                    "texto": "3.600"
+                  },
+                  {
+                    "texto": "57.600"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "3.600: 240 × 15 = 3.600 = 60 × 60 é o primeiro múltiplo de 240 que é quadrado perfeito."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-divisores",
+            "uso": "verificacao",
+            "enunciado": "Quantos divisores tem 240?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-esquece-o-zero"
+                  },
+                  {
+                    "valor": "9",
+                    "erro": "e-soma-as-escolhas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O 2 entra de 0 a 4 vezes (5 escolhas); o 3 e o 5, de 0 a 1 vez (2 cada): 5 × 2 × 2 = 20 divisores."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-252",
+            "uso": "variacao",
+            "enunciado": "Qual é o menor número pelo qual se multiplica 252 para obter um quadrado perfeito?",
+            "resposta": {
+              "numerica": {
+                "valor": "7"
+              }
+            },
+            "explicacao": "252 = 2 × 2 × 3 × 3 × 7. Só o 7 está sozinho, então falta um 7: 252 × 7 = 1.764 = 42 × 42.",
+            "variacao": {
+              "funcao": "Fixar o método dos pares com outro número",
+              "muda": "o número (240 vira 252)",
+              "permanece": "fatorar e completar os primos sem par",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o quadrado vira cubo: os primos têm de aparecer em trios, e não em pares."
+        },
+        {
+          "pergunta": {
+            "id": "v-cubo",
+            "uso": "variacao",
+            "enunciado": "Qual é o menor número pelo qual se multiplica 12 para obter um cubo perfeito (como 8 = 2 × 2 × 2 ou 27 = 3 × 3 × 3)?",
+            "resposta": {
+              "numerica": {
+                "valor": "18"
+              }
+            },
+            "explicacao": "12 = 2 × 2 × 3. Um cubo pede trios: falta um 2 e faltam dois 3, 2 × 3 × 3 = 18. E 12 × 18 = 216 = 6 × 6 × 6.",
+            "variacao": {
+              "funcao": "Trocar pares por trios",
+              "muda": "o quadrado vira cubo",
+              "permanece": "fatorar e completar os primos",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-cubo"
+        },
+        {
+          "fala": "Agora uma pergunta sobre primos: ache dois que somam 51."
+        },
+        {
+          "pergunta": {
+            "id": "v-soma-51",
+            "uso": "variacao",
+            "enunciado": "Quais dois números primos somam 51?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "2 e 49",
+                    "erro": "e-fator-nao-primo"
+                  },
+                  {
+                    "texto": "4 e 47"
+                  },
+                  {
+                    "texto": "Nenhum par: um deles teria de ser 2, e 49 = 7 × 7 não é primo"
+                  },
+                  {
+                    "texto": "13 e 38"
+                  },
+                  {
+                    "texto": "11 e 40"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum par: um deles teria de ser 2, e 49 = 7 × 7 não é primo. Dois primos ímpares somam um número par, e 51 é ímpar.",
+            "variacao": {
+              "funcao": "Mostrar que a soma pedida é impossível",
+              "muda": "de fatorar para somar primos",
+              "permanece": "conferir se cada número é primo",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-51"
+        },
+        {
+          "fala": "Agora um número com um primo só: o 2 repetido seis vezes."
+        },
+        {
+          "pergunta": {
+            "id": "v-um-primo-so",
+            "uso": "variacao",
+            "enunciado": "Quantos divisores tem 2 × 2 × 2 × 2 × 2 × 2 (= 64)?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-esquece-o-zero"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O 2 entra de 0 a 6 vezes: 6 + 1 = 7 escolhas, e não há outro primo. São 7 divisores.",
+            "variacao": {
+              "funcao": "Ver o caso de um primo só",
+              "muda": "a fatoração tem um primo só",
+              "permanece": "somar 1 à quantidade de vezes",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho inverso: dado o número de divisores, ache o número."
+        },
+        {
+          "pergunta": {
+            "id": "v-dez-divisores",
+            "uso": "variacao",
+            "enunciado": "Qual é o menor número que tem exatamente 10 divisores?",
+            "resposta": {
+              "numerica": {
+                "valor": "48"
+              }
+            },
+            "explicacao": "10 = 5 × 2: o 2 entra até 4 vezes e o 3 entra até 1 vez. 2 × 2 × 2 × 2 × 3 = 48.",
+            "variacao": {
+              "funcao": "Inverter: dado o número de divisores, achar o número",
+              "muda": "o que se pede (de contar divisores para achar o número)",
+              "permanece": "multiplicar (vezes + 1)",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral sobre quadrados perfeitos."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Um número é quadrado perfeito exatamente quando, na fatoração em primos,",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Cada primo aparece pelo menos duas vezes"
+                  },
+                  {
+                    "texto": "Aparece o primo 2"
+                  },
+                  {
+                    "texto": "Todos os primos são diferentes"
+                  },
+                  {
+                    "texto": "Cada primo aparece um número par de vezes"
+                  },
+                  {
+                    "texto": "Cada primo aparece um número ímpar de vezes"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Cada primo aparece um número par de vezes: assim tudo se junta em pares iguais, e um lado de cada par é a raiz.",
+            "variacao": {
+              "funcao": "Generalizar a regra do quadrado perfeito",
+              "muda": "o número vira qualquer número",
+              "permanece": "os primos em pares",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: fatore até restarem primos. Quadrado: cada primo aparece um número par de vezes."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Para contar divisores, cada primo dá (vezes + 1) escolhas, e você multiplica as escolhas."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-divisores-de-72",
+            "uso": "verificacao",
+            "enunciado": "Quantos divisores tem 72 = 2 × 2 × 2 × 3 × 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-esquece-o-zero"
+                  },
+                  {
+                    "valor": "7",
+                    "erro": "e-soma-as-escolhas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O 2 tem 3 + 1 = 4 escolhas e o 3 tem 2 + 1 = 3 escolhas: 4 × 3 = 12 divisores."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-fatoracao-150",
+            "uso": "saida",
+            "enunciado": "Qual é a fatoração de 150 em primos?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "2 × 3 × 25",
+                    "erro": "e-fator-nao-primo"
+                  },
+                  {
+                    "texto": "2 × 5 × 15",
+                    "erro": "e-fator-nao-primo"
+                  },
+                  {
+                    "texto": "2 × 3 × 5 × 5"
+                  },
+                  {
+                    "texto": "2 × 3 × 5",
+                    "erro": "e-perde-um-fator"
+                  },
+                  {
+                    "texto": "3 × 5 × 5",
+                    "erro": "e-perde-um-fator"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "2 × 3 × 5 × 5: 150 ÷ 2 = 75, 75 ÷ 3 = 25, 25 ÷ 5 = 5 e 5 ÷ 5 = 1."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-quadrado-98",
+            "uso": "saida",
+            "enunciado": "Qual é o menor número pelo qual se multiplica 98 para obter um quadrado perfeito?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "14",
+                    "erro": "e-perde-um-fator"
+                  },
+                  {
+                    "valor": "1",
+                    "erro": "e-perde-um-fator"
+                  }
+                ]
+              }
+            },
+            "explicacao": "98 = 2 × 7 × 7. O 7 já tem par, e o 2 está sozinho: falta um 2. 98 × 2 = 196 = 14 × 14."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-divisores-108",
+            "uso": "saida",
+            "enunciado": "Quantos divisores tem 2 × 2 × 3 × 3 × 3 (= 108)?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-esquece-o-zero"
+                  },
+                  {
+                    "valor": "7",
+                    "erro": "e-soma-as-escolhas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O 2 tem 2 + 1 = 3 escolhas e o 3 tem 3 + 1 = 4 escolhas: 3 × 4 = 12 divisores."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e da OBM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-tabela-de-primos",
+            "uso": "pratica",
+            "enunciado": "Numa tabela de 2 linhas e 2 colunas, cada casa tem um número primo. O produto da linha de cima é 21, o da linha de baixo é 10, o da coluna da esquerda é 14 e o da coluna da direita é 15. Que primo está na casa de cima, à esquerda?",
+            "resposta": {
+              "numerica": {
+                "valor": "7"
+              }
+            },
+            "explicacao": "21 = 3 × 7 e 14 = 2 × 7: o 7 é o primo comum, na casa de cima, à esquerda. As outras casas têm 3, 2 e 5.",
+            "referencia": "ref-obmep-2019-n1-q7",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-produto-de-5-a-10",
+            "uso": "pratica",
+            "enunciado": "A Lia escreve os números de 5 a 10 e multiplica todos: 5 × 6 × 7 × 8 × 9 × 10. Depois ela multiplica o resultado por um número n, o menor possível, para obter um quadrado perfeito. Qual é n?",
+            "resposta": {
+              "numerica": {
+                "valor": "42",
+                "erros": [
+                  {
+                    "valor": "7",
+                    "erro": "e-completa-um-so"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Nos fatores, o 2 aparece 5 vezes, o 3 aparece 3 vezes, o 5 aparece 2 vezes e o 7 aparece 1 vez. Faltam um 2, um 3 e um 7: n = 2 × 3 × 7 = 42.",
+            "referencia": "ref-obmep-2025-n1-q16",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-soma-dos-fatores",
+            "uso": "pratica",
+            "enunciado": "Comece com 144. A cada passo, fatore o número e troque-o pela soma dos seus fatores primos, contando as repetições (por exemplo, 12 = 2 × 2 × 3 vira 2 + 2 + 3 = 7). Pare quando o número for primo. Quantas trocas são feitas até parar?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "4 trocas: 144 = 2 × 2 × 2 × 2 × 3 × 3 vira 8 + 6 = 14; 14 = 2 × 7 vira 9; 9 = 3 × 3 vira 6; 6 = 2 × 3 vira 5, que é primo. De 144 até 5 são 4 trocas.",
+            "referencia": "ref-obm-2024-n1-q4",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

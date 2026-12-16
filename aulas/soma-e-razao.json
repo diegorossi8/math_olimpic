@@ -1,0 +1,748 @@
+{
+  "versao_formato": 1,
+  "id": "soma-e-razao",
+  "titulo": "Soma e razão: contar partes iguais",
+  "topico": "Problemas-tipo: soma e razão, diferença e razão",
+  "plano": {
+    "ponto_central": "Quando uma quantidade é N vezes a outra, desenha-se a menor como 1 parte e a maior como N partes iguais. A soma vale N + 1 partes, e a diferença vale N − 1 partes. Divide-se e acha-se uma parte. Com a razão a para b, são a + b partes",
+    "ponto_dificil": "Dividir a soma por N, esquecendo a parte da menor (48 ÷ 3 = 16); usar as partes da soma na diferença, ou o contrário; responder a outra quantidade",
+    "ponto_chave": "O desenho de barras (metodologia 2.3), contar as partes antes de dividir e conferir somando",
+    "pre_requisito": "A aula soma-e-diferenca (bloco 3) e a aula razao-e-regra-de-tres"
+  },
+  "referencias": [
+    {
+      "id": "ref-canguru-2025-e-q13",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2025,
+      "questao": 13,
+      "observacao": "Só a estrutura: um total repartido entre vários, em que um recebe um múltiplo do que recebe cada um dos outros; conta-se em partes iguais. Na questão, 6 ovelhas e a menor recebe o dobro, ao todo 7 partes. Na aula, 4 grupos e o maior recebe o triplo, ao todo 6 partes"
+    },
+    {
+      "id": "ref-obmep-2012-n1-q17",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2012,
+      "fase": 1,
+      "questao": 17,
+      "observacao": "Só a estrutura: tira-se um entre vários grupos de tamanhos dados, e no que sobra uma cor é um múltiplo da outra; o total que sobra tem de ser múltiplo do número de partes. Na questão, 5 cestas, com limões o dobro das laranjas, e pede-se a cesta vendida. Na aula, 4 sacolas, verdes o triplo das azuis, e pede-se quantas azuis sobraram"
+    },
+    {
+      "id": "ref-obmep-2009-n1-q7",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2009,
+      "fase": 1,
+      "questao": 7,
+      "observacao": "Só a estrutura: uma troca entre duas pessoas faz uma ficar com um múltiplo da outra, e outra informação dá a diferença; com diferença e razão, acham-se as quantidades. Na questão, peixes, duas falas condicionais com o dobro e pede-se o total. Na aula, a diferença dada direto, o triplo depois da troca, e pede-se o que a Sol tem"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-esquece-a-parte-menor",
+      "tipo": "conceito",
+      "descricao": "Divide pelas partes da maior, sem contar a parte da menor (ex.: 15 em vez de 12 para 60 alunos, música o quádruplo de teatro)",
+      "origem": "Acha que só a quantidade maior tem partes",
+      "reacao": "Conte as partes do desenho: a menor quantidade também é uma parte."
+    },
+    {
+      "id": "e-partes-trocadas",
+      "tipo": "conceito",
+      "descricao": "Usa N + 1 partes na diferença, ou N − 1 na soma (ex.: 9 em vez de 15 para diferença 45 e quádruplo)",
+      "origem": "Mistura a soma com a diferença na hora de contar as partes",
+      "reacao": "Na soma entram todas as partes; na diferença, só as partes a mais."
+    },
+    {
+      "id": "e-da-a-parte",
+      "tipo": "leitura",
+      "descricao": "Responde a outra quantidade (ex.: 12 em vez de 48 para os alunos de música)",
+      "origem": "Acha a parte certa, mas não relê qual quantidade a pergunta pede",
+      "reacao": "Essa é a outra quantidade: confira qual a pergunta pede."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "corda de 48 m; maior = 3 × menor"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "12 m e 36 m"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "diferença 24 = 2 partes → 12"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "35 peixes, 2 : 3 → 35 ÷ 5 = 7; 14 e 21"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-barras",
+            "texto": "1 + 3 = 4 partes; 48 ÷ 4 = 12; 12 × 3 = 36"
+          },
+          {
+            "id": "q-tentativas",
+            "texto": "10 + 30 = 40; 12 + 36 = 48"
+          },
+          {
+            "id": "q-proporcao",
+            "texto": "48 = 12 × 4 → 12 × 1 e 12 × 3"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "48 ÷ 3 = 16: não"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-tres",
+            "texto": "1 + 2 + 3 = 6 partes; 72 ÷ 6 = 12"
+          },
+          {
+            "id": "q-var-balas",
+            "texto": "50 ÷ 4 não é exato"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "soma: N + 1 partes; divida e ache 1 parte"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "diferença: N − 1 partes"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-10-vezes-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 10 × 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "40"
+              }
+            },
+            "explicacao": "40: 10 × 4 = 40, porque 10 + 10 + 10 + 10 = 40."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-35-por-5",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 35 ÷ 5?",
+            "resposta": {
+              "numerica": {
+                "valor": "7"
+              }
+            },
+            "explicacao": "7: 35 ÷ 5 = 7, porque 7 × 5 = 35."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-7-vezes-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 7 × 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "21"
+              }
+            },
+            "explicacao": "21: 7 × 3 = 21, porque 7 + 7 + 7 = 21."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem numa corda e num aquário."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o problema é uma corda de 48 metros. Ela foi cortada em dois pedaços."
+        },
+        {
+          "fala": "O pedaço maior tem o triplo do tamanho do menor."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O problema: quanto mede cada pedaço?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe duas barras no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "O dobro é 2 vezes, o triplo é 3 vezes e o quádruplo é 4 vezes."
+        },
+        {
+          "fala": "Primeiro jeito: barras. O pedaço menor é 1 parte. O maior, que é o triplo, tem 3 partes."
+        },
+        {
+          "fala": "Juntos são 1 + 3 = 4 partes. Os 48 metros se dividem em 4 partes: 48 ÷ 4 = 12."
+        },
+        {
+          "fala": "Cada parte vale 12. O menor tem 12 metros, e o maior tem 12 × 3 = 36 metros."
+        },
+        {
+          "escrever": "q-barras"
+        },
+        {
+          "fala": "Segundo jeito: tentativas organizadas. Com o menor de 10, o maior teria 30."
+        },
+        {
+          "fala": "As 4 partes de 10 dão 10 × 4 = 40, e 10 + 30 = 40. Faltam 8 para os 48."
+        },
+        {
+          "fala": "Com o menor de 12, o maior tem 36, e 12 + 36 = 48. Deu certo."
+        },
+        {
+          "escrever": "q-tentativas"
+        },
+        {
+          "fala": "Terceiro jeito: a proporção. Se o menor tivesse 1, o total seria 1 + 3 = 4."
+        },
+        {
+          "fala": "Como 48 é 12 vezes 4, os pedaços são 12 vezes maiores: 12 × 1 = 12 e 12 × 3 = 36."
+        },
+        {
+          "escrever": "q-proporcao"
+        },
+        {
+          "fala": "Os três jeitos dão 12 e 36 metros."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Cuidado: 48 ÷ 3 = 16 está errado. O 3 diz quantas partes tem o maior, e o total tem 4."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Agora a diferença: o maior passa o menor em 24 metros e é o triplo dele."
+        },
+        {
+          "fala": "O que passa são 3 − 1 = 2 partes. Cada parte vale 24 ÷ 2 = 12 metros."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo: a razão 2 para 3 quer dizer 2 partes para 3 partes."
+        },
+        {
+          "fala": "Num aquário com 35 peixes, a razão entre vermelhos e amarelos é 2 para 3."
+        },
+        {
+          "fala": "São 2 + 3 = 5 partes, e 35 ÷ 5 = 7 peixes em cada parte."
+        },
+        {
+          "fala": "Vermelhos: 7 × 2 = 14. Amarelos: 7 × 3 = 21."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema. Use os jeitos que vimos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-partes",
+            "uso": "verificacao",
+            "enunciado": "Numa escola, 60 alunos fazem teatro ou música, e ninguém faz os dois. Os de música são o quádruplo dos de teatro. Desenhando os de teatro como 1 parte, em quantas partes iguais fica o total de alunos?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-esquece-a-parte-menor"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5: teatro é 1 parte e música é 4 partes, então são 1 + 4 = 5 partes."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-teatro",
+            "uso": "verificacao",
+            "enunciado": "Numa escola, 60 alunos fazem teatro ou música, e ninguém faz os dois. Os de música são o quádruplo dos de teatro. Quantos alunos fazem teatro?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "15",
+                    "erro": "e-esquece-a-parte-menor"
+                  }
+                ]
+              }
+            },
+            "explicacao": "12: são 5 partes, e 60 ÷ 5 = 12 alunos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-musica",
+            "uso": "verificacao",
+            "enunciado": "Numa escola, 60 alunos fazem teatro ou música, e ninguém faz os dois. Os de música são o quádruplo dos de teatro. Quantos alunos fazem música?",
+            "resposta": {
+              "numerica": {
+                "valor": "48",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-da-a-parte"
+                  }
+                ]
+              }
+            },
+            "explicacao": "48: cada parte vale 12, e música tem 4 partes: 12 × 4 = 48 alunos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-diferenca",
+            "uso": "verificacao",
+            "enunciado": "Noutra escola, os alunos de música passam os de teatro em 45 e são o quádruplo deles. Quantos alunos fazem teatro?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "9",
+                    "erro": "e-partes-trocadas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "15: a diferença é 4 − 1 = 3 partes, e 45 ÷ 3 = 15 alunos."
+          }
+        },
+        {
+          "fala": "Conferindo: 12 de teatro e 48 de música somam 60, e 48 é 4 vezes 12."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-padrao",
+            "uso": "variacao",
+            "enunciado": "Uma corda de 60 metros foi cortada em dois pedaços, e o maior tem o dobro do menor. Quanto mede o menor?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "30",
+                    "erro": "e-esquece-a-parte-menor"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20: são 1 + 2 = 3 partes, e 60 ÷ 3 = 20 metros.",
+            "variacao": {
+              "funcao": "Aplicar o método a outro total e a outra razão",
+              "muda": "o total e a razão: 60 e o dobro",
+              "permanece": "a menor é 1 parte e a soma tem N + 1 partes",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-tres-irmaos",
+            "uso": "variacao",
+            "enunciado": "Três irmãos têm juntos 72 figurinhas. O do meio tem o dobro do caçula, e o mais velho, o triplo do caçula. Quantas figurinhas tem o caçula?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "14,4",
+                    "erro": "e-esquece-a-parte-menor"
+                  }
+                ]
+              }
+            },
+            "explicacao": "12: o caçula é 1 parte, o do meio 2 e o mais velho 3, ao todo 1 + 2 + 3 = 6 partes, e 72 ÷ 6 = 12.",
+            "variacao": {
+              "funcao": "Passar de duas para três quantidades",
+              "muda": "a quantidade de irmãos: três",
+              "permanece": "a menor é 1 parte e a soma conta as partes de todos",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: com três quantidades, some as partes de todas: 1 + 2 + 3 = 6."
+        },
+        {
+          "escrever": "q-var-tres"
+        },
+        {
+          "pergunta": {
+            "id": "v-50-balas",
+            "uso": "variacao",
+            "enunciado": "Duas crianças vão repartir 50 balas, sem quebrar nenhuma, e uma deve ficar com o triplo da outra. Com quantas balas fica a que recebe menos?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "12"
+                  },
+                  {
+                    "texto": "13"
+                  },
+                  {
+                    "texto": "25"
+                  },
+                  {
+                    "texto": "Nenhum número: 50 não se divide em 4 partes iguais"
+                  },
+                  {
+                    "texto": "16"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Nenhum número: 50 não se divide em 4 partes iguais. 50 ÷ 4 não é exato: 4 × 12 = 48 e 4 × 13 = 52.",
+            "variacao": {
+              "funcao": "Dar um total que as partes não dividem",
+              "muda": "o total: 50, que não é múltiplo de 4",
+              "permanece": "dividir o total em partes iguais",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: 50 ÷ 4 não é exato, então não há como repartir de verdade."
+        },
+        {
+          "escrever": "q-var-balas"
+        },
+        {
+          "pergunta": {
+            "id": "v-iguais",
+            "uso": "variacao",
+            "enunciado": "Uma corda de 48 metros foi cortada em dois pedaços do mesmo tamanho, isto é, o maior tem 1 vez o menor. Quanto mede cada pedaço?",
+            "resposta": {
+              "numerica": {
+                "valor": "24"
+              }
+            },
+            "explicacao": "24: são 1 + 1 = 2 partes, e 48 ÷ 2 = 24 metros.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: a razão é 1",
+              "muda": "a razão: 1 vez",
+              "permanece": "a menor é 1 parte e a soma tem N + 1 partes",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-total",
+            "uso": "variacao",
+            "enunciado": "Uma caixa tem 9 bombons de morango, e os de chocolate são o quádruplo dos de morango. Quantos bombons há na caixa?",
+            "resposta": {
+              "numerica": {
+                "valor": "45",
+                "erros": [
+                  {
+                    "valor": "36",
+                    "erro": "e-da-a-parte"
+                  }
+                ]
+              }
+            },
+            "explicacao": "45: o morango é 1 parte, com 9 bombons, e o total tem 1 + 4 = 5 partes: 9 × 5 = 45.",
+            "variacao": {
+              "funcao": "Inverter: uma quantidade é dada e a pergunta é o total",
+              "muda": "o que se dá e o que se pede",
+              "permanece": "a menor é 1 parte e a soma tem N + 1 partes",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Se a soma de duas quantidades é S e a maior é N vezes a menor, a menor é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "S ÷ N",
+                    "erro": "e-esquece-a-parte-menor"
+                  },
+                  {
+                    "texto": "S ÷ (N − 1)",
+                    "erro": "e-partes-trocadas"
+                  },
+                  {
+                    "texto": "S ÷ (N + 1)"
+                  },
+                  {
+                    "texto": "S × N ÷ (N + 1)",
+                    "erro": "e-da-a-parte"
+                  },
+                  {
+                    "texto": "(S − N) ÷ 2"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "S ÷ (N + 1): a soma tem N + 1 partes iguais, e a menor é 1 delas.",
+            "variacao": {
+              "funcao": "Generalizar para qualquer soma e qualquer razão",
+              "muda": "os números viram letras: S e N",
+              "permanece": "a menor é 1 parte e a soma tem N + 1 partes",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: se uma quantidade é N vezes a outra, a soma tem N + 1 partes."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Na diferença, são N − 1 partes: a parte da menor fica de fora."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-diferenca-30",
+            "uso": "verificacao",
+            "enunciado": "Dois números diferem em 30, e o maior é o quádruplo do menor. Qual é o menor?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-partes-trocadas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "10: a diferença é 4 − 1 = 3 partes, e 30 ÷ 3 = 10."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-dobro",
+            "uso": "saida",
+            "enunciado": "Duas caixas têm juntas 72 lápis, e uma tem o dobro da outra. Quantos lápis tem a caixa maior?",
+            "resposta": {
+              "numerica": {
+                "valor": "48",
+                "erros": [
+                  {
+                    "valor": "36",
+                    "erro": "e-esquece-a-parte-menor"
+                  },
+                  {
+                    "valor": "24",
+                    "erro": "e-da-a-parte"
+                  }
+                ]
+              }
+            },
+            "explicacao": "48: são 1 + 2 = 3 partes, cada parte vale 72 ÷ 3 = 24, e a maior tem 2 × 24 = 48."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-turma",
+            "uso": "saida",
+            "enunciado": "Uma turma tem 32 alunos, e a razão entre meninos e meninas é 3 para 5. Quantas meninas há?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-da-a-parte"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20: são 3 + 5 = 8 partes, 32 ÷ 8 = 4, e as meninas são 5 × 4 = 20."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-gato",
+            "uso": "saida",
+            "enunciado": "Um cachorro pesa 5 vezes o peso de um gato, e pesa 24 quilos a mais que o gato. Quanto pesa o gato, em quilos?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-partes-trocadas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: a diferença é 5 − 1 = 4 partes, e 24 ÷ 4 = 6 quilos."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo das provas. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-folhas",
+            "uso": "pratica",
+            "enunciado": "Uma professora repartiu 84 folhas entre 4 grupos. O grupo maior recebeu o triplo de cada um dos outros três, que receberam quantidades iguais. Quantas folhas recebeu o grupo maior?",
+            "resposta": {
+              "numerica": {
+                "valor": "42"
+              }
+            },
+            "explicacao": "42: os três grupos menores têm 1 parte cada e o maior, 3 partes: 1 + 1 + 1 + 3 = 6 partes. 84 ÷ 6 = 14, e o maior recebeu 3 × 14 = 42.",
+            "referencia": "ref-canguru-2025-e-q13",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-sacolas",
+            "uso": "pratica",
+            "enunciado": "Quatro sacolas têm 7, 9, 13 e 18 bolinhas, verdes e azuis misturadas. Depois que uma das sacolas foi dada, as bolinhas verdes que sobraram eram o triplo das azuis que sobraram. Quantas bolinhas azuis sobraram?",
+            "resposta": {
+              "numerica": {
+                "valor": "10"
+              }
+            },
+            "explicacao": "10: o que sobrou tem 3 + 1 = 4 partes, então é um múltiplo de 4. As sacolas somam 47, e só 47 − 7 = 40 é múltiplo de 4. Então 40 ÷ 4 = 10.",
+            "referencia": "ref-obmep-2012-n1-q17",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-macas",
+            "uso": "pratica",
+            "enunciado": "A Sol tinha 6 maçãs a mais que o Rui. Então o Rui deu 3 maçãs para a Sol, e ela ficou com o triplo das maçãs dele. Quantas maçãs a Sol tinha antes?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "15: depois da troca, a Sol passa o Rui em 6 + 3 + 3 = 12, que são 3 − 1 = 2 partes. Cada parte vale 6, o Rui ficou com 6, tinha 9, e a Sol tinha 6 + 9 = 15.",
+            "referencia": "ref-obmep-2009-n1-q7",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

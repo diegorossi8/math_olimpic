@@ -1,0 +1,16 @@
+{
+  "descricao": "alternativa aponta para erro que não existe",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/3/passos/3/pergunta/resposta/multipla_escolha/alternativas/3/erro",
+      "valor": "e-x"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "etapas[3].passos[3].pergunta.resposta.multipla_escolha.alternativas[3].erro"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "descricao": "evidência sem o número da questão",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/topicos/2/evidencias/0/questao"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "prova-invalida",
+      "caminho": "topicos[2].evidencias[0].questao"
+    }
+  ]
+}

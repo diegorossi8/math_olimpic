@@ -1,0 +1,73 @@
+{
+  "descricao": "âncora e exploração trocadas",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/1",
+      "valor": {
+        "etapa": "exploracao",
+        "minutos": 10,
+        "passos": [
+          {
+            "fala": "Tirando a diferença, sobram duas barras iguais."
+          },
+          {
+            "pausa": 20
+          },
+          {
+            "escrever": "q-metodo-1"
+          },
+          {
+            "escrever": "q-metodo-2"
+          }
+        ]
+      }
+    },
+    {
+      "op": "trocar",
+      "caminho": "/etapas/2",
+      "valor": {
+        "etapa": "ancora",
+        "minutos": 5,
+        "passos": [
+          {
+            "fala": "Este é o problema de hoje."
+          },
+          {
+            "escrever": "q-ancora-1"
+          },
+          {
+            "pergunta": {
+              "id": "a1",
+              "uso": "ancora",
+              "enunciado": "Dois números somam 20 e a diferença entre eles é 4. Qual é o maior?",
+              "resposta": {
+                "numerica": {
+                  "valor": "12",
+                  "erros": [
+                    {
+                      "valor": "10",
+                      "erro": "e-soma-metade"
+                    },
+                    {
+                      "valor": "24",
+                      "erro": "e-esquece-dividir"
+                    }
+                  ]
+                }
+              },
+              "explicacao": "20 − 4 = 16; 16 ÷ 2 = 8 é o menor; o maior é 8 + 4 = 12.",
+              "referencia": "ref-teste"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "etapas-ordem",
+      "caminho": "etapas"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "valor 2 num obmep-f1",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/valor",
+      "valor": 2
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "valor-do-estilo",
+      "caminho": "questoes[0].valor"
+    }
+  ]
+}

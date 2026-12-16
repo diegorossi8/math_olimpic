@@ -1,0 +1,16 @@
+{
+  "descricao": "título vazio",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/titulo",
+      "valor": ""
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "titulo"
+    }
+  ]
+}

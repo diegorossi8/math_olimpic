@@ -1,0 +1,16 @@
+{
+  "descricao": "item com resposta e sem critério de resposta",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/0/criterios/0/tipo",
+      "valor": "justificativa"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "rubrica",
+      "caminho": "questoes[1].gabarito.discursiva.itens[0]"
+    }
+  ]
+}

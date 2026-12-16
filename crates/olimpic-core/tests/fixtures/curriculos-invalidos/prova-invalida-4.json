@@ -1,0 +1,16 @@
+{
+  "descricao": "evidência com ano fora da faixa",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/topicos/2/evidencias/0/ano",
+      "valor": 1900
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "prova-invalida",
+      "caminho": "topicos[2].evidencias[0].ano"
+    }
+  ]
+}

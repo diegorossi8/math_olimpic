@@ -1,0 +1,18 @@
+{
+  "descricao": "pré-requisito que não é tópico",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/topicos/1/pre_requisitos",
+      "valor": [
+        "topico-z"
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "topicos[1].pre_requisitos[0]"
+    }
+  ]
+}

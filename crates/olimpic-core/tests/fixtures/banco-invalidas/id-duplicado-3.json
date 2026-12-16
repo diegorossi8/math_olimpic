@@ -1,0 +1,16 @@
+{
+  "descricao": "questão com o id da lista",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/id",
+      "valor": "minima"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "id-duplicado",
+      "caminho": "questoes[0].id"
+    }
+  ]
+}

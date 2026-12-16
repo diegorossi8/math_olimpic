@@ -1,0 +1,16 @@
+{
+  "descricao": "`nivel` em pergunta de saída",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/5/passos/0/pergunta/nivel",
+      "valor": "base"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "campo-do-uso",
+      "caminho": "etapas[5].passos[0].pergunta.nivel"
+    }
+  ]
+}

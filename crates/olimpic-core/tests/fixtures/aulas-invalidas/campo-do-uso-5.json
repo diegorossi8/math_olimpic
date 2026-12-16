@@ -1,0 +1,25 @@
+{
+  "descricao": "`variacao` em pergunta de saída",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/5/passos/0/pergunta/variacao",
+      "valor": {
+        "funcao": "Mostrar que o método vale com números ímpares",
+        "muda": "a soma e a diferença ficam ímpares",
+        "permanece": "a estrutura soma e diferença",
+        "categorias": [
+          "nao_padrao"
+        ],
+        "padrao": "separacao",
+        "formato": "um_problema_muitas_variacoes"
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "campo-do-uso",
+      "caminho": "etapas[5].passos[0].pergunta.variacao"
+    }
+  ]
+}

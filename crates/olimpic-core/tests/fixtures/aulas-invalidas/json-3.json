@@ -1,0 +1,16 @@
+{
+  "descricao": "campo desconhecido `funçao` na variação",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/3/passos/1/pergunta/variacao/funçao",
+      "valor": "x"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "json",
+      "caminho": "etapas[3].passos[1].pergunta.variacao.funçao"
+    }
+  ]
+}

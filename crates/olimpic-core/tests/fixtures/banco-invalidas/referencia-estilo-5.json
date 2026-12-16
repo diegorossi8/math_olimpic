@@ -1,0 +1,31 @@
+{
+  "descricao": "fase numa prova de fase única",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/estilo",
+      "valor": "canguru"
+    },
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/valor",
+      "valor": 3
+    },
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/referencia/prova",
+      "valor": "Canguru de Matemática Brasil"
+    },
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/referencia/nivel",
+      "valor": "Nível E"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-estilo",
+      "caminho": "questoes[0].referencia.fase"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "descricao": "erro previsto sem `reacao`",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/erros_previstos/0/reacao"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "json",
+      "caminho": "erros_previstos[0]"
+    }
+  ]
+}

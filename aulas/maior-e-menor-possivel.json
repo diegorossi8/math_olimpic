@@ -1,0 +1,801 @@
+{
+  "versao_formato": 1,
+  "id": "maior-e-menor-possivel",
+  "titulo": "Máximos e mínimos: um exemplo e um porquê",
+  "topico": "Máximos e mínimos: construir e provar",
+  "plano": {
+    "ponto_central": "Para achar o maior (ou o menor) valor possível, faça duas coisas: mostre um exemplo que chega lá e explique por que não dá para passar dele; para deixar uma parte grande, deixe as outras com o mínimo que a regra permite",
+    "ponto_dificil": "Ignorar \"todas diferentes\"; começar do 0 quando a regra pede pelo menos 1; pôr algarismos grandes nas casas de menos valor; responder o maior quando se pede o menor; parar no primeiro exemplo que funciona",
+    "ponto_chave": "O par \"exemplo + motivo\" escrito no quadro e a pergunta \"dá para melhorar?\"",
+    "pre_requisito": "Lógica e dedução e cálculo esperto (aula calculo-esperto)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2022-n1-f2-q3",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 2,
+      "questao": 3,
+      "observacao": "Só a estrutura: pessoas que moram numa rua reta se encontram num ponto dela; a soma das distâncias andadas é a menor quando o encontro é na casa do meio. Aqui são escolas e um bebedouro numa ciclovia, com cinco pontos em vez de três"
+    },
+    {
+      "id": "ref-obm-2023-n1-q5",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "questao": 5,
+      "observacao": "Só a estrutura: pontos cujas distâncias entre si devem cobrir todos os inteiros de 1 até o número de pares de pontos; o número de pares limita o que dá para medir, e para os casos possíveis mostra-se uma construção. Aqui os pontos são traços numa régua"
+    },
+    {
+      "id": "ref-canguru-2022-e-q17",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2022,
+      "questao": 17,
+      "observacao": "Só a estrutura: figuras com três propriedades (cor, tamanho e forma); escolher o menor grupo com exatamente duas figuras de cada propriedade, usando figuras que têm mais de uma. Aqui são contas de um colar, e a resposta é outra"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-esquece-diferentes",
+      "tipo": "leitura",
+      "descricao": "Ignora \"todas diferentes\": dá 1 a cada um dos outros, 30 − 4 = 26 em vez de 20, ou divide igual, 30 ÷ 5 = 6 em vez de 8",
+      "origem": "Lê só \"pelo menos 1\" e esquece que as quantidades têm de ser diferentes",
+      "reacao": "As quantidades têm de ser diferentes. Dê a cada outro uma que ninguém mais tem."
+    },
+    {
+      "id": "e-comeca-do-zero",
+      "tipo": "execucao",
+      "descricao": "Começa abaixo do mínimo que a regra pede: 30 − (0 + 1 + 2 + 3) = 24 em vez de 20, como se alguém pudesse ficar sem nada",
+      "origem": "Conta a partir do 0 e esquece que cada um recebe pelo menos o mínimo da regra",
+      "reacao": "Cada um recebe pelo menos o mínimo da regra. Comece a lista dos outros nele."
+    },
+    {
+      "id": "e-casa-errada",
+      "tipo": "conceito",
+      "descricao": "Põe os algarismos grandes nas casas de menos valor: com 1, 3, 5 e 7 e a maior soma, faz 15 + 37 = 52 em vez de 124",
+      "origem": "Não vê que o algarismo da dezena vale 10 vezes mais que o da unidade",
+      "reacao": "O algarismo da dezena vale 10 vezes mais. Veja quais devem ir para lá nesta soma."
+    },
+    {
+      "id": "e-confunde-extremos",
+      "tipo": "leitura",
+      "descricao": "Responde o maior quando se pede o menor: 20 em vez de 8",
+      "origem": "Repete o cálculo do outro extremo sem reler o que a pergunta pede",
+      "reacao": "Releia a pergunta: ela pede o menor valor possível, e você deu o maior."
+    },
+    {
+      "id": "e-para-no-exemplo",
+      "tipo": "verificacao",
+      "descricao": "Mostra um jeito que funciona e não procura um melhor: marca todo centímetro, 7 traços em vez de 4",
+      "origem": "Para no primeiro exemplo que serve, sem perguntar se dá para melhorar",
+      "reacao": "Esse jeito serve, mas dá para melhorar? Tire um traço e confira se ainda serve."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "25 balas, 6 crianças: pelo menos 1, todas diferentes"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "quem ganhou mais: no máximo 10"
+          },
+          {
+            "id": "q-outro-extremo",
+            "texto": "no mínimo 7: 7 + 6 + 5 + 4 + 2 + 1 = 25"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "1 a 6, menor soma: 135 + 246 = 381"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-construcao",
+            "texto": "1 + 2 + 3 + 4 + 5 = 15; 25 − 15 = 10"
+          },
+          {
+            "id": "q-prova",
+            "texto": "com 11: 11 + 15 = 26 > 25"
+          },
+          {
+            "id": "q-ajuste",
+            "texto": "1 a 6 = 21; sobram 4; 6 + 4 = 10"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "resposta = exemplo que chega lá + motivo de não dar mais"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-quinze",
+            "texto": "15 balas: 6 diferentes pedem pelo menos 21"
+          },
+          {
+            "id": "q-var-limite",
+            "texto": "20 balas, mínimo 2: só 2, 3, 4, 5, 6"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "máximo ou mínimo = um exemplo que chega lá + o motivo de não dar mais"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "para uma parte ficar grande, as outras ficam com o mínimo da regra"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-soma-1-a-5",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 1 + 2 + 3 + 4 + 5?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "15: 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10 e 10 + 5 = 15."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-soma-1-a-6",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 1 + 2 + 3 + 4 + 5 + 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "21"
+              }
+            },
+            "explicacao": "21: a soma de 1 a 5 é 15, e 15 + 6 = 21."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-25-menos-21",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 25 − 21?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "4: 25 − 21 = 4."
+          }
+        },
+        {
+          "fala": "Guarde 15, 21 e 4: eles vão aparecer nas contas de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é achar o maior ou o menor valor possível. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "A Rita vai dividir 25 balas entre 6 crianças. Cada criança ganha pelo menos 1 bala."
+        },
+        {
+          "fala": "E todas as crianças ganham quantidades diferentes."
+        },
+        {
+          "fala": "Qual é o maior número de balas que a criança que ganhou mais pode ter?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, faça a lista no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: um exemplo. Para a maior ficar grande, as outras 5 ficam com o mínimo."
+        },
+        {
+          "fala": "O mínimo, todas diferentes, é 1, 2, 3, 4 e 5: 1 + 2 + 3 + 4 + 5 = 15."
+        },
+        {
+          "fala": "Sobram 25 − 15 = 10 balas para a maior. Esse é um exemplo que chega a 10."
+        },
+        {
+          "escrever": "q-construcao"
+        },
+        {
+          "fala": "Segundo jeito: o porquê. Se a maior tivesse 11, as outras 5 teriam pelo menos 15."
+        },
+        {
+          "fala": "Mas 11 + 15 = 26, e só há 25 balas. Então 11 não dá, e 10 é o máximo."
+        },
+        {
+          "escrever": "q-prova"
+        },
+        {
+          "fala": "Terceiro jeito: começar do menor e ajustar. Com 1, 2, 3, 4, 5 e 6, são 21 balas."
+        },
+        {
+          "fala": "Sobram 25 − 21 = 4. Dando as 4 à maior: 6 + 4 = 10."
+        },
+        {
+          "escrever": "q-ajuste"
+        },
+        {
+          "fala": "Cuidado: a resposta é o par, um exemplo que chega a 10 e o motivo de 11 não dar."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "E o outro extremo? O menor número possível para quem ganhou mais é 7."
+        },
+        {
+          "fala": "Exemplo: 7 + 6 + 5 + 4 + 2 + 1 = 25. Com 6 para a maior, o total seria no máximo 21."
+        },
+        {
+          "escrever": "q-outro-extremo"
+        },
+        {
+          "fala": "Segundo exemplo: com os algarismos 1, 2, 3, 4, 5 e 6, cada um uma vez, forme dois números."
+        },
+        {
+          "fala": "Cada número tem três algarismos, e a soma deles tem de ser a menor possível."
+        },
+        {
+          "fala": "Os menores vão nas centenas, os do meio nas dezenas e os maiores nas unidades."
+        },
+        {
+          "fala": "Por exemplo, 135 + 246 = 381."
+        },
+        {
+          "fala": "Um algarismo grande numa casa de mais valor só aumenta a soma."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema: 30 figurinhas para 5 amigos."
+        },
+        {
+          "fala": "Cada um recebe pelo menos 1 figurinha, e todos recebem quantidades diferentes."
+        },
+        {
+          "pergunta": {
+            "id": "ex-minimo-dos-outros",
+            "uso": "verificacao",
+            "enunciado": "No mínimo, quantas figurinhas os 4 que ganharam menos têm juntos?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-comeca-do-zero"
+                  }
+                ]
+              }
+            },
+            "explicacao": "10: os 4 menores, todos diferentes e com pelo menos 1, têm no mínimo 1 + 2 + 3 + 4 = 10."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-maior",
+            "uso": "verificacao",
+            "enunciado": "Qual é o maior número de figurinhas que o amigo que ganhou mais pode ter?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "26",
+                    "erro": "e-esquece-diferentes"
+                  },
+                  {
+                    "valor": "24",
+                    "erro": "e-comeca-do-zero"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20: os outros 4 ficam com o mínimo, 10, e sobram 30 − 10 = 20 para o que ganhou mais."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-sobram",
+            "uso": "verificacao",
+            "enunciado": "Começando com 1, 2, 3, 4 e 5 figurinhas, quantas das 30 sobram para dar?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "15: 1 + 2 + 3 + 4 + 5 = 15 e 30 − 15 = 15 sobram; dando tudo ao quinto, 5 + 15 = 20."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-menor-maximo",
+            "uso": "verificacao",
+            "enunciado": "E qual é o menor número de figurinhas que o amigo que ganhou mais pode ter?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-esquece-diferentes"
+                  },
+                  {
+                    "valor": "20",
+                    "erro": "e-confunde-extremos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8: com 8, 7, 6, 5 e 4 somam-se 30; com 7, o total seria no máximo 7 + 6 + 5 + 4 + 3 = 25."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, o mesmo problema com mais balas."
+        },
+        {
+          "pergunta": {
+            "id": "v-quarenta",
+            "uso": "variacao",
+            "enunciado": "São 40 balas para 6 crianças, cada uma com pelo menos 1 bala e todas com quantidades diferentes. Qual é o maior número de balas que uma criança pode ter?",
+            "resposta": {
+              "numerica": {
+                "valor": "25",
+                "erros": [
+                  {
+                    "valor": "35",
+                    "erro": "e-esquece-diferentes"
+                  },
+                  {
+                    "valor": "30",
+                    "erro": "e-comeca-do-zero"
+                  }
+                ]
+              }
+            },
+            "explicacao": "25: as outras 5 ficam com 1 + 2 + 3 + 4 + 5 = 15, e 40 − 15 = 25.",
+            "variacao": {
+              "funcao": "Aplicar o mesmo método a um total maior",
+              "muda": "o total de balas",
+              "permanece": "deixar as outras com o mínimo da regra",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora um problema com algarismos, e o que importa é a soma."
+        },
+        {
+          "pergunta": {
+            "id": "v-maior-soma",
+            "uso": "variacao",
+            "enunciado": "Com os algarismos 1, 3, 5 e 7, cada um uma vez, forme dois números de dois algarismos com a maior soma possível. Qual é essa soma?",
+            "resposta": {
+              "numerica": {
+                "valor": "124",
+                "erros": [
+                  {
+                    "valor": "52",
+                    "erro": "e-casa-errada"
+                  }
+                ]
+              }
+            },
+            "explicacao": "124: os maiores vão nas dezenas, 7 e 5, e os menores nas unidades: (7 + 5) × 10 + 3 + 1 = 124.",
+            "variacao": {
+              "funcao": "Aplicar exemplo e motivo a algarismos",
+              "muda": "o objeto: algarismos em casas, e não balas",
+              "permanece": "pensar no que mais pesa na soma",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora confira se o pedido cabe nas balas."
+        },
+        {
+          "pergunta": {
+            "id": "v-quinze",
+            "uso": "variacao",
+            "enunciado": "São 15 balas para 6 crianças, cada uma com pelo menos 1 bala e todas com quantidades diferentes. Qual é o maior número de balas que uma criança pode ter?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "0"
+                  },
+                  {
+                    "texto": "5",
+                    "erro": "e-comeca-do-zero"
+                  },
+                  {
+                    "texto": "Nenhum: 6 quantidades diferentes somam pelo menos 21"
+                  },
+                  {
+                    "texto": "10",
+                    "erro": "e-esquece-diferentes"
+                  },
+                  {
+                    "texto": "15"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum: 6 quantidades diferentes somam pelo menos 21, e só há 15 balas.",
+            "variacao": {
+              "funcao": "Mostrar que o pedido não tem solução",
+              "muda": "o total é menor que o mínimo preciso",
+              "permanece": "as regras: pelo menos 1 e todas diferentes",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-quinze"
+        },
+        {
+          "fala": "Agora o limite do caso: quase não sobra bala."
+        },
+        {
+          "pergunta": {
+            "id": "v-limite",
+            "uso": "variacao",
+            "enunciado": "São 20 balas para 5 crianças, cada uma com pelo menos 2 balas e todas com quantidades diferentes. Qual é o maior número de balas que uma criança pode ter?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-esquece-diferentes"
+                  },
+                  {
+                    "valor": "10",
+                    "erro": "e-comeca-do-zero"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: com pelo menos 2 e todas diferentes, o mínimo é 2 + 3 + 4 + 5 + 6 = 20, e só cabe essa distribuição.",
+            "variacao": {
+              "funcao": "Ver o caso em que o total é o mínimo possível",
+              "muda": "cada criança recebe pelo menos 2",
+              "permanece": "não sobra bala depois do mínimo",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-limite"
+        },
+        {
+          "fala": "Agora o caminho de volta: dado o maior valor, você descobre o total."
+        },
+        {
+          "pergunta": {
+            "id": "v-total",
+            "uso": "variacao",
+            "enunciado": "5 amigos dividiram figurinhas, cada um com pelo menos 1 e todos com quantidades diferentes. O que ganhou mais podia ter no máximo 14. Quantas figurinhas havia?",
+            "resposta": {
+              "numerica": {
+                "valor": "24",
+                "erros": [
+                  {
+                    "valor": "18",
+                    "erro": "e-esquece-diferentes"
+                  },
+                  {
+                    "valor": "20",
+                    "erro": "e-comeca-do-zero"
+                  }
+                ]
+              }
+            },
+            "explicacao": "24: os outros 4 ficam com no mínimo 1 + 2 + 3 + 4 = 10, e 14 + 10 = 24.",
+            "variacao": {
+              "funcao": "Inverter: dado o máximo, achar o total",
+              "muda": "o que se pede (o total, e não o máximo)",
+              "permanece": "as outras partes ficam com o mínimo",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Dividindo T objetos entre N pessoas, cada uma com pelo menos 1 e todas com quantidades diferentes, o maior número que uma pessoa pode ter é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "T menos (N − 1)",
+                    "erro": "e-esquece-diferentes"
+                  },
+                  {
+                    "texto": "T menos a soma de 0 até N − 2",
+                    "erro": "e-comeca-do-zero"
+                  },
+                  {
+                    "texto": "T menos a soma de 1 até N − 1"
+                  },
+                  {
+                    "texto": "T dividido por N"
+                  },
+                  {
+                    "texto": "A soma de 1 até N"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "T menos a soma de 1 até N − 1: as outras N − 1 pessoas ficam com 1, 2, até N − 1, e o resto é da maior.",
+            "variacao": {
+              "funcao": "Generalizar a regra do maior valor",
+              "muda": "os números viram letras",
+              "permanece": "as outras ficam com o mínimo da regra",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: máximo ou mínimo pede um exemplo e o motivo de não dar mais."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Para uma parte ficar grande, deixe as outras com o mínimo que a regra permite."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-vinte-e-duas",
+            "uso": "verificacao",
+            "enunciado": "22 balas para 4 crianças, cada uma com pelo menos 1 e todas diferentes: qual é o maior número de balas que uma pode ter?",
+            "resposta": {
+              "numerica": {
+                "valor": "16",
+                "erros": [
+                  {
+                    "valor": "19",
+                    "erro": "e-esquece-diferentes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "16: as outras 3 ficam com 1 + 2 + 3 = 6, e 22 − 6 = 16."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-maior",
+            "uso": "saida",
+            "enunciado": "35 figurinhas para 7 amigos, cada um com pelo menos 1 e todos diferentes: qual é o maior número de figurinhas que um pode ter?",
+            "resposta": {
+              "numerica": {
+                "valor": "14",
+                "erros": [
+                  {
+                    "valor": "29",
+                    "erro": "e-esquece-diferentes"
+                  },
+                  {
+                    "valor": "20",
+                    "erro": "e-comeca-do-zero"
+                  }
+                ]
+              }
+            },
+            "explicacao": "14: os outros 6 têm no mínimo 1 + 2 + 3 + 4 + 5 + 6 = 21, e 35 − 21 = 14."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-menor-maximo",
+            "uso": "saida",
+            "enunciado": "35 figurinhas para 7 amigos, cada um com pelo menos 1 e todos diferentes: qual é o menor número de figurinhas que o que ganhou mais pode ter?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-esquece-diferentes"
+                  },
+                  {
+                    "valor": "14",
+                    "erro": "e-confunde-extremos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8: com 8, 7, 6, 5, 4, 3 e 2 somam-se 35; com 7, o total seria no máximo 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-algarismos",
+            "uso": "saida",
+            "enunciado": "Com os algarismos 2, 4, 6 e 8, cada um uma vez, forme dois números de dois algarismos com a menor soma possível. Qual é essa soma?",
+            "resposta": {
+              "numerica": {
+                "valor": "74",
+                "erros": [
+                  {
+                    "valor": "146",
+                    "erro": "e-casa-errada"
+                  }
+                ]
+              }
+            },
+            "explicacao": "74: os menores vão nas dezenas, 2 e 4, e os maiores nas unidades: (2 + 4) × 10 + 6 + 8 = 74."
+          }
+        },
+        {
+          "fala": "Agora, três problemas de prova. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-ciclovia",
+            "uso": "pratica",
+            "enunciado": "Cinco escolas ficam ao longo de uma ciclovia reta, a 10, 40, 70, 150 e 190 metros da entrada dela. Vai ser instalado um único bebedouro, num ponto da ciclovia. Qual é a menor soma possível das distâncias, em metros, entre o bebedouro e as cinco escolas?",
+            "resposta": {
+              "numerica": {
+                "valor": "290"
+              }
+            },
+            "explicacao": "290: o melhor ponto é o da escola do meio, a 70 metros, e as distâncias somam 60 + 30 + 0 + 80 + 120 = 290.",
+            "referencia": "ref-obmep-2022-n1-f2-q3",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-regua",
+            "uso": "pratica",
+            "enunciado": "Uma régua de 6 centímetros não tem marcas. Você quer fazer o menor número de traços, contando os das duas pontas, para medir de uma vez, entre dois traços, qualquer comprimento inteiro de 1 a 6 centímetros. Quantos traços, no mínimo?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "7",
+                    "erro": "e-para-no-exemplo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: com traços em 0, 1, 4 e 6 saem os comprimentos de 1 a 6; com 3 traços há só 3 pares, menos que os 6 comprimentos.",
+            "referencia": "ref-obm-2023-n1-q5",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-contas",
+            "uso": "pratica",
+            "enunciado": "Numa caixa há 6 contas: azul pequena redonda, azul pequena quadrada, azul grande redonda, azul grande quadrada, vermelha pequena redonda e vermelha pequena quadrada. A Bia quer montar um colar com exatamente 2 vermelhas, 2 grandes e 2 quadradas. Qual é o menor número de contas que o colar pode ter?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "4: as 2 vermelhas são pequenas, então as 2 grandes são outras, azuis; são 4 contas, e entre elas há 2 quadradas.",
+            "referencia": "ref-canguru-2022-e-q17",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

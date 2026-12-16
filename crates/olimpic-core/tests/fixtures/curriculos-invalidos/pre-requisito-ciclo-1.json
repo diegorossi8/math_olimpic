@@ -1,0 +1,22 @@
+{
+  "descricao": "a exige b e b exige a (ciclo a → b → a); a ordem de ensino também quebra",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/topicos/0/pre_requisitos",
+      "valor": [
+        "topico-b"
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "pre-requisito-ciclo",
+      "caminho": "topicos[1].pre_requisitos[0]"
+    },
+    {
+      "regra": "ordem-de-ensino",
+      "caminho": "blocos[0].topicos[0]"
+    }
+  ]
+}

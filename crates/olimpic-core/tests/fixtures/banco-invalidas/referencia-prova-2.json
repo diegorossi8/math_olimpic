@@ -1,0 +1,16 @@
+{
+  "descricao": "nível que não é o da prova",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/referencia/nivel",
+      "valor": "Nível 9"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-prova",
+      "caminho": "questoes[0].referencia.nivel"
+    }
+  ]
+}

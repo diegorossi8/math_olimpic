@@ -1,0 +1,875 @@
+{
+  "versao_formato": 1,
+  "id": "medidas-tempo-e-dinheiro",
+  "titulo": "Tempo e dinheiro: base 60 e troco sem tropeço",
+  "topico": "Medidas de tempo e dinheiro",
+  "plano": {
+    "ponto_central": "1 hora tem 60 minutos, e não 100; para somar ou subtrair horários, passe tudo para minutos, ou some horas com horas e minutos com minutos e troque cada 60 minutos por 1 hora; no dinheiro, preço vezes quantidade e troco igual ao pago menos o gasto",
+    "ponto_dificil": "Ler 14 horas e 45 como 14,45, não levar a hora quando os minutos passam de 59, emprestar 100 em vez de 60 na subtração e passar da meia-noite",
+    "ponto_chave": "Converter para a menor unidade, fazer a conta e voltar com a divisão por 60: o quociente são as horas e o resto, os minutos",
+    "pre_requisito": "Divisão com resto (aulas de ciclos e calendário e de voltas e último algarismo) e decimais com vírgula no dinheiro"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2023-n1-q17",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 1,
+      "questao": 17,
+      "observacao": "Só a estrutura: um relógio com só o ponteiro das horas, em que cada marca pequena vale 12 minutos; aqui se dá a marca de saída e o tempo fora, e se pergunta a marca da volta, passando pelo 12"
+    },
+    {
+      "id": "ref-opm-2023-q1",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2023,
+      "questao": 1,
+      "observacao": "Só a estrutura: muitos episódios de duração fixa, parte de cada um pulável; converter o tempo total de minutos para horas e dias"
+    },
+    {
+      "id": "ref-canguru-2025-e-q9",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2025,
+      "questao": 9,
+      "observacao": "Só a estrutura: dois tipos de peça com valores diferentes que formam um total dado; aqui são notas de R$ 5 e moedas de R$ 1, e se pede o menor número de peças"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-base-100",
+      "tipo": "conceito",
+      "descricao": "Trata os minutos como centésimos: 14,45 + 2,38 = 16,83; empresta 100 na subtração e acha 3 horas e 65 minutos",
+      "origem": "Escreve o horário como número decimal e esquece que a hora tem 60 minutos",
+      "reacao": "Uma hora tem 60 minutos, e não 100. Troque horas e minutos sempre de 60 em 60."
+    },
+    {
+      "id": "e-esquece-de-levar-a-hora",
+      "tipo": "execucao",
+      "descricao": "Deixa 83 minutos sem trocar 60 por 1 hora, ou empresta a hora e não a tira: 20 horas e 15 em vez de 19 e 15",
+      "origem": "Faz a conta das horas e a dos minutos e esquece de ligar as duas",
+      "reacao": "Passou de 59 minutos? Troque 60 minutos por 1 hora. Na subtração, tire a hora emprestada."
+    },
+    {
+      "id": "e-passa-de-24",
+      "tipo": "leitura",
+      "descricao": "Passa da meia-noite sem virar o dia: 26 horas e 15 minutos",
+      "origem": "Esquece que o relógio volta ao zero depois das 24 horas",
+      "reacao": "Passou da meia-noite: o relógio volta ao zero e começa o dia seguinte. Tire 24 horas."
+    },
+    {
+      "id": "e-esquece-de-multiplicar",
+      "tipo": "execucao",
+      "descricao": "Usa o preço ou a duração de um só item: troco de 50 − 8,75 = 41,25",
+      "origem": "Esquece de multiplicar pela quantidade de itens",
+      "reacao": "Confira a quantidade: o preço ou a duração vale por item, e você usou um só."
+    },
+    {
+      "id": "e-marca-e-minuto",
+      "tipo": "leitura",
+      "descricao": "Troca marcas por minutos: soma 276 marcas em vez de 23 e acha a marca 20 em vez da 7",
+      "origem": "Acha que cada marca vale 1 minuto",
+      "reacao": "Marca não é minuto. Veja quanto vale cada marca e converta entre as duas."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "14h45 + 2h38 = ?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "terminou às 17h23"
+          },
+          {
+            "id": "q-duracao",
+            "texto": "17h23 − 14h45: 83 − 45 = 38; 16 − 14 = 2 → 2h38"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "4 × R$ 2,75 = R$ 11,00; troco 20 − 11 = R$ 9,00"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos e um cuidado",
+        "entradas": [
+          {
+            "id": "q-minutos",
+            "texto": "885 + 158 = 1.043 min; 1.043 ÷ 60 = 17, resto 23"
+          },
+          {
+            "id": "q-separado",
+            "texto": "16 h e 83 min = 17 h e 23 min"
+          },
+          {
+            "id": "q-hora-cheia",
+            "texto": "14h45 + 15 min = 15h; + 2h23 = 17h23"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "14,45 + 2,38 = 16,83: 16 h e 83 min não existe"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-meia-noite",
+            "texto": "22h40 + 3h35 = 26h15 → 2h15 do dia seguinte"
+          },
+          {
+            "id": "q-var-moedas",
+            "texto": "25 e 50 centavos: só múltiplos de 25 → R$ 3,10 não dá"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "1 hora = 60 minutos: passe para minutos ou complete a hora cheia; nunca use vírgula nas horas"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "dinheiro: preço × quantidade; troco = pago − gasto; confira com a conta de volta"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-14-vezes-60",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 14 × 60?",
+            "resposta": {
+              "numerica": {
+                "valor": "840"
+              }
+            },
+            "explicacao": "14 × 60 = 840, porque 14 × 6 = 84 e 84 × 10 = 840."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-45-mais-38",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 45 + 38?",
+            "resposta": {
+              "numerica": {
+                "valor": "83"
+              }
+            },
+            "explicacao": "45 + 38 = 83, porque 45 + 30 = 75 e 75 + 8 = 83."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-83-menos-60",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 83 − 60?",
+            "resposta": {
+              "numerica": {
+                "valor": "23"
+              }
+            },
+            "explicacao": "83 − 60 = 23, porque 80 − 60 = 20 e 20 + 3 = 23."
+          }
+        },
+        {
+          "fala": "Guarde 840, 83 e 23: eles vão aparecer na conta dos horários."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é tempo e dinheiro. Uma sessão de cinema começou às 14 horas e 45 minutos."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O filme durou 2 horas e 38 minutos."
+        },
+        {
+          "fala": "A que horas ele terminou?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, arme as contas no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: tudo em minutos. 14 horas e 45 minutos são 14 × 60 + 45 = 885 minutos."
+        },
+        {
+          "fala": "2 horas e 38 minutos são 2 × 60 + 38 = 158 minutos. Juntos: 885 + 158 = 1.043 minutos."
+        },
+        {
+          "fala": "Para voltar às horas, divido por 60: 1.043 ÷ 60 = 17, e o resto é 23. São 17 horas e 23 minutos."
+        },
+        {
+          "escrever": "q-minutos"
+        },
+        {
+          "fala": "Segundo jeito: horas com horas e minutos com minutos. 14 + 2 = 16 horas, e 45 + 38 = 83 minutos."
+        },
+        {
+          "fala": "83 minutos são 1 hora e 23 minutos. Então 16 + 1 = 17 horas e 23 minutos."
+        },
+        {
+          "escrever": "q-separado"
+        },
+        {
+          "fala": "Terceiro jeito: completar a hora cheia."
+        },
+        {
+          "fala": "Das 14 horas e 45 minutos até as 15 horas, faltam 15 minutos."
+        },
+        {
+          "fala": "Das 2 horas e 38 minutos do filme, depois desses 15, sobram 2 horas e 23 minutos."
+        },
+        {
+          "fala": "Então 15 horas mais 2 horas e 23 minutos dão 17 horas e 23 minutos."
+        },
+        {
+          "escrever": "q-hora-cheia"
+        },
+        {
+          "fala": "Cuidado: tratar as horas como decimais, 14,45 + 2,38 = 16,83, daria 16 horas e 83 minutos."
+        },
+        {
+          "fala": "Esse horário não existe: a hora tem 60 minutos, e não 100."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Os três jeitos dão 17 horas e 23 minutos."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora o contrário: o filme começou às 14 horas e 45 minutos."
+        },
+        {
+          "fala": "Ele terminou às 17 horas e 23 minutos."
+        },
+        {
+          "fala": "Quanto durou? Como 23 − 45 não dá, troco 1 hora por 60 minutos: 83 − 45 = 38 minutos."
+        },
+        {
+          "fala": "Sobram 16 horas, e 16 − 14 = 2. O filme durou 2 horas e 38 minutos."
+        },
+        {
+          "escrever": "q-duracao"
+        },
+        {
+          "fala": "Segundo exemplo, com dinheiro: 4 lápis de R$ 2,75 cada. Quanto custam?"
+        },
+        {
+          "fala": "4 × 2,75 = 11 reais, porque 4 × 2 = 8 e 4 × 0,75 = 3."
+        },
+        {
+          "fala": "Pagando com R$ 20,00, o troco é 20 − 11 = 9 reais."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema: um ônibus saiu às 9 horas e 50 minutos."
+        },
+        {
+          "fala": "Ele chegou às 13 horas e 15 minutos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-minutos",
+            "uso": "verificacao",
+            "enunciado": "Um ônibus saiu às 9 horas e 50 minutos e chegou às 13 horas e 15 minutos. Quantos minutos durou a viagem?",
+            "resposta": {
+              "numerica": {
+                "valor": "205",
+                "erros": [
+                  {
+                    "valor": "245",
+                    "erro": "e-base-100"
+                  }
+                ]
+              }
+            },
+            "explicacao": "205: 13 horas e 15 minutos são 795 minutos, 9 horas e 50 minutos são 590 minutos, e 795 − 590 = 205."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-horas-e-minutos",
+            "uso": "verificacao",
+            "enunciado": "Um ônibus saiu às 9 horas e 50 minutos e chegou às 13 horas e 15 minutos. Quanto durou a viagem, em horas e minutos?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "3 horas e 65 minutos",
+                    "erro": "e-base-100"
+                  },
+                  {
+                    "texto": "4 horas e 25 minutos"
+                  },
+                  {
+                    "texto": "3 horas e 25 minutos"
+                  },
+                  {
+                    "texto": "3 horas e 35 minutos"
+                  },
+                  {
+                    "texto": "2 horas e 25 minutos"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "3 horas e 25 minutos, porque a viagem durou 205 minutos, e 205 ÷ 60 = 3, resto 25."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-faltam",
+            "uso": "verificacao",
+            "enunciado": "Um ônibus saiu às 9 horas e 50 minutos. Quantos minutos faltavam, na saída, para completar a hora cheia?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "50",
+                    "erro": "e-base-100"
+                  }
+                ]
+              }
+            },
+            "explicacao": "10: de 9 horas e 50 minutos até a hora cheia faltam 60 − 50 = 10 minutos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-volta",
+            "uso": "verificacao",
+            "enunciado": "A volta durou 3 horas e 40 minutos e o ônibus chegou às 20 horas e 10 minutos. A que horas ele saiu?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "16 horas e 70 minutos",
+                    "erro": "e-base-100"
+                  },
+                  {
+                    "texto": "17 horas e 30 minutos",
+                    "erro": "e-esquece-de-levar-a-hora"
+                  },
+                  {
+                    "texto": "16 horas e 30 minutos"
+                  },
+                  {
+                    "texto": "23 horas e 50 minutos"
+                  },
+                  {
+                    "texto": "16 horas e 50 minutos"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "16 horas e 30 minutos, porque 20 horas e 10 minutos são 1.210 minutos, 3 horas e 40 são 220, e 1.210 − 220 = 990, que dá 16 horas e 30."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, a mesma duração se repete: são três episódios seguidos."
+        },
+        {
+          "pergunta": {
+            "id": "v-episodios",
+            "uso": "variacao",
+            "enunciado": "Três episódios de 48 minutos passam um atrás do outro, e o primeiro começa às 19 horas e 30 minutos. A que horas acaba o último?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "20 horas e 18 minutos",
+                    "erro": "e-esquece-de-multiplicar"
+                  },
+                  {
+                    "texto": "19 horas e 174 minutos",
+                    "erro": "e-esquece-de-levar-a-hora"
+                  },
+                  {
+                    "texto": "21 horas e 54 minutos"
+                  },
+                  {
+                    "texto": "22 horas e 14 minutos"
+                  },
+                  {
+                    "texto": "21 horas e 44 minutos"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "21 horas e 54 minutos, porque 3 × 48 = 144 minutos, que são 2 horas e 24 minutos a somar às 19 horas e 30 minutos.",
+            "variacao": {
+              "funcao": "Fixar a soma de horários com outra duração",
+              "muda": "a duração vira três episódios de 48 minutos",
+              "permanece": "passar para minutos, somar e voltar com a divisão por 60",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora dinheiro, com vários itens iguais."
+        },
+        {
+          "pergunta": {
+            "id": "v-troco",
+            "uso": "variacao",
+            "enunciado": "A Bia comprou 3 cadernos de R$ 8,75 cada e pagou com uma nota de R$ 50,00. Quantos reais de troco ela recebeu?",
+            "resposta": {
+              "numerica": {
+                "valor": "23,75",
+                "erros": [
+                  {
+                    "valor": "41,25",
+                    "erro": "e-esquece-de-multiplicar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "23,75: 3 × 8,75 = 26,25 reais, e 50 − 26,25 = 23,75 reais de troco.",
+            "variacao": {
+              "funcao": "Trocar horas por dinheiro com vários itens",
+              "muda": "a medida passa de tempo para reais",
+              "permanece": "converter, fazer a conta e conferir",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora um total pago só com dois tipos de moeda."
+        },
+        {
+          "pergunta": {
+            "id": "v-moedas",
+            "uso": "variacao",
+            "enunciado": "Só com moedas de 25 centavos e de 50 centavos, quantas moedas formam R$ 3,10?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "7"
+                  },
+                  {
+                    "texto": "Nenhum: com moedas de 25 e de 50 centavos, o total é sempre um múltiplo de 25 centavos"
+                  },
+                  {
+                    "texto": "11"
+                  },
+                  {
+                    "texto": "12"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum: com moedas de 25 e de 50 centavos, o total é sempre um múltiplo de 25 centavos, e 310 centavos não é.",
+            "variacao": {
+              "funcao": "Ver que um total pode ser impossível com certas moedas",
+              "muda": "só há moedas de 25 e de 50 centavos",
+              "permanece": "somar os valores das moedas em centavos",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-moedas"
+        },
+        {
+          "fala": "Agora um horário que passa do fim do dia."
+        },
+        {
+          "pergunta": {
+            "id": "v-meia-noite",
+            "uso": "variacao",
+            "enunciado": "Um plantão começou às 22 horas e 40 minutos e durou 3 horas e 35 minutos. A que horas terminou?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "1 hora e 15 minutos do dia seguinte"
+                  },
+                  {
+                    "texto": "26 horas e 15 minutos",
+                    "erro": "e-passa-de-24"
+                  },
+                  {
+                    "texto": "2 horas e 15 minutos do dia seguinte"
+                  },
+                  {
+                    "texto": "25 horas e 75 minutos",
+                    "erro": "e-esquece-de-levar-a-hora"
+                  },
+                  {
+                    "texto": "3 horas e 15 minutos do dia seguinte"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "2 horas e 15 minutos do dia seguinte, porque 22 horas e 40 minutos mais 3 horas e 35 minutos dão 26 horas e 15 minutos, e 26 − 24 = 2.",
+            "variacao": {
+              "funcao": "Ver o caso em que a soma passa das 24 horas",
+              "muda": "o horário final passa da meia-noite",
+              "permanece": "somar em minutos e voltar com a divisão por 60",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-meia-noite"
+        },
+        {
+          "fala": "Agora o caminho inverso: você sabe quando terminou e procura quando começou."
+        },
+        {
+          "pergunta": {
+            "id": "v-comecou",
+            "uso": "variacao",
+            "enunciado": "Um filme de 1 hora e 55 minutos terminou às 21 horas e 10 minutos. A que horas começou?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "19 horas e 55 minutos",
+                    "erro": "e-base-100"
+                  },
+                  {
+                    "texto": "23 horas e 5 minutos"
+                  },
+                  {
+                    "texto": "19 horas e 15 minutos"
+                  },
+                  {
+                    "texto": "20 horas e 15 minutos",
+                    "erro": "e-esquece-de-levar-a-hora"
+                  },
+                  {
+                    "texto": "19 horas e 5 minutos"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "19 horas e 15 minutos, porque 21 horas e 10 minutos são 1.270 minutos, 1 hora e 55 são 115, e 1.270 − 115 = 1.155, que dá 19 horas e 15.",
+            "variacao": {
+              "funcao": "Inverter: dado o fim e a duração, achar o começo",
+              "muda": "a subtração vira o passo principal",
+              "permanece": "passar para minutos e voltar com a divisão por 60",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral para somar dois horários."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Somando P horas e M minutos com R horas e N minutos, quando M + N passa de 59, o resultado é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "P + R horas e M + N minutos",
+                    "erro": "e-esquece-de-levar-a-hora"
+                  },
+                  {
+                    "texto": "P + R horas e M + N − 60 minutos",
+                    "erro": "e-esquece-de-levar-a-hora"
+                  },
+                  {
+                    "texto": "P + R + 1 horas e M + N − 100 minutos",
+                    "erro": "e-base-100"
+                  },
+                  {
+                    "texto": "P × R horas e M + N minutos"
+                  },
+                  {
+                    "texto": "P + R + 1 horas e M + N − 60 minutos"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "P + R + 1 horas e M + N − 60 minutos, porque 60 dos minutos viram 1 hora, que soma às horas, e o resto continua em minutos.",
+            "variacao": {
+              "funcao": "Generalizar a soma de horários que passa de 59 minutos",
+              "muda": "as horas e os minutos viram letras",
+              "permanece": "trocar 60 minutos por 1 hora",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: uma hora tem 60 minutos. Passe para minutos, ou complete a hora cheia."
+        },
+        {
+          "fala": "E nunca use vírgula nas horas: 14,45 não é um horário."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "No dinheiro, é preço vezes quantidade, e troco é o pago menos o gasto."
+        },
+        {
+          "fala": "Confira com a conta de volta."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-minutos",
+            "uso": "verificacao",
+            "enunciado": "Quantos minutos há em 3 horas e 20 minutos?",
+            "resposta": {
+              "numerica": {
+                "valor": "200",
+                "erros": [
+                  {
+                    "valor": "320",
+                    "erro": "e-base-100"
+                  }
+                ]
+              }
+            },
+            "explicacao": "200: 3 × 60 = 180 minutos, e 180 + 20 = 200 minutos."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-aula",
+            "uso": "saida",
+            "enunciado": "As aulas começam às 7 horas e 25 minutos e duram 4 horas e 50 minutos. A que horas terminam?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "11 horas e 75 minutos",
+                    "erro": "e-esquece-de-levar-a-hora"
+                  },
+                  {
+                    "texto": "11 horas e 15 minutos"
+                  },
+                  {
+                    "texto": "12 horas e 15 minutos"
+                  },
+                  {
+                    "texto": "12 horas e 35 minutos"
+                  },
+                  {
+                    "texto": "12 horas e 75 minutos"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "12 horas e 15 minutos, porque 7 horas e 25 minutos são 445 minutos, 4 horas e 50 são 290, e 445 + 290 = 735, que dá 12 horas e 15."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-picoles",
+            "uso": "saida",
+            "enunciado": "Cada picolé custa R$ 2,50. Pagando 6 picolés com uma nota de R$ 20,00, quantos reais de troco a pessoa recebe?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "17,50",
+                    "erro": "e-esquece-de-multiplicar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5: 6 × 2,50 = 15 reais, e 20 − 15 = 5 reais de troco."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-fora",
+            "uso": "saida",
+            "enunciado": "Uma pessoa saiu às 10 horas e 35 minutos e voltou às 13 horas e 5 minutos. Quantos minutos ficou fora?",
+            "resposta": {
+              "numerica": {
+                "valor": "150",
+                "erros": [
+                  {
+                    "valor": "190",
+                    "erro": "e-base-100"
+                  }
+                ]
+              }
+            },
+            "explicacao": "150: 13 horas e 5 minutos são 785 minutos, 10 horas e 35 minutos são 635 minutos, e 785 − 635 = 150."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP, da OPM e do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-relogio",
+            "uso": "pratica",
+            "enunciado": "O relógio do Teo só tem o ponteiro das horas, e o mostrador tem 60 marcas pequenas. De uma marca à seguinte, o ponteiro leva 12 minutos. Ele saiu de manhã com o ponteiro exatamente na marca 44, contando a partir do 12, e ficou fora 4 horas e 36 minutos. Em que marca estava o ponteiro quando ele voltou?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "20",
+                    "erro": "e-marca-e-minuto"
+                  }
+                ]
+              }
+            },
+            "explicacao": "7, porque 4 horas e 36 minutos são 276 minutos, 276 ÷ 12 = 23 marcas, e 44 + 23 = 67, que passa do 60 e volta: 67 − 60 = 7.",
+            "referencia": "ref-obmep-2023-n1-q17",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-episodios",
+            "uso": "pratica",
+            "enunciado": "Uma série tem 150 episódios de 26 minutos, e cada um tem 2 minutos de abertura que dá para pular. Pulando as aberturas, quantas horas leva para ver todos, um atrás do outro?",
+            "resposta": {
+              "numerica": {
+                "valor": "60",
+                "erros": [
+                  {
+                    "valor": "36",
+                    "erro": "e-base-100"
+                  }
+                ]
+              }
+            },
+            "explicacao": "60: cada episódio passa a durar 26 − 2 = 24 minutos, 150 × 24 = 3.600 minutos, e 3.600 ÷ 60 = 60 horas.",
+            "referencia": "ref-opm-2023-q1",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-notas",
+            "uso": "pratica",
+            "enunciado": "A Lia quer pagar exatamente R$ 37 usando notas de R$ 5 e moedas de R$ 1, com o menor número de peças possível. Quantas peças ela usa?",
+            "resposta": {
+              "numerica": {
+                "valor": "9"
+              }
+            },
+            "explicacao": "9, porque o melhor é usar o máximo de notas: 7 notas valem R$ 35, e faltam R$ 2, que são 2 moedas; 7 + 2 = 9 peças.",
+            "referencia": "ref-canguru-2025-e-q9",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

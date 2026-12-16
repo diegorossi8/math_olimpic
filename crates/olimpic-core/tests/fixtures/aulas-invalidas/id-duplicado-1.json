@@ -1,0 +1,16 @@
+{
+  "descricao": "pergunta com o id de um erro previsto (espaço único)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/3/passos/3/pergunta/id",
+      "valor": "e-soma-metade"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "id-duplicado",
+      "caminho": "etapas[3].passos[3].pergunta.id"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "tópico com área que não existe",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/topicos/1/area",
+      "valor": "area-9"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "topicos[1].area"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "descricao": "prova Canguru num obmep-f1",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/referencia/prova",
+      "valor": "Canguru de Matemática Brasil"
+    },
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/referencia/nivel",
+      "valor": "Nível E"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-estilo",
+      "caminho": "questoes[0].referencia.prova"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "descrição do tópico só com espaços",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/topicos/0/descricao",
+      "valor": "  "
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "topicos[0].descricao"
+    }
+  ]
+}

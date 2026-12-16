@@ -1,0 +1,16 @@
+{
+  "descricao": "tópico com 0 aulas previstas",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/topicos/1/aulas_previstas",
+      "valor": 0
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "aulas-previstas",
+      "caminho": "topicos[1].aulas_previstas"
+    }
+  ]
+}

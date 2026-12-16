@@ -1,0 +1,15 @@
+{
+  "descricao": "OBMEP sem a fase",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/fontes/0/fase"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "prova-invalida",
+      "caminho": "fontes[0].fase"
+    }
+  ]
+}

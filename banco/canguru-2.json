@@ -1,0 +1,1583 @@
+{
+  "versao_formato": 1,
+  "id": "canguru-2",
+  "titulo": "Simulado 2 – Canguru de Matemática, Nível E",
+  "simulado": "canguru",
+  "questoes": [
+    {
+      "id": "canguru-2-q01",
+      "estilo": "canguru",
+      "topico": "tabelas-graficos-e-media",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2023,
+        "questao": 1,
+        "observacao": "Só a estrutura: cinco coisas iguais começam juntas e param em momentos diferentes; pelo resultado visto na figura, achar qual parou primeiro."
+      },
+      "enunciado": "Cinco torneiras iguais, P, Q, R, S e T, foram abertas ao mesmo tempo, cada uma sobre um balde vazio, e todas despejam a mesma quantidade de água por minuto. Cada torneira foi fechada num momento diferente. Na figura, cada # é um copo de água que o balde dessa torneira recebeu. Qual torneira ficou aberta por menos tempo?",
+      "figura": "P ####\nQ ##########\nR ######\nS ########\nT #######",
+      "erros_previstos": [
+        {
+          "id": "e-escolhe-a-maior",
+          "tipo": "leitura",
+          "descricao": "Responde Q: escolhe o balde com mais copos de água (10), como se a torneira que despejou mais tivesse ficado aberta por menos tempo.",
+          "origem": "Lê a barra mais comprida como a da torneira que parou primeiro.",
+          "reacao": "Pense no que cada barra representa e releia se a pergunta pede o maior ou o menor."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "P"
+            },
+            {
+              "texto": "Q",
+              "erro": "e-escolhe-a-maior"
+            },
+            {
+              "texto": "R"
+            },
+            {
+              "texto": "S"
+            },
+            {
+              "texto": "T"
+            }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "A torneira P ficou aberta por menos tempo.",
+        "As cinco torneiras foram abertas juntas e despejam a mesma quantidade de água por minuto, então quanto mais água há no balde, mais tempo a torneira ficou aberta.",
+        "Os baldes têm 4, 10, 6, 8 e 7 copos de água, e o menor número é o do balde de P."
+      ],
+      "ideia": "Com a mesma vazão, menos água no balde quer dizer menos tempo com a torneira aberta."
+    },
+    {
+      "id": "canguru-2-q02",
+      "estilo": "canguru",
+      "topico": "quebra-cabecas-visuais",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2024,
+        "questao": 2,
+        "observacao": "Só a estrutura: andaime de andares com buracos e escadas entre andares; menor número de escadas para chegar a um ponto, sem pular buracos."
+      },
+      "enunciado": "Um andaime de 4 andares está desenhado de cima para baixo. Na figura, = é piso, um espaço no meio de um piso é um buraco, H é uma escada que liga o piso do andar de cima ao piso do andar de baixo naquela coluna, B é o pedreiro e F é a caixa de ferramentas. O pedreiro anda pelo piso, não pula buracos e usa as escadas para subir e descer. Qual é o menor número de escadas que ele precisa usar para chegar à caixa? (Cada subida ou descida de uma escada conta uma vez.)",
+      "figura": "============ ===F\nH     H    H H\n= ======= =======\nH       H    H\n===== = =========\n   H    H  H\nB==== === =======",
+      "erros_previstos": [
+        {
+          "id": "e-ignora-os-buracos",
+          "tipo": "leitura",
+          "descricao": "Responde 3: ignora os buracos e conta só os 3 andares que separam o pedreiro da caixa.",
+          "origem": "Supõe que dá para andar pelo piso inteiro de cada andar.",
+          "reacao": "Confira se o caminho que você imaginou passa por algum trecho que não tem piso."
+        },
+        {
+          "id": "e-conta-todas",
+          "tipo": "conceito",
+          "descricao": "Responde 10: conta todas as escadas da figura, e não só as do caminho.",
+          "origem": "Confunde o total de escadas desenhadas com o número de escadas usadas.",
+          "reacao": "Conte só o que o caminho escolhido usa, e não tudo o que a figura mostra."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "3",
+              "erro": "e-ignora-os-buracos"
+            },
+            {
+              "texto": "5"
+            },
+            {
+              "texto": "9"
+            },
+            {
+              "texto": "10",
+              "erro": "e-conta-todas"
+            },
+            {
+              "texto": "12"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "O pedreiro precisa usar 5 escadas.",
+        "Cada trecho de piso só se liga aos outros pelas escadas, então basta seguir as escadas a partir do trecho em que ele está, no andar de baixo.",
+        "Do andar de baixo ele só sobe pela escada da 4ª coluna; depois só sobe pela escada da 1ª coluna e de novo pela da 1ª coluna, chegando ao andar de cima: 3 escadas.",
+        "No andar de cima, o trecho dele vai da 1ª à 12ª coluna, e a caixa fica num trecho separado por um buraco. A saída é descer pela escada da 12ª coluna e subir pela da 14ª: mais 2 escadas.",
+        "Os outros caminhos passam por mais escadas, então o menor número é 3 + 2 = 5."
+      ],
+      "ideia": "Ligue os trechos de piso pelas escadas e ache o caminho que usa menos escadas."
+    },
+    {
+      "id": "canguru-2-q03",
+      "estilo": "canguru",
+      "topico": "logica-e-deducao",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2026,
+        "questao": 7,
+        "observacao": "Só a estrutura: quadriculado em que cada linha e cada coluna têm um de cada tipo; escolher como fica um bloco destacado."
+      },
+      "enunciado": "Num quadriculado de 4 linhas e 4 colunas, cada casa vai receber um copo de uma de quatro cores: azul (A), verde (V), rosa (R) ou laranja (L). Na figura, as letras são os copos já postos, e os pontos (.) e os pontos de interrogação (?) são casas ainda sem copo. Quando todas as casas tiverem copo, cada linha e cada coluna terá um copo de cada cor. Como fica o bloco de 2 linhas e 2 colunas marcado com ? na figura? Cada alternativa mostra a linha de cima e a linha de baixo do bloco, separadas por /.",
+      "figura": "V.LA\n.VR.\n.A??\n.L??",
+      "erros_previstos": [
+        {
+          "id": "e-so-as-colunas",
+          "tipo": "estrategia",
+          "descricao": "Responde A V / V R: com esse bloco as colunas ainda podem ser completadas, mas uma linha já repete uma cor.",
+          "origem": "Confere só as colunas e esquece de olhar as linhas.",
+          "reacao": "Conferiu uma regra e parou? Confira também a outra antes de escolher."
+        },
+        {
+          "id": "e-so-as-linhas",
+          "tipo": "estrategia",
+          "descricao": "Responde L R / A V: com esse bloco as linhas ainda podem ser completadas, mas uma coluna já repete uma cor.",
+          "origem": "Confere só as linhas e esquece de olhar as colunas.",
+          "reacao": "Uma só regra cumprida não basta: teste o bloco contra todas as regras do enunciado."
+        },
+        {
+          "id": "e-linhas-e-colunas-separadas",
+          "tipo": "verificacao",
+          "descricao": "Responde V L / A V: cada regra pode ser cumprida sozinha, uma de cada vez, mas não as duas ao mesmo tempo.",
+          "origem": "Confere uma regra por vez, com preenchimentos diferentes, e não testa se um mesmo preenchimento vale para as duas.",
+          "reacao": "Cada regra pode funcionar sozinha e falhar junto com a outra: teste as duas no mesmo preenchimento."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "A V / V R",
+              "erro": "e-so-as-colunas"
+            },
+            {
+              "texto": "L R / A V",
+              "erro": "e-so-as-linhas"
+            },
+            {
+              "texto": "R V / A L"
+            },
+            {
+              "texto": "V L / A V",
+              "erro": "e-linhas-e-colunas-separadas"
+            },
+            {
+              "texto": "V R / A V"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "O bloco é V R / A V.",
+        "Contando as linhas de cima para baixo e as colunas da esquerda para a direita: a coluna 3 já tem L e R, então as duas casas dela no bloco são A e V. A linha 3 já tem um A, então a casa de cima dessa coluna é V e a de baixo é A.",
+        "A linha 2 já tem V e R, então a casa vazia da coluna 4 nela é A ou L. Como a coluna 4 já tem A, essa casa é L.",
+        "Na coluna 4 faltam então V e R para as linhas 3 e 4. A linha 3 já tem V, então a casa dela na coluna 4 é R, e a de baixo é V.",
+        "O bloco fica V R na linha de cima e A V na de baixo."
+      ],
+      "ideia": "Use o que já está em cada linha e em cada coluna para descartar cores, uma casa de cada vez."
+    },
+    {
+      "id": "canguru-2-q04",
+      "estilo": "canguru",
+      "topico": "quebra-cabecas-visuais",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2026,
+        "questao": 4,
+        "observacao": "Só a estrutura: caminho num quadriculado com uma escala de distância; quanto se anda até um ponto marcado."
+      },
+      "enunciado": "A figura mostra uma trilha desenhada sobre as linhas de um quadriculado: I é o início, * é uma estrela e F é o fim, e cada trecho entre dois pontos vizinhos (+, I, * ou F) é um lado de casa. A escala, embaixo, mostra que 5 lados de casa valem 30 metros. A trilha sai de I, vai 2 lados para a direita, 2 para cima, 3 para a direita, 3 para baixo e 1 para a direita, chegando à estrela; depois segue 1 lado para cima e 2 para a direita, até F. Quantos metros a trilha tem de I até a estrela?",
+      "figura": "      +--+--+--+\n      |        |\n      +        +\n      |        |\nI--+--+        +  +--+--F\n               |  |\n               +--*\n\nEscala: 0 +--+--+--+--+--+ 30 m",
+      "erros_previstos": [
+        {
+          "id": "e-conta-casas",
+          "tipo": "conceito",
+          "descricao": "Responde 11: conta os 11 lados de casa até a estrela e esquece de passar para metros com a escala.",
+          "origem": "Responde na unidade do desenho, e não na unidade pedida.",
+          "reacao": "A figura está numa unidade e a pergunta pede outra: use a escala para converter."
+        },
+        {
+          "id": "e-escala-pelas-marcas",
+          "tipo": "execucao",
+          "descricao": "Responde 55: conta as 6 marcas da escala como 6 trechos e acha 5 metros por lado de casa, em vez de 6.",
+          "origem": "Divide 30 pelo número de marcas, e não pelo número de trechos entre as marcas.",
+          "reacao": "Numa escala, conte os trechos entre as marcas, e não as marcas."
+        },
+        {
+          "id": "e-ate-o-fim",
+          "tipo": "leitura",
+          "descricao": "Responde 84: mede a trilha inteira, com 14 lados de casa, e não só até a estrela.",
+          "origem": "Não repara até onde a pergunta manda medir.",
+          "reacao": "Releia até onde a distância deve ser medida antes de somar os trechos."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "11",
+              "erro": "e-conta-casas"
+            },
+            {
+              "texto": "55",
+              "erro": "e-escala-pelas-marcas"
+            },
+            {
+              "texto": "60"
+            },
+            {
+              "texto": "66"
+            },
+            {
+              "texto": "84",
+              "erro": "e-ate-o-fim"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "Do início até a estrela são 66 metros.",
+        "O caminho até a estrela tem 2 + 2 + 3 + 3 + 1 = 11 lados de casa.",
+        "Na escala, 5 lados de casa valem 30 metros, então cada lado vale 30 ÷ 5 = 6 metros.",
+        "11 × 6 = 66 metros."
+      ],
+      "ideia": "Ache quantos metros vale um lado de casa pela escala e multiplique pelo número de lados do trecho."
+    },
+    {
+      "id": "canguru-2-q05",
+      "estilo": "canguru",
+      "topico": "simetria-e-transformacoes",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2023,
+        "questao": 6,
+        "observacao": "Só a estrutura: folha transparente desenhada, dobrada ao meio; o que se vê depois de dobrada."
+      },
+      "enunciado": "Uma folha transparente tem 4 linhas e 5 colunas de casas, e as casas pintadas estão marcadas com # na figura (. é casa sem pintura). A folha é dobrada pela linha horizontal do meio, entre a 2ª e a 3ª linhas, e a metade de baixo vai para cima da metade de cima. Olhando a folha dobrada de frente e vendo através do papel, como ficam as 2 linhas do desenho? Cada alternativa mostra a linha de cima e a linha de baixo, separadas por /.",
+      "figura": "#....\n..#..\n....#\n.#...",
+      "erros_previstos": [
+        {
+          "id": "e-espelha-de-lado",
+          "tipo": "conceito",
+          "descricao": "Responde #..#./#.#..: além de virar a metade de baixo para cima, também a espelha da esquerda para a direita.",
+          "origem": "Confunde dobrar numa direção com virar a metade nas duas direções.",
+          "reacao": "Uma dobra vira a folha numa direção só: o que não cruza a dobra fica no mesmo lugar."
+        },
+        {
+          "id": "e-sem-espelhar",
+          "tipo": "conceito",
+          "descricao": "Responde #...#/.##..: só desliza a metade de baixo para cima, sem virá-la, e junta a 1ª linha com a 3ª e a 2ª com a 4ª.",
+          "origem": "Trata a dobra como um deslocamento, e não como uma virada.",
+          "reacao": "Dobrar vira o papel: a linha que fica mais longe da dobra vai parar mais longe da dobra."
+        },
+        {
+          "id": "e-esquece-a-de-baixo",
+          "tipo": "leitura",
+          "descricao": "Responde #..../..#..: vê só as 2 linhas de cima, como se a metade de baixo sumisse.",
+          "origem": "Esquece que o papel transparente deixa ver as duas metades juntas.",
+          "reacao": "Com material transparente, o que está por baixo também aparece: junte os dois lados."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "##.../..#.#"
+            },
+            {
+              "texto": "#..#./#.#..",
+              "erro": "e-espelha-de-lado"
+            },
+            {
+              "texto": "#...#/.##..",
+              "erro": "e-sem-espelhar"
+            },
+            {
+              "texto": "#..../..#..",
+              "erro": "e-esquece-a-de-baixo"
+            },
+            {
+              "texto": ".##../..#.#"
+            }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "A folha dobrada fica ##.../..#.#, com ##... na linha de cima e ..#.# na de baixo.",
+        "Dobrar pela linha do meio põe a linha 4 sobre a linha 1 e a linha 3 sobre a linha 2, e as colunas continuam nos mesmos lugares.",
+        "Como o papel é transparente, as casas pintadas das duas metades aparecem juntas: a linha 1 (#....) com a linha 4 (.#...) dá ##..., e a linha 2 (..#..) com a linha 3 (....#) dá ..#.#."
+      ],
+      "ideia": "Uma dobra horizontal encosta uma linha na linha espelhada dela e mantém as colunas: junte as casas pintadas de cada par."
+    },
+    {
+      "id": "canguru-2-q06",
+      "estilo": "canguru",
+      "topico": "contagem-por-listagem",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2023,
+        "questao": 7,
+        "observacao": "Só a estrutura: objetos de tamanhos diferentes; quantos conjuntos de 3 se encaixam do maior para o menor."
+      },
+      "enunciado": "Cinco vasos têm tamanhos todos diferentes, e cada vaso cabe dentro de qualquer vaso maior que ele. Uma torre de encaixe é feita com 3 desses vasos, um dentro do outro. Duas torres são iguais quando usam os mesmos 3 vasos. Quantas torres diferentes dá para montar?",
+      "erros_previstos": [
+        {
+          "id": "e-so-tamanhos-seguidos",
+          "tipo": "conceito",
+          "descricao": "Responde 3: só aceita torres com vasos de tamanhos vizinhos (1-2-3, 2-3-4 e 3-4-5), como se o vaso de dentro fosse sempre o próximo menor.",
+          "origem": "Imagina que o vaso de dentro tem de ser o que vem logo abaixo em tamanho.",
+          "reacao": "Releia o que a regra permite: pode haver vasos que ficam de fora no meio da torre."
+        },
+        {
+          "id": "e-multiplica",
+          "tipo": "estrategia",
+          "descricao": "Responde 15: multiplica os 5 vasos pelos 3 lugares da torre.",
+          "origem": "Multiplica os números do enunciado sem pensar no que cada torre é.",
+          "reacao": "Antes de multiplicar, liste alguns casos para ver o que está sendo contado."
+        },
+        {
+          "id": "e-ordem-importa",
+          "tipo": "conceito",
+          "descricao": "Responde 60: conta 5 × 4 × 3 maneiras, como se a ordem dos vasos mudasse a torre.",
+          "origem": "Conta ordens que a regra não permite, porque o vaso maior fica sempre por fora.",
+          "reacao": "Confira que ordens a regra deixa fazer antes de contar."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "3",
+              "erro": "e-so-tamanhos-seguidos"
+            },
+            {
+              "texto": "10"
+            },
+            {
+              "texto": "15",
+              "erro": "e-multiplica"
+            },
+            {
+              "texto": "20"
+            },
+            {
+              "texto": "60",
+              "erro": "e-ordem-importa"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "Dá para montar 10 torres diferentes.",
+        "Em cada torre, a ordem dos vasos já está decidida: o maior fica por fora, o do meio no meio e o menor dentro. Então só importa quais 3 dos 5 vasos entram.",
+        "Chamando os vasos de 1 a 5, do menor ao maior, as torres são 123, 124, 125, 134, 135, 145, 234, 235, 245 e 345.",
+        "São 10 torres."
+      ],
+      "ideia": "A ordem dos vasos está decidida pelos tamanhos, então basta contar as escolhas de 3 vasos entre 5."
+    },
+    {
+      "id": "canguru-2-q07",
+      "estilo": "canguru",
+      "topico": "visao-espacial",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2024,
+        "questao": 7,
+        "observacao": "Só a estrutura: um bloco caiu de uma construção; qual podia ser a construção antes."
+      },
+      "enunciado": "Um mapa de pilhas de cubos mostra, em cada casa, quantos cubos estão empilhados naquele lugar. Uma bola bateu numa das pilhas e derrubou o cubo de cima, que rolou para longe e não voltou para nenhuma pilha. Depois da batida, o mapa é o da figura: a linha de cima tem pilhas de 1, 3 e 2 cubos, e a de baixo, pilhas de 2, 1 e 1 cubos. Qual dos mapas a seguir pode ser o de antes da batida? Cada alternativa mostra a linha de cima e a linha de baixo, separadas por /.",
+      "figura": "1 3 2\n2 1 1",
+      "erros_previstos": [
+        {
+          "id": "e-pensa-que-acrescentou",
+          "tipo": "leitura",
+          "descricao": "Responde 1 2 2 / 2 1 1: nesse mapa uma pilha tem 1 cubo a menos do que agora, como se o cubo tivesse sido posto, e não tirado.",
+          "origem": "Troca o sentido da mudança: faz o cubo entrar na pilha em vez de sair.",
+          "reacao": "Pense no sentido da mudança: o mapa de antes tem mais cubos ou menos do que o de agora?"
+        },
+        {
+          "id": "e-mudou-de-pilha",
+          "tipo": "leitura",
+          "descricao": "Responde 1 3 1 / 2 2 1: nesse mapa um cubo está numa pilha a mais e noutra a menos, como se o cubo tivesse ido parar em outra pilha.",
+          "origem": "Imagina que o cubo caído foi parar em outra pilha do mapa.",
+          "reacao": "Leia o que o enunciado diz sobre o destino da peça que caiu."
+        },
+        {
+          "id": "e-dois-cubos",
+          "tipo": "leitura",
+          "descricao": "Responde 1 4 2 / 2 1 2: nesse mapa duas pilhas têm 1 cubo a mais do que agora, como se tivessem caído 2 cubos.",
+          "origem": "Conta mais de um cubo caído.",
+          "reacao": "Releia quantas peças saíram: o enunciado diz uma quantidade exata."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "1 2 2 / 2 1 1",
+              "erro": "e-pensa-que-acrescentou"
+            },
+            {
+              "texto": "1 3 1 / 2 2 1",
+              "erro": "e-mudou-de-pilha"
+            },
+            {
+              "texto": "1 3 2 / 2 1 1"
+            },
+            {
+              "texto": "1 4 2 / 2 1 2",
+              "erro": "e-dois-cubos"
+            },
+            {
+              "texto": "2 3 2 / 2 1 1"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "O mapa de antes pode ser 2 3 2 / 2 1 1.",
+        "Como só um cubo saiu e não voltou, o mapa de antes tem exatamente uma pilha com 1 cubo a mais do que o de agora, e todas as outras pilhas iguais.",
+        "Comparando casa a casa com o mapa de agora, só o mapa 2 3 2 / 2 1 1 é assim: a pilha do canto de cima à esquerda tinha 2 cubos e agora tem 1.",
+        "Nos outros mapas, uma pilha tem 1 cubo a menos, ou há uma pilha com 1 a mais e outra com 1 a menos, ou duas pilhas com 1 a mais, ou nenhuma muda."
+      ],
+      "ideia": "Quem derrubou um cubo deixou o mapa com exatamente um cubo a menos, em uma só pilha: o de antes tem 1 cubo a mais ali."
+    },
+    {
+      "id": "canguru-2-q08",
+      "estilo": "canguru",
+      "topico": "quebra-cabecas-visuais",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2023,
+        "questao": 8,
+        "observacao": "Só a estrutura: duas peças coladas, em qualquer ordem e com sobreposição, sobre uma base; qual resultado não é possível."
+      },
+      "enunciado": "Uma fita preta tem 7 casas em fila. Sobre ela são colados, um depois do outro e em qualquer ordem, um adesivo cinza de 4 casas seguidas e um adesivo branco de 2 casas seguidas. Os dois adesivos ficam inteiros sobre a fita, e o que foi colado por último cobre o que está por baixo. Cada alternativa mostra a fita vista de cima, casa por casa, da esquerda para a direita (P é preta, C é cinza e B é branca). Qual fita não pode ser obtida?",
+      "erros_previstos": [
+        {
+          "id": "e-nao-ve-a-sobreposicao",
+          "tipo": "conceito",
+          "descricao": "Responde PCBBCPP: acha impossível um adesivo aparecer no meio do outro, sem ver que o colado por último cobre o que está por baixo.",
+          "origem": "Não pensa em sobreposição: imagina os dois adesivos lado a lado, sem se cobrirem.",
+          "reacao": "Pense na ordem de colagem: o que vem por cima esconde o que está por baixo."
+        },
+        {
+          "id": "e-esquece-que-o-branco-pode-sumir",
+          "tipo": "leitura",
+          "descricao": "Responde PCCCCPP: acha impossível porque não aparece nenhuma casa branca, sem ver que o branco pode ter ficado escondido.",
+          "origem": "Supõe que todo adesivo colado tem de aparecer.",
+          "reacao": "Se algo não aparece, pergunte se pode estar escondido antes de dizer que é impossível."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "CBBCCPP"
+            },
+            {
+              "texto": "CCCCBBP"
+            },
+            {
+              "texto": "PCBBCPP",
+              "erro": "e-nao-ve-a-sobreposicao"
+            },
+            {
+              "texto": "PCCCCPP",
+              "erro": "e-esquece-que-o-branco-pode-sumir"
+            },
+            {
+              "texto": "PPBBCCC"
+            }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "A fita CBBCCPP não pode ser obtida.",
+        "Nela, o branco aparece nas casas 2 e 3 e o cinza nas casas 1, 4 e 5. Para o cinza aparecer nas casas 1, 4 e 5, ele teria de cobrir da casa 1 à casa 5, que são 5 casas, mas o adesivo cinza tem só 4.",
+        "As outras fitas são possíveis: CCCCBBP (cinza nas casas 1 a 4 e branco nas casas 5 e 6, sem se tocarem); PCBBCPP (cinza nas casas 2 a 5 e o branco colado por cima, nas casas 3 e 4); PCCCCPP (cinza nas casas 2 a 5, com o branco colado antes e escondido sob ele); PPBBCCC (cinza nas casas 4 a 7 e o branco colado por cima, nas casas 3 e 4)."
+      ],
+      "ideia": "Teste cada fita pela ordem de colagem: o adesivo de cima mostra todas as suas casas, e o de baixo aparece só onde não é coberto."
+    },
+    {
+      "id": "canguru-2-q09",
+      "estilo": "canguru",
+      "topico": "galinhas-e-coelhos",
+      "valor": 4,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2024,
+        "questao": 9,
+        "observacao": "Só a estrutura: jogo em que acertar avança e errar volta uma casa sem sair da partida; pelas posições finais, contar os erros."
+      },
+      "enunciado": "Bento e Lívia jogam num tabuleiro de casas numeradas a partir do 0, a casa de partida, e os dois começam nela. Em cada uma de 6 rodadas, o jogador acerta ou erra uma pergunta. Quem acerta avança 4 casas; quem erra volta 1 casa, mas quem erra estando na casa 0 continua nela. Depois das 6 rodadas, Bento terminou na casa 3 e Lívia terminou na casa 15. Quantos erros os dois fizeram, ao todo?",
+      "erros_previstos": [
+        {
+          "id": "e-conta-os-acertos",
+          "tipo": "leitura",
+          "descricao": "Responde 5: soma os acertos de Bento e de Lívia (1 + 4), e não os erros.",
+          "origem": "Responde o contrário do que a pergunta pede.",
+          "reacao": "Releia a pergunta: ela pede os erros, e não os acertos."
+        },
+        {
+          "id": "e-esquece-o-erro-na-partida",
+          "tipo": "conceito",
+          "descricao": "Responde 2: conta só os erros em que o jogador recua uma casa (um de Bento, de 4 para 3, e um de Lívia, de 16 para 15) e esquece os dados na casa 0, que não mexeram em nada.",
+          "origem": "Só vê erro onde o jogador recua.",
+          "reacao": "Um erro pode não mudar nada no tabuleiro e ainda assim contar: procure os casos especiais."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "2",
+              "erro": "e-esquece-o-erro-na-partida"
+            },
+            {
+              "texto": "5",
+              "erro": "e-conta-os-acertos"
+            },
+            {
+              "texto": "7"
+            },
+            {
+              "texto": "8"
+            },
+            {
+              "texto": "10"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "Os dois fizeram 7 erros ao todo.",
+        "Bento terminou na casa 3. Com 2 acertos ou mais ele teria ao menos 8 − 4 = 4 casas, mais do que 3; com nenhum acerto ficaria na casa 0. Então teve 1 acerto, que o leva à casa 4, e só termina na 3 se errar logo depois: os outros erros foram na casa 0, no começo. Ele errou 5 vezes.",
+        "Lívia terminou na casa 15. Com 5 ou 6 acertos ela passaria de 19, e com 3 acertos ou menos não passaria de 12. Então teve 4 acertos (16 casas) e 2 erros: um erro a fez recuar de 16 para 15, e o outro foi dado na casa 0, antes do primeiro acerto, sem mexer em nada.",
+        "Ao todo, 5 + 2 = 7 erros."
+      ],
+      "ideia": "Descubra quantos acertos cada um teve pela casa final, lembrando que o erro na casa 0 não mexe em nada, mas conta como erro."
+    },
+    {
+      "id": "canguru-2-q10",
+      "estilo": "canguru",
+      "topico": "quebra-cabecas-visuais",
+      "valor": 4,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2026,
+        "questao": 10,
+        "observacao": "Só a estrutura: completar uma figura com quatro de cinco peças; qual peça sobra."
+      },
+      "enunciado": "Um buraco de 12 casas (as casas # da figura) deve ser coberto, sem sobra e sem sobreposição, por quatro das cinco peças numeradas, que também são feitas de casas #. A peça 1 tem 2 casas, as peças 2 e 3 têm 3 casas, e as peças 4 e 5 têm 4 casas. As peças podem ser giradas. Qual peça fica de fora?",
+      "figura": "Buraco\n..#..\n.##..\n####.\n.###.\n..##.\n\n1   2   3    4    5\n##  ##  ###  ###  ##\n    #.       .#.  ##",
+      "erros_previstos": [
+        {
+          "id": "e-so-conta-casas",
+          "tipo": "estrategia",
+          "descricao": "Responde 4: as peças somam 16 casas e o buraco tem 12, então sobram 4 casas, e a primeira peça de 4 casas da lista é a escolhida sem testar o encaixe.",
+          "origem": "Acha que a conta das casas já decide e não testa os encaixes.",
+          "reacao": "Contar casas só descarta possibilidades: teste o encaixe antes de escolher."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "1"
+            },
+            {
+              "texto": "2"
+            },
+            {
+              "texto": "3"
+            },
+            {
+              "texto": "4",
+              "erro": "e-so-conta-casas"
+            },
+            {
+              "texto": "5"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "A peça que fica de fora é a 5.",
+        "As cinco peças somam 2 + 3 + 3 + 4 + 4 = 16 casas e o buraco tem 12, então a peça que sobra tem 4 casas: a 4 ou a 5.",
+        "Sem a peça 5, as outras quatro cobrem o buraco. Em cada linha da figura, o número é a peça que ocupa a casa: ..1../.21../2243./.443./..43.",
+        "Com a peça 5 no lugar da 4, testando todas as posições, as peças 1, 2, 3 e 5 não cobrem o buraco de jeito nenhum. Então a peça de fora é a 5."
+      ],
+      "ideia": "Some as casas para achar as peças candidatas e teste os encaixes para decidir qual delas fica de fora."
+    },
+    {
+      "id": "canguru-2-q11",
+      "estilo": "canguru",
+      "topico": "logica-e-deducao",
+      "valor": 4,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2022,
+        "questao": 11,
+        "observacao": "Só a estrutura: cinco cartões com desenhos para cinco amigos; pistas sobre o que cada cartão tem; achar o de um amigo."
+      },
+      "enunciado": "Cinco cartões, P, Q, R, S e T, foram entregues a cinco amigos, um para cada. Os desenhos dos cartões são: P tem um barco e um sol; Q tem dois peixes e um barco; R tem um gato; S tem um gato, uma árvore e um sol; T tem uma árvore e um pássaro. Peixes, gatos e pássaros são animais, e cada peixe desenhado conta como um animal. As pistas, nesta ordem: o cartão de Flora tem uma árvore; o de Ravi tem um gato e um sol; o de Cecília tem um barco; o de Gael tem dois animais; o de Heitor não tem sol. Qual é o cartão de Heitor?",
+      "erros_previstos": [
+        {
+          "id": "e-so-a-pista-dele",
+          "tipo": "estrategia",
+          "descricao": "Responde Q: usa só a pista de Heitor e escolhe o primeiro cartão da lista que não tem sol, sem cruzar com as outras pistas.",
+          "origem": "Olha uma pista de cada vez e para na primeira que serve.",
+          "reacao": "Uma pista sozinha raramente decide: cruze com as pistas das outras pessoas."
+        },
+        {
+          "id": "e-le-so-gato-na-pista-do-ravi",
+          "tipo": "leitura",
+          "descricao": "Responde T: lê a pista de Ravi como se pedisse só um gato (sem o sol), e com essa leitura T também pode ser o cartão de Heitor.",
+          "origem": "Esquece de cumprir as duas condições de uma mesma pista.",
+          "reacao": "Quando uma pista tem duas condições, o cartão tem de cumprir as duas."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "P"
+            },
+            {
+              "texto": "Q",
+              "erro": "e-so-a-pista-dele"
+            },
+            {
+              "texto": "R"
+            },
+            {
+              "texto": "S"
+            },
+            {
+              "texto": "T",
+              "erro": "e-le-so-gato-na-pista-do-ravi"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "O cartão de Heitor é o R.",
+        "O cartão de Ravi tem um gato e um sol, e só o S tem os dois: o cartão de Ravi é o S.",
+        "O cartão de Flora tem uma árvore: só sobra o T (o S já é de Ravi). O cartão de Gael tem dois animais, e só o Q tem dois (os dois peixes): o de Gael é o Q.",
+        "O cartão de Cecília tem um barco: dos cartões com barco, o Q já é de Gael, então o de Cecília é o P.",
+        "Sobra o R para Heitor, e ele não tem sol, como a pista pede."
+      ],
+      "ideia": "Comece pelas pistas que só um cartão cumpre e vá eliminando os cartões já entregues."
+    },
+    {
+      "id": "canguru-2-q12",
+      "estilo": "canguru",
+      "topico": "visao-espacial",
+      "valor": 4,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2026,
+        "questao": 11,
+        "observacao": "Só a estrutura: blocos iguais com faces opostas de cores ligadas, empilhados; o que se vê de outro lado."
+      },
+      "enunciado": "Três cubos iguais têm as faces coloridas assim: em cada um, a face oposta à roxa é amarela, e as outras quatro faces são vermelhas. Os cubos foram montados com dois lado a lado sobre uma mesa e o terceiro em cima do que fica à esquerda de quem olha de frente. Vista de frente, a montagem aparece como na figura (R é face roxa, A é amarela, V é vermelha e o ponto é um lugar sem cubo). Como a montagem aparece vista de trás, olhando para as faces opostas às da frente? Cada alternativa mostra a linha de cima e a linha de baixo, separadas por /.",
+      "figura": "A .\nA V",
+      "erros_previstos": [
+        {
+          "id": "e-sem-trocar-as-cores",
+          "tipo": "conceito",
+          "descricao": "Responde . A / V A: troca a esquerda pela direita, mas mantém as cores da frente, sem trocar cada uma pela cor da face oposta.",
+          "origem": "Esquece que, por trás, aparece a face oposta de cada cubo.",
+          "reacao": "Ao olhar por trás, você vê as faces opostas às da frente, e não as mesmas."
+        },
+        {
+          "id": "e-sem-espelhar",
+          "tipo": "conceito",
+          "descricao": "Responde R . / R V: troca as cores pelas das faces opostas, mas deixa cada cubo no mesmo lugar da vista.",
+          "origem": "Esquece que olhar por trás troca a esquerda pela direita.",
+          "reacao": "Olhar pelo outro lado também troca esquerda e direita: pense em onde cada peça fica."
+        },
+        {
+          "id": "e-igual-a-frente",
+          "tipo": "leitura",
+          "descricao": "Responde A . / A V: repete a vista da frente, como se de trás se visse o mesmo.",
+          "origem": "Supõe que as duas vistas são iguais.",
+          "reacao": "As vistas de lados opostos só são iguais se o objeto for igual dos dois lados: confira."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": ". A / V A",
+              "erro": "e-sem-trocar-as-cores"
+            },
+            {
+              "texto": ". R / V R"
+            },
+            {
+              "texto": ". R / V V"
+            },
+            {
+              "texto": "A . / A V",
+              "erro": "e-igual-a-frente"
+            },
+            {
+              "texto": "R . / R V",
+              "erro": "e-sem-espelhar"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "Visto de trás, o desenho é . R / V R.",
+        "Olhando por trás, o cubo que estava à esquerda na vista de frente passa a ficar à direita, e o da direita passa a ficar à esquerda. O cubo de cima continua em cima do cubo em que está apoiado.",
+        "Cada cubo mostra por trás a face oposta à que mostra pela frente: a oposta da roxa é a amarela, a da amarela é a roxa, e a da vermelha é a vermelha.",
+        "Em cima, o cubo mostrava amarelo na frente, mostra roxo por trás e passa para a coluna da direita: . R.",
+        "Embaixo, o cubo da esquerda mostrava amarelo e passa a mostrar roxo, na coluna da direita; o da direita mostrava vermelho e continua vermelho, na coluna da esquerda: V R."
+      ],
+      "ideia": "Por trás, cada cubo mostra a face oposta e a esquerda vira direita: troque cada cor pela oposta e espelhe as colunas."
+    },
+    {
+      "id": "canguru-2-q13",
+      "estilo": "canguru",
+      "topico": "equacoes-e-balancas",
+      "valor": 4,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2024,
+        "questao": 13,
+        "observacao": "Só a estrutura: cartões numerados em grupos que se sobrepõem, cada grupo com a mesma soma; achar um cartão."
+      },
+      "enunciado": "Oito cartões, numerados de 5 a 12, vão um em cada casa de uma moldura quadrada: as 4 casas dos cantos e as 4 do meio de cada lado. Cada lado da moldura tem 3 casas, e os 3 cartões de cada lado somam 26. Na figura, os números são cartões já postos, o X marca o canto de baixo à esquerda e os pontos são as outras casas ainda vazias. Que número vai no X?",
+      "figura": "[12][ 9][ .]\n[ .]    [ .]\n[ X][ .][11]",
+      "erros_previstos": [
+        {
+          "id": "e-confere-um-lado-so",
+          "tipo": "estrategia",
+          "descricao": "Responde 6: o lado da esquerda soma 26 tanto com 6 e 8 quanto com 8 e 6, e o 6 é escolhido para o canto sem conferir o lado de baixo.",
+          "origem": "Confere uma única soma e aceita o primeiro número que serve a ela.",
+          "reacao": "Mais de um número pode servir a uma conta só: confira todas as condições antes de escolher."
+        },
+        {
+          "id": "e-responde-o-meio-de-um-lado",
+          "tipo": "leitura",
+          "descricao": "Responde 7 (ou 10): dá o número que vai no meio de um lado (7 embaixo, 10 à direita), e não o do canto marcado.",
+          "origem": "Responde o número de outra casa da moldura.",
+          "reacao": "Antes de responder, releia qual casa a pergunta pede."
+        },
+        {
+          "id": "e-responde-a-soma-do-par",
+          "tipo": "leitura",
+          "descricao": "Responde 14: dá a soma do canto marcado com o meio do lado da esquerda (14), e não o número do canto.",
+          "origem": "Para numa etapa da conta e a toma como resposta.",
+          "reacao": "Confira se o número que achou é um resultado intermediário ou o que a pergunta pede."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "6",
+              "erro": "e-confere-um-lado-so"
+            },
+            {
+              "texto": "7",
+              "erro": "e-responde-o-meio-de-um-lado"
+            },
+            {
+              "texto": "8"
+            },
+            {
+              "texto": "10",
+              "erro": "e-responde-o-meio-de-um-lado"
+            },
+            {
+              "texto": "14",
+              "erro": "e-responde-a-soma-do-par"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "O número do canto marcado é 8.",
+        "O lado de cima soma 26 com 12 e 9, então o canto de cima à direita é 26 − 12 − 9 = 5.",
+        "O lado da direita soma 26 com 5 e 11, então o meio dele é 26 − 5 − 11 = 10.",
+        "Os cartões que sobram são 6, 7 e 8. O lado da esquerda pede dois deles que somem 26 − 12 = 14, e só 6 e 8 fazem isso: o X é 6 ou 8.",
+        "O lado de baixo tem o X, o meio de baixo e o 11, então o X mais o meio de baixo somam 26 − 11 = 15. Com o X sendo 6 o meio de baixo seria 9, que já está usado; com o X sendo 8 o meio de baixo é 7, o cartão que sobra. Então o X é 8."
+      ],
+      "ideia": "Descubra primeiro os cartões que as somas obrigam a ficar em cada lado e use os que sobram para decidir entre as duas opções do canto."
+    },
+    {
+      "id": "canguru-2-q14",
+      "estilo": "canguru",
+      "topico": "galinhas-e-coelhos",
+      "valor": 4,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2026,
+        "questao": 14,
+        "observacao": "Só a estrutura: dois tipos de coisa com quantidades diferentes de duas partes; pelos totais das partes, achar quantos de um tipo."
+      },
+      "enunciado": "Numa fábrica há robôs azuis e robôs verdes. Cada robô azul tem 2 antenas e 3 rodas, e cada robô verde tem 1 antena e 5 rodas. Todos os robôs da fábrica, juntos, têm 23 antenas e 59 rodas. Quantos robôs azuis há na fábrica?",
+      "erros_previstos": [
+        {
+          "id": "e-responde-a-outra-cor",
+          "tipo": "leitura",
+          "descricao": "Responde 7: dá o número de robôs verdes, e não o de azuis.",
+          "origem": "Responde a quantidade do outro tipo.",
+          "reacao": "Releia a pergunta e confira de qual tipo ela pede a quantidade."
+        },
+        {
+          "id": "e-total-de-robos",
+          "tipo": "leitura",
+          "descricao": "Responde 15: dá o total de robôs, 8 azuis mais 7 verdes, e não só os azuis.",
+          "origem": "Toma a soma dos dois tipos como resposta.",
+          "reacao": "O total é uma etapa: a pergunta pede a quantidade de um só tipo."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "7",
+              "erro": "e-responde-a-outra-cor"
+            },
+            {
+              "texto": "8"
+            },
+            {
+              "texto": "10"
+            },
+            {
+              "texto": "12"
+            },
+            {
+              "texto": "15",
+              "erro": "e-total-de-robos"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "Há 8 robôs azuis.",
+        "Suponha que todas as 23 antenas fossem de robôs verdes: seriam 23 robôs, com 5 × 23 = 115 rodas.",
+        "Trocar 2 robôs verdes (2 antenas e 10 rodas) por 1 robô azul (2 antenas e 3 rodas) mantém as antenas e tira 7 rodas.",
+        "Faltam 115 − 59 = 56 rodas para chegar às 59, e 56 ÷ 7 = 8: são 8 trocas, ou seja, 8 robôs azuis.",
+        "Conferindo: sobram 23 − 2 × 8 = 7 robôs verdes, e 8 × 3 + 7 × 5 = 24 + 35 = 59 rodas."
+      ],
+      "ideia": "Imagine só um dos tipos e veja quantas trocas de um robô por outro faltam para chegar ao total de rodas."
+    },
+    {
+      "id": "canguru-2-q15",
+      "estilo": "canguru",
+      "topico": "logica-e-deducao",
+      "valor": 4,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2024,
+        "questao": 11,
+        "observacao": "Só a estrutura: pilha numerada da qual se tira, em sequência, o k-ésimo, depois o (k+1)-ésimo, contando de baixo na pilha que sobrou; ver o que resta no fim."
+      },
+      "enunciado": "Dez livros numerados de 1 a 10 formam uma pilha, com o livro 1 embaixo e o livro 10 em cima, e os números escritos nos livros não mudam. Primeiro, tira-se o 3º livro contando de baixo para cima. Depois, da pilha que ficou, tira-se o 4º livro contando de baixo para cima. Por fim, da pilha que ficou, tira-se o 5º livro, também contando de baixo para cima. Qual é a soma dos números dos livros que ficam na pilha?",
+      "erros_previstos": [
+        {
+          "id": "e-soma-os-que-sairam",
+          "tipo": "leitura",
+          "descricao": "Responde 15: soma os números dos livros que saíram (3 + 5 + 7), e não os dos que ficaram.",
+          "origem": "Soma o grupo errado.",
+          "reacao": "Releia o que a pergunta manda somar: os que saem ou os que ficam?"
+        },
+        {
+          "id": "e-conta-de-cima",
+          "tipo": "leitura",
+          "descricao": "Responde 37: conta as posições a partir do livro de cima, e não a partir do de baixo.",
+          "origem": "Começa a contar pelo lado errado da pilha.",
+          "reacao": "Confira de que lado a contagem começa, como o enunciado manda."
+        },
+        {
+          "id": "e-numera-pela-pilha-de-antes",
+          "tipo": "execucao",
+          "descricao": "Responde 43: tira os livros de números 3, 4 e 5 da pilha inicial, sem contar de novo as posições depois de cada retirada.",
+          "origem": "Confunde a posição de um livro com o número escrito nele e não recoloca a contagem a cada retirada.",
+          "reacao": "Depois de cada retirada, as posições mudam: conte de novo antes de tirar o próximo."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "15",
+              "erro": "e-soma-os-que-sairam"
+            },
+            {
+              "texto": "37",
+              "erro": "e-conta-de-cima"
+            },
+            {
+              "texto": "40"
+            },
+            {
+              "texto": "43",
+              "erro": "e-numera-pela-pilha-de-antes"
+            },
+            {
+              "texto": "46"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "A soma dos números dos livros que ficam é 40.",
+        "De baixo para cima, a pilha é 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. O 3º livro de baixo é o 3, que sai.",
+        "Ficam 1, 2, 4, 5, 6, 7, 8, 9, 10. O 4º livro de baixo é o 5, que sai.",
+        "Ficam 1, 2, 4, 6, 7, 8, 9, 10. O 5º livro de baixo é o 7, que sai.",
+        "Ficam 1, 2, 4, 6, 8, 9 e 10, e 1 + 2 + 4 + 6 + 8 + 9 + 10 = 40."
+      ],
+      "ideia": "Depois de cada retirada, conte de novo as posições a partir de baixo, porque a pilha que sobra tem outra numeração de posições."
+    },
+    {
+      "id": "canguru-2-q16",
+      "estilo": "canguru",
+      "topico": "equacoes-e-balancas",
+      "valor": 4,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2024,
+        "questao": 16,
+        "observacao": "Só a estrutura: peças retangulares e quadradas em fileiras do mesmo comprimento; achar o lado do quadrado."
+      },
+      "enunciado": "Duas fileiras de placas têm o mesmo comprimento. A 1ª é feita com 2 placas retangulares de 32 cm por 10 cm, postas uma depois da outra, com o lado de 32 cm ao longo da fileira. A 2ª é feita com 4 placas retangulares iguais a essas, postas com o lado de 10 cm ao longo da fileira, e mais 3 placas quadradas iguais, tudo encostado e sem sobra. Quanto mede o lado de cada placa quadrada?",
+      "erros_previstos": [
+        {
+          "id": "e-diferenca-das-medidas",
+          "tipo": "conceito",
+          "descricao": "Responde 22 cm: subtrai as duas medidas da placa retangular (32 − 10), sem relação com o comprimento das fileiras.",
+          "origem": "Combina os números do enunciado sem montar a igualdade dos comprimentos.",
+          "reacao": "Escreva primeiro o que é igual nas duas fileiras e só depois faça as contas."
+        },
+        {
+          "id": "e-um-quadrado-so",
+          "tipo": "execucao",
+          "descricao": "Responde 24 cm: acha o comprimento que sobra (64 − 40 = 24) para os quadrados, mas esquece de dividi-lo pelas 3 placas.",
+          "origem": "Para antes da última etapa e toma o resultado parcial como resposta.",
+          "reacao": "Releia a pergunta: o valor que você achou é de uma peça ou de várias?"
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "2 cm"
+            },
+            {
+              "texto": "8 cm"
+            },
+            {
+              "texto": "12 cm"
+            },
+            {
+              "texto": "22 cm",
+              "erro": "e-diferenca-das-medidas"
+            },
+            {
+              "texto": "24 cm",
+              "erro": "e-um-quadrado-so"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "O lado de cada placa quadrada mede 8 cm.",
+        "A 1ª fileira tem 2 placas com 32 cm ao longo dela, então mede 2 × 32 = 64 cm.",
+        "Na 2ª fileira, as 4 placas retangulares ocupam 4 × 10 = 40 cm.",
+        "Sobram 64 − 40 = 24 cm para as 3 placas quadradas iguais, e 24 ÷ 3 = 8 cm para cada uma."
+      ],
+      "ideia": "As duas fileiras têm o mesmo comprimento: tire das 64 o que as placas retangulares ocupam e divida o resto pelos quadrados."
+    },
+    {
+      "id": "canguru-2-q17",
+      "estilo": "canguru",
+      "topico": "simetria-e-transformacoes",
+      "valor": 5,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2023,
+        "questao": 18,
+        "observacao": "Só a estrutura: papel quadrado dobrado duas vezes, um canto cortado; como fica desdobrado."
+      },
+      "enunciado": "Uma folha quadrada de papel está dividida em 6 por 6 casas. Ela é dobrada duas vezes: primeiro a metade de cima é dobrada sobre a de baixo; depois a metade da esquerda é dobrada sobre a da direita, o que forma um quadrado de 3 por 3 casas. Corta-se fora a casa do canto de baixo à esquerda desse quadrado, a que fica encostada na dobra da esquerda. Quando a folha é aberta de novo, como ela fica? Cada alternativa mostra as 6 linhas, de cima para baixo, separadas por / (# é papel e . é buraco).",
+      "erros_previstos": [
+        {
+          "id": "e-desdobra-so-uma-vez",
+          "tipo": "execucao",
+          "descricao": "Responde a folha com só 2 casas cortadas, ##### na linha de baixo: desfaz apenas a última dobra e o corte aparece uma vez.",
+          "origem": "Esquece de desfazer a primeira dobra, que também repete o corte.",
+          "reacao": "Ao desdobrar, refaça cada dobra no sentido inverso, uma de cada vez, repetindo o corte em cada uma."
+        },
+        {
+          "id": "e-canto-das-dobras",
+          "tipo": "leitura",
+          "descricao": "Responde a folha com um buraco de 2 por 2 casas no meio: corta o canto do quadrado dobrado em que as duas dobras se encontram, e não o canto de baixo à esquerda.",
+          "origem": "Escolhe o canto errado do quadrado dobrado.",
+          "reacao": "Localize o canto cortado pelas bordas que o cercam: dobras ou bordas livres do papel."
+        },
+        {
+          "id": "e-canto-da-folha",
+          "tipo": "leitura",
+          "descricao": "Responde a folha com as 4 pontas cortadas: corta o canto de baixo à direita do quadrado dobrado, que é uma ponta da folha, e não o canto encostado na dobra.",
+          "origem": "Confunde o canto da dobra com o canto do papel.",
+          "reacao": "Um canto encostado em dobras e um canto de bordas livres geram cortes diferentes ao abrir."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "######/######/######/######/######/##..##",
+              "erro": "e-desdobra-so-uma-vez"
+            },
+            {
+              "texto": "######/######/##..##/##..##/######/######",
+              "erro": "e-canto-das-dobras"
+            },
+            {
+              "texto": "##..##/######/######/######/######/##..##"
+            },
+            {
+              "texto": "#..###/######/######/######/######/#..###"
+            },
+            {
+              "texto": ".####./######/######/######/######/.####.",
+              "erro": "e-canto-da-folha"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "A folha aberta fica ##..##/######/######/######/######/##..##: ##..## na primeira linha, ###### nas quatro do meio e ##..## na última.",
+        "Numere as linhas de cima para baixo e as colunas da esquerda para a direita, de 1 a 6. Depois das duas dobras, o quadrado de 3 por 3 é feito pelas linhas 4 a 6 e pelas colunas 4 a 6 da folha.",
+        "A casa cortada é a do canto de baixo à esquerda dele: linha 6, coluna 4.",
+        "Ao desfazer a dobra da esquerda, o corte aparece também do outro lado da linha de dobra, na coluna 3. Ao desfazer a dobra de cima, os dois cortes se repetem na linha 1.",
+        "Ficam 4 casas cortadas: nas linhas 1 e 6, colunas 3 e 4."
+      ],
+      "ideia": "Cada dobra desfeita espelha o corte através da linha dela: desdobre uma dobra de cada vez."
+    },
+    {
+      "id": "canguru-2-q18",
+      "estilo": "canguru",
+      "topico": "quebra-cabecas-visuais",
+      "valor": 5,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2022,
+        "questao": 20,
+        "observacao": "Só a estrutura: peças com estradas que podem ser giradas no meio de um mapa; quais ligam umas saídas e não outra."
+      },
+      "enunciado": "No meio de um mapa há uma praça quadrada vazia (o ? da figura) com quatro saídas: a do oeste vai para a cidade A, a do norte para B, a do leste para C e a do sul para D. Uma estrada por fora da praça liga A diretamente a B. Cinco peças quadradas, cada uma com estradas desenhadas, podem ser postas na praça, giradas mas não viradas do outro lado: a peça 1 tem uma estrada reta de norte a sul; a peça 2 tem duas curvas separadas, uma de oeste a norte e outra de leste a sul; a peça 3 tem três estradas que se encontram no centro, vindas de oeste, norte e leste; a peça 4 é uma cruz, com as quatro estradas se encontrando no centro; a peça 5 tem uma curva de norte a leste. Uma peça serve quando, com ela na praça, é possível ir de A até B e de A até C, mas não é possível chegar a D saindo de A. Quantas das cinco peças servem?",
+      "figura": "  +---------B\n  |         |\n  |     +---+---+\n  |     |       |\n  A-----+   ?   +-----C\n        |       |\n        +---+---+\n            |\n            D",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-a-estrada-de-fora",
+          "tipo": "leitura",
+          "descricao": "Responde 1: ignora a estrada de fora e só acha uma peça que liga A, B e C ao mesmo tempo (a 3).",
+          "origem": "Esquece que parte das ligações vem de fora da praça.",
+          "reacao": "Releia tudo o que o enunciado diz sobre o mapa: nem toda ligação vem da peça."
+        },
+        {
+          "id": "e-nao-gira",
+          "tipo": "leitura",
+          "descricao": "Responde 2: não gira as peças e só testa cada uma na posição em que é descrita, achando que só servem a 3 e a 5.",
+          "origem": "Esquece que o enunciado permite girar as peças.",
+          "reacao": "Use todas as posições que o enunciado permite para cada peça antes de descartá-la."
+        },
+        {
+          "id": "e-esquece-a-proibida",
+          "tipo": "leitura",
+          "descricao": "Responde 5: esquece que não pode ser possível chegar a D, e acha que todas as 5 peças servem.",
+          "origem": "Cumpre as condições de chegar e esquece a que proíbe.",
+          "reacao": "Releia todas as condições, inclusive as que dizem o que não pode acontecer."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "0"
+            },
+            {
+              "texto": "1",
+              "erro": "e-esquece-a-estrada-de-fora"
+            },
+            {
+              "texto": "2",
+              "erro": "e-nao-gira"
+            },
+            {
+              "texto": "3"
+            },
+            {
+              "texto": "5",
+              "erro": "e-esquece-a-proibida"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "Servem 3 peças: a 1, a 3 e a 5.",
+        "A estrada de fora já liga A a B, então falta ligar A a C sem chegar a D.",
+        "Peça 1: girada, a estrada reta liga oeste a leste, então A chega a C, e D fica isolado. Serve.",
+        "Peça 2: sem girar, liga A a B e C a D, então A não chega a C; girada, liga B a C e D a A, então A chega a C e também a D. Não serve de jeito nenhum.",
+        "Peça 3: liga A, B e C no centro e deixa D de fora, sem girar. Serve.",
+        "Peça 4: a cruz liga as quatro saídas, e A chega a D. Não serve.",
+        "Peça 5: a curva de norte a leste liga B a C, e com a estrada de fora A chega a C, sem chegar a D. Serve."
+      ],
+      "ideia": "Para cada peça e cada giro, veja quem se liga a quem, juntando a estrada de fora, e confira o que se pede e o que se proíbe."
+    },
+    {
+      "id": "canguru-2-q19",
+      "estilo": "canguru",
+      "topico": "logica-e-deducao",
+      "valor": 5,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2024,
+        "questao": 21,
+        "observacao": "Só a estrutura: tabuleiro com a mesma quantidade de peças por linha e coluna; duas peças pulam ao mesmo tempo para vizinhas e a regra continua valendo; de quantas maneiras."
+      },
+      "enunciado": "Num tabuleiro de 4 linhas e 4 colunas há 12 pinos (#) e 4 casas vazias (.), como na figura, com exatamente 3 pinos em cada linha e em cada coluna. Ao mesmo tempo, dois pinos diferentes deslizam, cada um para uma casa vizinha (a que tem um lado em comum com a casa em que ele está) que estava vazia antes do movimento, e os dois vão para casas diferentes. Depois dos dois deslizes, ainda há exatamente 3 pinos em cada linha e em cada coluna. De quantas maneiras os dois deslizes podem ser feitos? (Duas maneiras são iguais quando os pinos que se movem e as casas de chegada são os mesmos.)",
+      "figura": "#.##\n###.\n.###\n##.#",
+      "erros_previstos": [
+        {
+          "id": "e-conta-a-ordem",
+          "tipo": "conceito",
+          "descricao": "Responde 12: conta cada maneira duas vezes, uma para cada ordem em que os dois pinos são citados.",
+          "origem": "Trata a mesma situação, citada em outra ordem, como situação diferente.",
+          "reacao": "Pergunte se trocar a ordem em que você cita os itens muda a situação, antes de contar."
+        },
+        {
+          "id": "e-confere-so-uma-regra",
+          "tipo": "estrategia",
+          "descricao": "Responde 16: depois dos deslizes confere só as linhas (ou só as colunas) e aceita maneiras que quebram a regra na outra direção.",
+          "origem": "Verifica uma das duas condições e dá a outra por cumprida.",
+          "reacao": "Depois de cada tentativa, confira todas as condições do enunciado, e não só uma."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "6"
+            },
+            {
+              "texto": "8"
+            },
+            {
+              "texto": "9"
+            },
+            {
+              "texto": "12",
+              "erro": "e-conta-a-ordem"
+            },
+            {
+              "texto": "16",
+              "erro": "e-confere-so-uma-regra"
+            }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "Há 6 maneiras.",
+        "Cada linha e cada coluna tem exatamente 1 casa vazia. Um deslize na horizontal passa um pino de uma coluna para a coluna vizinha; para que as colunas continuem com 3 pinos, o outro deslize também tem de ser horizontal, passando um pino da vizinha para a primeira. O mesmo vale na vertical, com as linhas.",
+        "Para duas colunas vizinhas, o pino que vai para a casa vazia de uma coluna vem da casa ao lado dela, que tem pino, e o outro pino faz o contrário. Isso dá 1 jeito para cada par de colunas vizinhas, e são 3 pares.",
+        "O mesmo raciocínio com as linhas dá mais 3 jeitos, e 3 + 3 = 6 maneiras."
+      ],
+      "ideia": "Cada deslize mexe em duas colunas (ou duas linhas), e só o outro deslize desfaz a mudança: conte os pares de vizinhas."
+    },
+    {
+      "id": "canguru-2-q20",
+      "estilo": "canguru",
+      "topico": "equacoes-e-balancas",
+      "valor": 5,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2023,
+        "questao": 21,
+        "observacao": "Só a estrutura: duas pessoas com o mesmo total de dois tipos; totais por tipo e uma relação de múltiplo para uma delas; achar quanto a outra tem de um tipo."
+      },
+      "enunciado": "Cada figurinha de Joca e de Malu é de futebol ou de animais. A quantidade de figurinhas de animais de Malu é o triplo da quantidade de figurinhas de futebol dela. Joca e Malu têm, cada um, 24 figurinhas. Somando as figurinhas dos dois, há 17 de futebol e 31 de animais. Quantas figurinhas de futebol Joca tem?",
+      "erros_previstos": [
+        {
+          "id": "e-divide-o-total-por-tres",
+          "tipo": "conceito",
+          "descricao": "Responde 9: acha as figurinhas de futebol de Malu como 24 ÷ 3 = 8, em vez de 6, e Joca fica com 17 − 8 = 9.",
+          "origem": "Divide o total pela razão, sem notar que as duas partes juntas formam o total.",
+          "reacao": "Conte quantas partes iguais formam o total antes de dividi-lo."
+        },
+        {
+          "id": "e-responde-os-animais",
+          "tipo": "leitura",
+          "descricao": "Responde 13: dá as figurinhas de animais de Joca (31 − 18 = 13), e não as de futebol.",
+          "origem": "Responde a quantidade do outro tipo.",
+          "reacao": "Confira de que tipo a pergunta pede a quantidade antes de responder."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "7"
+            },
+            {
+              "texto": "9",
+              "erro": "e-divide-o-total-por-tres"
+            },
+            {
+              "texto": "10"
+            },
+            {
+              "texto": "11"
+            },
+            {
+              "texto": "13",
+              "erro": "e-responde-os-animais"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "Joca tem 11 figurinhas de futebol.",
+        "Malu tem 24 figurinhas, e as de animais são o triplo das de futebol: o total tem 1 parte de futebol e 3 partes de animais, 4 partes iguais.",
+        "24 ÷ 4 = 6 figurinhas de futebol, e 3 × 6 = 18 de animais.",
+        "Juntos há 17 de futebol, então Joca tem 17 − 6 = 11 figurinhas de futebol. Conferindo: ele tem 31 − 18 = 13 de animais, e 11 + 13 = 24."
+      ],
+      "ideia": "Ache primeiro as figurinhas de quem tem a relação de triplo e tire do total dos dois."
+    },
+    {
+      "id": "canguru-2-q21",
+      "estilo": "canguru",
+      "topico": "visao-espacial",
+      "valor": 5,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2026,
+        "questao": 22,
+        "observacao": "Só a estrutura: cubo 3 por 3 por 3 de cubinhos de duas cores, com o total de uma cor dado; o que se vê numa face que não aparece."
+      },
+      "enunciado": "Um cubo de 3 por 3 por 3 é montado com 27 cubinhos, cinza (#) e brancos (.), e tem exatamente 7 cubinhos brancos. A figura mostra o cubo visto de três lados, cada vista com os 9 cubinhos de uma face. De frente: a esquerda do desenho é a esquerda do cubo e a linha de cima é a camada de cima. De cima: a linha de baixo do desenho é a beirada da frente do cubo. Do lado direito: a coluna da esquerda do desenho é a beirada da frente do cubo e a linha de cima é a camada de cima. Quantos cubinhos cinza há na face de trás do cubo, a oposta à da frente?",
+      "figura": "Frente   Cima     Lado direito\n#.#      ###      #.#\n.#.      ##.      .##\n#.#      #.#      #..",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-os-escondidos",
+          "tipo": "conceito",
+          "descricao": "Responde 4: conta só os cubinhos cinza da face de trás que aparecem nas vistas, e esquece os 4 que ficam escondidos e são cinza.",
+          "origem": "Só conta o que as vistas mostram.",
+          "reacao": "O que não aparece também existe: use os dados do enunciado para descobrir o que está escondido."
+        },
+        {
+          "id": "e-copia-a-frente",
+          "tipo": "leitura",
+          "descricao": "Responde 5: dá os cubinhos cinza da face da frente (5), em vez dos da face de trás.",
+          "origem": "Responde a face que está desenhada, e não a que a pergunta pede.",
+          "reacao": "Confira de qual face a pergunta fala antes de contar."
+        },
+        {
+          "id": "e-soma-os-oito-escondidos",
+          "tipo": "execucao",
+          "descricao": "Responde 12: soma aos 4 cubinhos cinza que aparecem os 8 escondidos do cubo, mas só 4 deles estão na face de trás.",
+          "origem": "Soma todos os cubinhos escondidos, sem separar os que estão na face pedida.",
+          "reacao": "Conte só os cubinhos que estão na face que a pergunta pede."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "4",
+              "erro": "e-esquece-os-escondidos"
+            },
+            {
+              "texto": "5",
+              "erro": "e-copia-a-frente"
+            },
+            {
+              "texto": "6"
+            },
+            {
+              "texto": "8"
+            },
+            {
+              "texto": "12",
+              "erro": "e-soma-os-oito-escondidos"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "Há 8 cubinhos cinza na face de trás.",
+        "As três vistas mostram 19 cubinhos. Entre eles há 7 brancos: 4 na vista da frente, 1 que só aparece na de cima e 2 que só aparecem na do lado.",
+        "O cubo tem exatamente 7 brancos, então os 8 cubinhos que não aparecem em nenhuma vista são todos cinza.",
+        "Na face de trás, 5 cubinhos aparecem nas vistas de cima e do lado: 4 são cinza e 1 é branco. Os outros 4 da face de trás estão escondidos e são cinza.",
+        "Na face de trás há 4 + 4 = 8 cubinhos cinza."
+      ],
+      "ideia": "Descubra que os cubinhos que não aparecem são todos cinza e some, na face de trás, os que aparecem e os escondidos."
+    },
+    {
+      "id": "canguru-2-q22",
+      "estilo": "canguru",
+      "topico": "simetria-e-transformacoes",
+      "valor": 5,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2022,
+        "questao": 23,
+        "observacao": "Só a estrutura: uma fileira de peças que se dobra em duas fileiras; qual figura pode ser a dobrada."
+      },
+      "enunciado": "Um cordão tem 8 contas, da 1ª à 8ª: preta, branca, branca, cinza, preta, cinza, cinza, branca (P é preta, B é branca e C é cinza). Para guardá-lo, ele é dobrado ao meio, em forma de U, e posto deitado sobre uma mesa: as 4 primeiras contas ficam numa fileira e as 4 últimas voltam na fileira ao lado, com a 4ª conta ao lado da 5ª, na dobra. O cordão dobrado pode ficar de qualquer jeito na mesa, girado ou virado do outro lado. Qual das figuras pode mostrar o cordão dobrado? Cada alternativa mostra a fileira de cima e a de baixo, separadas por /, com as contas lidas da esquerda para a direita.",
+      "erros_previstos": [
+        {
+          "id": "e-inverte-so-uma-fileira",
+          "tipo": "conceito",
+          "descricao": "Responde CBBP/BCCP: ao girar a figura, inverte a ordem de uma fileira só e deixa a outra como estava.",
+          "origem": "Gira só uma parte da figura.",
+          "reacao": "Girar ou virar mexe na figura toda: confira se as duas fileiras acompanham o movimento."
+        },
+        {
+          "id": "e-sem-inverter",
+          "tipo": "conceito",
+          "descricao": "Responde PBBC/PCCB: põe a fileira de volta na mesma ordem das contas (5ª a 8ª), sem invertê-la.",
+          "origem": "Esquece que, na dobra, a fileira de volta fica ao contrário da ordem do cordão.",
+          "reacao": "O que volta numa dobra fica em sentido contrário: reconstrua o desenho passo a passo."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "CBBP/BCCP",
+              "erro": "e-inverte-so-uma-fileira"
+            },
+            {
+              "texto": "PBBC/BCPC"
+            },
+            {
+              "texto": "PBBC/PCCB",
+              "erro": "e-sem-inverter"
+            },
+            {
+              "texto": "PCBC/CBBP"
+            },
+            {
+              "texto": "PCCB/CBBP"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "A figura possível é PCCB/CBBP.",
+        "As contas, da 1ª à 8ª, são P, B, B, C, P, C, C, B. Dobrado o cordão, as 4 primeiras ficam numa fileira e as 4 últimas voltam na fileira ao lado, em sentido contrário: a 8ª fica ao lado da 1ª, e a 5ª ao lado da 4ª.",
+        "Com a dobra à direita e o início em cima, a figura é PBBC/BCCP. Girando-a meia volta ou virando o cordão, há outras 3 posições: PCCB/CBBP, CBBP/PCCB e BCCP/PBBC.",
+        "Dessas 4, só PCCB/CBBP está entre as alternativas. As outras alternativas não coincidem com nenhuma das 4 posições."
+      ],
+      "ideia": "Monte o cordão dobrado (a fileira de volta fica ao contrário) e gire ou vire a figura para ver todas as posições."
+    },
+    {
+      "id": "canguru-2-q23",
+      "estilo": "canguru",
+      "topico": "logica-e-deducao",
+      "valor": 5,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2024,
+        "questao": 23,
+        "observacao": "Só a estrutura: três pessoas, uma depois da outra, pegam todos os itens de um tipo que ainda restam; pelas quantidades pegas, descobrir a ordem."
+      },
+      "enunciado": "Num cesto há 10 bolas: 1 vermelha pequena listrada, 1 vermelha pequena lisa, 2 azuis grandes listradas, 1 azul grande lisa, 2 azuis pequenas listradas e 3 azuis pequenas lisas. Pietra, Caetano e Nalu foram ao cesto, um depois do outro, e levaram 1 bola, 2 bolas e 4 bolas, mas não se sabe quem levou quantas nem quem foi primeiro. Pietra sempre leva todas as bolas vermelhas que ainda estão no cesto, Caetano leva todas as grandes e Nalu leva todas as listradas. Em que ordem eles foram ao cesto?",
+      "erros_previstos": [
+        {
+          "id": "e-ordem-da-lista",
+          "tipo": "estrategia",
+          "descricao": "Responde Pietra, Caetano, Nalu: usa a ordem em que o enunciado cita os três, que daria 2, 3 e 2 bolas, e não 1, 2 e 4.",
+          "origem": "Confunde a ordem em que os nomes aparecem no texto com a ordem em que os fatos acontecem.",
+          "reacao": "A ordem em que os nomes aparecem no texto não é a dos fatos: teste as ordens possíveis."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "Caetano, Nalu, Pietra"
+            },
+            {
+              "texto": "Caetano, Pietra, Nalu"
+            },
+            {
+              "texto": "Nalu, Pietra, Caetano"
+            },
+            {
+              "texto": "Pietra, Caetano, Nalu",
+              "erro": "e-ordem-da-lista"
+            },
+            {
+              "texto": "Pietra, Nalu, Caetano"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "A ordem foi Pietra, Nalu, Caetano.",
+        "Há 6 ordens possíveis, e em cada uma cada pessoa leva as bolas da sua regra que ainda estão no cesto.",
+        "Pietra, depois Nalu, depois Caetano: Pietra leva as 2 bolas vermelhas; Nalu leva as 4 listradas que sobram (2 azuis grandes e 2 azuis pequenas); Caetano leva a azul grande lisa, 1 bola. As quantidades são 2, 4 e 1, que são exatamente 1, 2 e 4.",
+        "Nas outras ordens as quantidades são 2, 3 e 2; 3, 2 e 2; 3, 3 e 1; ou 5, 1 e 1, e nenhuma é 1, 2 e 4."
+      ],
+      "ideia": "Teste cada ordem possível, tirando do cesto o que cada um leva, e compare com as quantidades dadas."
+    },
+    {
+      "id": "canguru-2-q24",
+      "estilo": "canguru",
+      "topico": "logica-e-deducao",
+      "valor": 5,
+      "referencia": {
+        "id": "ref",
+        "prova": "Canguru de Matemática Brasil",
+        "nivel": "Nível E",
+        "ano": 2026,
+        "questao": 24,
+        "observacao": "Só a estrutura: quadriculado em que números dizem quantos objetos há nas casas vizinhas, cada casa com pelo menos um; total de objetos."
+      },
+      "enunciado": "Uma caixa tem 2 linhas e 4 colunas de casas, e cada casa guarda ao menos 1 bala. Em 4 casas está escrito um número, como na figura: ele diz quantas balas há, ao todo, nas casas vizinhas à dele (as que têm um lado em comum com ela), sem contar as balas da própria casa. Quantas balas há na caixa toda?",
+      "figura": ". 5 . 2\n. 5 . 2",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-a-ultima-coluna",
+          "tipo": "conceito",
+          "descricao": "Responde 10: soma só os dois 5, que dão as balas das 6 casas das três primeiras colunas, e esquece as 2 balas da última coluna.",
+          "origem": "Para de contar antes de cobrir todas as casas.",
+          "reacao": "Confira se as casas que você somou são todas as casas da caixa."
+        },
+        {
+          "id": "e-soma-as-pistas",
+          "tipo": "conceito",
+          "descricao": "Responde 14: soma os quatro números escritos na figura (5 + 5 + 2 + 2), como se fossem as balas das próprias casas.",
+          "origem": "Toma os números das pistas como quantidades das casas onde estão.",
+          "reacao": "Um número escrito numa casa é uma pista sobre as vizinhas: não é a quantidade que a casa tem."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "8"
+            },
+            {
+              "texto": "10",
+              "erro": "e-esquece-a-ultima-coluna"
+            },
+            {
+              "texto": "11"
+            },
+            {
+              "texto": "12"
+            },
+            {
+              "texto": "14",
+              "erro": "e-soma-as-pistas"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "Há 12 balas na caixa.",
+        "Os dois 2 estão na última coluna, e cada um tem só 2 vizinhas, com ao menos 1 bala cada: então todas as vizinhas dos dois 2 têm exatamente 1 bala. Isso dá 1 bala em cada casa da última coluna.",
+        "Os dois 5 estão na segunda coluna. As vizinhas de um 5 são as casas da 1ª e da 3ª coluna ao lado dele e a casa da 2ª coluna que está embaixo ou em cima. Juntas, as vizinhas dos dois 5 são as 6 casas das três primeiras colunas, cada uma uma só vez: as balas dessas 6 casas somam 5 + 5 = 10.",
+        "Na caixa toda há 10 + 1 + 1 = 12 balas."
+      ],
+      "ideia": "Os números da segunda coluna cobrem as 6 casas das três primeiras colunas, uma vez cada; os da última coluna fixam as 2 casas que sobram."
+    }
+  ]
+}

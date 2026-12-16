@@ -1,0 +1,16 @@
+{
+  "descricao": "passo da solução vazio",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/solucao/1",
+      "valor": " "
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "questoes[0].solucao[1]"
+    }
+  ]
+}

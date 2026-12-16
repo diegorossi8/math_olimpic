@@ -1,0 +1,35 @@
+{
+  "descricao": "a mesma edição (prova, ano e fase) duas vezes nas fontes; a cópia tem 1 questão, classificada",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/fontes/-",
+      "valor": {
+        "id": "obmep-2025-f1-copia",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2025,
+        "fase": 1,
+        "questoes": 1,
+        "acesso": "publico",
+        "onde": "https://exemplo.org/obmep-2025-copia.pdf",
+        "observacao": "Fixture de teste"
+      }
+    },
+    {
+      "op": "inserir",
+      "caminho": "/classificacao/-",
+      "valor": {
+        "fonte": "obmep-2025-f1-copia",
+        "questao": 1,
+        "topico": "topico-a"
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "prova-invalida",
+      "caminho": "fontes[4].ano"
+    }
+  ]
+}

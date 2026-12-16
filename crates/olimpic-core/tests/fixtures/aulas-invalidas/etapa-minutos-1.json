@@ -1,0 +1,20 @@
+{
+  "descricao": "exploração com 0 minuto (a soma cai para 30: colateral aula-duracao)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/2/minutos",
+      "valor": 0
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "etapa-minutos",
+      "caminho": "etapas[2].minutos"
+    },
+    {
+      "regra": "aula-duracao",
+      "caminho": "etapas"
+    }
+  ]
+}

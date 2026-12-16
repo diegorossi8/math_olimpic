@@ -1,0 +1,773 @@
+{
+  "versao_formato": 1,
+  "id": "numeros-decimais",
+  "titulo": "Números decimais: comparar, somar e multiplicar",
+  "topico": "Números decimais: comparar, ordenar, operar e trocar de unidade",
+  "plano": {
+    "ponto_central": "Cada casa depois da vírgula vale um décimo da anterior (décimos, centésimos, milésimos): para comparar, completa-se com zeros até as mesmas casas e compara-se como números inteiros; na soma, vírgula embaixo de vírgula; no produto, as casas se somam",
+    "ponto_dificil": "Achar maior o que tem mais algarismos; no produto, pôr só uma casa; ler uma fração pelos algarismos (três quintos \"é\" 0,35); trocar de unidade andando uma casa só",
+    "ponto_chave": "Completar com zeros; pensar em centavos ou em centímetros",
+    "pre_requisito": "Aula somar-e-comparar-fracoes, aula medidas-tempo-e-dinheiro e o valor posicional"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2022-n1-q3",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 1,
+      "questao": 3,
+      "observacao": "Só a estrutura: um limite dado com decimais e opções com números de casas diferentes; passa só a que não ultrapassa o limite. Na aula, uma caixa de correio e só o comprimento"
+    },
+    {
+      "id": "ref-obmep-2023-n1-q6",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 1,
+      "questao": 6,
+      "observacao": "Só a estrutura: frações e decimais de casas diferentes postos em ordem. Na aula, pede-se a diferença entre o maior e o menor, com outros números"
+    },
+    {
+      "id": "ref-obmep-2025-n1-q12",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questao": 12,
+      "observacao": "Só a estrutura: um grupo maior custa uma quantia a mais que um grupo menor; a diferença de itens custa essa quantia. Na aula, lápis e se pede o preço de um"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-mais-algarismos-maior",
+      "tipo": "conceito",
+      "descricao": "Compara as partes depois da vírgula como inteiros, sem completar com zeros (ex.: 3,125 como o maior salto, porque 125 é mais que 4)",
+      "origem": "Acha que mais algarismos depois da vírgula quer dizer um número maior",
+      "reacao": "Não conte algarismos: complete com zeros até as mesmas casas e compare como números inteiros."
+    },
+    {
+      "id": "e-produto-como-soma",
+      "tipo": "execucao",
+      "descricao": "No produto, deixa as casas de um fator só, como na soma (ex.: 0,6 em vez de 0,06 para 0,3 × 0,2)",
+      "origem": "Leva para o produto a regra da soma, em que a vírgula fica no mesmo lugar",
+      "reacao": "No produto, as casas depois da vírgula se somam: uma casa vezes uma casa dá duas."
+    },
+    {
+      "id": "e-fracao-pelos-algarismos",
+      "tipo": "conceito",
+      "descricao": "Lê a fração pelos algarismos (ex.: três quintos como 0,35, e não 0,6)",
+      "origem": "Não liga a fração a uma divisão: junta o numerador e o denominador depois da vírgula",
+      "reacao": "Uma fração é uma divisão: o de cima dividido pelo de baixo, e não os dois lado a lado."
+    },
+    {
+      "id": "e-casas-erradas",
+      "tipo": "execucao",
+      "descricao": "Na troca de unidade, anda a vírgula uma casa só (ex.: 30,8 em vez de 308 para 3,08 metros em centímetros)",
+      "origem": "Não lembra quantas vezes a unidade nova cabe na antiga",
+      "reacao": "De metro para centímetro, multiplique por 100: a vírgula anda duas casas."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "0,7; 0,65; 0,605; 0,07"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "2º: 0,605"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "maior: 0,7"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "3/4 = 75/100 = 0,75 > 0,7"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-zeros",
+            "texto": "700, 650, 605, 70"
+          },
+          {
+            "id": "q-casas",
+            "texto": "décimos: 0 < 6 = 6 < 7; centésimos: 0 < 5"
+          },
+          {
+            "id": "q-passa",
+            "texto": "0,605: 5 milésimos; 0,65: 50"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "mais algarismos ≠ maior"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-produto",
+            "texto": "0,3 × 0,2 = 0,06"
+          },
+          {
+            "id": "q-var-fracao",
+            "texto": "3/5 = 0,6 > 0,35"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "complete com zeros e compare"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "produto: as casas se somam"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-4-vezes-25",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 4 × 25?",
+            "resposta": {
+              "numerica": {
+                "valor": "100"
+              }
+            },
+            "explicacao": "4 × 25 = 100, porque 25 + 25 + 25 + 25 = 100."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-3-vezes-25",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 3 × 25?",
+            "resposta": {
+              "numerica": {
+                "valor": "75"
+              }
+            },
+            "explicacao": "3 × 25 = 75, porque 25 + 25 + 25 = 75."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-650-menos-605",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 650 − 605?",
+            "resposta": {
+              "numerica": {
+                "valor": "45"
+              }
+            },
+            "explicacao": "650 − 605 = 45, porque 605 + 45 = 650."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem já, já, comparando decimais."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o problema é pôr decimais em ordem, do menor para o maior."
+        },
+        {
+          "fala": "Os números são 0,7; 0,65; 0,605 e 0,07."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O problema: qual número fica em segundo lugar?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, escreva os números no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Depois da vírgula vêm os décimos, os centésimos e os milésimos, uma casa para cada um."
+        },
+        {
+          "fala": "Cada casa vale um décimo da anterior. Por isso 0,7 é 7 décimos e 0,07 é só 7 centésimos."
+        },
+        {
+          "fala": "Primeiro jeito: completar com zeros. Com três casas: 0,700; 0,650; 0,605 e 0,070."
+        },
+        {
+          "fala": "Sem a vírgula, são os inteiros 700, 650, 605 e 70. Assim é fácil ver qual é maior."
+        },
+        {
+          "escrever": "q-zeros"
+        },
+        {
+          "fala": "Em ordem: 0,07; 0,605; 0,65 e 0,7. O segundo lugar é o 0,605."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Segundo jeito: casa a casa. Nos décimos: 0 no 0,07, 6 no 0,65 e no 0,605, e 7 no 0,7."
+        },
+        {
+          "fala": "Empate no 6: veja os centésimos. O 0,65 tem 5 e o 0,605 tem 0, então o 0,605 é menor."
+        },
+        {
+          "escrever": "q-casas"
+        },
+        {
+          "fala": "Terceiro jeito: quanto passa de 0,6. O 0,605 passa 5 milésimos e o 0,65 passa 50 milésimos."
+        },
+        {
+          "fala": "A diferença entre os dois é 650 − 605 = 45 milésimos."
+        },
+        {
+          "escrever": "q-passa"
+        },
+        {
+          "fala": "Cuidado: o 0,605 tem mais algarismos, mas é menor que o 0,65."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "E o maior? É o 0,7, que tem só um algarismo depois da vírgula."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo, fração e decimal: três quartos é 3 × 25 = 75 de 4 × 25 = 100."
+        },
+        {
+          "fala": "Isso é 75 centésimos: 3/4 = 75/100 = 0,75, maior que 0,7."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Duas regras para as contas. Na soma, vírgula embaixo de vírgula."
+        },
+        {
+          "fala": "No produto, multiplique como inteiros: 5 × 3 = 15."
+        },
+        {
+          "fala": "Cada fator tem uma casa, então o produto tem duas: 0,5 × 0,3 = 0,15."
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema. Use os jeitos que vimos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-maior",
+            "uso": "verificacao",
+            "enunciado": "Num campeonato de salto em distância, os saltos foram de 3,4 metros; 3,08 metros; 3,35 metros e 3,125 metros. Qual foi o salto mais longo?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "3,35 metros"
+                  },
+                  {
+                    "texto": "3,4 metros"
+                  },
+                  {
+                    "texto": "Os quatro têm o mesmo tamanho"
+                  },
+                  {
+                    "texto": "3,125 metros",
+                    "erro": "e-mais-algarismos-maior"
+                  },
+                  {
+                    "texto": "3,08 metros"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "3,4 metros: com três casas, 3,400 é maior que 3,080, 3,350 e 3,125."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-diferenca",
+            "uso": "verificacao",
+            "enunciado": "Num campeonato de salto em distância, os saltos foram de 3,4 metros; 3,08 metros; 3,35 metros e 3,125 metros. Quantos metros o salto mais longo passou do mais curto?",
+            "resposta": {
+              "numerica": {
+                "valor": "0,32"
+              }
+            },
+            "explicacao": "0,32: 3,400 − 3,080 = 0,320, isto é, 0,32 metro."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-centimetros",
+            "uso": "verificacao",
+            "enunciado": "Num campeonato de salto em distância, os saltos foram de 3,4 metros; 3,08 metros; 3,35 metros e 3,125 metros. Quantos centímetros tem o salto de 3,08 metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "308",
+                "erros": [
+                  {
+                    "valor": "30,8",
+                    "erro": "e-casas-erradas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "308: 1 metro tem 100 centímetros, e 3,08 × 100 = 308."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-soma",
+            "uso": "verificacao",
+            "enunciado": "Num campeonato de salto em distância, os saltos foram de 3,4 metros; 3,08 metros; 3,35 metros e 3,125 metros. Quantos metros dão juntos os saltos de 3,35 e de 3,125 metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "6,475"
+              }
+            },
+            "explicacao": "6,475: 3,350 + 3,125 = 6,475, com vírgula embaixo de vírgula."
+          }
+        },
+        {
+          "fala": "Conferindo: o salto mais longo foi 3,4 metros, e os dois saltos somam 6,475 metros."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-menor",
+            "uso": "variacao",
+            "enunciado": "Qual é o menor: 3,9; 3,45; 3,405; 3,5 ou 3,41?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "3,9"
+                  },
+                  {
+                    "texto": "3,405"
+                  },
+                  {
+                    "texto": "3,45"
+                  },
+                  {
+                    "texto": "3,5",
+                    "erro": "e-mais-algarismos-maior"
+                  },
+                  {
+                    "texto": "3,41"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "3,405: com três casas, 3,405 é menor que 3,410, 3,450, 3,500 e 3,900.",
+            "variacao": {
+              "funcao": "Aplicar o método a outros decimais, pedindo o menor",
+              "muda": "os números e o que se pede: o menor",
+              "permanece": "completar com zeros e comparar como inteiros",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-fracao-ou-decimal",
+            "uso": "variacao",
+            "enunciado": "Qual é maior: três quintos ou 0,35?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Depende do tamanho do inteiro"
+                  },
+                  {
+                    "texto": "São iguais",
+                    "erro": "e-fracao-pelos-algarismos"
+                  },
+                  {
+                    "texto": "Não dá para comparar fração com decimal"
+                  },
+                  {
+                    "texto": "0,35"
+                  },
+                  {
+                    "texto": "Três quintos"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Três quintos: 3/5 = 6/10 = 0,6, que é maior que 0,35.",
+            "variacao": {
+              "funcao": "Comparar uma fração com um decimal",
+              "muda": "um dos números é uma fração",
+              "permanece": "passar tudo para decimal e comparar",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: três quintos é uma divisão, 3 ÷ 5 = 0,6, e não o 0,35."
+        },
+        {
+          "escrever": "q-var-fracao"
+        },
+        {
+          "pergunta": {
+            "id": "v-produto",
+            "uso": "variacao",
+            "enunciado": "A Bia diz que 0,3 × 0,2 = 0,6. Quanto dá de verdade?",
+            "resposta": {
+              "numerica": {
+                "valor": "0,06",
+                "erros": [
+                  {
+                    "valor": "0,6",
+                    "erro": "e-produto-como-soma"
+                  }
+                ]
+              }
+            },
+            "explicacao": "0,06: 3 × 2 = 6, e como cada fator tem uma casa, o produto tem duas: 0,06.",
+            "variacao": {
+              "funcao": "Desmentir um produto com as casas erradas",
+              "muda": "a conta: a Bia erra de propósito",
+              "permanece": "as casas depois da vírgula se somam no produto",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: 3 décimos de 2 décimos são 6 centésimos, e não 6 décimos."
+        },
+        {
+          "escrever": "q-var-produto"
+        },
+        {
+          "pergunta": {
+            "id": "v-vira-inteiro",
+            "uso": "variacao",
+            "enunciado": "Quanto é 0,9 + 0,1?",
+            "resposta": {
+              "numerica": {
+                "valor": "1"
+              }
+            },
+            "explicacao": "1: 0,9 + 0,1 = 1,0, que é 1 inteiro.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: a soma completa o inteiro",
+              "muda": "o resultado: dá exatamente 1",
+              "permanece": "vírgula embaixo de vírgula",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-quanto-falta",
+            "uso": "variacao",
+            "enunciado": "Quanto falta a 2,75 para chegar a 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "1,25"
+              }
+            },
+            "explicacao": "1,25: 4,00 − 2,75 = 1,25.",
+            "variacao": {
+              "funcao": "Inverter: o total é dado e a pergunta é a parcela que falta",
+              "muda": "o que se dá e o que se pede",
+              "permanece": "vírgula embaixo de vírgula",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Para comparar dois decimais com a mesma parte inteira, o certo é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Escolher o que tem menos algarismos depois da vírgula"
+                  },
+                  {
+                    "texto": "Completar com zeros até as mesmas casas e comparar como números inteiros"
+                  },
+                  {
+                    "texto": "Comparar as partes depois da vírgula como números inteiros, do jeito que estão",
+                    "erro": "e-mais-algarismos-maior"
+                  },
+                  {
+                    "texto": "Comparar só o último algarismo"
+                  },
+                  {
+                    "texto": "Arredondar para inteiro e comparar"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Completar com zeros até as mesmas casas e comparar como números inteiros: assim cada casa fica no lugar certo.",
+            "variacao": {
+              "funcao": "Generalizar a comparação de dois decimais quaisquer",
+              "muda": "os números viram uma regra para qualquer par",
+              "permanece": "completar com zeros e comparar casa a casa",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: para comparar decimais, complete com zeros e compare como números inteiros."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "No produto, as casas depois da vírgula se somam. Na soma, vírgula embaixo de vírgula."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-soma",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 1,5 + 0,75?",
+            "resposta": {
+              "numerica": {
+                "valor": "2,25"
+              }
+            },
+            "explicacao": "2,25: 1,50 + 0,75 = 2,25, com vírgula embaixo de vírgula."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-menor",
+            "uso": "saida",
+            "enunciado": "Qual é o menor: 0,5; 0,45; 0,405; 0,054 ou 0,06?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "0,06"
+                  },
+                  {
+                    "texto": "0,45"
+                  },
+                  {
+                    "texto": "0,054"
+                  },
+                  {
+                    "texto": "0,405"
+                  },
+                  {
+                    "texto": "0,5",
+                    "erro": "e-mais-algarismos-maior"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "0,054: com três casas, 0,054 é menor que 0,060, 0,405, 0,450 e 0,500."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-soma",
+            "uso": "saida",
+            "enunciado": "Quanto é 2,4 + 0,65?",
+            "resposta": {
+              "numerica": {
+                "valor": "3,05"
+              }
+            },
+            "explicacao": "3,05: 2,40 + 0,65 = 3,05."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-produto",
+            "uso": "saida",
+            "enunciado": "Quanto é 0,4 × 0,3?",
+            "resposta": {
+              "numerica": {
+                "valor": "0,12",
+                "erros": [
+                  {
+                    "valor": "1,2",
+                    "erro": "e-produto-como-soma"
+                  }
+                ]
+              }
+            },
+            "explicacao": "0,12: 4 × 3 = 12, e uma casa mais uma casa dá duas casas: 0,12."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-pacote",
+            "uso": "pratica",
+            "enunciado": "Uma caixa de correio aceita pacotes de até 0,45 metro de comprimento. Qual destes pacotes cabe?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O de 0,46 metro"
+                  },
+                  {
+                    "texto": "O de 0,405 metro"
+                  },
+                  {
+                    "texto": "O de 0,6 metro",
+                    "erro": "e-mais-algarismos-maior"
+                  },
+                  {
+                    "texto": "O de 0,451 metro"
+                  },
+                  {
+                    "texto": "O de 0,5 metro",
+                    "erro": "e-mais-algarismos-maior"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "O de 0,405 metro: 0,405 é menor que 0,450, e os outros passam de 0,45.",
+            "referencia": "ref-obmep-2022-n1-q3",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-ordem",
+            "uso": "pratica",
+            "enunciado": "Entre os números dois quintos, 0,38, 0,41, 0,401 e 0,04, quanto vale a diferença entre o maior e o menor?",
+            "resposta": {
+              "numerica": {
+                "valor": "0,37"
+              }
+            },
+            "explicacao": "0,37: dois quintos é 0,4; o maior é 0,41 e o menor é 0,04, e 0,41 − 0,04 = 0,37.",
+            "referencia": "ref-obmep-2023-n1-q6",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-lapis",
+            "uso": "pratica",
+            "enunciado": "Se a Lia comprar 30 lápis iguais em vez de 6, vai gastar R$ 13,20 a mais. Quanto custa um lápis, em reais?",
+            "resposta": {
+              "numerica": {
+                "valor": "0,55"
+              }
+            },
+            "explicacao": "0,55: a diferença é de 30 − 6 = 24 lápis, e 1320 centavos ÷ 24 = 55 centavos, isto é, R$ 0,55 cada um.",
+            "referencia": "ref-obmep-2025-n1-q12",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "unidade presente e vazia",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/0/passos/1/pergunta/resposta/numerica/unidade",
+      "valor": " "
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "etapas[0].passos[1].pergunta.resposta.numerica.unidade"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "nível da referência diferente do da prova-alvo (OBMEP é Nível 1)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/referencias/0/nivel",
+      "valor": "Nível 3"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-prova",
+      "caminho": "referencias[0].nivel"
+    }
+  ]
+}

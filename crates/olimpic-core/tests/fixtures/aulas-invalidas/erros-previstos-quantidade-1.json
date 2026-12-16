@@ -1,0 +1,27 @@
+{
+  "descricao": "só 1 erro previsto (e-esquece-dividir e os apontamentos removidos)",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/erros_previstos/1"
+    },
+    {
+      "op": "remover",
+      "caminho": "/etapas/1/passos/2/pergunta/resposta/numerica/erros/1"
+    },
+    {
+      "op": "remover",
+      "caminho": "/etapas/3/passos/5/pergunta/resposta/multipla_escolha/alternativas/2/erro"
+    },
+    {
+      "op": "remover",
+      "caminho": "/etapas/5/passos/2/pergunta/resposta/multipla_escolha/alternativas/2/erro"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "erros-previstos-quantidade",
+      "caminho": "erros_previstos"
+    }
+  ]
+}

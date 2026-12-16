@@ -1,0 +1,16 @@
+{
+  "descricao": "revisão de 200 minutos: a soma passa de 45",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/0/minutos",
+      "valor": 200
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "aula-duracao",
+      "caminho": "etapas"
+    }
+  ]
+}

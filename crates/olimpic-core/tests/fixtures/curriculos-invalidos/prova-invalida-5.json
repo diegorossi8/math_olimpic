@@ -1,0 +1,16 @@
+{
+  "descricao": "fase 3 numa prova que só tem as fases 1 e 2",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/fontes/0/fase",
+      "valor": 3
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "prova-invalida",
+      "caminho": "fontes[0].fase"
+    }
+  ]
+}

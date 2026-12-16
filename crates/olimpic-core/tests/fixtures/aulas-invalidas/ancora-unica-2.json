@@ -1,0 +1,39 @@
+{
+  "descricao": "duas perguntas de âncora",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/1/passos/-",
+      "valor": {
+        "pergunta": {
+          "id": "a2",
+          "uso": "ancora",
+          "enunciado": "Dois números somam 20 e a diferença entre eles é 4. Qual é o maior?",
+          "resposta": {
+            "numerica": {
+              "valor": "12",
+              "erros": [
+                {
+                  "valor": "10",
+                  "erro": "e-soma-metade"
+                },
+                {
+                  "valor": "24",
+                  "erro": "e-esquece-dividir"
+                }
+              ]
+            }
+          },
+          "explicacao": "20 − 4 = 16; 16 ÷ 2 = 8 é o menor; o maior é 8 + 4 = 12.",
+          "referencia": "ref-teste"
+        }
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "ancora-unica",
+      "caminho": "etapas[1]"
+    }
+  ]
+}

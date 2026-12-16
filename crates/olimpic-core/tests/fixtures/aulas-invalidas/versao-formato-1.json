@@ -1,0 +1,16 @@
+{
+  "descricao": "versão 2 do formato",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/versao_formato",
+      "valor": 2
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "versao-formato",
+      "caminho": "versao_formato"
+    }
+  ]
+}

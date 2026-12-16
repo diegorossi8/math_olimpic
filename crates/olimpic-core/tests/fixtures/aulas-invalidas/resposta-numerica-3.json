@@ -1,0 +1,16 @@
+{
+  "descricao": "valores errados repetidos (10 e 20/2)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/1/passos/2/pergunta/resposta/numerica/erros/1/valor",
+      "valor": "20/2"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "resposta-numerica",
+      "caminho": "etapas[1].passos[2].pergunta.resposta.numerica.erros[1].valor"
+    }
+  ]
+}

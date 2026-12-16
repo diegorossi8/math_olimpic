@@ -1,0 +1,18 @@
+{
+  "descricao": "tópico fora de todos os blocos",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/blocos/0/topicos",
+      "valor": [
+        "topico-a"
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "bloco-cobertura",
+      "caminho": "topicos[1]"
+    }
+  ]
+}

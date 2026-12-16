@@ -1,0 +1,810 @@
+{
+  "versao_formato": 1,
+  "id": "jogos-de-estrategia",
+  "titulo": "Jogos: posições que ganham e posições que perdem",
+  "topico": "Jogos e estratégias: posições vencedoras e perdedoras",
+  "plano": {
+    "ponto_central": "Num jogo de dois em que quem tira o último ganha, uma posição é perdedora para quem vai jogar se todo lance leva a uma posição vencedora para o outro; descubra as perdedoras de trás para frente e jogue sempre para uma delas",
+    "ponto_dificil": "Tirar sempre o máximo; usar múltiplos do maior lance em vez do maior lance mais 1; jogar como na regra de sempre quando quem tira o último perde; desfazer o espelho nas duas pilhas",
+    "ponto_chave": "Montar de baixo para cima a lista das posições perdedoras (0, 4, 8, 12...) e perguntar: o que sobra para o outro?",
+    "pre_requisito": "Paridade, lógica e dedução e a ideia de trabalhar de trás para frente (aulas paridade e de-tras-para-frente)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obm-2013-n1-f3-q2",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2013,
+      "fase": 3,
+      "questao": 2,
+      "observacao": "Só a estrutura: cada jogada divide uma pilha em duas menores, e quem não puder jogar sai; cada jogada aumenta em 1 o número de pilhas, então o número de jogadas não depende de como se joga e decide quem faz a última. Aqui as pilhas viram barras quebradas, são dois jogadores e se pergunta quantas jogadas tem a partida"
+    },
+    {
+      "id": "ref-obm-2014-n1-f3-q5",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2014,
+      "fase": 3,
+      "questao": 5,
+      "observacao": "Só a estrutura: tira-se ao menos uma unidade (não todas) e, depois da primeira jogada, no máximo o dobro do que o outro tirou; ganha quem tira a última; achar o lance que garante a vitória"
+    },
+    {
+      "id": "ref-obm-2025-n1-q3",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "questao": 3,
+      "observacao": "Só a estrutura: dois jogadores marcam números de uma lista, e perde quem deixa três marcados com soma múltipla de 3; pelos restos na divisão por 3, só cabem poucos números marcados, e isso decide quem tem a estratégia vencedora. Aqui a pergunta é o maior número de marcados sem derrota"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-tira-o-maximo",
+      "tipo": "estrategia",
+      "descricao": "Tira sempre o máximo permitido: com 27 palitos e lances de 1 a 4, tira 4 e deixa 23, de onde a Lia ganha",
+      "origem": "Acha que tirar mais palitos aproxima do fim, sem olhar o que sobra para o outro",
+      "reacao": "Tirar o máximo não garante nada. Veja quantos palitos ficam para o outro."
+    },
+    {
+      "id": "e-divide-pelo-maior-lance",
+      "tipo": "conceito",
+      "descricao": "Usa múltiplos do maior lance em vez do maior lance mais 1: com 27 palitos e lances de 1 a 4, tira 27 − 24 = 3 e deixa 24",
+      "origem": "Confunde o maior lance com o tamanho da rodada: o outro completa o maior lance mais 1",
+      "reacao": "Quem completa é o maior lance mais 1. Monte a lista de trás para frente."
+    },
+    {
+      "id": "e-troca-a-regra",
+      "tipo": "leitura",
+      "descricao": "Usa a lista de perdedoras da regra errada: com 19 palitos e lances de 1 a 3, tira 3, como na regra de sempre, e deixa 16",
+      "origem": "Não confere quem ganha ao tirar o último palito e usa a lista da outra regra",
+      "reacao": "Confira quem ganha ao tirar o último palito: a lista de perdedoras muda."
+    },
+    {
+      "id": "e-quebra-a-simetria",
+      "tipo": "estrategia",
+      "descricao": "Joga na mesma pilha do outro e desfaz o espelho: com 2 e 6 moedas, tira 2 da pilha de 2 e deixa 0 e 6",
+      "origem": "Esvazia a pilha que parece menor em vez de copiar o lance do outro na pilha ao lado",
+      "reacao": "Mexa na outra pilha e deixe as duas iguais. Mexer na mesma desfaz o espelho."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "17 palitos; tira 1, 2 ou 3; quem tira o último ganha"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "tire 1 e deixe 16"
+          },
+          {
+            "id": "q-dezesseis",
+            "texto": "com 16, quem começa perde"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "7 e 7: quem joga em segundo copia na outra pilha"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-tras",
+            "texto": "perdedoras: 0, 4, 8, 12, 16"
+          },
+          {
+            "id": "q-completa",
+            "texto": "Lia tira 1, 2 ou 3 → você tira 3, 2 ou 1"
+          },
+          {
+            "id": "q-resto",
+            "texto": "17 = 4 × 4 + 1: tire 1"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "tirar 3 deixa 14: a Lia tira 2 e deixa 12"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-ultimo-perde",
+            "texto": "último perde: deixe 1, 5, 9, 13, 17"
+          },
+          {
+            "id": "q-var-vinte",
+            "texto": "20 = 4 × 5: quem começa perde"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "deixe sempre uma posição perdedora para o outro"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "tirando de 1 a M: perde quem fica com múltiplo de M + 1; duas pilhas iguais: copie"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do jogo de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-4-vezes-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 4 × 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "16"
+              }
+            },
+            "explicacao": "16: 4 × 4 = 16, quatro grupos de 4."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-16-menos-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 16 − 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "12: 16 − 4 = 12."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-12-menos-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 12 − 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "8"
+              }
+            },
+            "explicacao": "8: 12 − 4 = 8."
+          }
+        },
+        {
+          "fala": "Guarde estes números: 16, 12 e 8 vão mandar no jogo de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto são jogos de dois jogadores. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Há 17 palitos na mesa. Você e a Lia jogam alternadamente, e você começa."
+        },
+        {
+          "fala": "Em cada jogada tira-se 1, 2 ou 3 palitos. Quem tirar o último palito ganha."
+        },
+        {
+          "fala": "Quantos palitos você deve tirar na primeira jogada para ter certeza de ganhar?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe. Se quiser, desenhe os palitos no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: de trás para frente. Com 1, 2 ou 3 palitos, quem joga tira tudo e ganha."
+        },
+        {
+          "fala": "Com 4 palitos, todo lance deixa 1, 2 ou 3 para o outro, que tira tudo. Então 4 perde."
+        },
+        {
+          "fala": "Com 5, 6 ou 7, dá para deixar 4 para o outro. Com 8, todo lance deixa 5, 6 ou 7: perde."
+        },
+        {
+          "fala": "As posições perdedoras são 0, 4, 8, 12, 16. Tire 1 e deixe 16."
+        },
+        {
+          "escrever": "q-tras"
+        },
+        {
+          "fala": "Segundo jeito: completar 4. Depois que você deixa 16, a Lia tira 1, 2 ou 3."
+        },
+        {
+          "fala": "Você tira 3, 2 ou 1: a cada rodada saem 4 palitos. São 16, 12, 8, 4, 0, e o último é seu."
+        },
+        {
+          "escrever": "q-completa"
+        },
+        {
+          "fala": "Terceiro jeito: o resto da divisão. 17 = 4 × 4 + 1: tire o resto, 1 palito."
+        },
+        {
+          "escrever": "q-resto"
+        },
+        {
+          "fala": "Cuidado: tirar 3, o máximo, deixa 14. A Lia tira 2, deixa 12, e quem perde é você."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "E se fossem 16 palitos? Quem começa perde: qualquer lance deixa 13, 14 ou 15."
+        },
+        {
+          "fala": "A Lia volta a 12 e você nunca escapa. Ser o primeiro a jogar nem sempre ajuda."
+        },
+        {
+          "escrever": "q-dezesseis"
+        },
+        {
+          "fala": "Segundo exemplo: duas pilhas de 7 moedas. Cada um tira quantas quiser de uma pilha só."
+        },
+        {
+          "fala": "Quem tira a última moeda ganha. Quem joga em segundo repete o lance na outra pilha."
+        },
+        {
+          "fala": "As pilhas ficam sempre iguais, e a última moeda é dele."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro jogo: 27 palitos, e se tira de 1 a 4 por vez."
+        },
+        {
+          "fala": "Quem tira o último ganha, e você começa."
+        },
+        {
+          "pergunta": {
+            "id": "ex-perdedora",
+            "uso": "verificacao",
+            "enunciado": "Com qual destes números de palitos quem vai jogar perde?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "12",
+                    "erro": "e-divide-pelo-maior-lance"
+                  },
+                  {
+                    "texto": "14"
+                  },
+                  {
+                    "texto": "15"
+                  },
+                  {
+                    "texto": "16",
+                    "erro": "e-divide-pelo-maior-lance"
+                  },
+                  {
+                    "texto": "18"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "15: as posições perdedoras são os múltiplos de 5 (0, 5, 10, 15), porque 4 + 1 = 5."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-primeira",
+            "uso": "verificacao",
+            "enunciado": "Você começa com 27 palitos. Quantos tira na primeira jogada para ter certeza de ganhar?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-tira-o-maximo"
+                  },
+                  {
+                    "valor": "3",
+                    "erro": "e-divide-pelo-maior-lance"
+                  }
+                ]
+              }
+            },
+            "explicacao": "2: 27 = 5 × 5 + 2; tirando o resto, 2, você deixa 25, e a Lia nunca escapa."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-resposta",
+            "uso": "verificacao",
+            "enunciado": "Você deixou 25, e a Lia tirou 2. Quantos você tira agora?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-divide-pelo-maior-lance"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: a cada rodada saem 5 palitos, então você tira 5 − 2 = 3 e deixa 20."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-maior-perdedora",
+            "uso": "verificacao",
+            "enunciado": "Qual é o maior número de palitos, menor que 40, com o qual quem começa perde?",
+            "resposta": {
+              "numerica": {
+                "valor": "35",
+                "erros": [
+                  {
+                    "valor": "36",
+                    "erro": "e-divide-pelo-maior-lance"
+                  }
+                ]
+              }
+            },
+            "explicacao": "35: as perdedoras são os múltiplos de 5, e o maior abaixo de 40 é 7 × 5 = 35."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, o jogo da âncora, só que com mais palitos."
+        },
+        {
+          "pergunta": {
+            "id": "v-trinta",
+            "uso": "variacao",
+            "enunciado": "São 30 palitos, tira-se de 1 a 3, quem tira o último ganha, e você começa. Quantos tira na primeira jogada para ter certeza de ganhar?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-tira-o-maximo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "2: 30 = 4 × 7 + 2; tirando 2 você deixa 28, um múltiplo de 4.",
+            "variacao": {
+              "funcao": "Usar o mesmo método com mais palitos",
+              "muda": "o número de palitos",
+              "permanece": "deixar sempre uma posição perdedora",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora muda o final: leia com atenção quem ganha ao tirar o último palito."
+        },
+        {
+          "pergunta": {
+            "id": "v-ultimo-perde",
+            "uso": "variacao",
+            "enunciado": "São 19 palitos, tira-se de 1 a 3, mas agora quem tira o último palito perde. Você começa. Quantos tira na primeira jogada?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-troca-a-regra"
+                  }
+                ]
+              }
+            },
+            "explicacao": "2: quando o último perde, as posições perdedoras são 1, 5, 9, 13, 17; tirando 2 você deixa 17.",
+            "variacao": {
+              "funcao": "Trocar quem ganha no fim do jogo",
+              "muda": "quem tira o último palito perde",
+              "permanece": "deixar uma posição perdedora para o outro",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-ultimo-perde"
+        },
+        {
+          "fala": "Agora outro número de palitos. Confira se existe lance que garante a vitória."
+        },
+        {
+          "pergunta": {
+            "id": "v-vinte",
+            "uso": "variacao",
+            "enunciado": "São 20 palitos, tira-se de 1 a 3, quem tira o último ganha, e você começa. Quantos tira para ter certeza de ganhar?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "1"
+                  },
+                  {
+                    "texto": "2",
+                    "erro": "e-divide-pelo-maior-lance"
+                  },
+                  {
+                    "texto": "Nenhum lance garante: 20 é múltiplo de 4, e a Lia sempre completa 4"
+                  },
+                  {
+                    "texto": "3",
+                    "erro": "e-tira-o-maximo"
+                  },
+                  {
+                    "texto": "4"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum lance garante: 20 é múltiplo de 4, e a Lia sempre completa 4 e leva o último palito.",
+            "variacao": {
+              "funcao": "Mostrar que quem começa não tem como garantir a vitória",
+              "muda": "o número de palitos cai numa posição perdedora",
+              "permanece": "a regra do jogo",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-vinte"
+        },
+        {
+          "fala": "Agora o lance fica mais curto, e o jogo também."
+        },
+        {
+          "pergunta": {
+            "id": "v-um-por-vez",
+            "uso": "variacao",
+            "enunciado": "Agora só se pode tirar 1 palito por vez, e quem tira o último ganha. Com qual destes números de palitos quem começa perde?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "13"
+                  },
+                  {
+                    "texto": "15"
+                  },
+                  {
+                    "texto": "16"
+                  },
+                  {
+                    "texto": "17"
+                  },
+                  {
+                    "texto": "19"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "16: tirando 1 por vez, perde quem começa com número par de palitos, e 16 é par.",
+            "variacao": {
+              "funcao": "Ver o caso do menor lance possível",
+              "muda": "só se tira 1 palito por vez",
+              "permanece": "perde quem deixa o outro completar a rodada",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho de volta: dada a lista das posições perdedoras, descubra a regra do jogo."
+        },
+        {
+          "pergunta": {
+            "id": "v-qual-maximo",
+            "uso": "variacao",
+            "enunciado": "Num jogo de tirar palitos em que quem tira o último ganha, as posições perdedoras são 0, 7, 14, 21 e assim por diante. Quantos palitos, no máximo, se pode tirar numa jogada?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "7",
+                    "erro": "e-divide-pelo-maior-lance"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: as perdedoras andam de 7 em 7, e cada rodada tira o maior lance mais 1, então o maior lance é 7 − 1 = 6.",
+            "variacao": {
+              "funcao": "Inverter: da lista de perdedoras ao maior lance",
+              "muda": "o que se pede (o maior lance, e não o lance a tirar)",
+              "permanece": "as posições perdedoras",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com uma letra no lugar do maior lance."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Tirando de 1 a M palitos por vez, e ganhando quem tira o último, quem vai jogar perde quando o número de palitos é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Múltiplo de M",
+                    "erro": "e-divide-pelo-maior-lance"
+                  },
+                  {
+                    "texto": "Ímpar"
+                  },
+                  {
+                    "texto": "Múltiplo de M + 1"
+                  },
+                  {
+                    "texto": "Um a mais que um múltiplo de M + 1",
+                    "erro": "e-troca-a-regra"
+                  },
+                  {
+                    "texto": "Par"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Múltiplo de M + 1: o outro sempre completa M + 1 e leva o último palito.",
+            "variacao": {
+              "funcao": "Generalizar a regra das posições perdedoras",
+              "muda": "o maior lance vira uma letra",
+              "permanece": "deixar sempre uma posição perdedora",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: deixe sempre uma posição perdedora para o outro."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Tirando de 1 a M, perde quem fica com múltiplo de M + 1. Com duas pilhas iguais, copie."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-trinta-e-nove",
+            "uso": "verificacao",
+            "enunciado": "39 palitos, tira-se de 1 a 5, quem tira o último ganha, e você começa. Quantos tira na primeira jogada?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-tira-o-maximo"
+                  },
+                  {
+                    "valor": "4",
+                    "erro": "e-divide-pelo-maior-lance"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: 39 = 6 × 6 + 3; tirando 3 você deixa 36, um múltiplo de 6."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-trinta-e-dois",
+            "uso": "saida",
+            "enunciado": "32 palitos, tira-se de 1 a 6, quem tira o último ganha, e você começa. Quantos tira na primeira jogada?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-tira-o-maximo"
+                  },
+                  {
+                    "valor": "2",
+                    "erro": "e-divide-pelo-maior-lance"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: 32 = 7 × 4 + 4; tirando 4 você deixa 28, um múltiplo de 7."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-simetria",
+            "uso": "saida",
+            "enunciado": "Duas pilhas de 6 moedas. Em cada jogada tira-se quantas moedas quiser de uma pilha só, e quem tira a última ganha. A Lia tirou moedas de uma pilha e deixou 2 nela. Quantas moedas você tira para ter certeza de ganhar?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-quebra-a-simetria"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: a Lia deixou 2 numa pilha; tirando 6 − 2 = 4 da outra, as duas ficam iguais e você copia os lances dela."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-perdedora",
+            "uso": "saida",
+            "enunciado": "Tirando 1 ou 2 palitos por vez, e ganhando quem tira o último, com qual destes números quem vai jogar perde?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "10",
+                    "erro": "e-divide-pelo-maior-lance"
+                  },
+                  {
+                    "texto": "11"
+                  },
+                  {
+                    "texto": "12"
+                  },
+                  {
+                    "texto": "13"
+                  },
+                  {
+                    "texto": "14",
+                    "erro": "e-divide-pelo-maior-lance"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "12: as perdedoras são os múltiplos de 3 (0, 3, 6, 9, 12), porque 2 + 1 = 3."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-barras",
+            "uso": "pratica",
+            "enunciado": "Há duas barras de chocolate, uma com 9 quadradinhos e outra com 6. Você e o Téo jogam alternadamente. Em cada jogada, quem joga quebra uma barra em duas partes, cada uma com pelo menos 1 quadradinho. Quem não conseguir quebrar nenhuma perde. Quantas jogadas tem a partida, não importa como joguem?",
+            "resposta": {
+              "numerica": {
+                "valor": "13"
+              }
+            },
+            "explicacao": "13: cada jogada aumenta em 1 o número de pedaços; no fim há 9 + 6 = 15 pedaços de 1 quadradinho, e 15 − 2 = 13 jogadas.",
+            "referencia": "ref-obm-2013-n1-f3-q2",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-dobro",
+            "uso": "pratica",
+            "enunciado": "Num pacote há 10 biscoitos. Você e o Téo comem alternadamente. Quem começa come pelo menos 1 e não todos; depois, cada um come de 1 até o dobro do que o outro acabou de comer. Quem come o último biscoito ganha. Você começa. Quantos biscoitos você come na primeira jogada para ter certeza de ganhar?",
+            "resposta": {
+              "numerica": {
+                "valor": "2"
+              }
+            },
+            "explicacao": "2: comendo 2 você deixa 8, e de trás para frente se vê que, dali, todo lance do Téo tem resposta que leva você ao último biscoito.",
+            "referencia": "ref-obm-2014-n1-f3-q5",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-cartoes",
+            "uso": "pratica",
+            "enunciado": "Nove cartões, numerados de 1 a 9, estão virados para cima sobre a mesa. Você e a Bia, alternadamente, viram para baixo um cartão. Perde quem, ao virar um cartão, faz com que, entre os cartões virados para baixo, haja três cuja soma dos números é múltipla de 3. Qual é o maior número de cartões que podem estar virados para baixo sem que ninguém tenha perdido?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "4: pelos restos na divisão por 3, três do mesmo resto ou um de cada resto somam múltiplo de 3; sem perder, cabem 2 de cada de só dois restos.",
+            "referencia": "ref-obm-2025-n1-q3",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

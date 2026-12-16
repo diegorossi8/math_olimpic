@@ -1,0 +1,16 @@
+{
+  "descricao": "etapa com valor desconhecido",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/0/etapa",
+      "valor": "recreio"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "json",
+      "caminho": "etapas[0].etapa"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "descricao": "apagar no meio da exploração (as entradas escritas depois do apagar contam como incompletas)",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/2/passos/1",
+      "valor": {
+        "apagar": "q-ancora-1"
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "quadro-apagado-no-meio",
+      "caminho": "etapas[2].passos[1].apagar"
+    },
+    {
+      "regra": "quadro-incompleto",
+      "caminho": "quadro.regioes[1].entradas[0]"
+    },
+    {
+      "regra": "quadro-incompleto",
+      "caminho": "quadro.regioes[1].entradas[1]"
+    },
+    {
+      "regra": "quadro-incompleto",
+      "caminho": "quadro.regioes[2].entradas[0]"
+    },
+    {
+      "regra": "quadro-incompleto",
+      "caminho": "quadro.regioes[3].entradas[0]"
+    }
+  ]
+}

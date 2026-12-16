@@ -1,0 +1,753 @@
+{
+  "versao_formato": 1,
+  "id": "opm-1",
+  "titulo": "Simulado 1 – OPM, 6º e 7º anos",
+  "simulado": "opm",
+  "questoes": [
+    {
+      "id": "opm-1-q1",
+      "estilo": "opm",
+      "topico": "razao-e-proporcao",
+      "valor": 2,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2022,
+        "questao": 2,
+        "observacao": "Só a estrutura: uma cotação escrita como \"a para b\" diz quanto se ganha para cada b arriscados, e quem acerta recupera o que arriscou e leva o prêmio proporcional; calcular o total recebido."
+      },
+      "enunciado": "Na gincana da escola, cada equipe pode arriscar pontos do seu placar num desafio. A organizadora anuncia a regra do desafio como \"7 para 3\": a cada 3 pontos arriscados, a equipe que vence leva 7 pontos de prêmio e ainda recupera esses 3 pontos arriscados. A equipe Laranja arrisca 21 pontos de uma vez e vence o desafio.",
+      "erros_previstos": [
+        {
+          "id": "e-so-o-premio",
+          "tipo": "leitura",
+          "descricao": "Responde 49: calcula só o prêmio, 21 ÷ 3 = 7 grupos de 7 pontos, e deixa de somar os 21 pontos arriscados que a equipe recupera.",
+          "origem": "Lê o que a equipe recebe como sendo só o prêmio e esquece de contar os pontos arriscados que voltam.",
+          "reacao": "Releia o que a pergunta manda somar e confira se algum valor ficou de fora."
+        },
+        {
+          "id": "e-inverte-a-cotacao",
+          "tipo": "conceito",
+          "descricao": "Responde 30: lê a regra ao contrário, com 3 pontos de prêmio para cada 7 pontos arriscados (21 ÷ 7 = 3 grupos, 9 pontos de prêmio), e soma os 21 pontos arriscados.",
+          "origem": "Troca os números da regra: acha que o primeiro número é o que se arrisca e o segundo é o prêmio.",
+          "reacao": "Volte à regra e veja qual número é o arriscado e qual é o prêmio de cada grupo."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quantos pontos a equipe Laranja recebe ao todo?",
+              "resposta": {
+                "numerica": {
+                  "valor": "70",
+                  "unidade": "pontos",
+                  "erros": [
+                    {
+                      "valor": "49",
+                      "erro": "e-so-o-premio"
+                    },
+                    {
+                      "valor": "30",
+                      "erro": "e-inverte-a-cotacao"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 70.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-proporcao",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que os 21 pontos arriscados são 7 grupos de 3 pontos, que cada grupo rende 7 pontos de prêmio (7 × 7 = 49) e que os 21 pontos arriscados voltam: 49 + 21 = 70.",
+                  "pontos": 1,
+                  "erro": "e-inverte-a-cotacao"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Os 21 pontos arriscados formam 21 ÷ 3 = 7 grupos de 3 pontos. Cada grupo rende 7 pontos de prêmio, então o prêmio é 7 × 7 = 49 pontos. Como a equipe também recupera os 21 pontos arriscados, ela recebe 49 + 21 = 70 pontos ao todo.",
+        "(a) Conferindo: cada grupo de 3 pontos volta com 3 + 7 = 10 pontos, e 7 grupos dão 7 × 10 = 70 pontos."
+      ],
+      "ideia": "Descubra quantos grupos da regra cabem nos pontos arriscados e some, de cada grupo, o prêmio e o que volta."
+    },
+    {
+      "id": "opm-1-q2",
+      "estilo": "opm",
+      "topico": "figuras-e-angulos",
+      "valor": 2,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2024,
+        "questao": 2,
+        "observacao": "Só a estrutura: dentro de um quadrado, dois triângulos retângulos iguais, um girado em relação ao outro; por serem iguais, o ângulo entre os dois lados maiores é reto e o triângulo formado tem dois lados iguais, o que dá o ângulo pedido."
+      },
+      "enunciado": "Uma folha de papel tem a forma de um quadrado ABCD de 7 centímetros de lado: o vértice A fica embaixo, à esquerda; o B, embaixo, à direita; o C, em cima, à direita; e o D, em cima, à esquerda. Sobre o lado AD marca-se o ponto P, a 5 centímetros de A; sobre o lado AB, o ponto R, a 2 centímetros de A; e sobre o lado BC, o ponto Q, a 2 centímetros de B. Depois, traçam-se os segmentos PR, RQ e PQ, que formam o triângulo PRQ. A figura é um esboço, fora de escala, com os três segmentos pontilhados. Fatos que podem ser usados: (1) a soma dos três ângulos de um triângulo é 180 graus, e os ângulos que ficam de um mesmo lado de uma reta, em volta de um ponto dela, também somam 180 graus; (2) cada ângulo de um quadrado mede 90 graus; (3) se dois triângulos retângulos têm os lados em volta do ângulo reto com medidas iguais, dois a dois, então o lado maior (o que fica de frente para o ângulo reto) é igual nos dois, e os ângulos que ficam de frente para lados de mesma medida também são iguais; (4) num triângulo com dois lados iguais, os ângulos que ficam de frente para esses lados são iguais.",
+      "figura": "D                    C\n+--------------------+\n|                    |\n|                    |\nP..                  |\n|. .....             |\n| .     ......       |\n|  .          .....  |\n|  .               ..Q\n|   .         .....  |\n|    .   .....       |\n+-----R--------------+\nA                    B",
+      "erros_previstos": [
+        {
+          "id": "e-para-no-angulo-reto",
+          "tipo": "estrategia",
+          "descricao": "Responde 90: acha que o triângulo PRQ é reto e dá o ângulo PRQ, em R, em vez do ângulo RPQ, em P.",
+          "origem": "Descobre que o ângulo em R é reto e para aí, sem usar o que o enunciado diz de lados iguais.",
+          "reacao": "Use o ângulo reto e os lados iguais, e confira em qual vértice está o ângulo pedido."
+        },
+        {
+          "id": "e-divide-por-tres",
+          "tipo": "conceito",
+          "descricao": "Responde 60: divide 180 por 3, como se os três ângulos do triângulo PRQ fossem iguais.",
+          "origem": "Supõe que, num triângulo, os três ângulos têm sempre a mesma medida.",
+          "reacao": "Ângulos iguais vêm de lados iguais: veja quais lados do triângulo são iguais."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quanto mede o ângulo RPQ, que tem o vértice em P e os lados sobre PR e PQ?",
+              "resposta": {
+                "numerica": {
+                  "valor": "45",
+                  "unidade": "graus",
+                  "erros": [
+                    {
+                      "valor": "90",
+                      "erro": "e-para-no-angulo-reto"
+                    },
+                    {
+                      "valor": "60",
+                      "erro": "e-divide-por-tres"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 45.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-angulo-reto",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que PAR e RBQ têm os lados em volta do ângulo reto iguais (AP = RB = 5 e AR = BQ = 2), conclui que PR = RQ e que o ângulo PRQ é reto, e então que os ângulos em P e em Q são iguais e somam 90 graus: cada um mede 45 graus.",
+                  "pontos": 1,
+                  "erro": "e-para-no-angulo-reto"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Em PAR o ângulo reto está em A e os lados em volta dele medem AP = 5 centímetros e AR = 2 centímetros. Em RBQ o ângulo reto está em B, com RB = 7 − 2 = 5 centímetros e BQ = 2 centímetros. Os lados em volta do ângulo reto são iguais, dois a dois, então PR = RQ, e o ângulo BRQ, de frente para BQ = 2 centímetros, é igual ao ângulo APR, de frente para AR = 2 centímetros.",
+        "(a) Em PAR, os ângulos APR e ARP somam 180 − 90 = 90 graus. Como BRQ = APR, os ângulos ARP e BRQ também somam 90 graus. Ao longo do lado AB, em R, os ângulos ARP, PRQ e BRQ somam 180 graus, então PRQ = 180 − 90 = 90 graus. O triângulo PRQ tem lados PR = RQ, e os ângulos em P e em Q são iguais e somam 180 − 90 = 90 graus. Logo o ângulo RPQ mede 90 ÷ 2 = 45 graus."
+      ],
+      "ideia": "Dois triângulos retângulos iguais, um girado em relação ao outro, deixam um ângulo reto entre os lados maiores e um triângulo com dois lados iguais."
+    },
+    {
+      "id": "opm-1-q3",
+      "estilo": "opm",
+      "topico": "multiplos-e-divisores",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2024,
+        "questao": 3,
+        "observacao": "Só a estrutura: um número tem uma propriedade quando todos os números de 1 até ele são somas de divisores dele; testar a propriedade pela definição em vários números."
+      },
+      "enunciado": "Iara tem uma balança de dois pratos. Para cada número, ela monta um jogo de pesos com um peso para cada divisor dele, em gramas: o jogo do 6, por exemplo, tem pesos de 1, 2, 3 e 6 gramas, e o jogo do 9 tem pesos de 1, 3 e 9 gramas. Para pesar, Iara põe a mercadoria num prato e escolhe alguns pesos do jogo para pôr só no outro prato, sem repetir nenhum peso; a balança fica equilibrada quando os dois pratos têm a mesma massa. Um número é completo quando o jogo dele equilibra toda massa inteira, em gramas, de 1 até o próprio número. O 6 é completo: o jogo dele equilibra toda massa de 1 a 6 gramas; por exemplo, 4 gramas se equilibram com os pesos de 1 e de 3 gramas. O 9 não é completo, porque o jogo dele não equilibra 2 gramas.",
+      "erros_previstos": [
+        {
+          "id": "e-todo-par-serve",
+          "tipo": "verificacao",
+          "descricao": "Responde 10: conta todos os números pares de 2 a 20, sem testar se o jogo de cada um equilibra todas as massas.",
+          "origem": "Supõe que ter os pesos de 1 e de 2 gramas basta para o jogo ser completo.",
+          "reacao": "Teste a definição em cada candidato antes de contar."
+        },
+        {
+          "id": "e-so-potencias-de-dois",
+          "tipo": "estrategia",
+          "descricao": "Responde 4: conta só os números que dobram de um peso para o seguinte, 2, 4, 8 e 16.",
+          "origem": "Acha que só o jogo com pesos que dobram de um para o outro equilibra tudo.",
+          "reacao": "Esse não é o único jeito que funciona: teste a definição nos outros números."
+        },
+        {
+          "id": "e-so-alguns-exemplos",
+          "tipo": "estrategia",
+          "descricao": "Não prova: testa algumas massas, como 5, 10 e 37, e conclui que cada uma se equilibra de um único jeito.",
+          "origem": "Confunde conferir alguns casos com mostrar que vale para todos.",
+          "reacao": "Alguns exemplos não provam nada. Procure um argumento que sirva para todos os casos."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quantos números de 2 a 20 são completos?",
+              "resposta": {
+                "numerica": {
+                  "valor": "8",
+                  "erros": [
+                    {
+                      "valor": "10",
+                      "erro": "e-todo-par-serve"
+                    },
+                    {
+                      "valor": "4",
+                      "erro": "e-so-potencias-de-dois"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 8.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-testes",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que os ímpares não equilibram 2 gramas e que o 10 e o 14 não equilibram 4 gramas (o 10 tem pesos de 1, 2, 5 e 10 e o 14 tem 1, 2, 7 e 14), e confere os que sobram: 2, 4, 6, 8, 12, 16, 18 e 20.",
+                  "pontos": 1,
+                  "erro": "e-todo-par-serve"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Mostre que, no jogo do 64, cada massa inteira de 1 a 127 gramas se equilibra de um único jeito, isto é, com um único conjunto de pesos.",
+              "criterios": [
+                {
+                  "id": "b-contagem",
+                  "tipo": "justificativa",
+                  "descricao": "Explica que são 7 pesos, cada um no prato ou fora dele, o que dá 2 × 2 × 2 × 2 × 2 × 2 × 2 = 128 escolhas, 127 com ao menos um peso; mostra que toda massa de 1 a 127 se forma (do maior peso que cabe para o menor); e conclui que, se duas escolhas dessem a mesma massa, as 127 escolhas dariam no máximo 126 massas diferentes e alguma das 127 massas ficaria sem escolha, então cada massa vem de uma só escolha. Vale para todas as massas, e não só para alguns exemplos.",
+                  "pontos": 1,
+                  "erro": "e-so-alguns-exemplos"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Os ímpares não são completos: além do peso de 1 grama, o jogo de um ímpar só tem pesos de 3 gramas ou mais, então nenhum equilibra 2 gramas. Entre os pares, o 10 (pesos 1, 2, 5 e 10) e o 14 (pesos 1, 2, 7 e 14) não equilibram 4 gramas.",
+        "(a) Os outros pares, 2, 4, 6, 8, 12, 16, 18 e 20, equilibram todas as massas até o próprio número; no 20, por exemplo (pesos 1, 2, 4, 5, 10 e 20), 8 = 1 + 2 + 5 e 19 = 4 + 5 + 10. São 8 números completos.",
+        "(b) Os pesos do 64 são 1, 2, 4, 8, 16, 32 e 64. São 7 pesos, e cada um pode ficar no prato ou fora dele, então há 2 × 2 × 2 × 2 × 2 × 2 × 2 = 128 escolhas de pesos; a escolha sem nenhum peso dá a massa 0.",
+        "(b) Toda massa de 1 a 127 se equilibra: ponha o maior peso que cabe nela; o que falta é menor que esse peso, pois o peso seguinte é o dobro e não caberia, e os pesos menores somam um a menos que ele (1 + 2 + 4 = 7, um a menos que 8), então o que falta se equilibra do mesmo jeito, com os pesos menores. Das 128 escolhas, 128 − 1 = 127 têm ao menos um peso, e cada uma dá uma massa de 1 a 127. Se duas dessas escolhas dessem a mesma massa, as 127 escolhas dariam no máximo 126 massas diferentes, e alguma das 127 massas ficaria sem escolha, o que não acontece, pois todas se formam. Logo cada massa vem de uma única escolha."
+      ],
+      "ideia": "Para mostrar que cada massa vem de um único jeito, mostre primeiro que todas se formam e depois compare o número de escolhas com o número de massas."
+    },
+    {
+      "id": "opm-1-q4",
+      "estilo": "opm",
+      "topico": "quebra-cabecas-visuais",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2024,
+        "questao": 4,
+        "observacao": "Só a estrutura: numerar as casas de uma figura de modo que toda peça, onde quer que caia, cubra uma soma com o mesmo resto; comparar com a soma de todas as casas para provar que a figura não pode ser coberta."
+      },
+      "enunciado": "Um tabuleiro tem 4 linhas e 4 colunas de casas, mas a casa da linha 1, coluna 2 foi retirada, e sobram 15 casas. As linhas são numeradas de 1 a 4, de cima para baixo, e as colunas, de 1 a 4, da esquerda para a direita. Em cada casa que ficou está escrita a soma do número da linha com o número da coluna dela; por exemplo, na casa da linha 3, coluna 2 está escrito 5. A figura mostra o tabuleiro, com um X no lugar da casa retirada. Uma peça 1 × 3 cobre 3 casas seguidas, que ficaram no tabuleiro, de uma mesma linha ou de uma mesma coluna. Cobrir o tabuleiro é colocar peças 1 × 3, deitadas ou em pé, de modo que cada uma das 15 casas fique coberta por exatamente uma peça.",
+      "figura": "+---+---+---+---+\n| 2 | X | 4 | 5 |\n+---+---+---+---+\n| 3 | 4 | 5 | 6 |\n+---+---+---+---+\n| 4 | 5 | 6 | 7 |\n+---+---+---+---+\n| 5 | 6 | 7 | 8 |\n+---+---+---+---+",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-a-casa-tirada",
+          "tipo": "leitura",
+          "descricao": "Responde 80: soma os 16 números do tabuleiro inteiro, incluindo o 3 da casa que foi retirada.",
+          "origem": "Não lembra que a casa da linha 1, coluna 2 não existe mais e a soma dela entra na conta.",
+          "reacao": "Releia a figura e some só os números que estão escritos nela."
+        },
+        {
+          "id": "e-tenta-algumas-coberturas",
+          "tipo": "estrategia",
+          "descricao": "Não prova: tenta cobrir o tabuleiro de algumas maneiras, não consegue, e conclui que é impossível.",
+          "origem": "Confunde não achar uma cobertura com mostrar que nenhuma cobertura existe.",
+          "reacao": "Tentar e falhar não prova nada. Procure o que toda peça tem em comum."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Qual é a soma de todos os números escritos na figura?",
+              "resposta": {
+                "numerica": {
+                  "valor": "77",
+                  "erros": [
+                    {
+                      "valor": "80",
+                      "erro": "e-esquece-a-casa-tirada"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 77.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-soma",
+                  "tipo": "justificativa",
+                  "descricao": "Soma os números por linha: o tabuleiro inteiro dá 14, 18, 22 e 26, total 80, e tira o 3 da casa que falta, 80 − 3 = 77.",
+                  "pontos": 1,
+                  "erro": "e-esquece-a-casa-tirada"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Mostre que não é possível cobrir o tabuleiro com peças 1 × 3.",
+              "criterios": [
+                {
+                  "id": "b-multiplo-de-3",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que uma peça sempre cobre três números seguidos, cuja soma é 3 vezes o do meio, um múltiplo de 3, e que, se as peças cobrissem o tabuleiro, a soma de todos os números seria um múltiplo de 3, mas 77 não é.",
+                  "pontos": 1,
+                  "erro": "e-tenta-algumas-coberturas"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Cada linha do tabuleiro inteiro soma 4 vezes o número da linha mais 1 + 2 + 3 + 4 = 10: as linhas somam 14, 18, 22 e 26, e o total é 80. Como a casa da linha 1, coluna 2 foi retirada, tira-se o 3 que estaria nela: 80 − 3 = 77.",
+        "(b) Uma peça cobre 3 casas seguidas de uma linha ou de uma coluna, e os números delas são seguidos, como 4, 5 e 6. A soma de três números seguidos é 3 vezes o do meio (4 + 5 + 6 = 15 = 3 × 5), um múltiplo de 3. Se 5 peças cobrissem as 15 casas, a soma de todos os números seria um múltiplo de 3. Mas 77 = 3 × 25 + 2 não é, então é impossível cobrir o tabuleiro."
+      ],
+      "ideia": "Descubra o que toda peça tem em comum, como o resto da soma dos números que ela cobre, e compare com a soma de todas as casas."
+    },
+    {
+      "id": "opm-1-q5",
+      "estilo": "opm",
+      "topico": "contagem-por-listagem",
+      "valor": 4,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2023,
+        "questao": 6,
+        "observacao": "Só a estrutura: cobrir um tabuleiro com peças pequenas 1 × 1 e peças compridas deitadas ou em pé, que só diferem pela posição das compridas; contar as coberturas separando os casos pelo número de peças em cada direção."
+      },
+      "enunciado": "Um mural quadriculado de 4 linhas e 4 colunas de quadradinhos é forrado com adesivos de dois tamanhos: os pequenos têm 1 quadradinho, e os compridos têm 3 quadradinhos em fila. Uma maneira de forrar o mural é escolher em quais quadradinhos ficam os adesivos compridos; os quadradinhos que sobram levam adesivos pequenos, e por isso não entram na escolha. Deitado, ele ocupa 3 quadradinhos lado a lado numa linha, os 3 da esquerda ou os 3 da direita, e há 2 posições assim em cada linha. Em pé, ele ocupa 3 quadradinhos um sobre o outro numa coluna, os 3 de cima ou os 3 de baixo, e há 2 posições assim em cada coluna. Dois adesivos nunca ficam um sobre o outro, nenhum passa da borda do mural e nenhum quadradinho fica sem adesivo. Forrar só com adesivos pequenos também é uma maneira, e duas maneiras são a mesma quando os adesivos compridos ocupam exatamente os mesmos quadradinhos.",
+      "erros_previstos": [
+        {
+          "id": "e-soma-as-linhas",
+          "tipo": "conceito",
+          "descricao": "Responde 12: soma as 3 escolhas de cada uma das 4 linhas, 3 + 3 + 3 + 3, em vez de multiplicá-las.",
+          "origem": "Esquece que cada escolha de uma linha combina com todas as escolhas das outras linhas.",
+          "reacao": "Se as escolhas são independentes, cada uma combina com todas as outras."
+        },
+        {
+          "id": "e-esquece-a-so-de-pequenos",
+          "tipo": "leitura",
+          "descricao": "Responde 80: tira 1 do total de 81 para não contar o mural forrado só com adesivos pequenos.",
+          "origem": "Não conta como maneira o mural forrado só com adesivos pequenos, mesmo o enunciado mandando contá-la.",
+          "reacao": "Releia o que o enunciado diz que conta como uma maneira."
+        },
+        {
+          "id": "e-esquece-as-sobreposicoes",
+          "tipo": "verificacao",
+          "descricao": "Responde 120: escolhe 2 das 16 posições de adesivos compridos, sem ver se os dois adesivos se sobrepõem.",
+          "origem": "Esquece de conferir se os adesivos escolhidos cabem juntos no mural.",
+          "reacao": "Depois de escolher, confira se os adesivos cabem juntos sem se sobrepor."
+        },
+        {
+          "id": "e-so-mesma-direcao",
+          "tipo": "leitura",
+          "descricao": "Responde 48: conta só as maneiras com dois adesivos na mesma direção, 24 deitados e 24 em pé, e esquece as que têm um de cada direção.",
+          "origem": "Lê \"exatamente 2 adesivos compridos\" como dois adesivos com a mesma direção.",
+          "reacao": "Os adesivos podem ter direções diferentes: separe os casos por direção."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "De quantas maneiras dá para forrar o mural sem nenhum adesivo em pé?",
+              "resposta": {
+                "numerica": {
+                  "valor": "81",
+                  "erros": [
+                    {
+                      "valor": "12",
+                      "erro": "e-soma-as-linhas"
+                    },
+                    {
+                      "valor": "80",
+                      "erro": "e-esquece-a-so-de-pequenos"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 81.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-linhas",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que cada linha tem 3 escolhas (nenhum adesivo deitado, o da esquerda ou o da direita), que as linhas não se atrapalham e multiplica: 3 × 3 × 3 × 3 = 81.",
+                  "pontos": 1,
+                  "erro": "e-soma-as-linhas"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "De quantas maneiras dá para forrar o mural usando exatamente 2 adesivos compridos?",
+              "resposta": {
+                "numerica": {
+                  "valor": "76",
+                  "erros": [
+                    {
+                      "valor": "120",
+                      "erro": "e-esquece-as-sobreposicoes"
+                    },
+                    {
+                      "valor": "48",
+                      "erro": "e-so-mesma-direcao"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 76.",
+                  "pontos": 1
+                },
+                {
+                  "id": "b-casos",
+                  "tipo": "justificativa",
+                  "descricao": "Separa os casos por direção, tirando os pares que se sobrepõem: duas deitadas, 28 − 4 = 24; duas em pé, 24; uma de cada, 64 − 36 = 28; total 24 + 24 + 28 = 76.",
+                  "pontos": 1,
+                  "erro": "e-esquece-as-sobreposicoes"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Sem adesivos em pé, cada linha tem 3 escolhas: nenhum adesivo comprido, o da esquerda ou o da direita. As escolhas de uma linha não atrapalham as das outras, então são 3 × 3 × 3 × 3 = 81 maneiras.",
+        "(b) Duas deitadas: são 8 posições, 8 × 7 ÷ 2 = 28 pares, menos os 4 pares da mesma linha, que se sobrepõem: 24. Duas em pé: também 24. Uma deitada e uma em pé: 8 × 8 = 64 pares, menos os que se cruzam; uma deitada na linha 1 ou 4 cruza 3 posições em pé, e na linha 2 ou 3 cruza 6, então 2 × (3 + 6 + 6 + 3) = 36 se cruzam e sobram 64 − 36 = 28. O total é 24 + 24 + 28 = 76 maneiras."
+      ],
+      "ideia": "Separe os casos pela direção dos adesivos compridos e, em cada caso, tire as posições que se sobrepõem."
+    },
+    {
+      "id": "opm-1-q6",
+      "estilo": "opm",
+      "topico": "areas-por-decomposicao",
+      "valor": 4,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2020,
+        "questao": 6,
+        "observacao": "Só a estrutura: comparar a soma das áreas de dois retângulos com a soma das áreas de outros dois, calculando cada área pelas medidas dos lados."
+      },
+      "enunciado": "Seu Olavo divide terrenos retangulares com duas cercas retas: uma vertical, paralela aos lados da esquerda e da direita do terreno, e uma horizontal, paralela aos lados de cima e de baixo. As duas cercas se cruzam e dividem o terreno em quatro retângulos, chamados de baixo à esquerda, baixo à direita, cima à esquerda e cima à direita, como mostra a figura (um esboço, fora de escala). A distância da cerca vertical ao lado esquerdo é medida na horizontal, e a distância da cerca horizontal ao lado de baixo é medida na vertical. A soma 1 é a soma das áreas dos retângulos de baixo à esquerda e de cima à direita, e a soma 2 é a soma das áreas dos outros dois. Dizer que a soma 1 tem uma quantidade a mais que a soma 2 quer dizer que a soma 1 menos a soma 2 é essa quantidade.",
+      "figura": "+-------------+-------------+\n|   cima à    |   cima à    |\n|  esquerda   |   direita   |\n+-------------+-------------+\n|  baixo à    |  baixo à    |\n|  esquerda   |   direita   |\n+-------------+-------------+",
+      "erros_previstos": [
+        {
+          "id": "e-acha-que-sao-iguais",
+          "tipo": "conceito",
+          "descricao": "Responde 0: supõe que as duas somas são iguais, sem calcular as quatro áreas.",
+          "origem": "Acha que, como os quatro retângulos formam o terreno, as somas dos retângulos opostos se equilibram.",
+          "reacao": "Calcule as quatro áreas em vez de supor que as somas são iguais."
+        },
+        {
+          "id": "e-so-a-primeira-soma",
+          "tipo": "leitura",
+          "descricao": "Responde 81: dá só a soma 1, 63 + 18, sem tirar a soma 2.",
+          "origem": "Esquece que a pergunta é quanto uma soma tem a mais que a outra.",
+          "reacao": "Releia a pergunta e veja o que ela compara."
+        },
+        {
+          "id": "e-responde-a-diferenca",
+          "tipo": "leitura",
+          "descricao": "Responde 8: dá a diferença entre a altura de baixo e a de cima, 32 ÷ 4, e para aí.",
+          "origem": "Acha que a conta que acabou de fazer já é a resposta, sem voltar à pergunta.",
+          "reacao": "Confira se o que você achou já é o que a pergunta pede ou se falta um passo."
+        },
+        {
+          "id": "e-troca-as-partes",
+          "tipo": "leitura",
+          "descricao": "Responde 6: dá a altura da parte de cima do terreno, 20 − 14, e não a distância até o lado de baixo.",
+          "origem": "Confunde de qual lado a distância é medida.",
+          "reacao": "Confira de que lado a distância pedida é medida."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Um terreno tem 15 metros de largura e 10 metros de altura. A cerca vertical fica a 9 metros do lado esquerdo e a horizontal, a 7 metros do lado de baixo. Quantos metros quadrados a soma 1 tem a mais que a soma 2?",
+              "resposta": {
+                "numerica": {
+                  "valor": "12",
+                  "unidade": "metros quadrados",
+                  "erros": [
+                    {
+                      "valor": "0",
+                      "erro": "e-acha-que-sao-iguais"
+                    },
+                    {
+                      "valor": "81",
+                      "erro": "e-so-a-primeira-soma"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 12.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-retangulo",
+                  "tipo": "justificativa",
+                  "descricao": "Calcula as quatro áreas (63, 42, 27 e 18), ou reconhece que a diferença é a área de um retângulo de 3 por 4 metros, e conclui que a soma 1 é 81, a soma 2 é 69, e a diferença é 12.",
+                  "pontos": 1,
+                  "erro": "e-acha-que-sao-iguais"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Outro terreno é um quadrado de 20 metros de lado, com a cerca vertical a 12 metros do lado esquerdo. Nele, a soma 1 tem 32 metros quadrados a mais que a soma 2. A que distância do lado de baixo fica a cerca horizontal, em metros?",
+              "resposta": {
+                "numerica": {
+                  "valor": "14",
+                  "unidade": "metros",
+                  "erros": [
+                    {
+                      "valor": "8",
+                      "erro": "e-responde-a-diferenca"
+                    },
+                    {
+                      "valor": "6",
+                      "erro": "e-troca-as-partes"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 14.",
+                  "pontos": 1
+                },
+                {
+                  "id": "b-alturas",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que a diferença é a área de um retângulo de 12 − 8 = 4 metros por (altura de baixo − altura de cima); 32 ÷ 4 = 8, e duas alturas que somam 20 e diferem em 8 são 14 e 6, a de baixo é 14.",
+                  "pontos": 1,
+                  "erro": "e-responde-a-diferenca"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) As larguras são 9 e 15 − 9 = 6 metros, e as alturas, 7 e 10 − 7 = 3 metros. As áreas são: baixo à esquerda 9 × 7 = 63, baixo à direita 6 × 7 = 42, cima à esquerda 9 × 3 = 27 e cima à direita 6 × 3 = 18. A soma 1 é 63 + 18 = 81, a soma 2 é 42 + 27 = 69, e a diferença é 81 − 69 = 12 metros quadrados.",
+        "(a) Outro jeito: os retângulos de baixo têm a mesma altura, 7, e diferem em (9 − 6) × 7; os de cima têm altura 3 e diferem em (9 − 6) × 3, com sinal contrário. A diferença é (9 − 6) × (7 − 3) = 3 × 4 = 12.",
+        "(b) As larguras são 12 e 20 − 12 = 8 metros, e diferem em 12 − 8 = 4. Como em (a), a diferença das somas é 4 vezes a diferença das alturas, então a altura de baixo tem 32 ÷ 4 = 8 metros a mais que a de cima. Duas alturas que somam 20 e diferem em 8 são (20 + 8) ÷ 2 = 14 e 20 − 14 = 6: a cerca horizontal fica a 14 metros do lado de baixo."
+      ],
+      "ideia": "A diferença entre as duas somas de áreas é a área de um retângulo cujos lados são as diferenças entre as larguras e entre as alturas."
+    },
+    {
+      "id": "opm-1-q7",
+      "estilo": "opm",
+      "topico": "sistema-decimal-e-algarismos",
+      "valor": 6,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2022,
+        "questao": 7,
+        "observacao": "Só a estrutura: trocar um número por uma conta feita com os seus algarismos, repetir até parar e contar as trocas; a ordem dos algarismos não muda a conta, o que ajuda a achar e a contar números com muitas trocas."
+      },
+      "enunciado": "Mirela brinca de trocar um número pelo produto dos seus algarismos, e repete a troca com o resultado, até chegar a um número de um só algarismo. A teimosia de um número é a quantidade de trocas que Mirela faz até parar; um número de um só algarismo já está parado e tem teimosia 0. Por exemplo, o 58 tem teimosia 2: ele troca para 5 × 8 = 40, que troca para 4 × 0 = 0 (o zero também é um algarismo), e o 0 tem um só algarismo. Neste problema a calculadora pode ajudar nas contas.",
+      "erros_previstos": [
+        {
+          "id": "e-conta-o-numero-inicial",
+          "tipo": "leitura",
+          "descricao": "Conta os números da cadeia, e não as trocas: em (a) responde 4 (3892, 432, 24 e 8) e em (b) responde 39, o menor número cuja cadeia tem 4 números.",
+          "origem": "Conta o número de onde Mirela parte junto com os resultados, e a cadeia tem um número a mais que o de trocas.",
+          "reacao": "Confira o que a pergunta manda contar e conte só isso."
+        },
+        {
+          "id": "e-soma-os-algarismos",
+          "tipo": "leitura",
+          "descricao": "Responde 2: troca o número pela soma dos algarismos, 3892 → 22 → 4, em vez de pelo produto.",
+          "origem": "Confunde produto com soma dos algarismos.",
+          "reacao": "Releia a regra e veja qual conta ela manda fazer."
+        },
+        {
+          "id": "e-so-uma-familia",
+          "tipo": "estrategia",
+          "descricao": "Responde 6: conta só as ordens dos algarismos 6, 7 e 9, e esquece os números que trocam para outro produto.",
+          "origem": "Acha uma família de números com a teimosia pedida e para, sem procurar as outras.",
+          "reacao": "Depois de achar um tipo de solução, procure se há outros."
+        },
+        {
+          "id": "e-conta-repetidos-como-diferentes",
+          "tipo": "execucao",
+          "descricao": "Responde 12: conta 6 ordens também para os algarismos 6, 8 e 8, que repetem o 8: 6 + 6 = 12.",
+          "origem": "Trata algarismos repetidos como se fossem diferentes ao contar as ordens.",
+          "reacao": "Ao contar ordens, trocar dois itens iguais de lugar não faz outra maneira."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Qual é a teimosia do número 3892?",
+              "resposta": {
+                "numerica": {
+                  "valor": "3",
+                  "erros": [
+                    {
+                      "valor": "4",
+                      "erro": "e-conta-o-numero-inicial"
+                    },
+                    {
+                      "valor": "2",
+                      "erro": "e-soma-os-algarismos"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 3.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-cadeia",
+                  "tipo": "justificativa",
+                  "descricao": "Faz as trocas 3892 → 432 → 24 → 8 e conta as três trocas.",
+                  "pontos": 1,
+                  "erro": "e-conta-o-numero-inicial"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Qual é o menor número inteiro positivo com teimosia 4?",
+              "resposta": {
+                "numerica": {
+                  "valor": "77",
+                  "erros": [
+                    {
+                      "valor": "39",
+                      "erro": "e-conta-o-numero-inicial"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 77.",
+                  "pontos": 1
+                },
+                {
+                  "id": "b-limite",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que 77 → 49 → 36 → 18 → 8 tem 4 trocas e que nenhum número menor tem teimosia 4: abaixo de 77 o produto dos dois algarismos é no máximo 54, os números até 54 com teimosia 3 são 39, 47 e 49, e 39 e 47 não são produto de dois algarismos e 49 = 7 × 7 só vem de 77.",
+                  "pontos": 1
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Quantos números de três algarismos, isto é, de 100 a 999, têm teimosia 5?",
+              "resposta": {
+                "numerica": {
+                  "valor": "9",
+                  "erros": [
+                    {
+                      "valor": "6",
+                      "erro": "e-so-uma-familia"
+                    },
+                    {
+                      "valor": "12",
+                      "erro": "e-conta-repetidos-como-diferentes"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 9.",
+                  "pontos": 1
+                },
+                {
+                  "id": "c-produtos",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que a 1ª troca tem de dar um número de teimosia 4 que seja produto de três algarismos, só 378 = 6 × 7 × 9 e 384 = 6 × 8 × 8, e conta as ordens dos algarismos: 6 + 3 = 9.",
+                  "pontos": 1,
+                  "erro": "e-conta-repetidos-como-diferentes"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Trocando: 3892 → 3 × 8 × 9 × 2 = 432 → 4 × 3 × 2 = 24 → 2 × 4 = 8. Foram 3 trocas, e o 8 tem um só algarismo, então a teimosia de 3892 é 3.",
+        "(b) O 77 tem teimosia 4: 77 → 7 × 7 = 49 → 4 × 9 = 36 → 3 × 6 = 18 → 1 × 8 = 8. Um número menor que 77 tem produto dos algarismos de no máximo 54, e a 1ª troca teria de dar um número até 54 com teimosia 3. Esses são 39, 47 e 49: o 39 e o 47 não são produto de dois algarismos, e 49 = 7 × 7 só vem do 77. Logo o menor é 77.",
+        "(c) Para ter teimosia 5, o número troca primeiro para um de teimosia 4 que seja produto de três algarismos, no máximo 9 × 9 × 9 = 729. Conferindo esses produtos na calculadora, só 378 = 6 × 7 × 9 (378 → 168 → 48 → 32 → 6) e 384 = 6 × 8 × 8 (384 → 96 → 54 → 20 → 0) têm teimosia 4. Os números com algarismos 6, 7 e 9 são 3 × 2 × 1 = 6, e os com 6, 8 e 8 são 3 (688, 868 e 886). Ao todo são 6 + 3 = 9 números."
+      ],
+      "ideia": "A ordem dos algarismos não muda o produto: ache os produtos que dão a teimosia pedida e conte as ordens dos algarismos de cada um."
+    }
+  ]
+}

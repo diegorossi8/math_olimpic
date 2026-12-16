@@ -1,0 +1,20 @@
+{
+  "descricao": "valor 19 num obmep-f2",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/valor",
+      "valor": 19
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "valor-do-estilo",
+      "caminho": "questoes[1].valor"
+    },
+    {
+      "regra": "rubrica",
+      "caminho": "questoes[1].gabarito.discursiva"
+    }
+  ]
+}

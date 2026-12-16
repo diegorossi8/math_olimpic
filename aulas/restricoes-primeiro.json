@@ -1,0 +1,780 @@
+{
+  "versao_formato": 1,
+  "id": "restricoes-primeiro",
+  "titulo": "Restrições primeiro: quem tem regra escolhe antes",
+  "topico": "Princípio multiplicativo: restrições primeiro",
+  "plano": {
+    "ponto_central": "Quando uma casa tem regra (ser par, não começar com 0, ficar fora das pontas, cor diferente da vizinha), escolha essa casa primeiro e depois as livres; se a regra de uma casa muda as opções de outra (o 0 na unidade libera a centena), separe em casos; vizinhos de cores diferentes: a primeira tem todas as cores e cada seguinte tem uma a menos",
+    "ponto_dificil": "Escolher na ordem errada e não ver que o número de opções muda; deixar o 0 na frente; ignorar uma regra do enunciado; proibir cores demais",
+    "ponto_chave": "Escrever as casas, preencher primeiro a casa com regra e, se o número de opções de outra casa mudar conforme o caso, abrir os casos",
+    "pre_requisito": "Multiplicar as opções de etapas independentes (aula escolhas-em-etapas)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2024-n1-q14",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 1,
+      "questao": 14,
+      "observacao": "Só a estrutura: peças com repetição numa fila, em que uma delas não pode ocupar certas posições; escolher primeiro as posições dessa peça e depois as das outras. Aqui são livros numa estante, a peça restrita fica longe das duas pontas e as outras formam dois grupos de iguais"
+    },
+    {
+      "id": "ref-obmep-2024-n1-q17",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 1,
+      "questao": 17,
+      "observacao": "Só a estrutura: círculos ligados por segmentos pintados com 3 cores, ligados de cores diferentes; pinta-se primeiro o núcleo mais ligado e cada círculo de fora tem as cores que sobram"
+    },
+    {
+      "id": "ref-opm-2020-q5",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2020,
+      "questao": 5,
+      "observacao": "Só a estrutura: arrumar peças de xadrez numa fileira com regras, como o rei entre as torres; tratar a restrição primeiro e depois as peças livres"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-zero-na-frente",
+      "tipo": "conceito",
+      "descricao": "Deixa o 0 na centena: 36 em vez de 30 pares com 0 a 4, ou 60 em vez de 52 com 0 a 5",
+      "origem": "Conta todos os algarismos na primeira casa, sem ver que ela não pode ser 0",
+      "reacao": "O zero não pode ficar na frente. Conte a primeira casa sem ele."
+    },
+    {
+      "id": "e-sem-casos",
+      "tipo": "estrategia",
+      "descricao": "Escolhe a unidade primeiro e dá à centena sempre o mesmo número de opções, sem separar o caso do 0: 3 × 4 × 4 = 48 em vez de 52",
+      "origem": "Multiplica como se o número de opções de cada casa fosse sempre o mesmo",
+      "reacao": "O número de opções de uma casa muda conforme o caso. Separe os casos antes de multiplicar."
+    },
+    {
+      "id": "e-ignora-a-regra",
+      "tipo": "leitura",
+      "descricao": "Conta como se uma regra do enunciado não existisse: 4 × 4 × 4 × 4 = 256 bandeiras",
+      "origem": "Lê o enunciado de uma vez e guarda só parte das condições",
+      "reacao": "Você contou como se uma regra do enunciado não existisse. Releia e aplique todas."
+    },
+    {
+      "id": "e-tira-demais",
+      "tipo": "conceito",
+      "descricao": "Proíbe as duas cores vizinhas de uma listra, como se a de depois já estivesse pintada: C − 2 opções, 4 × 2 × 2 × 2 = 32",
+      "origem": "Confunde a vizinha da frente com as duas vizinhas, quando só a de trás está pintada",
+      "reacao": "A listra só não pode repetir a cor da vizinha da frente: tire uma cor, e não duas."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "0, 1, 2, 3, 4 sem repetir: pares de 3 algarismos?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "30 números"
+          },
+          {
+            "id": "q-impares",
+            "texto": "ímpares: 48 − 30 = 18"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "4 listras, 3 cores, vizinhas diferentes: 3 × 2 × 2 × 2 = 24"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-casos",
+            "texto": "unidade 0: 4 × 3 = 12; unidade 2: 3 × 3 = 9; unidade 4: 9 → 30"
+          },
+          {
+            "id": "q-tirar",
+            "texto": "todos: 4 × 4 × 3 = 48; ímpares: 9 + 9 = 18; 48 − 18 = 30"
+          },
+          {
+            "id": "q-lista",
+            "texto": "terminam em 0: 120, 130, 140, 210, ... → 12"
+          },
+          {
+            "id": "q-zero",
+            "texto": "sem 0 na frente: 024 não vale (com ele seriam 36)"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-triangulo",
+            "texto": "triângulo com 2 cores: impossível"
+          },
+          {
+            "id": "q-var-sem-zero",
+            "texto": "sem o 0: 2 × 4 × 3 = 24, sem casos"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "comece pela casa que tem regra; se o número de opções de outra casa mudar, abra casos"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "vizinhos diferentes: a primeira com todas as cores, cada seguinte com uma a menos"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-4-vezes-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 4 × 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "4 × 3 = 12: 3 + 3 + 3 + 3."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-4-vezes-4-vezes-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 4 × 4 × 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "48"
+              }
+            },
+            "explicacao": "4 × 4 × 3 = 48: 4 × 4 = 16 e 16 × 3 = 48."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-3-vezes-2-vezes-2-vezes-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 3 × 2 × 2 × 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "24"
+              }
+            },
+            "explicacao": "3 × 2 × 2 × 2 = 24: 3 × 2 = 6, 6 × 2 = 12 e 12 × 2 = 24."
+          }
+        },
+        {
+          "fala": "Guarde 12, 48 e 24: elas aparecem nas contas de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é começar pela casa que tem regra. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Pegue os algarismos 0, 1, 2, 3 e 4, sem repetir nenhum."
+        },
+        {
+          "fala": "Quantos números pares de três algarismos dá para formar?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe as três casas no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: a casa com regra primeiro. A unidade é 0, 2 ou 4, e separo em casos."
+        },
+        {
+          "fala": "Unidade 0: a centena tem 4 opções e a dezena tem 3, então 4 × 3 = 12."
+        },
+        {
+          "fala": "Unidade 2: a centena não pode ser 0 nem 2, são 3 opções, e a dezena tem 3: 3 × 3 = 9."
+        },
+        {
+          "fala": "Unidade 4: também 3 × 3 = 9. Somando os casos: 12 + 9 + 9 = 30."
+        },
+        {
+          "escrever": "q-casos"
+        },
+        {
+          "fala": "Segundo jeito: todos menos os ímpares. Na centena o 0 não vale: 4 opções. Dezena: 4. Unidade: 3."
+        },
+        {
+          "fala": "Todos os números sem repetir: 4 × 4 × 3 = 48."
+        },
+        {
+          "fala": "Os ímpares terminam em 1 ou 3: 3 × 3 = 9 para cada um, ou seja, 18. Então 48 − 18 = 30."
+        },
+        {
+          "escrever": "q-tirar"
+        },
+        {
+          "fala": "Terceiro jeito: conferir listando um caso, o dos números que terminam em 0."
+        },
+        {
+          "fala": "São 120, 130, 140, 210, 230, 240, 310, 320, 340, 410, 420 e 430: 12, como no primeiro jeito."
+        },
+        {
+          "escrever": "q-lista"
+        },
+        {
+          "fala": "Cuidado: se o 0 ficasse na frente, como em 024, os pares seriam 36. Mas 024 não tem três algarismos."
+        },
+        {
+          "escrever": "q-zero"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "E os ímpares? Já saíram da conta: são 18, e 30 + 18 = 48, o total."
+        },
+        {
+          "escrever": "q-impares"
+        },
+        {
+          "fala": "Segundo exemplo: bandeira de 4 listras em fila, com 3 cores, e vizinhas de cores diferentes."
+        },
+        {
+          "fala": "A primeira listra tem 3 cores. Cada seguinte tem 2, porque não pode repetir a da frente."
+        },
+        {
+          "fala": "Então 3 × 2 × 2 × 2 = 24 bandeiras."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema: algarismos de 0 a 5, sem repetir."
+        },
+        {
+          "pergunta": {
+            "id": "ex-terminam-em-0",
+            "uso": "verificacao",
+            "enunciado": "Com os algarismos 0, 1, 2, 3, 4 e 5, sem repetir algarismo, quantos números de três algarismos terminam em 0?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "30",
+                    "erro": "e-ignora-a-regra"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20: a unidade é 0, a centena tem 5 opções (de 1 a 5) e a dezena tem 4, e 5 × 4 = 20."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-pares",
+            "uso": "verificacao",
+            "enunciado": "Com os algarismos 0, 1, 2, 3, 4 e 5, sem repetir algarismo, quantos números de três algarismos são pares?",
+            "resposta": {
+              "numerica": {
+                "valor": "52",
+                "erros": [
+                  {
+                    "valor": "60",
+                    "erro": "e-zero-na-frente"
+                  },
+                  {
+                    "valor": "48",
+                    "erro": "e-sem-casos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "52: terminando em 0 são 20; terminando em 2 ou em 4, a centena tem 4 opções e a dezena 4, são 16 de cada, e 20 + 16 + 16 = 52."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-impares",
+            "uso": "verificacao",
+            "enunciado": "Com os algarismos 0, 1, 2, 3, 4 e 5, sem repetir algarismo, quantos números de três algarismos são ímpares?",
+            "resposta": {
+              "numerica": {
+                "valor": "48",
+                "erros": [
+                  {
+                    "valor": "60",
+                    "erro": "e-zero-na-frente"
+                  }
+                ]
+              }
+            },
+            "explicacao": "48: terminando em 1, 3 ou 5 são 4 × 4 = 16 de cada, e 3 × 16 = 48. Conferindo: todos são 100, e 100 − 52 = 48."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-multiplos-de-5",
+            "uso": "verificacao",
+            "enunciado": "Com os algarismos 0, 1, 2, 3, 4 e 5, sem repetir algarismo, quantos números de três algarismos são múltiplos de 5?",
+            "resposta": {
+              "numerica": {
+                "valor": "36",
+                "erros": [
+                  {
+                    "valor": "32",
+                    "erro": "e-sem-casos"
+                  },
+                  {
+                    "valor": "40",
+                    "erro": "e-zero-na-frente"
+                  }
+                ]
+              }
+            },
+            "explicacao": "36: terminando em 0 são 20; terminando em 5 são 4 × 4 = 16, e 20 + 16 = 36."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Agora mais listras e mais cores. A regra das vizinhas continua valendo."
+        },
+        {
+          "pergunta": {
+            "id": "v-bandeira-5",
+            "uso": "variacao",
+            "enunciado": "Uma bandeira de 5 listras em fila, com 4 cores, tem listras vizinhas de cores diferentes. Quantas bandeiras são possíveis?",
+            "resposta": {
+              "numerica": {
+                "valor": "324",
+                "erros": [
+                  {
+                    "valor": "64",
+                    "erro": "e-tira-demais"
+                  }
+                ]
+              }
+            },
+            "explicacao": "324: a primeira listra tem 4 cores e cada uma das outras 4 tem 3, e 4 × 3 × 3 × 3 × 3 = 324.",
+            "variacao": {
+              "funcao": "Aplicar a regra das vizinhas a outro tamanho",
+              "muda": "o tamanho (4 listras e 3 cores viram 5 e 4)",
+              "permanece": "primeira com todas as cores e cada seguinte com uma a menos",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora a regra é sobre um lugar da fila: comece por ele."
+        },
+        {
+          "pergunta": {
+            "id": "v-bia-no-meio",
+            "uso": "variacao",
+            "enunciado": "A Bia, o Caio, o Davi e o Gil fazem uma fila, e a Bia não pode ficar em nenhuma das pontas. Quantas filas são possíveis?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "24",
+                    "erro": "e-ignora-a-regra"
+                  }
+                ]
+              }
+            },
+            "explicacao": "12: a Bia tem 2 lugares (os do meio) e os outros três se arrumam nos 3 lugares que sobram de 3 × 2 × 1 = 6 jeitos, e 2 × 6 = 12.",
+            "variacao": {
+              "funcao": "Começar pelo lugar que tem restrição",
+              "muda": "a regra passa a ser sobre um lugar da fila",
+              "permanece": "escolher primeiro a casa com regra",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora os círculos estão ligados entre si. Pense no que a regra exige de cada um."
+        },
+        {
+          "pergunta": {
+            "id": "v-triangulo",
+            "uso": "variacao",
+            "enunciado": "Três círculos, cada um ligado aos outros dois, vão ser pintados com só 2 cores, e círculos ligados têm cores diferentes. De quantos jeitos dá para pintar?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "2",
+                    "erro": "e-ignora-a-regra"
+                  },
+                  {
+                    "texto": "4"
+                  },
+                  {
+                    "texto": "Nenhum: com 2 cores, dois dos três círculos ficam iguais, e eles estão ligados"
+                  },
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "8",
+                    "erro": "e-ignora-a-regra"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum: com 2 cores, dois dos três círculos ficam iguais, e eles estão ligados, então a regra não pode valer.",
+            "variacao": {
+              "funcao": "Mostrar que não há como pintar",
+              "muda": "há menos cores do que círculos ligados entre si",
+              "permanece": "círculos ligados têm cores diferentes",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-triangulo"
+        },
+        {
+          "fala": "Agora o algarismo 0 sai da lista. Veja se ainda precisa separar casos."
+        },
+        {
+          "pergunta": {
+            "id": "v-sem-zero",
+            "uso": "variacao",
+            "enunciado": "Com os algarismos 1, 2, 3, 4 e 5, sem repetir algarismo, quantos números pares de três algarismos dá para formar?",
+            "resposta": {
+              "numerica": {
+                "valor": "24"
+              }
+            },
+            "explicacao": "24: a unidade tem 2 opções (2 ou 4), a centena tem 4 e a dezena tem 3, e 2 × 4 × 3 = 24, sem separar casos.",
+            "variacao": {
+              "funcao": "Ver o caso sem o 0",
+              "muda": "o algarismo 0 sai da lista",
+              "permanece": "começar pela unidade, que tem a regra",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-sem-zero"
+        },
+        {
+          "fala": "Agora o caminho de volta: dado o número de bandeiras, você acha o número de cores."
+        },
+        {
+          "pergunta": {
+            "id": "v-quantas-cores",
+            "uso": "variacao",
+            "enunciado": "Uma bandeira de 3 listras em fila, com listras vizinhas de cores diferentes, pode ser pintada de 150 jeitos com as cores de uma caixa. Quantas cores tem a caixa?",
+            "resposta": {
+              "numerica": {
+                "valor": "6"
+              }
+            },
+            "explicacao": "6: com C cores, a conta é C × (C − 1) × (C − 1), e com 6 cores dá 6 × 5 × 5 = 150.",
+            "variacao": {
+              "funcao": "Inverter: dado o total, achar as cores",
+              "muda": "o que se pede (de contar bandeiras para achar as cores)",
+              "permanece": "primeira com todas as cores e cada seguinte com uma a menos",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral para qualquer fila e qualquer número de cores."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Numa fila de N listras pintadas com C cores, vizinhas de cores diferentes, cada listra depois da primeira tem",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "C opções",
+                    "erro": "e-ignora-a-regra"
+                  },
+                  {
+                    "texto": "C − 2 opções",
+                    "erro": "e-tira-demais"
+                  },
+                  {
+                    "texto": "C − 1 opções"
+                  },
+                  {
+                    "texto": "C − N opções"
+                  },
+                  {
+                    "texto": "1 opção"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "C − 1 opções: a listra só não pode repetir a cor da vizinha da frente, e todas as outras cores servem.",
+            "variacao": {
+              "funcao": "Generalizar a regra das vizinhas",
+              "muda": "o número de listras e de cores vira qualquer um",
+              "permanece": "tirar só a cor da vizinha da frente",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: comece pela casa que tem regra, e abra casos se as opções de outra casa mudarem."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Para vizinhos diferentes: a primeira tem todas as cores, e cada seguinte tem uma a menos."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-impares-1-a-4",
+            "uso": "verificacao",
+            "enunciado": "Com os algarismos 1, 2, 3 e 4, sem repetir algarismo, quantos números ímpares de três algarismos dá para formar?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "32",
+                    "erro": "e-ignora-a-regra"
+                  }
+                ]
+              }
+            },
+            "explicacao": "12: a unidade tem 2 opções (1 ou 3), a centena tem 3 e a dezena tem 2, e 2 × 3 × 2 = 12."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-pares-0-a-3",
+            "uso": "saida",
+            "enunciado": "Com os algarismos 0, 1, 2 e 3, sem repetir algarismo, quantos números pares de três algarismos dá para formar?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-zero-na-frente"
+                  },
+                  {
+                    "valor": "8",
+                    "erro": "e-sem-casos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "10: terminando em 0, a centena tem 3 opções e a dezena 2, são 6; terminando em 2, a centena tem 2 (1 ou 3) e a dezena 2, são 4. 6 + 4 = 10."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-bandeira-4-cores",
+            "uso": "saida",
+            "enunciado": "Uma bandeira de 4 listras em fila, com 4 cores e listras vizinhas de cores diferentes. Quantas bandeiras são possíveis?",
+            "resposta": {
+              "numerica": {
+                "valor": "108",
+                "erros": [
+                  {
+                    "valor": "256",
+                    "erro": "e-ignora-a-regra"
+                  },
+                  {
+                    "valor": "32",
+                    "erro": "e-tira-demais"
+                  }
+                ]
+              }
+            },
+            "explicacao": "108: a primeira listra tem 4 cores e cada uma das outras 3 tem 3, e 4 × 3 × 3 × 3 = 108."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-davi-na-ponta",
+            "uso": "saida",
+            "enunciado": "Cinco crianças fazem fila, e o Davi tem de ficar numa das pontas. Quantas filas são possíveis?",
+            "resposta": {
+              "numerica": {
+                "valor": "48",
+                "erros": [
+                  {
+                    "valor": "120",
+                    "erro": "e-ignora-a-regra"
+                  }
+                ]
+              }
+            },
+            "explicacao": "48: o Davi tem 2 lugares (as pontas) e as outras 4 crianças se arrumam de 4 × 3 × 2 × 1 = 24 jeitos, e 2 × 24 = 48."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e da OPM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-estante",
+            "uso": "pratica",
+            "enunciado": "A Teca arruma 7 livros numa estante: 1 dicionário, 2 de aventura iguais e 4 de ciência iguais. O dicionário não pode ficar nas duas primeiras nem nas duas últimas posições. Quantas arrumações diferentes ela pode fazer?",
+            "resposta": {
+              "numerica": {
+                "valor": "45",
+                "erros": [
+                  {
+                    "valor": "105",
+                    "erro": "e-ignora-a-regra"
+                  }
+                ]
+              }
+            },
+            "explicacao": "45: o dicionário tem 3 lugares e, nos outros 6, os 2 livros de aventura entram de 15 jeitos (os de ciência ocupam o resto): 3 × 15 = 45.",
+            "referencia": "ref-obmep-2024-n1-q14",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-circulos",
+            "uso": "pratica",
+            "enunciado": "Cinco círculos: três formam um triângulo, cada um ligado aos outros dois; o quarto está ligado só a um dos três; o quinto está ligado só ao quarto. Com 3 cores, e círculos ligados de cores diferentes, de quantos jeitos dá para pintar?",
+            "resposta": {
+              "numerica": {
+                "valor": "24",
+                "erros": [
+                  {
+                    "valor": "243",
+                    "erro": "e-ignora-a-regra"
+                  }
+                ]
+              }
+            },
+            "explicacao": "24: o triângulo tem 3 × 2 × 1 = 6 jeitos; o quarto círculo, ligado a um deles, tem 2 cores, e o quinto, ligado só ao quarto, também tem 2. 6 × 2 × 2 = 24.",
+            "referencia": "ref-obmep-2024-n1-q17",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-xadrez",
+            "uso": "pratica",
+            "enunciado": "Numa fila de 6 casas, põem-se um rei, uma dama, duas torres iguais e dois cavalos iguais, um em cada casa. O rei tem de ficar entre as duas torres (não precisa ser vizinho delas). Quantas arrumações existem?",
+            "resposta": {
+              "numerica": {
+                "valor": "60",
+                "erros": [
+                  {
+                    "valor": "180",
+                    "erro": "e-ignora-a-regra"
+                  }
+                ]
+              }
+            },
+            "explicacao": "60: o rei e as torres ocupam 3 das 6 casas (20 jeitos, o rei no meio); a dama e os cavalos, as outras 3 (3 jeitos). 20 × 3 = 60.",
+            "referencia": "ref-opm-2020-q5",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

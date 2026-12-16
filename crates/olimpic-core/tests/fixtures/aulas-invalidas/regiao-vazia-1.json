@@ -1,0 +1,20 @@
+{
+  "descricao": "região sem entradas",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/quadro/regioes/-",
+      "valor": {
+        "id": "q-vazia",
+        "titulo": "Vazia",
+        "entradas": []
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "regiao-vazia",
+      "caminho": "quadro.regioes[4].entradas"
+    }
+  ]
+}

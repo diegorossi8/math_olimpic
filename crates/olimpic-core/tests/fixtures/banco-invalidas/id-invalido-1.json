@@ -1,0 +1,16 @@
+{
+  "descricao": "id da lista com maiúscula",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/id",
+      "valor": "Minima"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "id-invalido",
+      "caminho": "id"
+    }
+  ]
+}

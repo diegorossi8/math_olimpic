@@ -1,0 +1,16 @@
+{
+  "descricao": "alternativa correta de v4 aponta para um erro previsto",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/3/passos/5/pergunta/resposta/multipla_escolha/alternativas/0/erro",
+      "valor": "e-soma-metade"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "alternativa-correta-com-erro",
+      "caminho": "etapas[3].passos[5].pergunta.resposta.multipla_escolha.alternativas[0].erro"
+    }
+  ]
+}

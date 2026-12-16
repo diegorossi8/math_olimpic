@@ -1,0 +1,800 @@
+{
+  "versao_formato": 1,
+  "id": "casa-dos-pombos",
+  "titulo": "Casa dos pombos: pensar no pior caso",
+  "topico": "Casa dos pombos: certeza no pior caso",
+  "plano": {
+    "ponto_central": "Para ter certeza, imagine o azar: o maior número de itens que você pode tirar sem conseguir o que quer; a resposta é esse número mais 1. Com muitos itens de cada cor, K da mesma cor exigem (K − 1) × C + 1, com C cores",
+    "ponto_dificil": "Esquecer o mais 1; pensar na sorte e não no azar; usar a regra sem ver que uma cor tem poucos itens; esquecer uma cor no pior caso",
+    "ponto_chave": "Escrever o azar item por item (uma de cada cor, ou todas as outras cores) e só depois somar 1; conferir que com um a menos ainda dá errado",
+    "pre_requisito": "Listar casos e escolher com restrições (aulas listagem-organizada e restricoes-primeiro)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2015-n1-q12",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2015,
+      "fase": 1,
+      "questao": 12,
+      "observacao": "Só a estrutura: tiram-se algumas bolas de uma caixa com quantidades conhecidas por cor, e o que é certo sobre as tiradas sai de quantas não são de uma cor. Aqui o pedido é o mínimo garantido de balas de coco, em 12 balas de 3 sabores com 9 tiradas"
+    },
+    {
+      "id": "ref-obmep-2025-n1-f2-q2",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 2,
+      "questao": 2,
+      "observacao": "Só a estrutura: dois grupos dentro do mesmo total que, somados, passam do total; por isso há quem esteja nos dois, e a sobra mínima é a soma menos o total. Aqui são números inteiros, sem frações"
+    },
+    {
+      "id": "ref-obmep-2017-n1-q20",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2017,
+      "fase": 1,
+      "questao": 20,
+      "observacao": "Só a estrutura: retirar bolas sem olhar, com quantidades iguais por cor, até ter certeza de um grupo com várias cores em quantidades dadas, no pior caso. Aqui são 4 sabores de balas, em quantidades diferentes, e o grupo é 2, 2 e 2"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-sem-o-mais-um",
+      "tipo": "conceito",
+      "descricao": "Para no azar e esquece o 1 a mais: 4 em vez de 5",
+      "origem": "Acha que o maior grupo sem o que se quer já garante o que se quer",
+      "reacao": "Esse é o azar, o maior grupo sem o que você quer. Para ter certeza, falta tirar mais um."
+    },
+    {
+      "id": "e-melhor-caso",
+      "tipo": "estrategia",
+      "descricao": "Pensa na sorte, no menor número com que o pedido pode acontecer: 2 em vez de 5",
+      "origem": "Confunde certeza com possibilidade e procura o caso mais favorável",
+      "reacao": "Certeza não é sorte. Imagine o azar: o pior caso, em que tudo sai contra você."
+    },
+    {
+      "id": "e-ignora-o-limite",
+      "tipo": "execucao",
+      "descricao": "Usa a regra das cores iguais sem ver que uma cor tem poucas bolas: 9 em vez de 8",
+      "origem": "Aplica (K − 1) × C + 1 como se toda cor tivesse bolas de sobra",
+      "reacao": "Confira quantas bolas cada cor tem. Uma cor pequena não aguenta o azar inteiro."
+    },
+    {
+      "id": "e-esquece-uma-cor",
+      "tipo": "execucao",
+      "descricao": "Monta o azar sem uma das cores: 15 em vez de 18",
+      "origem": "Esquece uma cor na soma do pior caso",
+      "reacao": "No pior caso, conte todas as cores que não ajudam. Veja se alguma ficou fora da soma."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "6 azuis, 5 pretas, 4 brancas: certeza de 2 iguais?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "4 meias"
+          },
+          {
+            "id": "q-duas-azuis",
+            "texto": "certeza de 2 azuis: 5 + 4 + 2 = 11"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "12 meses: 12 + 1 = 13 pessoas"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-pior-caso",
+            "texto": "azar: azul, preta, branca; a quarta faz par: 3 + 1 = 4"
+          },
+          {
+            "id": "q-gavetas",
+            "texto": "3 cores = 3 gavetas; 4 meias → uma gaveta com 2"
+          },
+          {
+            "id": "q-um-a-menos",
+            "texto": "com 3 pode sair uma de cada: 3 não garante"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "certeza = azar; com sorte, 2 bastam"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-limite",
+            "texto": "4 vermelhas, mas só há 3: impossível"
+          },
+          {
+            "id": "q-var-uma-cor",
+            "texto": "uma cor só: 1 + 1 = 2"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "pense no azar: o maior grupo sem o que você quer, mais 1"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "K iguais com C cores: (K − 1) × C + 1, se cada cor tiver ao menos K − 1"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-5-mais-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 5 + 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "9"
+              }
+            },
+            "explicacao": "9: 5 + 4 = 9."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-9-mais-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 9 + 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "11"
+              }
+            },
+            "explicacao": "11: 9 + 2 = 11."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-12-mais-1",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 12 + 1?",
+            "resposta": {
+              "numerica": {
+                "valor": "13"
+              }
+            },
+            "explicacao": "13: 12 + 1 = 13, o número seguinte."
+          }
+        },
+        {
+          "fala": "Guarde 9, 11 e 13: esses números aparecem já, já, nos problemas de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é ter certeza, mesmo que a sorte esteja contra você."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Num saco escuro há 6 meias azuis, 5 pretas e 4 brancas. Você tira meias sem olhar."
+        },
+        {
+          "fala": "Quantas meias você precisa tirar para ter certeza de ter duas da mesma cor?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe as meias no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: o pior caso. Imagine o azar: sai uma meia azul, uma preta e uma branca."
+        },
+        {
+          "fala": "São 3 meias e nenhuma faz par. A quarta meia repete uma cor: 3 + 1 = 4."
+        },
+        {
+          "escrever": "q-pior-caso"
+        },
+        {
+          "fala": "Segundo jeito: as gavetas. As 3 cores são 3 gavetas, e cada meia vai para a gaveta da sua cor."
+        },
+        {
+          "fala": "Quatro meias em 3 gavetas deixam uma gaveta com 2 meias. É a casa dos pombos."
+        },
+        {
+          "escrever": "q-gavetas"
+        },
+        {
+          "fala": "Terceiro jeito: um a menos não basta. Com 3 meias, pode sair uma de cada cor, sem par."
+        },
+        {
+          "fala": "Então 3 meias não garantem nada, e 4 é o menor número que dá certeza."
+        },
+        {
+          "escrever": "q-um-a-menos"
+        },
+        {
+          "fala": "Cuidado: com sorte, 2 meias já bastam. Mas certeza pede pensar no azar, e não na sorte."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora outro pedido: ter certeza de duas meias azuis. O azar é sair todas as outras antes."
+        },
+        {
+          "fala": "Saem as 5 pretas e as 4 brancas: 5 + 4 = 9 meias sem nenhuma azul. Depois, mais 2: 5 + 4 + 2 = 11."
+        },
+        {
+          "escrever": "q-duas-azuis"
+        },
+        {
+          "fala": "Segundo exemplo: quantas pessoas garantem duas que fazem aniversário no mesmo mês?"
+        },
+        {
+          "fala": "São 12 meses, ou seja, 12 gavetas. Com 12 pessoas, cada uma pode ter um mês: 12 + 1 = 13."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com uma caixa nova: 10 bolas vermelhas, 4 verdes, 3 amarelas e 1 azul."
+        },
+        {
+          "pergunta": {
+            "id": "ex-duas-iguais",
+            "uso": "verificacao",
+            "enunciado": "Uma caixa tem 10 bolas vermelhas, 4 verdes, 3 amarelas e 1 azul. Quantas bolas tirar, sem olhar, para ter certeza de duas da mesma cor?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "2",
+                    "erro": "e-melhor-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5: o azar é uma bola de cada uma das 4 cores, 4 bolas sem par, e 4 + 1 = 5."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-tres-iguais",
+            "uso": "verificacao",
+            "enunciado": "Uma caixa tem 10 bolas vermelhas, 4 verdes, 3 amarelas e 1 azul. Quantas bolas tirar, sem olhar, para ter certeza de três da mesma cor?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "9",
+                    "erro": "e-ignora-o-limite"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8: o azar é 2 de cada cor, mas só há 1 azul: 2 + 2 + 2 + 1 = 7, e 7 + 1 = 8."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-duas-verdes",
+            "uso": "verificacao",
+            "enunciado": "Uma caixa tem 10 bolas vermelhas, 4 verdes, 3 amarelas e 1 azul. Quantas bolas tirar, sem olhar, para ter certeza de duas verdes?",
+            "resposta": {
+              "numerica": {
+                "valor": "16",
+                "erros": [
+                  {
+                    "valor": "15",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "2",
+                    "erro": "e-melhor-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "16: o azar é tirar todas as que não são verdes e uma verde: 10 + 3 + 1 + 1 = 15, e 15 + 1 = 16."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-uma-de-cada",
+            "uso": "verificacao",
+            "enunciado": "Uma caixa tem 10 bolas vermelhas, 4 verdes, 3 amarelas e 1 azul. Quantas bolas tirar, sem olhar, para ter certeza de uma bola de cada cor?",
+            "resposta": {
+              "numerica": {
+                "valor": "18",
+                "erros": [
+                  {
+                    "valor": "17",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "15",
+                    "erro": "e-esquece-uma-cor"
+                  },
+                  {
+                    "valor": "4",
+                    "erro": "e-melhor-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "18: o azar é tirar tudo menos a azul, 10 + 4 + 3 = 17, e 17 + 1 = 18."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Agora são mais cores, e o pedido é o mesmo: duas da mesma cor."
+        },
+        {
+          "pergunta": {
+            "id": "v-luvas",
+            "uso": "variacao",
+            "enunciado": "Uma caixa tem 10 luvas vermelhas, 8 azuis, 7 pretas, 4 brancas e 3 verdes. Quantas luvas tirar, sem olhar, para ter certeza de duas da mesma cor?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "2",
+                    "erro": "e-melhor-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: o azar é uma luva de cada uma das 5 cores, 5 luvas sem par, e 5 + 1 = 6.",
+            "variacao": {
+              "funcao": "Pedir duas iguais com mais cores",
+              "muda": "o número de cores",
+              "permanece": "o azar é uma de cada cor e depois vem mais uma",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o pedido é de três pessoas no mesmo dia da semana. Pense nos dias como gavetas."
+        },
+        {
+          "pergunta": {
+            "id": "v-dias-da-semana",
+            "uso": "variacao",
+            "enunciado": "Quantas pessoas são necessárias para ter certeza de que três delas nasceram no mesmo dia da semana?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "14",
+                    "erro": "e-sem-o-mais-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "15: o azar é 2 pessoas em cada um dos 7 dias, 2 × 7 = 14, e 14 + 1 = 15.",
+            "variacao": {
+              "funcao": "Pedir três iguais com os dias como gavetas",
+              "muda": "o pedido passa de duas para três iguais",
+              "permanece": "o azar enche cada gaveta antes de repetir",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o pedido pode não caber na caixa. Confira antes de contar."
+        },
+        {
+          "pergunta": {
+            "id": "v-quatro-vermelhas",
+            "uso": "variacao",
+            "enunciado": "Uma caixa tem 3 bolas vermelhas e 3 azuis. Quantas bolas tirar, sem olhar, para ter certeza de 4 bolas vermelhas?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "4",
+                    "erro": "e-melhor-caso"
+                  },
+                  {
+                    "texto": "5"
+                  },
+                  {
+                    "texto": "Nenhum número: só há 3 vermelhas"
+                  },
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "7",
+                    "erro": "e-ignora-o-limite"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum número: só há 3 vermelhas, então nunca saem 4, nem tirando todas as 6 bolas.",
+            "variacao": {
+              "funcao": "Mostrar um pedido que a caixa não permite",
+              "muda": "o pedido passa do que existe na caixa",
+              "permanece": "o azar e a conta de gavetas continuam valendo",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-limite"
+        },
+        {
+          "fala": "Agora só existe uma cor no saco. Veja o que sobra do azar."
+        },
+        {
+          "pergunta": {
+            "id": "v-uma-cor",
+            "uso": "variacao",
+            "enunciado": "Num saco só há 20 meias pretas. Quantas meias tirar, sem olhar, para ter certeza de um par da mesma cor?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "1",
+                    "erro": "e-sem-o-mais-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "2: com uma cor só, a primeira meia não faz par e a segunda faz: 1 + 1 = 2.",
+            "variacao": {
+              "funcao": "Testar o caso de uma cor só",
+              "muda": "as cores caem para uma",
+              "permanece": "o azar mais 1 ainda dá a resposta",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-uma-cor"
+        },
+        {
+          "fala": "Agora o caminho de volta: dado o número que garante, descubra quantas cores há."
+        },
+        {
+          "pergunta": {
+            "id": "v-quantas-cores",
+            "uso": "variacao",
+            "enunciado": "Uma caixa tem bolas de várias cores, muitas de cada. O menor número de bolas que dá certeza de duas da mesma cor é 9. Quantas cores há?",
+            "resposta": {
+              "numerica": {
+                "valor": "8"
+              }
+            },
+            "explicacao": "8: o azar mais 1 é 9, então o azar é 8, uma bola de cada cor: são 8 cores.",
+            "variacao": {
+              "funcao": "Achar as cores a partir do número que garante",
+              "muda": "a incógnita passa a ser o número de cores",
+              "permanece": "o azar é uma bola de cada cor",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Com C cores e muitas bolas de cada, para ter certeza de K bolas da mesma cor é preciso tirar",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "(K − 1) × C",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "texto": "K × C"
+                  },
+                  {
+                    "texto": "(K − 1) × C + 1"
+                  },
+                  {
+                    "texto": "K + C"
+                  },
+                  {
+                    "texto": "K × C + 1"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "(K − 1) × C + 1: o azar é K − 1 bolas de cada uma das C cores, e falta mais 1.",
+            "variacao": {
+              "funcao": "Generalizar a regra das cores iguais",
+              "muda": "os números viram letras",
+              "permanece": "o azar mais 1 continua dando a resposta",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: para ter certeza, pense no azar. Conte o maior grupo sem o pedido e some 1."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Com muitas bolas de cada cor, o azar é um a menos que o pedido, vezes o número de cores."
+        },
+        {
+          "fala": "Cuidado: se uma cor tem poucas bolas, o azar fica menor. Confira o limite de cada cor."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-dez-cores",
+            "uso": "verificacao",
+            "enunciado": "Há lápis de 10 cores, muitos de cada. Quantos lápis tirar, sem olhar, para ter certeza de dois da mesma cor?",
+            "resposta": {
+              "numerica": {
+                "valor": "11",
+                "erros": [
+                  {
+                    "valor": "10",
+                    "erro": "e-sem-o-mais-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "11: o azar é um lápis de cada uma das 10 cores, e 10 + 1 = 11."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-meias",
+            "uso": "saida",
+            "enunciado": "Um saco tem 8 meias brancas, 6 cinza e 5 pretas. Quantas meias tirar, sem olhar, para ter certeza de um par da mesma cor?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "2",
+                    "erro": "e-melhor-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: o azar é uma meia de cada uma das 3 cores, e 3 + 1 = 4."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-duas-pretas",
+            "uso": "saida",
+            "enunciado": "Um saco tem 8 meias brancas, 6 cinza e 5 pretas. Quantas meias tirar, sem olhar, para ter certeza de duas pretas?",
+            "resposta": {
+              "numerica": {
+                "valor": "16",
+                "erros": [
+                  {
+                    "valor": "15",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "10",
+                    "erro": "e-esquece-uma-cor"
+                  }
+                ]
+              }
+            },
+            "explicacao": "16: o azar é tirar as 8 brancas, as 6 cinza e uma preta: 8 + 6 + 1 = 15, e 15 + 1 = 16."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-tres-iguais",
+            "uso": "saida",
+            "enunciado": "Uma caixa tem 5 bolas vermelhas, 5 azuis e 1 verde. Quantas bolas tirar, sem olhar, para ter certeza de três da mesma cor?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "7",
+                    "erro": "e-ignora-o-limite"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: o azar é 2 vermelhas, 2 azuis e a única verde: 2 + 2 + 1 = 5, e 5 + 1 = 6."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-afirmacao",
+            "uso": "pratica",
+            "enunciado": "Num saquinho há 6 balas de coco, 4 de leite e 2 de café. A Nina tira 9 balas sem olhar. Com certeza, no mínimo quantas são de coco?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "0",
+                    "erro": "e-ignora-o-limite"
+                  },
+                  {
+                    "valor": "5",
+                    "erro": "e-esquece-uma-cor"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: sem coco só dá para tirar 4 + 2 = 6 balas, e a Nina tirou 9; as outras 9 − 6 = 3 são de coco.",
+            "referencia": "ref-obmep-2015-n1-q12",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-cachorro-e-gato",
+            "uso": "pratica",
+            "enunciado": "Numa turma de 28 alunos, 17 têm cachorro e 15 têm gato. No mínimo, quantos alunos têm cachorro e gato?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "0",
+                    "erro": "e-melhor-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: somando, 17 + 15 = 32 passa dos 28 alunos, e 32 − 28 = 4 foram contados duas vezes.",
+            "referencia": "ref-obmep-2025-n1-f2-q2",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-tres-sabores",
+            "uso": "pratica",
+            "enunciado": "Um saco tem 10 balas de morango, 8 de uva, 3 de limão e 2 de menta. Quantas balas tirar, sem olhar, para ter certeza de duas de um sabor, duas de outro e duas de um terceiro?",
+            "resposta": {
+              "numerica": {
+                "valor": "21",
+                "erros": [
+                  {
+                    "valor": "20",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "6",
+                    "erro": "e-melhor-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "21: o azar é todas as 10 de morango, todas as 8 de uva e 1 de cada um dos outros dois sabores: 10 + 8 + 1 + 1 = 20, e 20 + 1 = 21.",
+            "referencia": "ref-obmep-2017-n1-q20",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

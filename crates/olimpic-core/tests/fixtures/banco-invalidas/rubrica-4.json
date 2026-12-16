@@ -1,0 +1,21 @@
+{
+  "descricao": "critério com 0 ponto",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/0/criterios/0/pontos",
+      "valor": 0
+    },
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/0/criterios/1/pontos",
+      "valor": 10
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "rubrica",
+      "caminho": "questoes[1].gabarito.discursiva.itens[0].criterios[0].pontos"
+    }
+  ]
+}

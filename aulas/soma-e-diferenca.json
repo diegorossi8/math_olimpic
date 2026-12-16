@@ -1,0 +1,850 @@
+{
+  "versao_formato": 1,
+  "id": "soma-e-diferenca",
+  "titulo": "Soma e diferença: tirar a diferença e repartir",
+  "topico": "Problemas-tipo: soma e diferença",
+  "plano": {
+    "ponto_central": "Sabendo a soma e a diferença de duas quantidades, tire a diferença da soma e divida por 2 para achar a menor; some a diferença à soma e divida por 2 para achar a maior. Para igualar, passe a metade da diferença",
+    "ponto_dificil": "Dividir a soma por 2 e parar (43 e 43), tirar a diferença inteira depois de dividir (43 − 18 = 25) e, para igualar, passar a diferença inteira (18 em vez de 9)",
+    "ponto_chave": "O desenho de duas barras: a maior é a menor mais um pedaço do tamanho da diferença; tirando o pedaço, sobram duas barras iguais",
+    "pre_requisito": "Somar, subtrair e dividir por 2 com números até 200"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2023-n1-q8",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 1,
+      "questao": 8,
+      "observacao": "Só a estrutura: duas pessoas pagam compras de valores diferentes; quanto uma deve dar à outra para as duas contribuírem com o mesmo: metade da diferença"
+    },
+    {
+      "id": "ref-canguru-2026-e-q18",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2026,
+      "questao": 18,
+      "observacao": "Só a estrutura: \"dê k para mim e ficamos iguais\" diz que a diferença é 2k; junto com outra informação, identificar as quantidades"
+    },
+    {
+      "id": "ref-obmep-2024-n1-q15",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 1,
+      "questao": 15,
+      "observacao": "Só a estrutura: números com soma conhecida, de cada um se tira o mesmo valor e os resultados são dados; o valor sai da diferença das somas repartida"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-divide-sem-tirar",
+      "tipo": "conceito",
+      "descricao": "Divide a soma por 2 e para, sem usar a diferença: com 86 figurinhas, diz 43 para cada irmão",
+      "origem": "Acha que a soma se reparte em partes iguais, como se a diferença não existisse",
+      "reacao": "Você só dividiu a soma. Mas um tem a mais: a diferença também entra na conta."
+    },
+    {
+      "id": "e-tira-a-diferenca-depois",
+      "tipo": "execucao",
+      "descricao": "Divide a soma por 2 e depois tira a diferença inteira: 43 − 18 = 25 no lugar de 34",
+      "origem": "Tira a diferença de um lado só, sem ver que ela se reparte entre os dois",
+      "reacao": "Depois de dividir, só metade da diferença entra, e não a diferença inteira."
+    },
+    {
+      "id": "e-esquece-de-dividir",
+      "tipo": "execucao",
+      "descricao": "Tira a diferença da soma e para: 86 − 18 = 68, como se fosse a resposta",
+      "origem": "Esquece que sobraram duas partes iguais, e não uma",
+      "reacao": "Você parou em 68, mas esse número são duas barras iguais. Divida por 2."
+    },
+    {
+      "id": "e-da-a-diferenca-inteira",
+      "tipo": "conceito",
+      "descricao": "Para igualar, passa a diferença inteira: 18 em vez de 9",
+      "origem": "Não vê que o que um perde o outro ganha, e a diferença diminui em dobro",
+      "reacao": "Quem dá 1 perde 1 e quem recebe ganha 1: a diferença cai 2. Passe só metade dela."
+    },
+    {
+      "id": "e-troca-maior-menor",
+      "tipo": "leitura",
+      "descricao": "Acha a maior quantidade quando a pergunta pedia a menor, ou o contrário",
+      "origem": "Resolve certo, mas responde com o número do outro irmão",
+      "reacao": "A conta está certa, mas a resposta é a outra. Releia: pedem a maior ou a menor?"
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "86 figurinhas; o mais velho tem 18 a mais"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "mais novo: 34; mais velho: 52"
+          },
+          {
+            "id": "q-igualar",
+            "texto": "igualar: 18 ÷ 2 = 9"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "R$ 23,00; caderno R$ 7,00 a mais → caneta R$ 8,00"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-tirar",
+            "texto": "(86 − 18) ÷ 2 = 68 ÷ 2 = 34"
+          },
+          {
+            "id": "q-somar",
+            "texto": "(86 + 18) ÷ 2 = 104 ÷ 2 = 52"
+          },
+          {
+            "id": "q-meio",
+            "texto": "86 ÷ 2 = 43; 43 − 9 = 34 e 43 + 9 = 52"
+          },
+          {
+            "id": "q-conferir",
+            "texto": "34 + 52 = 86 e 52 − 34 = 18"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-impar",
+            "texto": "85 − 18 = 67: ímpar, não dá"
+          },
+          {
+            "id": "q-var-tres",
+            "texto": "96 − 6 − 12 = 78; 78 ÷ 3 = 26"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "menor = (soma − diferença) ÷ 2; maior = menor + diferença"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "para igualar, passe metade da diferença"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-86-menos-18",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 86 − 18?",
+            "resposta": {
+              "numerica": {
+                "valor": "68"
+              }
+            },
+            "explicacao": "86 − 10 = 76 e 76 − 8 = 68."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-metade-de-68",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 68 ÷ 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "34"
+              }
+            },
+            "explicacao": "A metade de 68 é 34, porque 34 + 34 = 68."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-86-mais-18",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 86 + 18?",
+            "resposta": {
+              "numerica": {
+                "valor": "104"
+              }
+            },
+            "explicacao": "86 + 14 = 100 e 100 + 4 = 104."
+          }
+        },
+        {
+          "fala": "Guarde 68, 34 e 104: vamos usá-los daqui a pouco."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é soma e diferença. Dois irmãos têm juntos 86 figurinhas."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O mais velho tem 18 a mais que o mais novo. Quantas tem cada um?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe duas barras no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: tirar a diferença. Veja duas barras: a do mais velho tem um pedaço a mais."
+        },
+        {
+          "fala": "Esse pedaço tem 18. Tirando ele da soma, sobram duas barras iguais: 86 − 18 = 68."
+        },
+        {
+          "fala": "As duas barras iguais têm 68 ao todo. Cada uma tem 68 ÷ 2 = 34: é o mais novo."
+        },
+        {
+          "fala": "O mais velho é o mais novo mais o pedaço: 34 + 18 = 52."
+        },
+        {
+          "escrever": "q-tirar"
+        },
+        {
+          "fala": "Segundo jeito: somar a diferença. Ponho mais 18 no mais novo, e as barras ficam iguais."
+        },
+        {
+          "fala": "Agora a soma é 86 + 18 = 104. Cada barra tem 104 ÷ 2 = 52: é o mais velho."
+        },
+        {
+          "fala": "O mais novo é o mais velho menos o pedaço: 52 − 18 = 34. O mesmo resultado."
+        },
+        {
+          "escrever": "q-somar"
+        },
+        {
+          "fala": "Terceiro jeito: partir do meio. A metade da soma é 86 ÷ 2 = 43."
+        },
+        {
+          "fala": "Os dois ficam 9 de cada lado do 43, porque 18 ÷ 2 = 9: 43 − 9 = 34 e 43 + 9 = 52."
+        },
+        {
+          "escrever": "q-meio"
+        },
+        {
+          "fala": "Conferindo: 34 + 52 = 86 e 52 − 34 = 18. As duas condições valem."
+        },
+        {
+          "escrever": "q-conferir"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora a outra pergunta: quantas figurinhas o mais velho passa ao mais novo para igualar?"
+        },
+        {
+          "fala": "Ele passa metade da diferença: 18 ÷ 2 = 9. Se passasse 18, só trocaria os dois números."
+        },
+        {
+          "escrever": "q-igualar"
+        },
+        {
+          "fala": "Segundo exemplo: caneta e caderno custam R$ 23,00, e o caderno custa R$ 7,00 a mais."
+        },
+        {
+          "fala": "Tiro a diferença: 23 − 7 = 16. Divido: 16 ÷ 2 = 8. A caneta custa R$ 8,00."
+        },
+        {
+          "fala": "O caderno custa R$ 8,00 mais R$ 7,00, ou seja, R$ 15,00."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema: uma turma de 34 alunos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-meninos",
+            "uso": "verificacao",
+            "enunciado": "Uma turma tem 34 alunos, e há 6 meninas a mais que meninos. Quantos meninos há?",
+            "resposta": {
+              "numerica": {
+                "valor": "14",
+                "erros": [
+                  {
+                    "valor": "17",
+                    "erro": "e-divide-sem-tirar"
+                  },
+                  {
+                    "valor": "11",
+                    "erro": "e-tira-a-diferenca-depois"
+                  },
+                  {
+                    "valor": "28",
+                    "erro": "e-esquece-de-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Tirando as 6 meninas a mais, sobram 34 − 6 = 28, em duas partes iguais: 28 ÷ 2 = 14 meninos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-conta-das-meninas",
+            "uso": "verificacao",
+            "enunciado": "Na mesma turma, 34 alunos e 6 meninas a mais que meninos, qual conta dá o número de meninas?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "(34 − 6) ÷ 2",
+                    "erro": "e-troca-maior-menor"
+                  },
+                  {
+                    "texto": "(34 + 6) ÷ 2"
+                  },
+                  {
+                    "texto": "34 ÷ 2 + 6",
+                    "erro": "e-tira-a-diferenca-depois"
+                  },
+                  {
+                    "texto": "34 + 6 ÷ 2"
+                  },
+                  {
+                    "texto": "(34 + 6) × 2"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Somando a diferença à soma, as duas barras ficam do tamanho das meninas: (34 + 6) ÷ 2 = 20 meninas."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-igualar",
+            "uso": "verificacao",
+            "enunciado": "O Téo tem 50 bolinhas e a Lia tem 32. Quantas bolinhas o Téo deve dar à Lia para ficarem iguais?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "18",
+                    "erro": "e-da-a-diferenca-inteira"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença é 50 − 32 = 18, e o Téo passa metade: 18 ÷ 2 = 9. Cada um fica com 41."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-outro-par",
+            "uso": "verificacao",
+            "enunciado": "Dois números somam 100, e o maior passa o menor em 30. Qual é o maior?",
+            "resposta": {
+              "numerica": {
+                "valor": "65",
+                "erros": [
+                  {
+                    "valor": "80",
+                    "erro": "e-tira-a-diferenca-depois"
+                  },
+                  {
+                    "valor": "35",
+                    "erro": "e-troca-maior-menor"
+                  },
+                  {
+                    "valor": "130",
+                    "erro": "e-esquece-de-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Tirando 30 de 100 sobram 70, e 70 ÷ 2 = 35 é o menor. O maior é 35 + 30 = 65."
+          }
+        },
+        {
+          "fala": "Conferindo: com 34 alunos e 6 a mais, são 14 meninos e 20 meninas."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-diferenca-24",
+            "uso": "variacao",
+            "enunciado": "Dois irmãos têm juntos 86 figurinhas, e o mais velho tem 24 a mais. Quantas figurinhas tem o mais novo?",
+            "resposta": {
+              "numerica": {
+                "valor": "31",
+                "erros": [
+                  {
+                    "valor": "19",
+                    "erro": "e-tira-a-diferenca-depois"
+                  },
+                  {
+                    "valor": "62",
+                    "erro": "e-esquece-de-dividir"
+                  },
+                  {
+                    "valor": "55",
+                    "erro": "e-troca-maior-menor"
+                  }
+                ]
+              }
+            },
+            "explicacao": "86 − 24 = 62 e 62 ÷ 2 = 31 figurinhas para o mais novo. O mais velho tem 31 + 24 = 55.",
+            "variacao": {
+              "funcao": "Fixar o método com outra diferença",
+              "muda": "a diferença (18 vira 24)",
+              "permanece": "tirar a diferença e dividir por 2",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-tres-irmaos",
+            "uso": "variacao",
+            "enunciado": "Três irmãos têm juntos 96 figurinhas. O do meio tem 6 a mais que o caçula, e o mais velho tem 6 a mais que o do meio. Quantas figurinhas tem o caçula?",
+            "resposta": {
+              "numerica": {
+                "valor": "26",
+                "erros": [
+                  {
+                    "valor": "32",
+                    "erro": "e-divide-sem-tirar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O do meio tem 6 a mais e o mais velho, 12. Tirando 6 e 12 da soma: 96 − 6 − 12 = 78, e 78 ÷ 3 = 26.",
+            "variacao": {
+              "funcao": "Estender a ideia a três quantidades",
+              "muda": "são três irmãos, e não dois",
+              "permanece": "tirar o que passa do menor e repartir em partes iguais",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Com três quantidades, tiro tudo o que passa do caçula e divido por 3."
+        },
+        {
+          "escrever": "q-var-tres"
+        },
+        {
+          "pergunta": {
+            "id": "v-total-impar",
+            "uso": "variacao",
+            "enunciado": "Dois irmãos têm juntos 85 figurinhas, e o mais velho tem 18 a mais. Quantas figurinhas tem o mais novo?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "42,5",
+                    "erro": "e-divide-sem-tirar"
+                  },
+                  {
+                    "texto": "33,5"
+                  },
+                  {
+                    "texto": "Nenhum: 85 − 18 = 67 é ímpar e não dá para repartir"
+                  },
+                  {
+                    "texto": "33"
+                  },
+                  {
+                    "texto": "34"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "85 − 18 = 67 é ímpar, e não dá para repartir 67 em duas partes iguais de figurinhas inteiras.",
+            "variacao": {
+              "funcao": "Mostrar uma soma que não permite a divisão exata",
+              "muda": "a soma (86 vira 85)",
+              "permanece": "a diferença 18 e o método de tirar e repartir",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: soma e diferença com paridades diferentes não têm solução inteira."
+        },
+        {
+          "escrever": "q-var-impar"
+        },
+        {
+          "pergunta": {
+            "id": "v-diferenca-igual-a-soma",
+            "uso": "variacao",
+            "enunciado": "Dois irmãos têm juntos 86 figurinhas, e o mais velho tem 86 a mais. Quantas figurinhas tem o mais novo?",
+            "resposta": {
+              "numerica": {
+                "valor": "0",
+                "erros": [
+                  {
+                    "valor": "43",
+                    "erro": "e-divide-sem-tirar"
+                  },
+                  {
+                    "valor": "86",
+                    "erro": "e-troca-maior-menor"
+                  }
+                ]
+              }
+            },
+            "explicacao": "86 − 86 = 0 e 0 ÷ 2 = 0: o mais novo não tem nenhuma, e o mais velho tem as 86.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: a diferença é igual à soma",
+              "muda": "a diferença (18 vira 86)",
+              "permanece": "o método de tirar a diferença e dividir",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Quando a diferença é igual à soma, o menor é zero: a conta continua valendo."
+        },
+        {
+          "pergunta": {
+            "id": "v-quanto-era-a-diferenca",
+            "uso": "variacao",
+            "enunciado": "O mais velho deu 9 figurinhas ao mais novo, e os dois ficaram com a mesma quantidade. Quantas figurinhas o mais velho tinha a mais?",
+            "resposta": {
+              "numerica": {
+                "valor": "18",
+                "erros": [
+                  {
+                    "valor": "9",
+                    "erro": "e-da-a-diferenca-inteira"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Cada um mexeu 9: o mais velho perdeu 9 e o mais novo ganhou 9, uma diferença de 9 + 9 = 18.",
+            "variacao": {
+              "funcao": "Inverter: do que foi passado, achar a diferença",
+              "muda": "o que se dá e o que se pede",
+              "permanece": "a ideia de que passar metade da diferença iguala",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "A soma de duas quantidades é S, e a diferença é D. Qual conta dá a menor quantidade?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "S ÷ 2",
+                    "erro": "e-divide-sem-tirar"
+                  },
+                  {
+                    "texto": "S ÷ 2 − D",
+                    "erro": "e-tira-a-diferenca-depois"
+                  },
+                  {
+                    "texto": "S − D",
+                    "erro": "e-esquece-de-dividir"
+                  },
+                  {
+                    "texto": "(S + D) ÷ 2",
+                    "erro": "e-troca-maior-menor"
+                  },
+                  {
+                    "texto": "(S − D) ÷ 2"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Tirando a diferença da soma sobram duas partes iguais: a menor quantidade é (S − D) ÷ 2.",
+            "variacao": {
+              "funcao": "Generalizar o método para quaisquer soma e diferença",
+              "muda": "os números viram letras",
+              "permanece": "tirar a diferença e dividir por 2",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: tire a diferença da soma e divida por 2, e sai a menor quantidade."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "A maior é a menor mais a diferença. Para igualar, passe só metade da diferença."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-duas-caixas",
+            "uso": "verificacao",
+            "enunciado": "Duas caixas têm juntas 70 lápis, e uma tem 12 a mais. Quantos lápis tem a maior?",
+            "resposta": {
+              "numerica": {
+                "valor": "41",
+                "erros": [
+                  {
+                    "valor": "47",
+                    "erro": "e-tira-a-diferenca-depois"
+                  },
+                  {
+                    "valor": "29",
+                    "erro": "e-troca-maior-menor"
+                  }
+                ]
+              }
+            },
+            "explicacao": "70 − 12 = 58 e 58 ÷ 2 = 29 é a menor. A maior tem 29 + 12 = 41 lápis."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-menor",
+            "uso": "saida",
+            "enunciado": "Dois números somam 120 e diferem 28. Qual é o menor?",
+            "resposta": {
+              "numerica": {
+                "valor": "46",
+                "erros": [
+                  {
+                    "valor": "32",
+                    "erro": "e-tira-a-diferenca-depois"
+                  },
+                  {
+                    "valor": "74",
+                    "erro": "e-troca-maior-menor"
+                  },
+                  {
+                    "valor": "92",
+                    "erro": "e-esquece-de-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "120 − 28 = 92 e 92 ÷ 2 = 46 é o menor. O maior é 46 + 28 = 74."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-lapis",
+            "uso": "saida",
+            "enunciado": "Uma caixa tem 35 lápis e outra, 19. Quantos lápis passar da primeira caixa para a segunda para ficarem com a mesma quantidade?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "16",
+                    "erro": "e-da-a-diferenca-inteira"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença é 35 − 19 = 16, e passa-se metade: 16 ÷ 2 = 8 lápis. Cada caixa fica com 27."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-conta-do-maior",
+            "uso": "saida",
+            "enunciado": "A soma é 58 e a diferença é 14. Qual conta dá a maior quantidade?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "58 ÷ 2",
+                    "erro": "e-divide-sem-tirar"
+                  },
+                  {
+                    "texto": "58 ÷ 2 + 14",
+                    "erro": "e-tira-a-diferenca-depois"
+                  },
+                  {
+                    "texto": "58 + 14",
+                    "erro": "e-esquece-de-dividir"
+                  },
+                  {
+                    "texto": "(58 + 14) ÷ 2"
+                  },
+                  {
+                    "texto": "(58 − 14) ÷ 2",
+                    "erro": "e-troca-maior-menor"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Somando a diferença à soma, as duas barras ficam do tamanho da maior: (58 + 14) ÷ 2 = 36."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-piquenique",
+            "uso": "pratica",
+            "enunciado": "Para um piquenique, a Lia gastou R$ 31,00 e o Caio gastou R$ 17,00. Quantos reais o Caio deve dar à Lia para que os dois tenham gastado o mesmo?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "14",
+                    "erro": "e-da-a-diferenca-inteira"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença é 31 − 17 = 14, e o Caio dá metade: 14 ÷ 2 = 7 reais. Cada um gastou R$ 24,00.",
+            "referencia": "ref-obmep-2023-n1-q8",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-bolinhas",
+            "uso": "pratica",
+            "enunciado": "O Rui e a Sol têm juntos 44 bolinhas. O Rui diz à Sol: \"Se você me der 4 bolinhas, ficamos com a mesma quantidade\". Quantas bolinhas tem a Sol?",
+            "resposta": {
+              "numerica": {
+                "valor": "26",
+                "erros": [
+                  {
+                    "valor": "22",
+                    "erro": "e-divide-sem-tirar"
+                  },
+                  {
+                    "valor": "24",
+                    "erro": "e-da-a-diferenca-inteira"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Passar 4 iguala, então a diferença é 4 + 4 = 8. Tirando 8 de 44: 36 ÷ 2 = 18 é o Rui, e a Sol tem 18 + 8 = 26.",
+            "referencia": "ref-canguru-2026-e-q18",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-somou-o-mesmo",
+            "uso": "pratica",
+            "enunciado": "A Bia escolheu três números que somam 50. Somou o mesmo número a cada um e obteve 20, 23 e 31. Que número ela somou?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "24",
+                    "erro": "e-esquece-de-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20 + 23 + 31 = 74, que passa de 50 em 74 − 50 = 24. Foram somados 3 números iguais: 24 ÷ 3 = 8.",
+            "referencia": "ref-obmep-2024-n1-q15",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

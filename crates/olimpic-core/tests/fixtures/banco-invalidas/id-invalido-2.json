@@ -1,0 +1,16 @@
+{
+  "descricao": "id de item com maiúscula",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/0/id",
+      "valor": "A"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "id-invalido",
+      "caminho": "questoes[1].gabarito.discursiva.itens[0].id"
+    }
+  ]
+}

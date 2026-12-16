@@ -1,0 +1,818 @@
+{
+  "versao_formato": 1,
+  "id": "balancas-e-comparacao",
+  "titulo": "Balanças: tirar o que é igual dos dois lados",
+  "topico": "Equações e balanças: tirar o igual e comparar",
+  "plano": {
+    "ponto_central": "Numa balança em equilíbrio, tirar a mesma coisa dos dois lados mantém o equilíbrio; o que sobra diz que a diferença de objetos pesa a diferença de gramas",
+    "ponto_dificil": "Tirar dos dois lados e não de um só, dividir pela diferença de objetos e não pelo número de objetos de um lado, e trocar um objeto pelo equivalente antes de contar",
+    "ponto_chave": "Comparar os dois lados (este lado tem 2 maçãs a mais; o outro tem 400 gramas a mais) e conferir pondo o valor de volta nos dois lados",
+    "pre_requisito": "Somar, subtrair, multiplicar e dividir até 1000; dobro e triplo"
+  },
+  "referencias": [
+    {
+      "id": "ref-canguru-2023-e-q2",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2023,
+      "questao": 2,
+      "observacao": "Só a estrutura: uma soma com duas parcelas escondidas iguais e o total conhecido; tirar as parcelas conhecidas e dividir por 2"
+    },
+    {
+      "id": "ref-obmep-2025-n1-q3",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questao": 3,
+      "observacao": "Só a estrutura: três totais de grupos de itens, em que um grupo é a junção de outros dois; tirando a parte comum, sobra o valor de um item"
+    },
+    {
+      "id": "ref-canguru-2022-e-q22",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2022,
+      "questao": 22,
+      "observacao": "Só a estrutura: cinco pessoas ligadas por 'a mais' e 'a menos' em cadeia; escrever todas em relação a uma delas e achar as duas iguais"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-tira-de-um-lado-so",
+      "tipo": "execucao",
+      "descricao": "Tira bolas ou gramas de um lado só (ex.: 3 bolas = 300 gramas, e a bola sai com 100 gramas)",
+      "origem": "Esquece que a balança só continua equilibrada se tirar o mesmo dos dois lados",
+      "reacao": "A balança só equilibra se o que sai de um lado sai do outro. Confira os dois lados."
+    },
+    {
+      "id": "e-soma-em-vez-de-tirar",
+      "tipo": "conceito",
+      "descricao": "Para passar um peso ao outro lado, soma em vez de tirar (ex.: 300 + 60 = 360 gramas)",
+      "origem": "Confunde tirar o peso dos dois lados com juntar esse peso ao outro lado",
+      "reacao": "Aqui é para tirar, e não somar: tire o mesmo dos dois lados e confira o que sobra."
+    },
+    {
+      "id": "e-divide-por-um-lado",
+      "tipo": "estrategia",
+      "descricao": "Divide pelo número de objetos de um lado, e não pela diferença (ex.: 240 ÷ 5 = 48)",
+      "origem": "Ignora que os objetos do outro lado também pesam e devem ser tirados antes de dividir",
+      "reacao": "Antes de dividir, tire os objetos iguais dos dois lados. Divida pela diferença de objetos."
+    },
+    {
+      "id": "e-esquece-a-troca",
+      "tipo": "leitura",
+      "descricao": "Na segunda balança, não troca o objeto pelo equivalente (ex.: conta 3 frutas iguais e faz 900 ÷ 3 = 300)",
+      "origem": "Trata objetos de pesos diferentes como se pesassem o mesmo",
+      "reacao": "Os objetos não pesam o mesmo. Troque um pelo equivalente em outro antes de contar."
+    },
+    {
+      "id": "e-responde-o-outro",
+      "tipo": "leitura",
+      "descricao": "Dá o valor do objeto que não foi pedido (ex.: o caderno no lugar da caneta, ou o melão no lugar da maçã)",
+      "origem": "Acha o valor certo, mas não relê a pergunta antes de responder",
+      "reacao": "Esse valor está certo, mas não é o pedido. Releia a pergunta e responda o que ela pede."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "3 maçãs + 100 gramas = 1 maçã + 500 gramas"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "uma maçã: 200 gramas"
+          },
+          {
+            "id": "q-outro-lado",
+            "texto": "2 maçãs à direita: 3 × 200 + 100 − 2 × 200 = 300 gramas"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "caneta + 3 cadernos − (caneta + 2 cadernos): 40 − 29 = 11; caneta 7"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos e a conferência",
+        "entradas": [
+          {
+            "id": "q-tirar",
+            "texto": "tira 1 maçã e 100 gramas de cada lado: 2 maçãs = 400 gramas"
+          },
+          {
+            "id": "q-testar",
+            "texto": "100: 400 e 600; 150: 550 e 650; 200: 700 e 700"
+          },
+          {
+            "id": "q-diferenca",
+            "texto": "2 maçãs a mais = 400 gramas a mais → 400 ÷ 2 = 200"
+          },
+          {
+            "id": "q-conferir",
+            "texto": "3 × 200 + 100 = 700 e 200 + 500 = 700"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-troca",
+            "texto": "abacaxi = 4 laranjas → 6 laranjas = 900 gramas"
+          },
+          {
+            "id": "q-var-impossivel",
+            "texto": "3 bolas + 100 = 3 bolas + 200: impossível"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "tire o que é igual dos dois lados: a balança continua equilibrada"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "diferença de objetos = diferença de gramas; confira nos dois lados"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-400-por-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 400 ÷ 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "200"
+              }
+            },
+            "explicacao": "400 ÷ 2 = 200, porque 200 + 200 = 400."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-3-vezes-200-mais-100",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 3 × 200 + 100?",
+            "resposta": {
+              "numerica": {
+                "valor": "700"
+              }
+            },
+            "explicacao": "3 × 200 = 600 e 600 + 100 = 700."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-500-menos-100",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 500 − 100?",
+            "resposta": {
+              "numerica": {
+                "valor": "400"
+              }
+            },
+            "explicacao": "500 − 100 = 400."
+          }
+        },
+        {
+          "fala": "Guarde 400 ÷ 2, 3 × 200 + 100 e 500 − 100: são as peças do problema de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o problema é uma balança em equilíbrio, com maçãs que pesam todas o mesmo."
+        },
+        {
+          "fala": "De um lado há 3 maçãs e um peso de 100 gramas. Do outro, 1 maçã e um peso de 500 gramas."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O problema: quanto pesa uma maçã?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe a balança no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: tirar o igual dos dois lados. Tirando 1 maçã de cada lado, segue equilibrada."
+        },
+        {
+          "fala": "Ficam 2 maçãs e 100 gramas de um lado, e 500 gramas do outro."
+        },
+        {
+          "fala": "Tirando 100 gramas de cada lado, 2 maçãs pesam 500 − 100 = 400 gramas."
+        },
+        {
+          "fala": "Então uma maçã pesa 400 ÷ 2 = 200 gramas."
+        },
+        {
+          "escrever": "q-tirar"
+        },
+        {
+          "fala": "Segundo jeito: testar e ajustar. Com 100 gramas por maçã, dá 400 contra 600."
+        },
+        {
+          "fala": "Com 150, dá 550 contra 650. Com 200, dá 700 contra 700: equilibrou."
+        },
+        {
+          "fala": "Cada 50 gramas a mais na maçã fecha 100 gramas da diferença."
+        },
+        {
+          "escrever": "q-testar"
+        },
+        {
+          "fala": "Terceiro jeito: comparar as diferenças. O lado esquerdo tem 2 maçãs a mais."
+        },
+        {
+          "fala": "O lado direito tem 400 gramas a mais. Então 2 maçãs pesam 400 gramas."
+        },
+        {
+          "escrever": "q-diferenca"
+        },
+        {
+          "fala": "Conferindo nos dois lados: 3 × 200 + 100 = 700 e 200 + 500 = 700."
+        },
+        {
+          "escrever": "q-conferir"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora a outra quantidade. Se do lado direito houvesse 2 maçãs, que peso ficaria no lugar dos 500?"
+        },
+        {
+          "fala": "Em uma conta só: 3 × 200 + 100 − 2 × 200 = 300 gramas."
+        },
+        {
+          "escrever": "q-outro-lado"
+        },
+        {
+          "fala": "Segundo exemplo, sem balança: uma caneta e 2 cadernos custam R$ 29,00."
+        },
+        {
+          "fala": "Uma caneta e 3 cadernos custam R$ 40,00. A parte igual é a caneta e 2 cadernos."
+        },
+        {
+          "fala": "Tirando a parte igual, o caderno custa 40 − 29 = 11 reais."
+        },
+        {
+          "fala": "E a caneta custa 29 − 2 × 11 = 7 reais."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outra balança. Use os jeitos que vimos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-tirar-bolas",
+            "uso": "verificacao",
+            "enunciado": "Numa balança equilibrada, 5 bolas e 60 gramas de um lado equilibram 2 bolas e 300 gramas do outro. Todas as bolas pesam o mesmo. Tirando 2 bolas de cada lado, o que fica?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "3 bolas = 300 gramas",
+                    "erro": "e-tira-de-um-lado-so"
+                  },
+                  {
+                    "texto": "5 bolas e 60 gramas = 300 gramas",
+                    "erro": "e-tira-de-um-lado-so"
+                  },
+                  {
+                    "texto": "3 bolas e 60 gramas = 300 gramas"
+                  },
+                  {
+                    "texto": "3 bolas e 60 gramas = 360 gramas",
+                    "erro": "e-soma-em-vez-de-tirar"
+                  },
+                  {
+                    "texto": "7 bolas e 60 gramas = 300 gramas"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "3 bolas e 60 gramas = 300 gramas: tirando 2 bolas dos dois lados, os 60 gramas continuam no lado esquerdo."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-testar",
+            "uso": "verificacao",
+            "enunciado": "Numa balança equilibrada, 5 bolas e 60 gramas de um lado equilibram 2 bolas e 300 gramas do outro. Todas as bolas pesam o mesmo. Se cada bola pesasse 50 gramas, quantos gramas a mais teria o lado das 2 bolas?",
+            "resposta": {
+              "numerica": {
+                "valor": "90"
+              }
+            },
+            "explicacao": "Esquerda: 5 × 50 + 60 = 310. Direita: 2 × 50 + 300 = 400. A direita pesa 400 − 310 = 90 gramas a mais."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-peso-da-bola",
+            "uso": "verificacao",
+            "enunciado": "Numa balança equilibrada, 5 bolas e 60 gramas de um lado equilibram 2 bolas e 300 gramas do outro. Todas as bolas pesam o mesmo. Quanto pesa uma bola?",
+            "resposta": {
+              "numerica": {
+                "valor": "80",
+                "erros": [
+                  {
+                    "valor": "48",
+                    "erro": "e-divide-por-um-lado"
+                  },
+                  {
+                    "valor": "100",
+                    "erro": "e-tira-de-um-lado-so"
+                  },
+                  {
+                    "valor": "120",
+                    "erro": "e-soma-em-vez-de-tirar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Tirando 2 bolas e 60 gramas dos dois lados, 3 bolas pesam 300 − 60 = 240 gramas. Uma bola: 240 ÷ 3 = 80."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-outro-lado",
+            "uso": "verificacao",
+            "enunciado": "Cada bola pesa 80 gramas. De um lado há 5 bolas e 60 gramas. Se do outro lado houvesse 1 bola, quantos gramas pôr junto dela para equilibrar?",
+            "resposta": {
+              "numerica": {
+                "valor": "380",
+                "erros": [
+                  {
+                    "valor": "460",
+                    "erro": "e-tira-de-um-lado-so"
+                  },
+                  {
+                    "valor": "540",
+                    "erro": "e-soma-em-vez-de-tirar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Esquerda: 5 × 80 + 60 = 460. Na direita, a bola pesa 80, e faltam 460 − 80 = 380 gramas."
+          }
+        },
+        {
+          "fala": "Conferindo: cada bola pesa 80 gramas, e a balança fecha com 380 gramas e 1 bola."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-potes",
+            "uso": "variacao",
+            "enunciado": "Numa balança equilibrada, 6 potes iguais equilibram 2 potes e 480 gramas. Quanto pesa um pote?",
+            "resposta": {
+              "numerica": {
+                "valor": "120",
+                "erros": [
+                  {
+                    "valor": "80",
+                    "erro": "e-divide-por-um-lado"
+                  },
+                  {
+                    "valor": "60",
+                    "erro": "e-soma-em-vez-de-tirar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Tirando 2 potes de cada lado, 4 potes pesam 480 gramas. Um pote: 480 ÷ 4 = 120.",
+            "variacao": {
+              "funcao": "Aplicar o método a uma balança só com potes e um peso",
+              "muda": "os objetos e os números (potes no lugar de bolas)",
+              "permanece": "tirar o igual dos dois lados e dividir pela diferença",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-troca",
+            "uso": "variacao",
+            "enunciado": "Numa balança, 1 abacaxi equilibra 4 laranjas iguais. Noutra, 1 abacaxi e 2 laranjas pesam 900 gramas. Quanto pesa uma laranja?",
+            "resposta": {
+              "numerica": {
+                "valor": "150",
+                "erros": [
+                  {
+                    "valor": "300",
+                    "erro": "e-esquece-a-troca"
+                  },
+                  {
+                    "valor": "600",
+                    "erro": "e-responde-o-outro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Trocando o abacaxi por 4 laranjas, 6 laranjas pesam 900 gramas. Uma laranja: 900 ÷ 6 = 150.",
+            "variacao": {
+              "funcao": "Usar uma balança para trocar um objeto por outros antes de contar",
+              "muda": "a forma: duas balanças ligadas por uma troca",
+              "permanece": "tudo pesa o mesmo dos dois lados e a divisão no fim",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: a primeira balança troca o abacaxi por 4 laranjas, e só então se conta."
+        },
+        {
+          "escrever": "q-var-troca"
+        },
+        {
+          "pergunta": {
+            "id": "v-sem-solucao",
+            "uso": "variacao",
+            "enunciado": "Numa balança, 3 bolas e 100 gramas equilibram 3 bolas e 200 gramas. Quanto pesa uma bola?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "100"
+                  },
+                  {
+                    "texto": "50"
+                  },
+                  {
+                    "texto": "Nenhum: tirando as 3 bolas, sobra 100 = 200, o que é impossível"
+                  },
+                  {
+                    "texto": "33"
+                  },
+                  {
+                    "texto": "0"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum: tirando as 3 bolas, sobra 100 = 200, o que é impossível. Nenhum peso de bola equilibra.",
+            "variacao": {
+              "funcao": "Mostrar uma balança que nenhum peso de bola equilibra",
+              "muda": "os pesos: as bolas se cancelam e os gramas diferem",
+              "permanece": "tirar o igual dos dois lados",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: tirando as 3 bolas dos dois lados, sobra 100 = 200, e isso é impossível."
+        },
+        {
+          "escrever": "q-var-impossivel"
+        },
+        {
+          "pergunta": {
+            "id": "v-quantas-cabem",
+            "uso": "variacao",
+            "enunciado": "De um lado da balança há 300 gramas. Do outro, bolas de 80 gramas cada uma. Qual é o maior número de bolas que dá para pôr sem esse lado pesar mais que o das 300 gramas?",
+            "resposta": {
+              "numerica": {
+                "valor": "3"
+              }
+            },
+            "explicacao": "300 ÷ 80 = 3,75: cabem 3 bolas inteiras. Com 3 bolas são 240 gramas, e com 4 seriam 320, que passa de 300.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: o lado de bolas pode ficar mais leve, mas não mais pesado",
+              "muda": "a pergunta: um limite, e não um equilíbrio exato",
+              "permanece": "o peso de cada bola e a comparação dos dois lados",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-qual-peso",
+            "uso": "variacao",
+            "enunciado": "Cada bola pesa 70 gramas. De um lado há 5 bolas; do outro, 2 bolas e um peso. Quanto deve pesar o peso para equilibrar?",
+            "resposta": {
+              "numerica": {
+                "valor": "210",
+                "erros": [
+                  {
+                    "valor": "350",
+                    "erro": "e-tira-de-um-lado-so"
+                  },
+                  {
+                    "valor": "490",
+                    "erro": "e-soma-em-vez-de-tirar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Tirando 2 bolas dos dois lados, sobram 3 bolas de um lado e o peso do outro: 3 × 70 = 210 gramas.",
+            "variacao": {
+              "funcao": "Inverter: o peso da bola é dado e o peso a pôr é a pergunta",
+              "muda": "o que se dá e o que se pede",
+              "permanece": "tirar o igual dos dois lados",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "De um lado, M bolas e um peso P; do outro, N bolas e um peso Q, com M maior que N. Uma bola pesa",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Q ÷ M",
+                    "erro": "e-tira-de-um-lado-so"
+                  },
+                  {
+                    "texto": "(Q − P) ÷ M",
+                    "erro": "e-divide-por-um-lado"
+                  },
+                  {
+                    "texto": "(Q + P) ÷ (M − N)",
+                    "erro": "e-soma-em-vez-de-tirar"
+                  },
+                  {
+                    "texto": "(Q − P) ÷ (M − N)"
+                  },
+                  {
+                    "texto": "(Q − P) ÷ (M + N)",
+                    "erro": "e-soma-em-vez-de-tirar"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "(Q − P) ÷ (M − N): tirando N bolas e P gramas dos dois lados, ficam M − N bolas pesando Q − P.",
+            "variacao": {
+              "funcao": "Generalizar para qualquer balança com bolas e pesos nos dois lados",
+              "muda": "os números viram letras",
+              "permanece": "tirar o igual dos dois lados e dividir pela diferença de bolas",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: tire o que é igual dos dois lados, e a balança continua equilibrada."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "A diferença de objetos pesa a diferença de gramas. Confira pondo o valor nos dois lados."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-copos",
+            "uso": "verificacao",
+            "enunciado": "Numa balança equilibrada, 7 copos e 40 gramas equilibram 3 copos e 200 gramas. Quanto pesa um copo?",
+            "resposta": {
+              "numerica": {
+                "valor": "40",
+                "erros": [
+                  {
+                    "valor": "60",
+                    "erro": "e-soma-em-vez-de-tirar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Tirando 3 copos e 40 gramas dos dois lados, 4 copos pesam 200 − 40 = 160 gramas. Um copo: 160 ÷ 4 = 40."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-bolinhas",
+            "uso": "saida",
+            "enunciado": "Numa balança equilibrada, 8 bolinhas e 30 gramas equilibram 3 bolinhas e 130 gramas. Quanto pesa uma bolinha?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "32",
+                    "erro": "e-soma-em-vez-de-tirar"
+                  },
+                  {
+                    "valor": "26",
+                    "erro": "e-tira-de-um-lado-so"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Tirando 3 bolinhas e 30 gramas dos dois lados, 5 bolinhas pesam 100 gramas. Uma bolinha: 100 ÷ 5 = 20."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-regua",
+            "uso": "saida",
+            "enunciado": "Uma régua e 2 lápis custam R$ 11,00; uma régua e 5 lápis, R$ 20,00. Quantos reais custa a régua?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-responde-o-outro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença são 3 lápis, que custam 20 − 11 = 9 reais: cada lápis custa 3. A régua: 11 − 2 × 3 = 5 reais."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-melao",
+            "uso": "saida",
+            "enunciado": "Um melão pesa o mesmo que 4 maçãs. 2 melões e 1 maçã pesam 1.800 gramas. Quanto pesa uma maçã?",
+            "resposta": {
+              "numerica": {
+                "valor": "200",
+                "erros": [
+                  {
+                    "valor": "800",
+                    "erro": "e-responde-o-outro"
+                  },
+                  {
+                    "valor": "600",
+                    "erro": "e-esquece-a-troca"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Trocando cada melão por 4 maçãs, são 2 × 4 + 1 = 9 maçãs, que pesam 1.800 gramas. Uma maçã: 1.800 ÷ 9 = 200."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-fichas",
+            "uso": "pratica",
+            "enunciado": "Duas fichas viradas escondem o mesmo número. Na conta 25 + 10 + ficha + ficha + 3 = 58, que número está nas fichas?",
+            "resposta": {
+              "numerica": {
+                "valor": "10"
+              }
+            },
+            "explicacao": "Tirando 25, 10 e 3 de 58, sobram 20 para as duas fichas. Cada ficha: 20 ÷ 2 = 10.",
+            "referencia": "ref-canguru-2023-e-q2",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-kits",
+            "uso": "pratica",
+            "enunciado": "O kit 1 tem caderno, lápis e borracha e custa R$ 25,00. O kit 2 tem caderno, lápis, borracha, cola e tesoura e custa R$ 40,00. O kit 3 tem cola, tesoura e régua e custa R$ 22,00. Quantos reais custa a régua?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "15",
+                    "erro": "e-responde-o-outro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O kit 2 é o kit 1 mais cola e tesoura: 40 − 25 = 15 reais. A régua: 22 − 15 = 7 reais.",
+            "referencia": "ref-obmep-2025-n1-q3",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-morangos",
+            "uso": "pratica",
+            "enunciado": "Cinco amigos colheram morangos. O Davi colheu 4 a mais que o Gil. O Rui colheu 6 a menos que o Davi. O Téo colheu 2 a mais que o Rui e 5 a menos que o Caio. Quais dois colheram a mesma quantidade?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O Davi e o Caio"
+                  },
+                  {
+                    "texto": "O Rui e o Gil"
+                  },
+                  {
+                    "texto": "O Téo e o Gil"
+                  },
+                  {
+                    "texto": "O Téo e o Davi"
+                  },
+                  {
+                    "texto": "O Caio e o Gil"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "O Téo e o Gil: em relação ao Gil, o Davi colheu +4, o Rui −2, o Téo 0 e o Caio +5. Só o Téo e o Gil colheram a mesma quantidade.",
+            "referencia": "ref-canguru-2022-e-q22",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "bloco com o id de uma área (o espaço de ids é um só)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/blocos/1/id",
+      "valor": "area-1"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "id-duplicado",
+      "caminho": "blocos[1].id"
+    }
+  ]
+}

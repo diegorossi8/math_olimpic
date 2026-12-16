@@ -1,0 +1,16 @@
+{
+  "descricao": "aulas_previstas com texto em vez de número",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/topicos/0/aulas_previstas",
+      "valor": "dois"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "json",
+      "caminho": "topicos[0].aulas_previstas"
+    }
+  ]
+}

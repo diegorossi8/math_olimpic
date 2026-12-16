@@ -1,0 +1,19 @@
+{
+  "descricao": "b antes do seu pré-requisito a",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/blocos/0/topicos",
+      "valor": [
+        "topico-b",
+        "topico-a"
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "ordem-de-ensino",
+      "caminho": "blocos[0].topicos[0]"
+    }
+  ]
+}

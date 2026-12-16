@@ -1,0 +1,788 @@
+{
+  "versao_formato": 1,
+  "id": "idades",
+  "titulo": "Idades: a diferença não muda",
+  "topico": "Idades: a diferença entre as idades é constante; dobro, triplo e N vezes no futuro e no passado",
+  "plano": {
+    "ponto_central": "O tempo passa igual para todos: a cada ano, cada pessoa ganha 1 ano, e a diferença entre duas idades nunca muda. Se a mãe tem 36 e o filho 8, a diferença é 28 hoje e sempre. Quando a mãe tiver o triplo, a diferença vale 2 partes (3 partes − 1 parte), então 1 parte = 14: o filho terá 14, daqui a 14 − 8 = 6 anos",
+    "ponto_dificil": "Passar o tempo só para uma pessoa (36 ÷ 3 = 12; 12 − 8 = 4); achar que o triplo dá 3 partes de diferença; somar os anos uma vez só numa soma de idades; achar que o número de vezes entre as idades fica fixo",
+    "ponto_chave": "Escrever a diferença primeiro; desenhar as partes; conferir na tabela de anos",
+    "pre_requisito": "A aula soma-e-diferenca (diferença de duas quantidades) e a ideia de partes iguais da aula soma-e-razao: 1 parte, 2 partes"
+  },
+  "referencias": [
+    {
+      "id": "ref-obm-2006-n1-q17",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2006,
+      "fase": 1,
+      "questao": 17,
+      "observacao": "Só a estrutura: num ano dado, a idade de uma pessoa é um múltiplo da de outra, e os dois anos de nascimento somam um total dado; daí saem as idades e a idade pedida em outro ano"
+    },
+    {
+      "id": "ref-obmep-2005-n1-q20",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2005,
+      "fase": 1,
+      "questao": 20,
+      "observacao": "Só a estrutura: o ano de nascimento escrito com os dois últimos algarismos trocados dá uma idade errada, e a idade certa sai dessa troca"
+    },
+    {
+      "id": "ref-obmep-2005-n1-q18",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2005,
+      "fase": 1,
+      "questao": 18,
+      "observacao": "Só a estrutura: duas quantidades crescem em ritmos diferentes, e pergunta-se quando uma será um múltiplo da outra"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-soma-so-a-um",
+      "tipo": "conceito",
+      "descricao": "Passa o tempo só para uma das pessoas: para o triplo, com 36 e 8, faz 36 ÷ 3 = 12 e 12 − 8 = 4, em vez de 6",
+      "origem": "Esquece que, enquanto passa o tempo para uma pessoa, passa para a outra também",
+      "reacao": "O tempo passa para os dois: some ou tire os anos das duas idades."
+    },
+    {
+      "id": "e-partes-erradas",
+      "tipo": "execucao",
+      "descricao": "Conta partes a mais ou a menos na diferença: no quádruplo, divide 60 por 4 partes em vez de 3",
+      "origem": "Confunde o número de vezes com o número de partes da diferença, que é uma a menos",
+      "reacao": "A diferença vale uma parte a menos que o número de vezes: no dobro, 1; no triplo, 2."
+    },
+    {
+      "id": "e-soma-uma-vez",
+      "tipo": "execucao",
+      "descricao": "Soma os anos uma vez só numa soma de idades: com soma 76 e 5 anos, responde 81 em vez de 86",
+      "origem": "Trata a soma como se fosse a idade de uma pessoa só",
+      "reacao": "Cada pessoa ganha esses anos: some os anos uma vez para cada pessoa."
+    },
+    {
+      "id": "e-razao-fixa",
+      "tipo": "conceito",
+      "descricao": "Acha que o número de vezes entre as idades não muda: com 36 e 12, diz que daqui a 12 anos a mãe ainda terá 3 vezes a idade do filho",
+      "origem": "Confunde a diferença, que fica, com o número de vezes, que muda",
+      "reacao": "O número de vezes muda com o tempo; só a diferença entre as idades fica igual."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "mãe 36, filho 8; triplo quando?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "daqui a 6 anos: 42 e 14"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "8 vezes: 28 ÷ 7 = 4 → há 4 anos"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "soma 20 → daqui a 5: 20 + 10 = 30"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-tabela",
+            "texto": "36 e 8; 37 e 9; ... 42 e 14"
+          },
+          {
+            "id": "q-partes",
+            "texto": "28 = 2 partes; 1 parte = 14; 14 − 8 = 6"
+          },
+          {
+            "id": "q-balanca",
+            "texto": "36 + N = 3 × (8 + N) → 12 = 2 × N → N = 6"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "36 ÷ 3 − 8 = 4: não"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-nunca",
+            "texto": "Lia 11, irmão 6: o dobro foi há 1 ano"
+          },
+          {
+            "id": "q-var-nascer",
+            "texto": "diferença 30 = 3 partes → 10"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "a diferença das idades nunca muda"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "N vezes: a diferença vale N − 1 partes"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-36-menos-8",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 36 − 8?",
+            "resposta": {
+              "numerica": {
+                "valor": "28"
+              }
+            },
+            "explicacao": "36 − 6 = 30 e 30 − 2 = 28."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-28-por-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 28 ÷ 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "14"
+              }
+            },
+            "explicacao": "A metade de 28 é 14, porque 14 + 14 = 28."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-14-vezes-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 14 × 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "42"
+              }
+            },
+            "explicacao": "14 × 3 = 14 + 14 + 14 = 42."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem já, já, num problema de idades."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é idades. A mãe tem 36 anos, e o filho, 8."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "A pergunta: daqui a quantos anos a mãe terá o triplo da idade do filho?"
+        },
+        {
+          "fala": "Triplo é 3 vezes. O dobro é 2 vezes, e o quádruplo é 4 vezes."
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, faça uma tabela no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: a tabela de anos. A cada ano, os dois ficam 1 ano mais velhos."
+        },
+        {
+          "fala": "Hoje são 36 e 8. Daqui a 1 ano, 37 e 9. Daqui a 2 anos, 38 e 10. E assim por diante."
+        },
+        {
+          "fala": "Daqui a 6 anos, são 42 e 14. E 14 × 3 = 42: a mãe tem o triplo. São 6 anos."
+        },
+        {
+          "escrever": "q-tabela"
+        },
+        {
+          "fala": "Segundo jeito: as partes. A diferença é quanto a mãe passa o filho: 36 − 8 = 28. Ela nunca muda."
+        },
+        {
+          "fala": "Todo ano os dois ganham 1 ano, então a distância entre as idades fica a mesma."
+        },
+        {
+          "fala": "No dia do triplo, o filho tem 1 parte, e a mãe, 3 partes. Uma parte é a idade do filho."
+        },
+        {
+          "fala": "A mãe tem 3 partes − 1 parte = 2 partes a mais que o filho. Então 2 partes valem 28."
+        },
+        {
+          "fala": "Logo 28 ÷ 2 = 14: uma parte vale 14, e o filho terá 14 anos."
+        },
+        {
+          "fala": "Ele tem 8 hoje, e 14 − 8 = 6. De novo: daqui a 6 anos."
+        },
+        {
+          "escrever": "q-partes"
+        },
+        {
+          "fala": "Terceiro jeito: a balança. Daqui a alguns anos, a mãe terá 36 mais esses anos."
+        },
+        {
+          "fala": "Isso pesa o mesmo que 3 vezes a idade que o filho terá: 8 mais esses anos, tudo vezes 3."
+        },
+        {
+          "fala": "Do lado do filho, são 3 × 8 = 24 e mais 3 vezes os anos que faltam."
+        },
+        {
+          "fala": "Tiro 24 e os anos que faltam dos dois lados: 36 − 24 = 12 pesa o mesmo que 2 vezes os anos."
+        },
+        {
+          "fala": "Então 12 ÷ 2 = 6: os anos que faltam são 6, o mesmo resultado."
+        },
+        {
+          "escrever": "q-balanca"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Cuidado com um erro comum: passar o tempo só para a mãe. 36 ÷ 3 = 12 e 12 − 8 = 4."
+        },
+        {
+          "fala": "Está errado: daqui a 4 anos, a mãe terá 36 + 4 = 40, e não 36. O tempo passa para os dois."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Agora olhando para trás: há quantos anos a mãe tinha 8 vezes a idade do filho?"
+        },
+        {
+          "fala": "A diferença continua 28. Em 8 vezes, a mãe tem 8 partes e o filho, 1: são 8 − 1 = 7 partes."
+        },
+        {
+          "fala": "Então 28 ÷ 7 = 4: o filho tinha 4 anos. Como tem 8, isso foi há 8 − 4 = 4 anos."
+        },
+        {
+          "fala": "Conferindo: a mãe tinha 36 − 4 = 32 anos, e 8 × 4 = 32."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Há 4 anos eram 8 vezes; daqui a 6, serão 3 vezes. O número de vezes muda; a diferença, não."
+        },
+        {
+          "fala": "Segundo exemplo, com soma de idades: dois irmãos somam 20 anos hoje. E daqui a 5 anos?"
+        },
+        {
+          "fala": "Cada um ganha 5 anos: são 2 × 5 = 10 a mais, e 20 + 10 = 30. Somar 5 uma vez só daria 25."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema: um avô de 68 anos e a neta de 8."
+        },
+        {
+          "pergunta": {
+            "id": "ex-diferenca",
+            "uso": "verificacao",
+            "enunciado": "Um avô tem 68 anos, e a neta, 8. Daqui a 15 anos, qual será a diferença entre as duas idades?",
+            "resposta": {
+              "numerica": {
+                "valor": "60",
+                "erros": [
+                  {
+                    "valor": "75",
+                    "erro": "e-soma-so-a-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença nunca muda: 68 − 8 = 60 hoje, e continua 60 daqui a 15 anos, quando serão 83 e 23."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-quadruplo",
+            "uso": "verificacao",
+            "enunciado": "Um avô tem 68 anos, e a neta, 8. Daqui a quantos anos o avô terá o quádruplo da idade da neta?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "9",
+                    "erro": "e-soma-so-a-um"
+                  },
+                  {
+                    "valor": "7",
+                    "erro": "e-partes-erradas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença 68 − 8 = 60 vale 4 − 1 = 3 partes: 60 ÷ 3 = 20 é a neta, e 20 − 8 = 12 anos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-13-vezes",
+            "uso": "verificacao",
+            "enunciado": "Um avô tem 68 anos, e a neta, 8. Há quantos anos o avô tinha 13 vezes a idade da neta?",
+            "resposta": {
+              "numerica": {
+                "valor": "3"
+              }
+            },
+            "explicacao": "A diferença 60 vale 13 − 1 = 12 partes: 60 ÷ 12 = 5 era a neta, e 8 − 5 = 3 anos atrás."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-soma",
+            "uso": "verificacao",
+            "enunciado": "Um avô tem 68 anos, e a neta, 8. Qual será a soma das duas idades daqui a 5 anos?",
+            "resposta": {
+              "numerica": {
+                "valor": "86",
+                "erros": [
+                  {
+                    "valor": "81",
+                    "erro": "e-soma-uma-vez"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Hoje a soma é 68 + 8 = 76, e cada um ganha 5 anos: 76 + 5 + 5 = 86."
+          }
+        },
+        {
+          "fala": "Conferindo: daqui a 12 anos, o avô terá 80 anos, e a neta, 20. E 80 = 4 × 20."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-padrao",
+            "uso": "variacao",
+            "enunciado": "Um pai tem 40 anos, e a filha, 10. Daqui a quantos anos o pai terá o dobro da idade da filha?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "10",
+                    "erro": "e-soma-so-a-um"
+                  },
+                  {
+                    "valor": "5",
+                    "erro": "e-partes-erradas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença 40 − 10 = 30 vale 2 − 1 = 1 parte: a filha terá 30, daqui a 30 − 10 = 20 anos.",
+            "variacao": {
+              "funcao": "Fixar o método com outro número de vezes",
+              "muda": "as idades e o número de vezes (triplo vira dobro)",
+              "permanece": "a diferença vale uma parte a menos que o número de vezes",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-tres-irmaos",
+            "uso": "variacao",
+            "enunciado": "Três irmãos somam 30 anos. Qual será a soma das idades deles daqui a 4 anos?",
+            "resposta": {
+              "numerica": {
+                "valor": "42",
+                "erros": [
+                  {
+                    "valor": "34",
+                    "erro": "e-soma-uma-vez"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Cada um dos 3 irmãos ganha 4 anos: 3 × 4 = 12 a mais, e 30 + 12 = 42.",
+            "variacao": {
+              "funcao": "Estender a soma de idades a três pessoas",
+              "muda": "são três pessoas, e não duas",
+              "permanece": "cada pessoa ganha os anos que passam",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora um item que parece igual aos outros, mas tem uma surpresa. Leia com atenção."
+        },
+        {
+          "pergunta": {
+            "id": "v-nunca",
+            "uso": "variacao",
+            "enunciado": "A Lia tem 11 anos, e o irmão, 6. Daqui a quantos anos a Lia terá o dobro da idade do irmão?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "5"
+                  },
+                  {
+                    "texto": "Nenhum: isso aconteceu há 1 ano e não volta"
+                  },
+                  {
+                    "texto": "1",
+                    "erro": "e-soma-so-a-um"
+                  },
+                  {
+                    "texto": "7"
+                  },
+                  {
+                    "texto": "3"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Nenhum: isso aconteceu há 1 ano e não volta. Então eram 10 e 5, e 10 = 2 × 5; hoje a Lia tem menos que o dobro.",
+            "variacao": {
+              "funcao": "Mostrar um dobro que já passou e não volta",
+              "muda": "a idade da Lia: o dobro já ficou para trás",
+              "permanece": "a diferença das idades, 5, que nunca muda",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "O dobro pode ter acontecido no passado e nunca mais voltar."
+        },
+        {
+          "escrever": "q-var-nunca"
+        },
+        {
+          "fala": "Um caso especial: no dia em que o filho nasce, a idade dele é 0."
+        },
+        {
+          "pergunta": {
+            "id": "v-ao-nascer",
+            "uso": "variacao",
+            "enunciado": "A mãe tinha 30 anos quando o filho nasceu. Hoje ela tem o quádruplo da idade dele. Quantos anos o filho tem?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "7,5",
+                    "erro": "e-partes-erradas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença já era 30 ao nascer, e vale 4 − 1 = 3 partes: 30 ÷ 3 = 10 anos tem o filho.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: a diferença é a idade da mãe ao nascer",
+              "muda": "a diferença aparece como a idade da mãe quando o filho tinha 0 anos",
+              "permanece": "a diferença vale uma parte a menos que o número de vezes",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Ao nascer, a diferença já é a idade da mãe, e ela nunca muda."
+        },
+        {
+          "escrever": "q-var-nascer"
+        },
+        {
+          "fala": "Agora ao contrário: conhecendo as idades daqui a alguns anos, ache as de hoje."
+        },
+        {
+          "pergunta": {
+            "id": "v-inversao",
+            "uso": "variacao",
+            "enunciado": "A mãe é 27 anos mais velha que o filho. Daqui a 5 anos, ela terá o dobro da idade dele. Quantos anos o filho tem hoje?",
+            "resposta": {
+              "numerica": {
+                "valor": "22"
+              }
+            },
+            "explicacao": "No dobro, a diferença 27 vale 1 parte: daqui a 5 anos o filho terá 27, e hoje tem 27 − 5 = 22.",
+            "variacao": {
+              "funcao": "Inverter: do que acontece depois, achar as idades de hoje",
+              "muda": "o que se dá (a diferença e o tempo) e o que se pede (a idade de hoje)",
+              "permanece": "a diferença vale uma parte a menos que o número de vezes",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra para qualquer diferença e qualquer número de vezes."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "A mãe é D anos mais velha que o filho. Quantos anos o filho terá quando a mãe tiver N vezes a idade dele?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "D ÷ N",
+                    "erro": "e-partes-erradas"
+                  },
+                  {
+                    "texto": "D × N"
+                  },
+                  {
+                    "texto": "D ÷ (N − 1)"
+                  },
+                  {
+                    "texto": "D ÷ (N + 1)",
+                    "erro": "e-partes-erradas"
+                  },
+                  {
+                    "texto": "D − N"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "D ÷ (N − 1): a diferença D vale N − 1 partes, e uma parte é a idade do filho.",
+            "variacao": {
+              "funcao": "Generalizar o método para qualquer diferença e qualquer número de vezes",
+              "muda": "os números viram letras",
+              "permanece": "a diferença vale uma parte a menos que o número de vezes",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: o tempo passa igual para todos, e a diferença entre as idades nunca muda."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Quando uma idade é tantas vezes a outra, a diferença vale uma parte a menos que as vezes."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-dobro",
+            "uso": "verificacao",
+            "enunciado": "Um pai tem 44 anos, e o filho, 12. Daqui a quantos anos o pai terá o dobro da idade do filho?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "10",
+                    "erro": "e-soma-so-a-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença 44 − 12 = 32 vale 1 parte: o filho terá 32, daqui a 32 − 12 = 20 anos."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-futuro",
+            "uso": "saida",
+            "enunciado": "Uma tia tem 51 anos, e o sobrinho, 9. Daqui a quantos anos a tia terá o triplo da idade dele?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "8",
+                    "erro": "e-soma-so-a-um"
+                  },
+                  {
+                    "valor": "5",
+                    "erro": "e-partes-erradas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença 51 − 9 = 42 vale 3 − 1 = 2 partes: 42 ÷ 2 = 21 é o sobrinho, e 21 − 9 = 12 anos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-passado",
+            "uso": "saida",
+            "enunciado": "Uma mãe tem 38 anos, e a filha, 10. Há quantos anos a mãe tinha 8 vezes a idade da filha?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "6,5",
+                    "erro": "e-partes-erradas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A diferença 38 − 10 = 28 vale 8 − 1 = 7 partes: 28 ÷ 7 = 4 era a filha, e 10 − 4 = 6 anos atrás."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-vezes",
+            "uso": "saida",
+            "enunciado": "Uma mãe tem 36 anos, e o filho, 12. Daqui a 12 anos, a idade da mãe será quantas vezes a do filho?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-razao-fixa"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Daqui a 12 anos serão 36 + 12 = 48 e 12 + 12 = 24, e 48 ÷ 24 = 2 vezes."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBM e da OBMEP. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-nascimento",
+            "uso": "pratica",
+            "enunciado": "Conte a idade como o ano de agora menos o ano de nascimento. Os anos em que a Bia e o pai dela nasceram somam 4000. Em 2020, a idade do pai era o quádruplo da idade da Bia. Quantos anos o pai tem em 2026?",
+            "resposta": {
+              "numerica": {
+                "valor": "38"
+              }
+            },
+            "explicacao": "Em 2020, a Bia tem 8 e o pai tem 32: nasceram em 2012 e 1988, que somam 4000. Em 2026, o pai tem 32 + 6 = 38.",
+            "referencia": "ref-obm-2006-n1-q17",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-cadastro",
+            "uso": "pratica",
+            "enunciado": "Um sistema de cadastro calcula a idade como 2026 menos o ano de nascimento. O Davi digitou o ano em que nasceu com os dois últimos algarismos trocados de lugar, e o sistema mostrou 5 anos. Contando a idade do mesmo jeito, quantos anos o Davi tem?",
+            "resposta": {
+              "numerica": {
+                "valor": "14"
+              }
+            },
+            "explicacao": "O sistema leu 2026 − 5 = 2021, que é 2012 com os dois últimos algarismos trocados. O Davi tem 2026 − 2012 = 14 anos.",
+            "referencia": "ref-obmep-2005-n1-q20",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-soma-idades",
+            "uso": "pratica",
+            "enunciado": "Numa família, o pai e a mãe somam 80 anos, e os três filhos somam 20. Daqui a quantos anos a soma das idades dos pais será o dobro da soma das idades dos filhos?",
+            "resposta": {
+              "numerica": {
+                "valor": "10"
+              }
+            },
+            "explicacao": "A soma dos pais passa o dobro da dos filhos em 80 − 2 × 20 = 40. A cada ano, essa folga cai 2 × 3 − 2 = 4: 40 ÷ 4 = 10 anos.",
+            "referencia": "ref-obmep-2005-n1-q18",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

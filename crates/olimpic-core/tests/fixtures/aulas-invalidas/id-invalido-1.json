@@ -1,0 +1,16 @@
+{
+  "descricao": "id de pergunta com espaço e maiúscula",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/0/passos/1/pergunta/id",
+      "valor": "Q 1"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "id-invalido",
+      "caminho": "etapas[0].passos[1].pergunta.id"
+    }
+  ]
+}

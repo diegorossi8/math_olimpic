@@ -1,0 +1,827 @@
+{
+  "versao_formato": 1,
+  "id": "mmc-e-mdc",
+  "titulo": "MMC e MDC: quando os ciclos se encontram e como repartir sem sobra",
+  "topico": "MMC e MDC",
+  "plano": {
+    "ponto_central": "Dois ciclos que começam juntos voltam a coincidir no menor múltiplo comum dos períodos; repartir duas quantidades em grupos iguais, sem sobra e com o maior número de grupos, pede o maior divisor comum",
+    "ponto_dificil": "Multiplicar os períodos (6 × 8 = 48) em vez de achar o menor comum, trocar um conceito pelo outro e contar o encontro do começo como mais um",
+    "ponto_chave": "Listar os múltiplos do maior período até achar um múltiplo do menor; pela fatoração, cada primo com a maior quantidade de vezes; e perguntar se a resposta fica maior que os números (encontro) ou menor (repartir)",
+    "pre_requisito": "Múltiplos, divisores e fatoração (aulas de divisores e múltiplos e de primos e fatoração)"
+  },
+  "referencias": [
+    {
+      "id": "ref-canguru-2022-e-q21",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2022,
+      "questao": 21,
+      "observacao": "Só a estrutura: duas pessoas saem juntas de um ponto comum a dois percursos que se repetem, na mesma velocidade, e voltam a estar juntas ali no menor múltiplo comum dos comprimentos; a prova usa um parque quadrado e outro retangular, com sentidos contrários, e pergunta as voltas do primeiro; aqui são voltas numa pista e idas e voltas num corredor reto, e se pergunta a distância andada, e não as voltas"
+    },
+    {
+      "id": "ref-canguru-2024-e-q19",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2024,
+      "questao": 19,
+      "observacao": "Só a estrutura: numa fila, dois padrões de cores se repetem e a combinação dada se repete a cada menor múltiplo comum dos tamanhos; aqui os tamanhos têm divisor comum, as cores e a ordem são outras, e se pergunta o número da quarta criança com a combinação, e não quantas a têm"
+    },
+    {
+      "id": "ref-obmep-2023-n1-f2-q1",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 2,
+      "questao": 1,
+      "observacao": "Só a estrutura: objetos numerados com um padrão de cores que se repete e uma marca em alguns números; aqui se pede o número do vigésimo objeto de uma cor com a marca, andando de ciclo em ciclo comum"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-multiplica-os-periodos",
+      "tipo": "estrategia",
+      "descricao": "Multiplica os períodos em vez de achar o menor comum: 6 × 8 = 48 para os faróis, 216 para 12 e 18",
+      "origem": "Acha que o encontro de dois ciclos acontece no produto dos períodos",
+      "reacao": "Multiplicar os períodos não dá o primeiro encontro. Procure o menor número que serve."
+    },
+    {
+      "id": "e-troca-mmc-mdc",
+      "tipo": "conceito",
+      "descricao": "Usa o maior divisor comum quando a pergunta é de encontro, ou o contrário: 2 em vez de 20; 120 em vez de 8",
+      "origem": "Mistura os dois conceitos porque os dois falam em números que se repetem em duas listas",
+      "reacao": "Encontro pede o menor múltiplo comum. Repartir pede o maior divisor comum."
+    },
+    {
+      "id": "e-conta-o-comeco",
+      "tipo": "leitura",
+      "descricao": "Conta o encontro do dia 0 junto: 4 em vez de 3",
+      "origem": "Esquece que o dia 0 é a largada, e não um encontro novo",
+      "reacao": "O dia 0 é a largada e não entra na conta. Conte só os encontros depois dele."
+    },
+    {
+      "id": "e-um-ciclo-so",
+      "tipo": "estrategia",
+      "descricao": "Olha só um dos ciclos ou esquece um dos três: 14 em vez de 46 olhando só o boné branco; 12 para os três sinos",
+      "origem": "Resolve a parte que lhe parece mais fácil e não volta para juntar as condições",
+      "reacao": "Você deixou um ciclo de fora. A resposta tem de valer para todos ao mesmo tempo."
+    },
+    {
+      "id": "e-ignora-o-atraso",
+      "tipo": "leitura",
+      "descricao": "Não vê que um ciclo começa depois e responde o encontro de ciclos alinhados: 24",
+      "origem": "Lê só os períodos e esquece onde cada ciclo começa",
+      "reacao": "Veja onde cada ciclo começa. Se um começa depois, os encontros mudam."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "faróis: a cada 6 s e a cada 8 s → juntos de novo?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "MMC(6, 8) = 24 segundos"
+          },
+          {
+            "id": "q-encontros",
+            "texto": "em 120 s: 120 ÷ 24 = 5 encontros"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "36 balas e 48 pirulitos: MDC = 12 → 3 balas e 4 pirulitos"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos e um cuidado",
+        "entradas": [
+          {
+            "id": "q-listar",
+            "texto": "8, 16, 24: o 24 é múltiplo de 6"
+          },
+          {
+            "id": "q-fatorar",
+            "texto": "6 = 2 × 3; 8 = 2 × 2 × 2 → 2 × 2 × 2 × 3 = 24"
+          },
+          {
+            "id": "q-piscadas",
+            "texto": "24 ÷ 6 = 4 e 24 ÷ 8 = 3: os dois fecham a volta juntos"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "6 × 8 = 48 também é encontro, mas não o primeiro"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-atraso",
+            "texto": "0, 6, 12, ...: pares; 1, 9, 17, ...: ímpares → nunca"
+          },
+          {
+            "id": "q-var-5-15",
+            "texto": "15 é múltiplo de 5 → em 15 dias, 3 regas"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "encontro de ciclos: MMC (o menor múltiplo comum); nem sempre é o produto"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "repartir sem sobra no maior número de grupos: MDC (o maior divisor comum)"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-24-por-6",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 24 ÷ 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "24 ÷ 6 = 4, porque 6 × 4 = 24."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-24-por-8",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 24 ÷ 8?",
+            "resposta": {
+              "numerica": {
+                "valor": "3"
+              }
+            },
+            "explicacao": "24 ÷ 8 = 3, porque 8 × 3 = 24."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-120-por-24",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 120 ÷ 24?",
+            "resposta": {
+              "numerica": {
+                "valor": "5"
+              }
+            },
+            "explicacao": "120 ÷ 24 = 5, porque 24 × 5 = 120."
+          }
+        },
+        {
+          "fala": "Essas contas vão contar piscadas e encontros."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é ciclos que se encontram. Dois faróis acabaram de piscar juntos."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Um pisca a cada 6 segundos, e o outro, a cada 8 segundos."
+        },
+        {
+          "fala": "Daqui a quantos segundos eles piscam juntos de novo?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, liste os números no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: listar os múltiplos do maior período. Os múltiplos de 8 são 8, 16 e 24."
+        },
+        {
+          "fala": "O 24 é o primeiro que também é múltiplo de 6, porque 6 × 4 = 24. Daqui a 24 segundos."
+        },
+        {
+          "escrever": "q-listar"
+        },
+        {
+          "fala": "Segundo jeito: fatorar. 6 = 2 × 3 e 8 = 2 × 2 × 2."
+        },
+        {
+          "fala": "Cada primo entra com a maior quantidade de vezes que aparece: 2 × 2 × 2 × 3 = 24."
+        },
+        {
+          "escrever": "q-fatorar"
+        },
+        {
+          "fala": "Terceiro jeito: contar as piscadas. Em 24 segundos, o primeiro pisca 24 ÷ 6 = 4 vezes."
+        },
+        {
+          "fala": "O segundo pisca 24 ÷ 8 = 3 vezes. Os dois fecham a volta juntos, no mesmo instante."
+        },
+        {
+          "escrever": "q-piscadas"
+        },
+        {
+          "fala": "Cuidado: 6 × 8 = 48 também é um encontro, mas não é o primeiro."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Os três jeitos dão 24 segundos: é o menor múltiplo comum de 6 e de 8."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora, quantos encontros há em 2 minutos, que são 120 segundos? Sem contar o do começo."
+        },
+        {
+          "fala": "Eles se encontram a cada 24 segundos, então 120 ÷ 24 = 5 vezes."
+        },
+        {
+          "escrever": "q-encontros"
+        },
+        {
+          "fala": "Segundo exemplo, que não é de encontro: 36 balas e 48 pirulitos em saquinhos iguais, sem sobra."
+        },
+        {
+          "fala": "Quero o maior número de saquinhos. Os divisores de 36 são 1, 2, 3, 4, 6, 9, 12, 18 e 36."
+        },
+        {
+          "fala": "Os de 48 são 1, 2, 3, 4, 6, 8, 12, 16, 24 e 48. O maior que está nas duas listas é 12."
+        },
+        {
+          "fala": "São 12 saquinhos, com 36 ÷ 12 = 3 balas e 48 ÷ 12 = 4 pirulitos em cada um."
+        },
+        {
+          "fala": "Esse 12 é o maior divisor comum. Encontro pede o menor múltiplo; repartir pede o maior divisor."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema: a Lia treina a cada 4 dias, e o Caio, a cada 10 dias."
+        },
+        {
+          "fala": "Hoje, o dia 0, os dois treinaram juntos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-multiplos",
+            "uso": "verificacao",
+            "enunciado": "A Lia treina a cada 4 dias e o Caio, a cada 10 dias. Hoje, o dia 0, treinaram juntos. Listando os múltiplos de 10, qual é o primeiro que também é múltiplo de 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "40",
+                    "erro": "e-multiplica-os-periodos"
+                  },
+                  {
+                    "valor": "2",
+                    "erro": "e-troca-mmc-mdc"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20: os múltiplos de 10 são 10 e 20, e o 20 é múltiplo de 4, porque 4 × 5 = 20."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-fatoracao",
+            "uso": "verificacao",
+            "enunciado": "Sabendo que 4 = 2 × 2 e 10 = 2 × 5, qual produto dá o menor múltiplo comum de 4 e de 10 pela fatoração?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "2 × 5"
+                  },
+                  {
+                    "texto": "2 × 2 × 2 × 5",
+                    "erro": "e-multiplica-os-periodos"
+                  },
+                  {
+                    "texto": "2",
+                    "erro": "e-troca-mmc-mdc"
+                  },
+                  {
+                    "texto": "2 × 2 × 5"
+                  },
+                  {
+                    "texto": "2 × 2 × 5 × 5"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "2 × 2 × 5, que dá 20: o 2 entra duas vezes, porque aparece duas vezes no 4, e o 5 entra uma vez."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-vezes-juntos",
+            "uso": "verificacao",
+            "enunciado": "A Lia treina a cada 4 dias e o Caio, a cada 10 dias. Hoje, o dia 0, treinaram juntos. Do dia 1 ao dia 60, em quantos dias eles treinam juntos?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-conta-o-comeco"
+                  },
+                  {
+                    "valor": "1",
+                    "erro": "e-multiplica-os-periodos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3 dias: eles se encontram de 20 em 20 dias, nos dias 20, 40 e 60."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-pacotes",
+            "uso": "verificacao",
+            "enunciado": "A Lia tem 24 figurinhas e 40 adesivos para pôr em pacotes iguais, sem sobrar nada. Qual é o maior número de pacotes?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "120",
+                    "erro": "e-troca-mmc-mdc"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8 pacotes: os divisores comuns de 24 e de 40 são 1, 2, 4 e 8, e o maior é 8, com 3 figurinhas e 5 adesivos em cada."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-onibus",
+            "uso": "variacao",
+            "enunciado": "Um ônibus sai do ponto a cada 12 minutos e outro, a cada 18 minutos. Saíram juntos às 7 horas. Daqui a quantos minutos saem juntos de novo?",
+            "resposta": {
+              "numerica": {
+                "valor": "36",
+                "erros": [
+                  {
+                    "valor": "216",
+                    "erro": "e-multiplica-os-periodos"
+                  },
+                  {
+                    "valor": "6",
+                    "erro": "e-troca-mmc-mdc"
+                  }
+                ]
+              }
+            },
+            "explicacao": "36 minutos: os múltiplos de 18 são 18 e 36, e o 36 é múltiplo de 12, porque 12 × 3 = 36.",
+            "variacao": {
+              "funcao": "Fixar o encontro de dois ciclos com outros períodos",
+              "muda": "os períodos (6 e 8 viram 12 e 18)",
+              "permanece": "o primeiro encontro é o menor múltiplo comum",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora são três ciclos, em vez de dois."
+        },
+        {
+          "pergunta": {
+            "id": "v-tres-sinos",
+            "uso": "variacao",
+            "enunciado": "Três sinos tocam a cada 4, a cada 6 e a cada 10 minutos, e acabaram de tocar juntos. Daqui a quantos minutos os três tocam juntos de novo?",
+            "resposta": {
+              "numerica": {
+                "valor": "60",
+                "erros": [
+                  {
+                    "valor": "240",
+                    "erro": "e-multiplica-os-periodos"
+                  },
+                  {
+                    "valor": "12",
+                    "erro": "e-um-ciclo-so"
+                  }
+                ]
+              }
+            },
+            "explicacao": "60 minutos: é o menor número que os três períodos dividem. Pela fatoração, 2 × 2 × 3 × 5 = 60.",
+            "variacao": {
+              "funcao": "Estender o encontro de dois para três ciclos",
+              "muda": "o número de ciclos (de dois para três)",
+              "permanece": "o primeiro encontro é o menor número que todos os períodos dividem",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora um dos faróis começa depois do outro. Veja o que isso muda."
+        },
+        {
+          "pergunta": {
+            "id": "v-atraso",
+            "uso": "variacao",
+            "enunciado": "Um farol pisca nos segundos 0, 6, 12 e assim por diante, de 6 em 6. O outro pisca nos segundos 1, 9, 17 e assim por diante, de 8 em 8. Em que segundo eles piscam juntos pela primeira vez?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "24",
+                    "erro": "e-ignora-o-atraso"
+                  },
+                  {
+                    "texto": "25"
+                  },
+                  {
+                    "texto": "48"
+                  },
+                  {
+                    "texto": "Nenhum: um pisca só nos segundos pares e o outro só nos ímpares"
+                  },
+                  {
+                    "texto": "49"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Nenhum: um pisca só nos segundos pares e o outro só nos ímpares, e um número não é par e ímpar ao mesmo tempo.",
+            "variacao": {
+              "funcao": "Ver que ciclos que começam em momentos diferentes podem nunca se encontrar",
+              "muda": "o segundo farol começa no segundo 1",
+              "permanece": "os períodos 6 e 8",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-atraso"
+        },
+        {
+          "fala": "Agora um período que cabe inteiro dentro do outro. Aqui você conta regas."
+        },
+        {
+          "pergunta": {
+            "id": "v-5-e-15",
+            "uso": "variacao",
+            "enunciado": "Uma planta é regada a cada 5 dias e adubada a cada 15 dias, e hoje recebeu as duas coisas. Quantas regas ela recebe até o dia em que recebe as duas coisas de novo, contando a rega desse dia?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "15",
+                    "erro": "e-multiplica-os-periodos"
+                  },
+                  {
+                    "valor": "1",
+                    "erro": "e-troca-mmc-mdc"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3 regas: as duas coisas voltam juntas em 15 dias, porque 15 já é múltiplo de 5, e 15 ÷ 5 = 3.",
+            "variacao": {
+              "funcao": "Ver o caso em que um período é múltiplo do outro",
+              "muda": "o período maior é múltiplo do menor",
+              "permanece": "o primeiro encontro é o menor múltiplo comum",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-5-15"
+        },
+        {
+          "fala": "Agora o caminho inverso: você sabe o encontro e procura o período."
+        },
+        {
+          "pergunta": {
+            "id": "v-qual-periodo",
+            "uso": "variacao",
+            "enunciado": "Dois faróis piscaram juntos no segundo 0 e, pela primeira vez de novo, no segundo 40. Um pisca a cada 8 segundos; o outro, a cada certo número de segundos maior que 8 e menor que 15. Qual é esse número?",
+            "resposta": {
+              "numerica": {
+                "valor": "10"
+              }
+            },
+            "explicacao": "10 segundos: o menor múltiplo comum de 8 e de 10 é 40, e nenhum outro número de 9 a 14 dá 40.",
+            "variacao": {
+              "funcao": "Inverter: dado o encontro, achar o período",
+              "muda": "o encontro é dado e um período some",
+              "permanece": "o encontro é o menor múltiplo comum",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral para dois ciclos quaisquer."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Dois ciclos de P dias e de R dias começam juntos. Eles voltam a coincidir, pela primeira vez, depois de",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "P × R dias",
+                    "erro": "e-multiplica-os-periodos"
+                  },
+                  {
+                    "texto": "O maior divisor comum de P e R dias",
+                    "erro": "e-troca-mmc-mdc"
+                  },
+                  {
+                    "texto": "O menor múltiplo comum de P e R dias"
+                  },
+                  {
+                    "texto": "P + R dias"
+                  },
+                  {
+                    "texto": "O maior entre P e R dias"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "O menor múltiplo comum de P e R dias, porque os ciclos só fecham a volta juntos num múltiplo dos dois períodos, e o primeiro é o menor.",
+            "variacao": {
+              "funcao": "Generalizar o encontro para dois períodos quaisquer",
+              "muda": "os períodos viram P e R",
+              "permanece": "o primeiro encontro é o menor múltiplo comum",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: o encontro de dois ciclos é o menor múltiplo comum, e nem sempre é o produto."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Repartir sem sobra no maior número de grupos pede o maior divisor comum."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-pratos",
+            "uso": "verificacao",
+            "enunciado": "Há 30 pães de queijo e 45 coxinhas para montar pratos iguais, sem sobrar nada. Qual é o maior número de pratos?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "90",
+                    "erro": "e-troca-mmc-mdc"
+                  }
+                ]
+              }
+            },
+            "explicacao": "15 pratos: os divisores comuns de 30 e de 45 são 1, 3, 5 e 15, e o maior é 15."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-luzes",
+            "uso": "saida",
+            "enunciado": "Duas luzes piscam a cada 10 e a cada 15 segundos e acabaram de piscar juntas. Daqui a quantos segundos piscam juntas de novo?",
+            "resposta": {
+              "numerica": {
+                "valor": "30",
+                "erros": [
+                  {
+                    "valor": "150",
+                    "erro": "e-multiplica-os-periodos"
+                  },
+                  {
+                    "valor": "5",
+                    "erro": "e-troca-mmc-mdc"
+                  }
+                ]
+              }
+            },
+            "explicacao": "30 segundos: os múltiplos de 15 são 15 e 30, e o 30 é múltiplo de 10, porque 10 × 3 = 30."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-buques",
+            "uso": "saida",
+            "enunciado": "Com 42 rosas e 56 margaridas, quantos buquês iguais, no máximo, dá para montar sem sobrar flor?",
+            "resposta": {
+              "numerica": {
+                "valor": "14",
+                "erros": [
+                  {
+                    "valor": "168",
+                    "erro": "e-troca-mmc-mdc"
+                  }
+                ]
+              }
+            },
+            "explicacao": "14 buquês, com 3 rosas e 4 margaridas em cada: o 14 é o maior número que divide 42 e 56."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-treinos",
+            "uso": "saida",
+            "enunciado": "O Davi nada a cada 6 dias e a Nina, a cada 9 dias; hoje, o dia 0, nadaram juntos. Do dia 1 ao dia 100, em quantos dias nadam juntos?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-conta-o-comeco"
+                  },
+                  {
+                    "valor": "1",
+                    "erro": "e-multiplica-os-periodos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5 dias: eles se encontram de 18 em 18 dias, nos dias 18, 36, 54, 72 e 90."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo do Canguru e da OBMEP. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-pistas",
+            "uso": "pratica",
+            "enunciado": "O Rui dá voltas numa pista que tem 36 metros de volta. A Sol vai e volta sem parar num corredor reto de 24 metros, que sai do ponto de partida da pista. Os dois saem juntos desse ponto, na mesma velocidade. Quantos metros cada um terá andado quando estiverem juntos de novo no ponto de partida pela primeira vez?",
+            "resposta": {
+              "numerica": {
+                "valor": "144",
+                "erros": [
+                  {
+                    "valor": "1728",
+                    "erro": "e-multiplica-os-periodos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "144 metros: a pista tem 36 e a ida e volta do corredor, 2 × 24 = 48; o menor múltiplo comum de 36 e de 48 é 144.",
+            "referencia": "ref-canguru-2022-e-q21",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-bones",
+            "uso": "pratica",
+            "enunciado": "As crianças de uma fila estão numeradas a partir de 1. Os bonés se repetem na ordem azul, branco, cinza, preto, e as camisetas, na ordem verde, amarela, vermelha, roxa, laranja, rosa. Qual é o número da quarta criança com boné branco e camiseta roxa?",
+            "resposta": {
+              "numerica": {
+                "valor": "46",
+                "erros": [
+                  {
+                    "valor": "14",
+                    "erro": "e-um-ciclo-so"
+                  },
+                  {
+                    "valor": "22",
+                    "erro": "e-um-ciclo-so"
+                  }
+                ]
+              }
+            },
+            "explicacao": "46: a combinação se repete a cada 12, o menor múltiplo comum de 4 e de 6; a primeira é a 10 e a quarta, 10 + 3 × 12 = 46.",
+            "referencia": "ref-canguru-2024-e-q19",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-postes",
+            "uso": "pratica",
+            "enunciado": "Os postes de uma rua são numerados a partir de 1. A cada 4 postes, o primeiro tem lâmpada amarela e os outros três têm lâmpada branca: o poste 1 é amarelo, o 5 também, e assim por diante. Os postes de número múltiplo de 3 têm uma câmera. Qual é o número do vigésimo poste amarelo que tem câmera?",
+            "resposta": {
+              "numerica": {
+                "valor": "237",
+                "erros": [
+                  {
+                    "valor": "77",
+                    "erro": "e-um-ciclo-so"
+                  },
+                  {
+                    "valor": "60",
+                    "erro": "e-um-ciclo-so"
+                  }
+                ]
+              }
+            },
+            "explicacao": "237, porque os postes amarelos com câmera são 9, 21, 33 e assim por diante, de 12 em 12; o vigésimo é 9 + 19 × 12 = 237.",
+            "referencia": "ref-obmep-2023-n1-f2-q1",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "prova fora das provas-alvo",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/referencia/prova",
+      "valor": "Canguru"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-prova",
+      "caminho": "questoes[0].referencia.prova"
+    }
+  ]
+}

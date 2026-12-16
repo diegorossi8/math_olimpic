@@ -1,0 +1,146 @@
+{
+  "descricao": "9 itens de variação (5 cópias de v1)",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/3/passos/5",
+      "valor": {
+        "pergunta": {
+          "id": "v1b",
+          "uso": "variacao",
+          "enunciado": "Soma 21, diferença 5: qual é o menor?",
+          "resposta": {
+            "numerica": {
+              "valor": "8"
+            }
+          },
+          "explicacao": "21 − 5 = 16; 16 ÷ 2 = 8.",
+          "variacao": {
+            "funcao": "Mostrar que o método vale com números ímpares",
+            "muda": "a soma e a diferença ficam ímpares",
+            "permanece": "a estrutura soma e diferença",
+            "categorias": [
+              "nao_padrao"
+            ],
+            "padrao": "separacao",
+            "formato": "um_problema_muitas_variacoes"
+          }
+        }
+      }
+    },
+    {
+      "op": "inserir",
+      "caminho": "/etapas/3/passos/5",
+      "valor": {
+        "pergunta": {
+          "id": "v1c",
+          "uso": "variacao",
+          "enunciado": "Soma 21, diferença 5: qual é o menor?",
+          "resposta": {
+            "numerica": {
+              "valor": "8"
+            }
+          },
+          "explicacao": "21 − 5 = 16; 16 ÷ 2 = 8.",
+          "variacao": {
+            "funcao": "Mostrar que o método vale com números ímpares",
+            "muda": "a soma e a diferença ficam ímpares",
+            "permanece": "a estrutura soma e diferença",
+            "categorias": [
+              "nao_padrao"
+            ],
+            "padrao": "separacao",
+            "formato": "um_problema_muitas_variacoes"
+          }
+        }
+      }
+    },
+    {
+      "op": "inserir",
+      "caminho": "/etapas/3/passos/5",
+      "valor": {
+        "pergunta": {
+          "id": "v1d",
+          "uso": "variacao",
+          "enunciado": "Soma 21, diferença 5: qual é o menor?",
+          "resposta": {
+            "numerica": {
+              "valor": "8"
+            }
+          },
+          "explicacao": "21 − 5 = 16; 16 ÷ 2 = 8.",
+          "variacao": {
+            "funcao": "Mostrar que o método vale com números ímpares",
+            "muda": "a soma e a diferença ficam ímpares",
+            "permanece": "a estrutura soma e diferença",
+            "categorias": [
+              "nao_padrao"
+            ],
+            "padrao": "separacao",
+            "formato": "um_problema_muitas_variacoes"
+          }
+        }
+      }
+    },
+    {
+      "op": "inserir",
+      "caminho": "/etapas/3/passos/5",
+      "valor": {
+        "pergunta": {
+          "id": "v1e",
+          "uso": "variacao",
+          "enunciado": "Soma 21, diferença 5: qual é o menor?",
+          "resposta": {
+            "numerica": {
+              "valor": "8"
+            }
+          },
+          "explicacao": "21 − 5 = 16; 16 ÷ 2 = 8.",
+          "variacao": {
+            "funcao": "Mostrar que o método vale com números ímpares",
+            "muda": "a soma e a diferença ficam ímpares",
+            "permanece": "a estrutura soma e diferença",
+            "categorias": [
+              "nao_padrao"
+            ],
+            "padrao": "separacao",
+            "formato": "um_problema_muitas_variacoes"
+          }
+        }
+      }
+    },
+    {
+      "op": "inserir",
+      "caminho": "/etapas/3/passos/5",
+      "valor": {
+        "pergunta": {
+          "id": "v1f",
+          "uso": "variacao",
+          "enunciado": "Soma 21, diferença 5: qual é o menor?",
+          "resposta": {
+            "numerica": {
+              "valor": "8"
+            }
+          },
+          "explicacao": "21 − 5 = 16; 16 ÷ 2 = 8.",
+          "variacao": {
+            "funcao": "Mostrar que o método vale com números ímpares",
+            "muda": "a soma e a diferença ficam ímpares",
+            "permanece": "a estrutura soma e diferença",
+            "categorias": [
+              "nao_padrao"
+            ],
+            "padrao": "separacao",
+            "formato": "um_problema_muitas_variacoes"
+          }
+        }
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "variacao-quantidade",
+      "caminho": "etapas[3]"
+    }
+  ]
+}

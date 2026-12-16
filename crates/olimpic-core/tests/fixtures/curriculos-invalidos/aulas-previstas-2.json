@@ -1,0 +1,19 @@
+{
+  "descricao": "duas aulas listadas e só uma prevista",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/topicos/1/aulas",
+      "valor": [
+        "aula-x",
+        "aula-y"
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "aulas-previstas",
+      "caminho": "topicos[1].aulas"
+    }
+  ]
+}

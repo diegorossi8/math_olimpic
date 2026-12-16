@@ -1,0 +1,16 @@
+{
+  "descricao": "referência da pergunta não declarada",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/1/passos/2/pergunta/referencia",
+      "valor": "ref-x"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "etapas[1].passos[2].pergunta.referencia"
+    }
+  ]
+}

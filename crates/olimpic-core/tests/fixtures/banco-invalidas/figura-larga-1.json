@@ -1,0 +1,16 @@
+{
+  "descricao": "linha de 41 caracteres",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/figura",
+      "valor": "+---+---+\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n+---+---+"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "figura-larga",
+      "caminho": "questoes[1].figura"
+    }
+  ]
+}

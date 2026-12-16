@@ -1,0 +1,16 @@
+{
+  "descricao": "erro previsto com o id da referência",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/referencia/id",
+      "valor": "e-ordem"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "id-duplicado",
+      "caminho": "questoes[0].erros_previstos[0].id"
+    }
+  ]
+}

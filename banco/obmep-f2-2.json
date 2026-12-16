@@ -1,0 +1,1048 @@
+{
+  "versao_formato": 1,
+  "id": "obmep-f2-2",
+  "titulo": "Simulado 2 – OBMEP Nível 1, 2ª fase",
+  "simulado": "obmep-f2",
+  "questoes": [
+    {
+      "id": "obmep-f2-2-q1",
+      "estilo": "obmep-f2",
+      "topico": "logica-e-deducao",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 2,
+        "questao": 1,
+        "observacao": "Só a estrutura: símbolos que valem números inteiros diferentes, tirados de uma faixa dada, num quadro com a soma de cada linha ou coluna; os valores saem um a um, combinando somas e descartando valores repetidos."
+      },
+      "enunciado": "Mila tem cinco carimbos: sol, lua, estrela, nuvem e raio. Cada carimbo vale um número inteiro de 6 a 11, e dois carimbos nunca valem o mesmo número (por isso um dos seis números fica sem carimbo). Mila carimbou um cartão de três linhas e quatro colunas e escreveu embaixo de cada coluna a soma dos valores dos três carimbos da coluna. Lendo de cima para baixo, a primeira coluna tem sol, sol e lua; a segunda, lua, lua e sol; a terceira, estrela, nuvem e sol; a quarta, raio, nuvem e lua. As somas escritas embaixo das colunas são 20, 19, 28 e 24, nesta ordem. Na figura, S é o sol, L é a lua, E é a estrela, N é a nuvem e R é o raio.",
+      "figura": "S  L  E  R\nS  L  N  N\nL  S  S  L\n20 19 28 24",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-a-lua",
+          "tipo": "leitura",
+          "descricao": "Responde 10: divide a soma 20 da primeira coluna por 2, como se ela só tivesse os dois sóis.",
+          "origem": "Trata a coluna como se tivesse só o carimbo que se repete e esquece a lua que também está nela.",
+          "reacao": "Confira quantos elementos de cada tipo há em cada parte antes de dividir."
+        },
+        {
+          "id": "e-diferenca-e-o-valor",
+          "tipo": "conceito",
+          "descricao": "Responde 1: subtrai as duas primeiras somas (20 − 19) e toma o resultado como o valor do sol.",
+          "origem": "Vê um sol a mais na primeira coluna e esquece que a segunda coluna tem uma lua a mais, então a diferença não é só o sol.",
+          "reacao": "A diferença entre duas somas mostra só o que uma parte tem a mais que a outra."
+        },
+        {
+          "id": "e-repete-valor",
+          "tipo": "verificacao",
+          "descricao": "Responde 7 no item (b) ou 41 no item (c): aceita a nuvem valendo 11, que deixa o raio com 7 (o valor do sol), e no item (c) soma 7 + 6 + 10 + 11 + 7 = 41.",
+          "origem": "Acha os valores pelas somas das colunas sem conferir se dois carimbos acabam com o mesmo número.",
+          "reacao": "Confira no fim se dois valores que deviam ser diferentes ficaram iguais."
+        },
+        {
+          "id": "e-soma-o-cartao",
+          "tipo": "leitura",
+          "descricao": "Responde 91: soma as quatro somas das colunas (20 + 19 + 28 + 24), que contam vários carimbos mais de uma vez.",
+          "origem": "Soma tudo o que está escrito no cartão em vez de somar um carimbo de cada.",
+          "reacao": "Releia o que a pergunta soma: um de cada, e não tudo o que está escrito."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quanto vale o sol?",
+              "resposta": {
+                "numerica": {
+                  "valor": "7",
+                  "erros": [
+                    {
+                      "valor": "10",
+                      "erro": "e-esquece-a-lua"
+                    },
+                    {
+                      "valor": "1",
+                      "erro": "e-diferenca-e-o-valor"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 7.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-colunas",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que as duas primeiras colunas juntas têm 3 sóis e 3 luas (20 + 19 = 39, então sol + lua = 13) e que a primeira coluna é esse par mais um sol: 20 − 13 = 7.",
+                  "pontos": 4,
+                  "erro": "e-esquece-a-lua"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Quanto vale o raio?",
+              "resposta": {
+                "numerica": {
+                  "valor": "8",
+                  "erros": [
+                    {
+                      "valor": "7",
+                      "erro": "e-repete-valor"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 8.",
+                  "pontos": 2
+                },
+                {
+                  "id": "b-par",
+                  "tipo": "justificativa",
+                  "descricao": "Acha a lua (13 − 7 = 6) e conclui que estrela + nuvem = 28 − 7 = 21; entre 8, 9, 10 e 11, os valores que sobram, só 10 e 11 somam 21.",
+                  "pontos": 3
+                },
+                {
+                  "id": "b-diferentes",
+                  "tipo": "justificativa",
+                  "descricao": "Usa raio + nuvem = 24 − 6 = 18: a nuvem valendo 11 deixaria o raio com 7, que já é o valor do sol; logo a nuvem vale 10 e o raio vale 8.",
+                  "pontos": 2,
+                  "erro": "e-repete-valor"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Quanto valem, somados, os cinco carimbos, um de cada?",
+              "resposta": {
+                "numerica": {
+                  "valor": "42",
+                  "erros": [
+                    {
+                      "valor": "91",
+                      "erro": "e-soma-o-cartao"
+                    },
+                    {
+                      "valor": "41",
+                      "erro": "e-repete-valor"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 42.",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-estrela",
+                  "tipo": "justificativa",
+                  "descricao": "Acha a estrela: com a nuvem valendo 10, a estrela vale 21 − 10 = 11.",
+                  "pontos": 3,
+                  "erro": "e-repete-valor"
+                },
+                {
+                  "id": "c-soma",
+                  "tipo": "justificativa",
+                  "descricao": "Soma um carimbo de cada, 7 + 6 + 11 + 10 + 8 = 42, e não as somas das quatro colunas.",
+                  "pontos": 2,
+                  "erro": "e-soma-o-cartao"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) As duas primeiras colunas juntas têm 3 sóis e 3 luas: 20 + 19 = 39, então sol + lua = 13. A primeira coluna é esse par mais um sol: 20 − 13 = 7. O sol vale 7.",
+        "(b) A lua vale 13 − 7 = 6. Na terceira coluna, estrela + nuvem = 28 − 7 = 21. Entre 8, 9, 10 e 11, os valores que ainda sobram, só 10 e 11 somam 21. Na quarta coluna, raio + nuvem = 24 − 6 = 18: se a nuvem valesse 11, o raio valeria 7, o valor do sol, e dois carimbos nunca valem o mesmo número; então a nuvem vale 10, a estrela vale 11 e o raio vale 8.",
+        "(c) Os valores são 7, 6, 11, 10 e 8 (o 9 não é valor de nenhum carimbo). Somando um carimbo de cada: 7 + 6 + 11 + 10 + 8 = 42."
+      ],
+      "ideia": "Compare colunas que têm os mesmos carimbos para isolar um valor e use a regra dos valores diferentes para escolher entre as possibilidades."
+    },
+    {
+      "id": "obmep-f2-2-q2",
+      "estilo": "obmep-f2",
+      "topico": "divisao-e-restos",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 2,
+        "questao": 2,
+        "observacao": "Só a estrutura: marcas igualmente espaçadas de três tipos, conforme a posição seja múltipla de um número maior, de um menor ou de nenhum dos dois; contar as marcas de um tipo, achar a posição da n-ésima marca de um tipo e a marca que fica a uma distância dada dela."
+      },
+      "enunciado": "O mostrador do relógio da escola tem 60 marcas, uma para cada minuto, contadas a partir do 12 no sentido horário: a marca do 12 é a do minuto 0 e a última é a do minuto 59. Dizemos minuto 17, por exemplo, para a marca que fica a 17 minutos do 12 nesse sentido. As marcas dos minutos que são múltiplos de 15 (o 0 é um deles) são pretas; as dos outros minutos que são múltiplos de 5 são cinzas; todas as demais são brancas. A primeira marca branca é a do minuto 1. O número de ordem de uma marca branca é o lugar dela na contagem das marcas brancas, a partir do 12, no sentido horário.",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-as-cinzas",
+          "tipo": "leitura",
+          "descricao": "Responde 56: tira só as 4 marcas pretas das 60 e conta as cinzas como se fossem brancas.",
+          "origem": "Lê \"não é branca\" como \"é preta\" e esquece que há marcas de uma terceira cor.",
+          "reacao": "Confira quantas categorias existem fora da pedida antes de subtrair."
+        },
+        {
+          "id": "e-pretas-duas-vezes",
+          "tipo": "execucao",
+          "descricao": "Responde 44: tira as 12 marcas dos múltiplos de 5 e depois tira de novo as 4 pretas.",
+          "origem": "Esquece que toda marca preta já está entre os múltiplos de 5 e a tira duas vezes.",
+          "reacao": "Veja se o mesmo elemento foi tirado duas vezes: uma categoria pode estar dentro de outra."
+        },
+        {
+          "id": "e-conta-todas",
+          "tipo": "leitura",
+          "descricao": "Responde 25: lê a 25ª marca branca como a marca do minuto 25, sem pular as marcas pretas e cinzas.",
+          "origem": "Conta os minutos em vez de contar só as marcas brancas.",
+          "reacao": "Conte só os da categoria pedida, e não tudo o que aparece na sequência."
+        },
+        {
+          "id": "e-esquece-o-resto",
+          "tipo": "execucao",
+          "descricao": "Responde 30: escreve 25 = 6 × 4 + 1, mas responde 6 × 5 e não anda até a primeira marca branca do bloco seguinte.",
+          "origem": "Acha que, passados os 6 blocos inteiros de 5 minutos, já chegou à marca pedida e não usa o resto da divisão.",
+          "reacao": "Depois de dividir, use o resto: ele diz quanto ainda falta no grupo seguinte."
+        },
+        {
+          "id": "e-anda-em-brancas",
+          "tipo": "conceito",
+          "descricao": "Responde 29: anda 100 marcas brancas em vez de 100 minutos (25 + 100 = 125 e 125 − 2 × 48 = 29).",
+          "origem": "Troca minutos por marcas brancas e faz a volta pelo número de marcas brancas.",
+          "reacao": "Conte na unidade em que o deslocamento é dado, e só depois escolha os da categoria pedida."
+        },
+        {
+          "id": "e-minuto",
+          "tipo": "leitura",
+          "descricao": "Responde 11: dá o minuto em que o ponteiro para, e não o número de ordem da marca entre as brancas.",
+          "origem": "Para na conta do minuto e não volta à pergunta, que pede a ordem entre as marcas brancas.",
+          "reacao": "Releia o que a pergunta pede: a posição na contagem pedida, e não a posição na escala."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quantas marcas brancas tem o mostrador?",
+              "resposta": {
+                "numerica": {
+                  "valor": "48",
+                  "erros": [
+                    {
+                      "valor": "56",
+                      "erro": "e-esquece-as-cinzas"
+                    },
+                    {
+                      "valor": "44",
+                      "erro": "e-pretas-duas-vezes"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 48.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-tipos",
+                  "tipo": "justificativa",
+                  "descricao": "Conta as marcas dos múltiplos de 5 (12, das quais 4 são pretas e 8 são cinzas) e tira todas das 60: 60 − 12 = 48.",
+                  "pontos": 4,
+                  "erro": "e-pretas-duas-vezes"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Em que minuto fica a 25ª marca branca?",
+              "resposta": {
+                "numerica": {
+                  "valor": "31",
+                  "erros": [
+                    {
+                      "valor": "25",
+                      "erro": "e-conta-todas"
+                    },
+                    {
+                      "valor": "30",
+                      "erro": "e-esquece-o-resto"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 31.",
+                  "pontos": 2
+                },
+                {
+                  "id": "b-blocos",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que cada bloco de 5 minutos, que começa num múltiplo de 5, tem 4 marcas brancas.",
+                  "pontos": 3,
+                  "erro": "e-conta-todas"
+                },
+                {
+                  "id": "b-divisao",
+                  "tipo": "justificativa",
+                  "descricao": "Divide: 25 = 6 × 4 + 1, então passam 6 blocos (minutos 0 a 29) e a primeira marca branca do sétimo bloco é a do minuto 31.",
+                  "pontos": 2,
+                  "erro": "e-esquece-o-resto"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "O ponteiro dos minutos está na 25ª marca branca e anda 100 minutos, sempre no sentido horário e passando pelo 12 as vezes que forem necessárias. Mostre que ele para numa marca branca e diga qual é o número de ordem dessa marca.",
+              "resposta": {
+                "numerica": {
+                  "valor": "9",
+                  "erros": [
+                    {
+                      "valor": "29",
+                      "erro": "e-anda-em-brancas"
+                    },
+                    {
+                      "valor": "11",
+                      "erro": "e-minuto"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 9.",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-volta",
+                  "tipo": "justificativa",
+                  "descricao": "Anda 100 minutos a partir do minuto 31: 31 + 100 = 131 e 131 − 2 × 60 = 11; o ponteiro para no minuto 11, que não é múltiplo de 5, então a marca é branca.",
+                  "pontos": 3,
+                  "erro": "e-anda-em-brancas"
+                },
+                {
+                  "id": "c-ordem",
+                  "tipo": "justificativa",
+                  "descricao": "Conta as marcas brancas antes do minuto 11 (2 blocos inteiros, 8 marcas brancas) e conclui que a do minuto 11 é a 9ª.",
+                  "pontos": 2,
+                  "erro": "e-minuto"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Dos minutos 0 a 59, 12 são múltiplos de 5 (0, 5, 10, até 55): 4 deles são múltiplos de 15, as marcas pretas, e 8 são as cinzas. Tiradas essas 12 marcas, sobram 60 − 12 = 48 marcas brancas.",
+        "(b) Cada bloco de 5 minutos que começa num múltiplo de 5 (como os minutos 5 a 9) tem 4 marcas brancas, porque a primeira marca do bloco é preta ou cinza. Como 25 = 6 × 4 + 1, seis blocos inteiros, dos minutos 0 a 29, têm 24 marcas brancas, e a 25ª é a primeira branca do bloco seguinte, no minuto 31.",
+        "(c) Depois de 100 minutos o ponteiro está no minuto 31 + 100 = 131. Cada volta tem 60 minutos, então 131 − 2 × 60 = 11. O minuto 11 não é múltiplo de 5, e a marca dele é branca. Antes dele há 2 blocos inteiros (minutos 0 a 9), com 2 × 4 = 8 marcas brancas, e o minuto 11 é a primeira branca do bloco seguinte: é a 9ª."
+      ],
+      "ideia": "Quando o padrão se repete em blocos, divida a contagem em blocos inteiros e olhe só para o que sobra."
+    },
+    {
+      "id": "obmep-f2-2-q3",
+      "estilo": "obmep-f2",
+      "topico": "multiplos-e-divisores",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2023,
+        "fase": 2,
+        "questao": 3,
+        "observacao": "Só a estrutura: cartões numerados postos em fila, com a regra de que, de dois vizinhos, um é múltiplo do outro; os números que têm poucos múltiplos e divisores na coleção ficam presos às pontas e limitam o tamanho da fila."
+      },
+      "enunciado": "Yuri tem 11 placas numeradas de 2 a 12, uma placa de cada número. Duas placas combinam quando o maior dos dois números é o menor multiplicado por um número inteiro (2, 3, 4...); por exemplo, as placas 6 e 12 combinam, porque 12 = 6 × 2. Yuri monta trilhas: uma trilha é uma fila de placas diferentes, da esquerda para a direita, em que duas placas lado a lado sempre combinam. A trilha começa na placa da ponta da esquerda e termina na da ponta da direita. Yuri não precisa usar todas as placas, e duas trilhas com as mesmas placas em ordem diferente são trilhas diferentes.",
+      "erros_previstos": [
+        {
+          "id": "e-conta-as-ligacoes",
+          "tipo": "leitura",
+          "descricao": "Responde 4: conta as 4 ligações entre as placas da trilha 9, 3, 6, 2, 10, e não as 5 placas.",
+          "origem": "Conta os espaços entre as placas em vez das placas.",
+          "reacao": "Conte os objetos, e não os espaços entre eles."
+        },
+        {
+          "id": "e-so-as-mais-curtas",
+          "tipo": "estrategia",
+          "descricao": "Responde 2: conta só as trilhas mais curtas, 9, 3, 6, 2, 10 e 9, 3, 12, 2, 10.",
+          "origem": "Acha as primeiras trilhas e para, sem procurar as que passam por mais placas.",
+          "reacao": "Se a pergunta pede todas as possibilidades, não pare nas primeiras que encontrar."
+        },
+        {
+          "id": "e-usa-todas",
+          "tipo": "estrategia",
+          "descricao": "Responde 11: supõe que dá para usar todas as placas na mesma trilha.",
+          "origem": "Não procura as placas que não combinam com nenhuma outra antes de contar.",
+          "reacao": "Procure primeiro o que não combina com nada antes de contar quantos cabem."
+        },
+        {
+          "id": "e-so-tira-o-sete",
+          "tipo": "verificacao",
+          "descricao": "Responde 10: tira só a placa 7, cujo dobro passa de 12, e esquece que a placa 11 também não tem vizinha.",
+          "origem": "Para de procurar placas sem vizinha na primeira que encontra.",
+          "reacao": "Examine os elementos um a um: achar um que não serve não dispensa olhar os outros."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Qual é o menor número de placas de uma trilha que começa com a placa 9 e termina com a placa 10?",
+              "resposta": {
+                "numerica": {
+                  "valor": "5",
+                  "erros": [
+                    {
+                      "valor": "4",
+                      "erro": "e-conta-as-ligacoes"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 5.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-forcadas",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que a única vizinha possível da placa 9 é a 3 e que as da placa 10 são a 2 e a 5; como a 5 só combina com a 10, a placa antes da 10 é a 2, e a 3 e a 2 não podem ser vizinhas, então falta ao menos uma placa entre elas.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-trilha",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra uma trilha, 9, 3, 6, 2, 10, e conta as 5 placas.",
+                  "pontos": 2,
+                  "erro": "e-conta-as-ligacoes"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Quantas trilhas diferentes começam com a placa 9 e terminam com a placa 10?",
+              "resposta": {
+                "numerica": {
+                  "valor": "8",
+                  "erros": [
+                    {
+                      "valor": "2",
+                      "erro": "e-so-as-mais-curtas"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 8.",
+                  "pontos": 2
+                },
+                {
+                  "id": "b-pontas",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que toda trilha desse tipo começa com 9, 3 e termina com 2, 10, que a placa 5 não entra (só combina com a 10) e que o meio liga a 3 à 2 com placas de 4, 6, 8 e 12.",
+                  "pontos": 3
+                },
+                {
+                  "id": "b-lista",
+                  "tipo": "justificativa",
+                  "descricao": "Lista as 8 trilhas, pelas placas do meio: 6; 12; 6, 12; 12, 4; 12, 6; 6, 12, 4; 12, 4, 8; 6, 12, 4, 8.",
+                  "pontos": 2,
+                  "erro": "e-so-as-mais-curtas"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Qual é o maior número de placas que uma trilha pode ter?",
+              "resposta": {
+                "numerica": {
+                  "valor": "9",
+                  "erros": [
+                    {
+                      "valor": "11",
+                      "erro": "e-usa-todas"
+                    },
+                    {
+                      "valor": "10",
+                      "erro": "e-so-tira-o-sete"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 9.",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-isoladas",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que as placas 7 e 11 não têm vizinha possível (nenhum outro número de 2 a 12 é múltiplo ou divisor delas) e ficam de fora.",
+                  "pontos": 3,
+                  "erro": "e-usa-todas"
+                },
+                {
+                  "id": "c-exemplo",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra uma trilha com as outras 9 placas: 5, 10, 2, 8, 4, 12, 6, 3, 9.",
+                  "pontos": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) A placa 9 só combina com a 3 (nenhum outro número de 2 a 12 é múltiplo ou divisor de 9), e a placa 10 combina com a 2 e com a 5. A 5 só combina com a 10, então a placa antes da 10 é a 2. Como 3 e 2 não podem ser vizinhas (nenhum é múltiplo do outro), há ao menos uma placa entre elas. A trilha 9, 3, 6, 2, 10 tem 5 placas, o menor número possível.",
+        "(b) Toda trilha de 9 a 10 começa com 9, 3 e termina com 2, 10, e liga a 3 à 2 com placas escolhidas entre 4, 6, 8 e 12 (a 5 só combina com a 10). Escritas pelas placas do meio, as trilhas são: 6; 12; 6, 12; 12, 4; 12, 6; 6, 12, 4; 12, 4, 8; 6, 12, 4, 8. São 8 trilhas diferentes.",
+        "(c) As placas 7 e 11 não têm vizinha: nenhum outro número de 2 a 12 é múltiplo ou divisor delas (o dobro de 7 já é 14). Elas ficam de fora, e sobram 9 placas. A trilha 5, 10, 2, 8, 4, 12, 6, 3, 9 usa essas 9 placas, então o maior número de placas é 9."
+      ],
+      "ideia": "Procure primeiro as placas que quase não têm vizinhas possíveis: elas prendem a trilha às pontas ou a deixam de fora."
+    },
+    {
+      "id": "obmep-f2-2-q4",
+      "estilo": "obmep-f2",
+      "topico": "areas-por-decomposicao",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2025,
+        "fase": 2,
+        "questao": 5,
+        "observacao": "Só a estrutura: figura numa malha montada com peças de uma e de duas casas; a área sai de contar casas inteiras e metades, e cada peça de duas casas cobre uma casa de cada tipo, o que limita quantas cabem e dá o menor número de peças."
+      },
+      "enunciado": "Numa malha de quadradinhos de 1 cm de lado, Dante desenha um triângulo com dois lados de 8 cm sobre linhas da malha: um deitado, embaixo, e outro em pé, à esquerda, formando um canto reto. O terceiro lado liga as pontas livres desses dois e corta os quadradinhos da malha pela diagonal. Dentro do triângulo há quadradinhos inteiros, que formam uma escada de 7 linhas (de cima para baixo, com 1, 2, 3, 4, 5, 6 e 7 quadradinhos), e uma metade de quadradinho em cada uma das 8 linhas da figura, ao longo do lado inclinado; a metade de quadradinho é a parte de um quadradinho que fica dentro do triângulo quando a diagonal o corta. Na figura, cada # é um quadradinho inteiro e cada \\ é uma metade. Dante tem dois tipos de peça: o quadradinho (1 cm por 1 cm) e o dominó (dois quadradinhos lado a lado, 1 cm por 2 cm, que pode ser girado). As peças seguem as linhas da malha e não se sobrepõem. Cobrir a escada é pôr peças de modo que cada quadradinho da escada fique sob exatamente uma peça e nenhuma peça fique fora da escada.",
+      "figura": "\\\n#\\\n##\\\n###\\\n####\\\n#####\\\n######\\\n#######\\",
+      "erros_previstos": [
+        {
+          "id": "e-so-os-inteiros",
+          "tipo": "leitura",
+          "descricao": "Responde 28: conta só os quadradinhos inteiros da escada e esquece as metades ao longo do lado inclinado.",
+          "origem": "Mede só a parte que parece quadriculada e deixa as pontas do lado inclinado de fora.",
+          "reacao": "As partes que sobram também contam: junte-as até formar inteiros."
+        },
+        {
+          "id": "e-meio-como-inteiro",
+          "tipo": "conceito",
+          "descricao": "Responde 36: conta cada uma das 8 metades como um quadradinho inteiro (28 + 8).",
+          "origem": "Dá o valor de um quadradinho inteiro a cada metade.",
+          "reacao": "Uma parte vale menos que o inteiro: confira quantas partes formam um inteiro."
+        },
+        {
+          "id": "e-area-do-quadrado",
+          "tipo": "conceito",
+          "descricao": "Responde 64: calcula 8 × 8, a área do quadrado de lado 8 cm, e não a do triângulo.",
+          "origem": "Usa o lado dado numa conta de quadrado, sem ver que o triângulo ocupa só uma parte dele.",
+          "reacao": "Confira qual figura a conta descreve: a medida dada pode ser de uma figura maior."
+        },
+        {
+          "id": "e-area-par-basta",
+          "tipo": "conceito",
+          "descricao": "Responde 14: divide os 28 quadradinhos da escada por 2 e acha que cabem 14 dominós.",
+          "origem": "Acha que um número par de quadradinhos sempre pode ser coberto só com dominós.",
+          "reacao": "Número par de unidades não basta: olhe a forma da figura e o que cada peça cobre."
+        },
+        {
+          "id": "e-conta-so-dominos",
+          "tipo": "leitura",
+          "descricao": "Responde 12: dá o número de dominós da arrumação, e não o de peças, que inclui os quadradinhos.",
+          "origem": "Conta só um tipo de peça em vez de todas.",
+          "reacao": "Releia o que se conta: o total, e não só um dos tipos."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Qual é a área do triângulo?",
+              "resposta": {
+                "numerica": {
+                  "valor": "32",
+                  "unidade": "centímetros quadrados",
+                  "erros": [
+                    {
+                      "valor": "28",
+                      "erro": "e-so-os-inteiros"
+                    },
+                    {
+                      "valor": "36",
+                      "erro": "e-meio-como-inteiro"
+                    },
+                    {
+                      "valor": "64",
+                      "erro": "e-area-do-quadrado"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 32 centímetros quadrados.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-decompoe",
+                  "tipo": "justificativa",
+                  "descricao": "Conta os quadradinhos inteiros (1 + 2 + 3 + 4 + 5 + 6 + 7 = 28) e as 8 metades, que juntas valem 4 quadradinhos, e soma: 28 + 4 = 32.",
+                  "pontos": 4,
+                  "erro": "e-so-os-inteiros"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Explique por que não dá para cobrir a escada só com dominós, mesmo ela tendo um número par de quadradinhos.",
+              "criterios": [
+                {
+                  "id": "b-cores",
+                  "tipo": "justificativa",
+                  "descricao": "Pinta a escada como um tabuleiro de xadrez, com quadradinhos vizinhos de cores diferentes, e conta 16 quadradinhos de uma cor e 12 da outra.",
+                  "pontos": 4
+                },
+                {
+                  "id": "b-domino",
+                  "tipo": "justificativa",
+                  "descricao": "Explica que cada dominó cobre um quadradinho de cada cor, então só dominós cobririam tantos quadradinhos de uma cor quanto da outra; como são 16 e 12, não dá.",
+                  "pontos": 3,
+                  "erro": "e-area-par-basta"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Qual é o menor número de peças, contando dominós e quadradinhos, que cobre a escada inteira?",
+              "resposta": {
+                "numerica": {
+                  "valor": "16",
+                  "erros": [
+                    {
+                      "valor": "14",
+                      "erro": "e-area-par-basta"
+                    },
+                    {
+                      "valor": "12",
+                      "erro": "e-conta-so-dominos"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 16.",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-limite",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que cabem no máximo 12 dominós, um para cada quadradinho da cor que tem 12, e que sobram ao menos 4 quadradinhos, cada um uma peça: 12 + 4 = 16.",
+                  "pontos": 3,
+                  "erro": "e-area-par-basta"
+                },
+                {
+                  "id": "c-exemplo",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra uma arrumação com 12 dominós e 4 quadradinhos, 16 peças no total.",
+                  "pontos": 2,
+                  "erro": "e-conta-so-dominos"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Os quadradinhos inteiros formam a escada: 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28. As 8 metades, duas a duas, formam quadradinhos: 8 ÷ 2 = 4. A área do triângulo é 28 + 4 = 32 centímetros quadrados. Confere: o triângulo é metade de um quadrado de lado 8, e 8 × 8 ÷ 2 = 32.",
+        "(b) Pinte a escada como um tabuleiro de xadrez, com quadradinhos vizinhos de cores diferentes. Ela tem 16 quadradinhos de uma cor e 12 da outra. Cada dominó cobre um quadradinho de cada cor, então só dominós cobririam sempre tantos quadradinhos de uma cor quanto da outra. Como são 16 e 12, não dá, apesar de a escada ter 28 quadradinhos, um número par.",
+        "(c) Cada dominó cobre um quadradinho de cada cor, e só há 12 da cor que aparece menos: cabem no máximo 12 dominós. Eles cobrem 24 quadradinhos e sobram ao menos 4, cada um uma peça de quadradinho: ao todo, ao menos 12 + 4 = 16 peças (com menos dominós, cada dominó a menos troca 1 peça por 2). Dá para chegar a 16: em cada linha da escada, ponha dominós deitados, e as linhas de 1, 3, 5 e 7 quadradinhos deixam um quadradinho solto cada. As linhas de 7, 6, 5, 4, 3 e 2 quadradinhos têm 3 + 3 + 2 + 2 + 1 + 1 = 12 dominós, e há 4 quadradinhos soltos: 12 + 4 = 16 peças."
+      ],
+      "ideia": "Decomponha a figura em partes que você sabe medir; para cobrir com peças, pinte como um tabuleiro de xadrez e compare as cores."
+    },
+    {
+      "id": "obmep-f2-2-q5",
+      "estilo": "obmep-f2",
+      "topico": "paridade",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2023,
+        "fase": 2,
+        "questao": 6,
+        "observacao": "Só a estrutura: fichas em casas de duas cores alternadas, movidas aos pares a cada etapa; a quantidade de fichas nas casas de uma cor muda de 2 em 2, e essa paridade decide o que é possível alcançar."
+      },
+      "enunciado": "Luna tem uma fila de 7 casas, numeradas de 1 a 7 da esquerda para a direita, com uma ficha em cada casa. Em cada lance, Luna escolhe duas fichas diferentes (elas podem estar na mesma casa) e move as duas ao mesmo tempo: cada uma vai para uma casa vizinha, e cada uma pode ir para o lado que quiser, desde que não saia da fila. Casa vizinha é a do lado, com número 1 a mais ou 1 a menos. Uma casa pode ter várias fichas ao mesmo tempo. Juntar as fichas é deixar as 7 fichas na mesma casa. Na figura, cada o é uma ficha e cada colchete mostra uma casa com o seu número.",
+      "figura": " o  o  o  o  o  o  o \n[1][2][3][4][5][6][7]",
+      "erros_previstos": [
+        {
+          "id": "e-um-passo-por-lance",
+          "tipo": "conceito",
+          "descricao": "Responde 16: soma as distâncias das fichas até a casa 2 (1 + 0 + 1 + 2 + 3 + 4 + 5) e supõe que cada lance anda uma casa só.",
+          "origem": "Esquece que cada lance move duas fichas ao mesmo tempo, o que corta a conta pela metade.",
+          "reacao": "Veja quantos elementos se movem de uma vez: isso muda a conta do total a andar."
+        },
+        {
+          "id": "e-so-a-mais-longe",
+          "tipo": "estrategia",
+          "descricao": "Responde 5: conta só os passos da ficha da casa 7 até a casa 2, que é a que mais anda.",
+          "origem": "Olha só a ficha que está mais longe e esquece as outras.",
+          "reacao": "Todos os elementos precisam chegar, e não só o que está mais longe."
+        },
+        {
+          "id": "e-todas",
+          "tipo": "verificacao",
+          "descricao": "Responde 7: acha que as 7 fichas podem ficar ao mesmo tempo em casas de número ímpar.",
+          "origem": "Não olha como cada lance muda a quantidade de fichas nas casas ímpares.",
+          "reacao": "Veja como cada ação muda a quantidade de cada tipo antes de afirmar um máximo."
+        },
+        {
+          "id": "e-nao-muda",
+          "tipo": "conceito",
+          "descricao": "Responde 4: acha que a quantidade de fichas nas casas ímpares nunca muda, e fica com as 4 do começo.",
+          "origem": "Não vê que a ficha que anda troca de casa ímpar para par ou ao contrário.",
+          "reacao": "Quando um elemento muda de tipo, a quantidade de cada tipo pode mudar."
+        },
+        {
+          "id": "e-qualquer-casa",
+          "tipo": "verificacao",
+          "descricao": "Responde 7: acha que dá para juntar as fichas em qualquer casa da fila.",
+          "origem": "Não testa a regra da paridade em cada tipo de casa.",
+          "reacao": "Teste a regra em cada tipo antes de dizer que todos os casos servem."
+        },
+        {
+          "id": "e-troca-par-impar",
+          "tipo": "conceito",
+          "descricao": "Responde 4: conta as casas ímpares (1, 3, 5 e 7) em vez das casas pares.",
+          "origem": "Troca o tipo de casa em que a junção é possível.",
+          "reacao": "Veja de que tipo é a posição possível e conte só as desse tipo."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Qual é o menor número de lances para juntar as 7 fichas na casa 2?",
+              "resposta": {
+                "numerica": {
+                  "valor": "8",
+                  "erros": [
+                    {
+                      "valor": "16",
+                      "erro": "e-um-passo-por-lance"
+                    },
+                    {
+                      "valor": "5",
+                      "erro": "e-so-a-mais-longe"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 8.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-limite",
+                  "tipo": "justificativa",
+                  "descricao": "Calcula que as fichas precisam andar 1 + 0 + 1 + 2 + 3 + 4 + 5 = 16 casas ao todo e que cada lance anda 2 casas, então são pelo menos 8 lances.",
+                  "pontos": 2,
+                  "erro": "e-um-passo-por-lance"
+                },
+                {
+                  "id": "a-exemplo",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra 8 lances que juntam as 7 fichas na casa 2.",
+                  "pontos": 2
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Depois de alguns lances, qual é o maior número de fichas que pode haver, ao mesmo tempo, nas casas de número ímpar?",
+              "resposta": {
+                "numerica": {
+                  "valor": "6",
+                  "erros": [
+                    {
+                      "valor": "7",
+                      "erro": "e-todas"
+                    },
+                    {
+                      "valor": "4",
+                      "erro": "e-nao-muda"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 6.",
+                  "pontos": 2
+                },
+                {
+                  "id": "b-invariante",
+                  "tipo": "justificativa",
+                  "descricao": "Explica que toda ficha que anda troca de casa ímpar para par ou ao contrário, então num lance a quantidade nas casas ímpares muda em 2 para menos, 0 ou 2 para mais; como começa em 4, é sempre par e não chega a 7.",
+                  "pontos": 3,
+                  "erro": "e-todas"
+                },
+                {
+                  "id": "b-exemplo",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra lances que deixam 6 fichas em casas ímpares.",
+                  "pontos": 2,
+                  "erro": "e-nao-muda"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Em quantas casas da fila é possível juntar as 7 fichas?",
+              "resposta": {
+                "numerica": {
+                  "valor": "3",
+                  "erros": [
+                    {
+                      "valor": "7",
+                      "erro": "e-qualquer-casa"
+                    },
+                    {
+                      "valor": "4",
+                      "erro": "e-troca-par-impar"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 3.",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-impar",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que juntar numa casa ímpar deixaria 7 fichas, um número ímpar, nas casas ímpares, o que o item (b) não permite.",
+                  "pontos": 3,
+                  "erro": "e-qualquer-casa"
+                },
+                {
+                  "id": "c-par",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que dá para juntar as fichas nas casas 2, 4 e 6.",
+                  "pontos": 2,
+                  "erro": "e-troca-par-impar"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) As fichas das casas 1, 2, 3, 4, 5, 6 e 7 precisam andar 1 + 0 + 1 + 2 + 3 + 4 + 5 = 16 casas até a casa 2. Cada lance anda 2 casas, uma de cada ficha, então são pelo menos 16 ÷ 2 = 8 lances. Dá para fazer em 8: no lance 1, as fichas das casas 1 e 3 vão para a casa 2; nos lances 2 a 5, as fichas das casas 6 e 7 andam juntas para a esquerda (a da casa 6 chega à casa 2 e a da casa 7 chega à casa 3); no lance 6, a ficha que está na casa 3 vai para a 2 e a da casa 5 vai para a 4; nos lances 7 e 8, as duas fichas que estão na casa 4 andam juntas para a casa 3 e depois para a casa 2. Mínimo: 8 lances.",
+        "(b) Começam 4 fichas em casas ímpares (casas 1, 3, 5 e 7). Toda ficha que anda troca de casa ímpar para par ou ao contrário; então, num lance, a quantidade nas casas ímpares muda em 2 para menos, em 0 ou em 2 para mais, e continua par. Por isso 7 não é possível. Dá para chegar a 6 num só lance: a ficha da casa 2 vai para a 3 e a da casa 4 vai para a 5. O maior número é 6.",
+        "(c) Juntar as fichas numa casa ímpar deixaria 7 fichas nas casas ímpares, número ímpar, o que o item (b) não permite. Nas casas pares dá: a casa 2 pelos 8 lances do item (a); a casa 6 pelos mesmos lances, espelhados; e a casa 4 em 6 lances: 3 lances com as fichas das casas 1 e 7 andando uma para a outra, 2 com as das casas 2 e 6 e 1 com as das casas 3 e 5. Dá para juntar em 3 casas: 2, 4 e 6."
+      ],
+      "ideia": "Veja o que cada lance muda em todas as fichas ao mesmo tempo: a paridade da quantidade nas casas ímpares decide o que se alcança."
+    },
+    {
+      "id": "obmep-f2-2-q6",
+      "estilo": "obmep-f2",
+      "topico": "contagem-por-listagem",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 2,
+        "questao": 6,
+        "observacao": "Só a estrutura: caminhos num tabuleiro com três tipos de passo, pintado com três cores que se sucedem a cada passo; contar os caminhos curtos que voltam ao início e usar a sequência de cores para decidir onde um caminho pode terminar e se ele passa por todas as casas."
+      },
+      "enunciado": "O robô de Vitor anda num tabuleiro de 4 linhas e 4 colunas, e cada casa tem uma letra. De cima para baixo, a primeira linha é A, B, C, A; a segunda é B, C, A, B; a terceira é C, A, B, C; e a quarta é A, B, C, A (é o que mostra a figura). A cada passo, o robô vai para a casa vizinha da direita, para a casa de baixo ou para a casa que fica uma linha acima e uma coluna à esquerda (a diagonal), e nunca sai do tabuleiro. Um caminho é a sequência de passos que o robô dá; dois caminhos são diferentes se algum passo, contado desde o primeiro, é diferente. Um passeio completo pisa nas 16 casas e não pisa duas vezes em nenhuma; a casa de saída conta como pisada.",
+      "figura": "A B C A\nB C A B\nC A B C\nA B C A",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-a-borda",
+          "tipo": "verificacao",
+          "descricao": "Responde 6: conta as 3 × 2 × 1 ordens de um passo de cada tipo, sem olhar a borda do tabuleiro.",
+          "origem": "Conta todas as ordens dos três tipos de passo e não confere se cada passo cabe no tabuleiro.",
+          "reacao": "As bordas limitam as possibilidades: confira cada uma das ordens."
+        },
+        {
+          "id": "e-ignora-o-ciclo",
+          "tipo": "conceito",
+          "descricao": "Não percebe que a letra da casa muda a cada passo sempre na mesma ordem (A, B, C, A, ...) e tenta casos sem usar essa regra.",
+          "origem": "Olha passo a passo, sem ver que as letras se repetem de três em três passos.",
+          "reacao": "Procure o que se repete a cada ação: uma regra que se repete reduz os casos."
+        },
+        {
+          "id": "e-so-conta-casas",
+          "tipo": "estrategia",
+          "descricao": "Explica só com o número total de casas do tabuleiro, sem comparar quantas casas de cada letra o passeio e o tabuleiro têm.",
+          "origem": "Compara apenas o total de casas e não as letras.",
+          "reacao": "Compare também quantos de cada tipo existem nos dois lados, e não só o total."
+        },
+        {
+          "id": "e-todas-da-letra",
+          "tipo": "verificacao",
+          "descricao": "Responde 6: conta todas as casas com a letra A, sem ver que uma delas não é alcançada.",
+          "origem": "Acha que ter a letra certa basta para a casa ser alcançada.",
+          "reacao": "Ter o tipo certo não basta: confira se a quantidade de ações chega até lá."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Saindo da casa do canto de cima à esquerda, quantos caminhos de 3 passos terminam nessa mesma casa?",
+              "resposta": {
+                "numerica": {
+                  "valor": "2",
+                  "erros": [
+                    {
+                      "valor": "6",
+                      "erro": "e-esquece-a-borda"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 2.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-um-de-cada",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que, para voltar à casa de saída, o caminho usa um passo de cada tipo (direita, baixo e diagonal).",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-borda",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que, saindo do canto, a diagonal não pode vir antes dos outros dois passos e lista os 2 caminhos: direita, baixo, diagonal e baixo, direita, diagonal.",
+                  "pontos": 2,
+                  "erro": "e-esquece-a-borda"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "O robô começa numa casa B. Mostre que ele não consegue fazer um passeio completo.",
+              "criterios": [
+                {
+                  "id": "b-letras",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que cada passo leva de A para B, de B para C e de C para A, então as letras de um passeio se repetem sempre nessa ordem.",
+                  "pontos": 4,
+                  "erro": "e-ignora-o-ciclo"
+                },
+                {
+                  "id": "b-contagem",
+                  "tipo": "justificativa",
+                  "descricao": "Conclui que um passeio pelas 16 casas a partir de B passaria por 6 casas B, 5 C e 5 A, mas o tabuleiro tem 5 casas B, 5 C e 6 A.",
+                  "pontos": 3,
+                  "erro": "e-so-conta-casas"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Saindo da casa do canto de cima à direita, o robô dá 6 passos. Em quantas casas diferentes ele pode parar?",
+              "resposta": {
+                "numerica": {
+                  "valor": "5",
+                  "erros": [
+                    {
+                      "valor": "6",
+                      "erro": "e-todas-da-letra"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 5.",
+                  "pontos": 2
+                },
+                {
+                  "id": "c-letra",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que 6 passos levam de A para A (a letra se repete a cada 3 passos), então o robô só pode parar nas 6 casas A.",
+                  "pontos": 3,
+                  "erro": "e-ignora-o-ciclo"
+                },
+                {
+                  "id": "c-longe",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que a casa A do canto de baixo à esquerda não pode ser alcançada (pede ao menos 3 diagonais, que sobem, e por isso ao menos 6 descidas: ao menos 9 passos) e que as outras 5 casas A são alcançadas.",
+                  "pontos": 2,
+                  "erro": "e-todas-da-letra"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Para voltar à casa de saída, os passos têm de se anular: o caminho usa um passo de cada tipo (direita, baixo e diagonal), que podem vir em 3 × 2 × 1 = 6 ordens. Saindo do canto de cima à esquerda, a diagonal não pode ser o primeiro passo nem o segundo, porque sairia do tabuleiro, então fica por último: direita, baixo, diagonal e baixo, direita, diagonal. São 2 caminhos.",
+        "(b) Cada passo leva de A para B, de B para C e de C para A, então as letras de um passeio se repetem sempre na ordem A, B, C. Um passeio pelas 16 casas a partir de uma casa B passaria pelas letras B, C, A, B, C, A e assim por diante, até a 16ª casa: 6 casas B, 5 casas C e 5 casas A. Mas o tabuleiro tem 5 casas B, 5 casas C e 6 casas A. Não dá.",
+        "(c) A cada passo a letra avança uma posição (A, B, C, A, ...), e a cada 3 passos volta à mesma. Em 6 passos o robô sai de uma casa A e para numa casa A: só as 6 casas A podem ser o fim. A casa A do canto de baixo à esquerda não serve: andar 3 colunas para a esquerda pede ao menos 3 diagonais (cada passo para a direita pede mais uma), que sobem ao menos 3 linhas; para terminar 3 linhas abaixo da saída, são ao menos 3 + 3 = 6 passos para baixo: ao menos 9 passos ao todo, mais que os 6 do robô. As outras 5 casas A são alcançadas; por exemplo, baixo, baixo, baixo, diagonal, baixo, direita chega à casa de baixo à direita, e baixo, baixo, baixo, diagonal, diagonal, diagonal chega à casa de cima à esquerda. O robô pode parar em 5 casas."
+      ],
+      "ideia": "Veja o que cada passo faz com a letra da casa: a repetição das letras limita onde o robô pode estar."
+    }
+  ]
+}

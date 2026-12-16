@@ -1,0 +1,16 @@
+{
+  "descricao": "ano fora da faixa",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/referencias/0/ano",
+      "valor": 1900
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-prova",
+      "caminho": "referencias[0].ano"
+    }
+  ]
+}

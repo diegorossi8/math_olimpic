@@ -1,0 +1,36 @@
+{
+  "descricao": "quadro sem regiões (todo escrever perde o alvo)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/quadro/regioes",
+      "valor": []
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "regiao-vazia",
+      "caminho": "quadro.regioes"
+    },
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "etapas[1].passos[1].escrever"
+    },
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "etapas[2].passos[2].escrever"
+    },
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "etapas[2].passos[3].escrever"
+    },
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "etapas[3].passos[2].escrever"
+    },
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "etapas[4].passos[1].escrever"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "valor negativo",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/valor",
+      "valor": -1
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "json",
+      "caminho": "questoes[0].valor"
+    }
+  ]
+}

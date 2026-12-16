@@ -1,0 +1,19 @@
+{
+  "descricao": "3 itens de variação (sem v1; o não padrão some junto)",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/etapas/3/passos/1"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "variacao-quantidade",
+      "caminho": "etapas[3]"
+    },
+    {
+      "regra": "variacao-cobertura",
+      "caminho": "etapas[3]"
+    }
+  ]
+}

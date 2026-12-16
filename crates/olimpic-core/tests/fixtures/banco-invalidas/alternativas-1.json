@@ -1,0 +1,15 @@
+{
+  "descricao": "quatro alternativas",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/questoes/0/gabarito/objetiva/alternativas/4"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "alternativas",
+      "caminho": "questoes[0].gabarito.objetiva.alternativas"
+    }
+  ]
+}

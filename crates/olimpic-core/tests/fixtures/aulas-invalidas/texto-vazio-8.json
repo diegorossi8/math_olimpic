@@ -1,0 +1,16 @@
+{
+  "descricao": "entrada do quadro sem texto",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/quadro/regioes/3/entradas/0/texto",
+      "valor": ""
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "quadro.regioes[3].entradas[0].texto"
+    }
+  ]
+}

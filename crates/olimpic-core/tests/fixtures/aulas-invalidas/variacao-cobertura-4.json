@@ -1,0 +1,22 @@
+{
+  "descricao": "sem generalização (v4 só `padrao`); o último item também não generaliza",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/3/passos/5/pergunta/variacao/categorias",
+      "valor": [
+        "padrao"
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "variacao-cobertura",
+      "caminho": "etapas[3]"
+    },
+    {
+      "regra": "variacao-final",
+      "caminho": "etapas[3].passos[5].pergunta"
+    }
+  ]
+}

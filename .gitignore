@@ -1,0 +1,25 @@
+# Fluxo Claude Code (fora do git)
+out/
+.claude/state/
+.claude/settings.local.json
+
+# Build / dependências (ajuste conforme a stack)
+node_modules/
+dist/
+build/
+target/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+coverage/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# Provas oficiais baixadas pelo usuário (referência local; direitos dos organizadores, fora do git)
+provas/

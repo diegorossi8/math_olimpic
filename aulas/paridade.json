@@ -1,0 +1,915 @@
+{
+  "versao_formato": 1,
+  "id": "paridade",
+  "titulo": "Paridade: o que não muda de par para ímpar",
+  "topico": "Paridade",
+  "plano": {
+    "ponto_central": "Quando um processo se repete, procure o que não muda a cada passo (a paridade de uma soma, de uma contagem); se o fim pedido tem a paridade contrária, ele é impossível, por mais tentativas que se façam",
+    "ponto_dificil": "Achar que ímpar menos ímpar dá ímpar, confundir a regra da diferença com a da soma, concluir que é impossível só porque as tentativas falharam (ou que é possível por um exemplo só) e usar um invariante que não vale para a regra nova",
+    "ponto_chave": "Par com par e ímpar com ímpar dão par, e par com ímpar dá ímpar; por isso dois números e a diferença entre eles têm a mesma paridade, e a soma da lousa não muda de paridade",
+    "pre_requisito": "Par e ímpar, soma de 1 a n e múltiplos de 2 (aula de critérios de divisibilidade)"
+  },
+  "referencias": [
+    {
+      "id": "ref-canguru-2023-e-q10",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2023,
+      "questao": 10,
+      "observacao": "Só a estrutura: pesos de 1 a n, um fica de fora e os outros equilibram uma balança; a soma dos que ficam tem de ser par, e depois se confere a divisão"
+    },
+    {
+      "id": "ref-obmep-2024-n1-f2-q2",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 2,
+      "questao": 2,
+      "observacao": "Só a estrutura: pedaços de papel numa cesta, cortados em 3 ou em 5 partes que voltam para a cesta; cada corte soma um número par de pedaços, então a paridade do total não muda"
+    },
+    {
+      "id": "ref-opm-2023-q3",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2023,
+      "questao": 3,
+      "observacao": "Só a estrutura: três pessoas trocam objetos dois a dois muitas vezes; cada troca inverte o sentido de quem vence quem, e o número de trocas, par ou ímpar, decide o resultado"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-testa-um-caso",
+      "tipo": "verificacao",
+      "descricao": "Conclui por um exemplo só, ou diz que é impossível porque não achou um jeito, sem usar o que não muda",
+      "origem": "Confunde não ter achado com não existir, e um caso que deu certo com todos os casos",
+      "reacao": "Um exemplo, ou a falta dele, não decide. Procure o que não muda, como a paridade."
+    },
+    {
+      "id": "e-impar-menos-impar",
+      "tipo": "conceito",
+      "descricao": "Acha que ímpar menos ímpar dá ímpar: conta 3 ímpares depois de apagar o 3 e o 5",
+      "origem": "Mistura a regra de par e ímpar da soma com a da diferença",
+      "reacao": "Ímpar menos ímpar dá par: saem dois ímpares e entra um par."
+    },
+    {
+      "id": "e-confunde-soma-com-diferenca",
+      "tipo": "leitura",
+      "descricao": "Trata a regra da diferença como a da soma: acha que sobra sempre 36, ou que o maior que sobra é 21",
+      "origem": "Lê \"escreva a diferença\" e conta como se escrevesse a soma dos dois",
+      "reacao": "A regra escreve a diferença, e não a soma. O que se mantém é a paridade da soma."
+    },
+    {
+      "id": "e-invariante-errado",
+      "tipo": "estrategia",
+      "descricao": "Usa um invariante que não vale para a regra nova: acha que virar 3 moedas também deixa as coroas sempre pares, ou conta uma coroa por jogada",
+      "origem": "Leva a regra de virar 2 moedas para outra jogada sem conferir o que muda",
+      "reacao": "Veja o que uma jogada muda nas coroas, e use só o que vale para este problema."
+    },
+    {
+      "id": "e-ignora-a-paridade",
+      "tipo": "estrategia",
+      "descricao": "Não olha a paridade da soma: aceita que sobre 0, 2 ou 4 com os números de 1 a 5, ou que 5 números somando 31 sejam todos pares",
+      "origem": "Tenta valores ao acaso, sem perguntar se a soma deixa a paridade pedida",
+      "reacao": "Antes de tentar, veja a paridade da soma. Ela já diz o que é possível."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "1 a 10: troca dois pela diferença; sobra 4?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "soma 55, ímpar → o último é ímpar → não"
+          },
+          {
+            "id": "q-um-jeito",
+            "texto": "(10, 9), (8, 7), (6, 5), (4, 3), (2, 1) → cinco 1 → sobra 1"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "7 moedas, vira 2: coroas mudam 0 ou 2 → sempre par → 7 coroas: não"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Jeitos de pensar",
+        "entradas": [
+          {
+            "id": "q-casos",
+            "texto": "1, 2, 3: soma 6 → sobra par"
+          },
+          {
+            "id": "q-soma",
+            "texto": "7 + 3 = 10 e 7 − 3 = 4: mesma paridade"
+          },
+          {
+            "id": "q-impares",
+            "texto": "ímpares: mudam 0 ou 2; começam 5 → ficam ímpares"
+          },
+          {
+            "id": "q-pode-sobrar",
+            "texto": "pode sobrar: ímpar, como o 1; um par, nunca"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-tres",
+            "texto": "vira 3: a paridade muda a cada jogada → 4 jogadas"
+          },
+          {
+            "id": "q-var-nove",
+            "texto": "4 coroas, vira 2: sempre par → 9 coroas: não"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "procure o que não muda: a paridade da soma, ou de quantas moedas têm coroa"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "se o fim pedido tem a outra paridade, é impossível; se tem a mesma, mostre um jeito"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-soma-1-a-10",
+            "uso": "verificacao",
+            "enunciado": "Quanto é a soma dos números de 1 a 10?",
+            "resposta": {
+              "numerica": {
+                "valor": "55"
+              }
+            },
+            "explicacao": "1 + 10, 2 + 9, 3 + 8, 4 + 7 e 5 + 6 dão 11 cada: 5 × 11 = 55."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-7-mais-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 7 + 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "10"
+              }
+            },
+            "explicacao": "7 + 3 = 10."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-7-menos-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 7 − 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "7 − 3 = 4."
+          }
+        },
+        {
+          "fala": "Guarde 55, 10 e 4: vamos usá-los já já."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é paridade: o que não muda de par para ímpar. Vamos a um jogo na lousa."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Na lousa estão os números de 1 a 10. A cada passo, a Bia apaga dois deles."
+        },
+        {
+          "fala": "No lugar, ela escreve a diferença entre o maior e o menor. Depois de 9 passos, sobra um número só."
+        },
+        {
+          "fala": "Esse número pode ser 4? Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, teste jogadas no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: casos pequenos. Com 1, 2 e 3, a soma é 6, e o que sobra é sempre par: 0 ou 2."
+        },
+        {
+          "escrever": "q-casos"
+        },
+        {
+          "fala": "Agora com 1 a 10, um jeito de jogar: (10, 9), (8, 7), (6, 5), (4, 3) e (2, 1) dão cinco números 1."
+        },
+        {
+          "fala": "Dois 1 dão 0, duas vezes. Depois 0 e 0 dão 0, e 0 e 1 dão 1. Sobra 1, que é ímpar."
+        },
+        {
+          "fala": "Um exemplo não prova nada sozinho: sobrou 1, mas e o 4? Preciso de um argumento."
+        },
+        {
+          "escrever": "q-um-jeito"
+        },
+        {
+          "fala": "Segundo jeito: a soma de todos. Com 7 e 3, a soma é 7 + 3 = 10 e a diferença é 7 − 3 = 4."
+        },
+        {
+          "fala": "Os dois são pares. Par com par e ímpar com ímpar dão par; par com ímpar dá ímpar."
+        },
+        {
+          "fala": "Trocar dois números pela diferença tira da soma o dobro do menor: um número par."
+        },
+        {
+          "escrever": "q-soma"
+        },
+        {
+          "fala": "A soma começa em 55, que é ímpar. Fica ímpar até o fim, então o último número é ímpar."
+        },
+        {
+          "fala": "O 4 é par, então não pode sobrar. Sem testar nenhuma jogada."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Terceiro jeito: contar os ímpares. Apagar dois ímpares e escrever um par tira 2 ímpares."
+        },
+        {
+          "fala": "Nos outros casos, a quantidade de ímpares não muda. Começa com 5 ímpares: 1, 3, 5, 7 e 9."
+        },
+        {
+          "fala": "Cinco é ímpar, e a quantidade de ímpares continua ímpar. No fim, sobra 1 ímpar: o último número."
+        },
+        {
+          "escrever": "q-impares"
+        },
+        {
+          "fala": "E o que pode sobrar? Um ímpar, como o 1 do jogo. Mas nunca um número par."
+        },
+        {
+          "escrever": "q-pode-sobrar"
+        },
+        {
+          "fala": "Segundo exemplo: 7 moedas, todas com cara. Em cada jogada, viramos exatamente 2 moedas."
+        },
+        {
+          "fala": "O número de coroas muda em 0 ou em 2, e começa em 0: fica sempre par."
+        },
+        {
+          "fala": "Para todas ficarem com coroa, seriam 7 coroas, que é ímpar. É impossível."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com os números de 1 a 8 e a mesma regra."
+        },
+        {
+          "pergunta": {
+            "id": "ex-soma-1-a-8",
+            "uso": "verificacao",
+            "enunciado": "Quanto é a soma dos números de 1 a 8?",
+            "resposta": {
+              "numerica": {
+                "valor": "36"
+              }
+            },
+            "explicacao": "1 + 8, 2 + 7, 3 + 6 e 4 + 5 dão 9 cada: 4 × 9 = 36."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-impares-depois",
+            "uso": "verificacao",
+            "enunciado": "Na lousa estão os números de 1 a 8. Na primeira jogada, apagam o 3 e o 5 e escrevem a diferença. Quantos números ímpares ficam na lousa?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-impar-menos-impar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Eram 4 ímpares: 1, 3, 5 e 7. Saem o 3 e o 5, e entra 5 − 3 = 2, que é par. Ficam 2 ímpares."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-paridade-final",
+            "uso": "verificacao",
+            "enunciado": "Na lousa estão os números de 1 a 8. Apagam-se dois deles e escreve-se a diferença entre o maior e o menor, até sobrar um só. O número que sobra no fim é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Pode ser par ou ímpar",
+                    "erro": "e-testa-um-caso"
+                  },
+                  {
+                    "texto": "Sempre 36",
+                    "erro": "e-confunde-soma-com-diferenca"
+                  },
+                  {
+                    "texto": "Sempre par"
+                  },
+                  {
+                    "texto": "Sempre ímpar"
+                  },
+                  {
+                    "texto": "Sempre 0"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Sempre par: a soma 36 é par e continua par a cada jogada, então o último número é par."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-pode-sobrar",
+            "uso": "verificacao",
+            "enunciado": "Na mesma lousa, de 1 a 8, qual destes números pode sobrar no fim?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "1"
+                  },
+                  {
+                    "texto": "3"
+                  },
+                  {
+                    "texto": "0"
+                  },
+                  {
+                    "texto": "7"
+                  },
+                  {
+                    "texto": "36",
+                    "erro": "e-confunde-soma-com-diferenca"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "0 pode sobrar: o último número é par. Um jeito: (8, 7), (6, 5), (4, 3) e (2, 1) dão quatro 1, e quatro 1 levam a 0."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-1-a-6",
+            "uso": "variacao",
+            "enunciado": "Com os números de 1 a 6 e a regra da diferença, o número que sobra é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Sempre par"
+                  },
+                  {
+                    "texto": "Pode ser par ou ímpar",
+                    "erro": "e-testa-um-caso"
+                  },
+                  {
+                    "texto": "Sempre ímpar"
+                  },
+                  {
+                    "texto": "Sempre 21",
+                    "erro": "e-confunde-soma-com-diferenca"
+                  },
+                  {
+                    "texto": "Sempre 1"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Sempre ímpar: a soma 21 é ímpar e continua ímpar, então o último número é ímpar.",
+            "variacao": {
+              "funcao": "Fixar o método da soma com outra lousa",
+              "muda": "os números (1 a 8 vira 1 a 6)",
+              "permanece": "a soma e a sua paridade",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o jogo muda: em vez de números, moedas. Cada jogada vira exatamente 3 moedas."
+        },
+        {
+          "pergunta": {
+            "id": "v-tres-moedas",
+            "uso": "variacao",
+            "enunciado": "Dez moedas, todas com cara. A cada jogada, viram-se exatamente 3 moedas. Qual é o menor número de jogadas para todas ficarem com coroa?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "3"
+                  },
+                  {
+                    "texto": "4"
+                  },
+                  {
+                    "texto": "5"
+                  },
+                  {
+                    "texto": "10",
+                    "erro": "e-invariante-errado"
+                  },
+                  {
+                    "texto": "Nenhum: é impossível",
+                    "erro": "e-invariante-errado"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "4 jogadas bastam: 3 + 3 + 1 + 3 = 10 coroas, porque cada jogada soma 3 coroas, ou 1. Em 3 jogadas, no máximo 9 coroas.",
+            "variacao": {
+              "funcao": "Trocar virar 2 por virar 3 e ver o que muda",
+              "muda": "a jogada vira 3 moedas",
+              "permanece": "o número de coroas depois de cada jogada",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-tres"
+        },
+        {
+          "fala": "Agora volto a virar 2 moedas, mas com outro ponto de partida e outro alvo."
+        },
+        {
+          "pergunta": {
+            "id": "v-nove-moedas",
+            "uso": "variacao",
+            "enunciado": "Nove moedas, 4 com coroa e 5 com cara. Virando exatamente 2 moedas por jogada, com quantas jogadas todas ficam com coroa?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "1"
+                  },
+                  {
+                    "texto": "2"
+                  },
+                  {
+                    "texto": "3"
+                  },
+                  {
+                    "texto": "5",
+                    "erro": "e-invariante-errado"
+                  },
+                  {
+                    "texto": "Nenhum: o número de coroas fica sempre par"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Nenhum: o número de coroas fica sempre par. Virar 2 muda as coroas em 2, 0 ou −2, e 4 é par. Para 9 coroas, que é ímpar, não há jogada.",
+            "variacao": {
+              "funcao": "Mostrar que o alvo tem a paridade errada",
+              "muda": "o alvo (7 coroas vira 9, com 4 de partida)",
+              "permanece": "virar 2 moedas por jogada",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-nove"
+        },
+        {
+          "fala": "Agora um caso de borda: qual é o maior número que pode sobrar?"
+        },
+        {
+          "pergunta": {
+            "id": "v-maior-final",
+            "uso": "variacao",
+            "enunciado": "Com os números de 1 a 6 e a regra da diferença, qual é o maior número que pode sobrar?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "21",
+                    "erro": "e-confunde-soma-com-diferenca"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O último é ímpar e nunca passa de 6, então no máximo 5. Um jeito: (2, 1) dá 1, (3, 1) dá 2, (5, 2) dá 3, (4, 3) dá 1 e (6, 1) dá 5.",
+            "variacao": {
+              "funcao": "Achar o maior valor que a paridade e a lousa permitem",
+              "muda": "o que se pede (o maior que sobra)",
+              "permanece": "o último número é ímpar",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho inverso: sobrou um número, ache o que foi apagado antes de começar."
+        },
+        {
+          "pergunta": {
+            "id": "v-qual-apagou",
+            "uso": "variacao",
+            "enunciado": "Na lousa estavam os números de 1 a 7, e alguém apagou um deles antes de começar. Com a regra da diferença, no fim sobrou 2. Qual número pode ter sido apagado?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Qualquer um",
+                    "erro": "e-testa-um-caso"
+                  },
+                  {
+                    "texto": "O 1, o 3, o 5 ou o 7"
+                  },
+                  {
+                    "texto": "Só o 7"
+                  },
+                  {
+                    "texto": "Nenhum: é impossível"
+                  },
+                  {
+                    "texto": "O 2, o 4 ou o 6"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "O 2, o 4 ou o 6: o 2 que sobrou é par, então a soma que ficou na lousa é par. Sem o 7, por exemplo, a soma é 21, ímpar.",
+            "variacao": {
+              "funcao": "Inverter: dado o resultado, achar o que foi apagado",
+              "muda": "o que se pede (de achar o final para achar o apagado)",
+              "permanece": "a soma tem de ter a paridade do número que sobra",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral por trás de tudo isso."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Numa lousa, dois números P e Q (com P maior ou igual a Q) são trocados por P − Q. Depois da troca, a soma de todos os números da lousa",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Fica igual",
+                    "erro": "e-confunde-soma-com-diferenca"
+                  },
+                  {
+                    "texto": "Diminui P − Q"
+                  },
+                  {
+                    "texto": "Diminui 2 × Q"
+                  },
+                  {
+                    "texto": "Diminui P + Q"
+                  },
+                  {
+                    "texto": "Pode aumentar"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Diminui 2 × Q: a soma perde P + Q e ganha P − Q, e essa queda é sempre um número par.",
+            "variacao": {
+              "funcao": "Generalizar o que a troca faz com a soma",
+              "muda": "os números viram letras",
+              "permanece": "a soma só cai de um número par",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: procure o que não muda, como a paridade da soma ou de quantas moedas têm coroa."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Se o fim pedido tem a outra paridade, é impossível. Se tem a mesma, mostre um jeito."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-1-a-9",
+            "uso": "verificacao",
+            "enunciado": "Com os números de 1 a 9 e a regra da diferença, o último número pode ser 8?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Sim, se começar pelo 9",
+                    "erro": "e-testa-um-caso"
+                  },
+                  {
+                    "texto": "Não: ele é sempre 45",
+                    "erro": "e-confunde-soma-com-diferenca"
+                  },
+                  {
+                    "texto": "Não: ele é sempre ímpar"
+                  },
+                  {
+                    "texto": "Sim"
+                  },
+                  {
+                    "texto": "Não: ele é sempre 0"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Não: ele é sempre ímpar. A soma 45 é ímpar e continua ímpar, então o último número nunca é 8."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-1-a-5",
+            "uso": "saida",
+            "enunciado": "Com os números de 1 a 5 e a regra da diferença, qual destes pode sobrar?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "0",
+                    "erro": "e-ignora-a-paridade"
+                  },
+                  {
+                    "texto": "2",
+                    "erro": "e-ignora-a-paridade"
+                  },
+                  {
+                    "texto": "3"
+                  },
+                  {
+                    "texto": "4",
+                    "erro": "e-ignora-a-paridade"
+                  },
+                  {
+                    "texto": "15",
+                    "erro": "e-confunde-soma-com-diferenca"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "3 pode sobrar: a soma 15 é ímpar, então o último número é ímpar, e só o 3 serve. Um jeito: (5, 2) dá 3, (4, 1) dá 3, (3, 3) dá 0 e (3, 0) dá 3."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-seis-moedas",
+            "uso": "saida",
+            "enunciado": "Seis moedas, todas com cara. Virando exatamente 2 moedas por jogada, dá para ficar com exatamente 3 coroas?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Sim, com 3 jogadas",
+                    "erro": "e-invariante-errado"
+                  },
+                  {
+                    "texto": "Sim, com 2 jogadas"
+                  },
+                  {
+                    "texto": "Não: o número de coroas é sempre par"
+                  },
+                  {
+                    "texto": "Sim, com 1 jogada"
+                  },
+                  {
+                    "texto": "Sim, com 4 jogadas"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Não: o número de coroas é sempre par. Cada jogada muda as coroas em 2, 0 ou −2, e começa em 0; 3 é ímpar."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-pares-no-maximo",
+            "uso": "saida",
+            "enunciado": "Cinco números inteiros positivos somam 31. Quantos deles, no máximo, podem ser pares?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-ignora-a-paridade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Cinco pares somariam um número par, e 31 é ímpar. Com 4 pares dá: 2 + 4 + 6 + 8 + 11 = 31. O máximo é 4."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo do Canguru, da OBMEP e da OPM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-pesos",
+            "uso": "pratica",
+            "enunciado": "A Nina tem 7 pesos, de 1, 2, 3, 4, 5, 6 e 7 quilos. Ela põe 6 deles numa balança de dois pratos, deixa 1 de fora, e a balança fica equilibrada. Qual peso pode ter ficado de fora?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Só o de 4 quilos",
+                    "erro": "e-testa-um-caso"
+                  },
+                  {
+                    "texto": "O de 1, o de 3, o de 5 ou o de 7 quilos"
+                  },
+                  {
+                    "texto": "O de 2, o de 4 ou o de 6 quilos"
+                  },
+                  {
+                    "texto": "Só o de 7 quilos"
+                  },
+                  {
+                    "texto": "Qualquer um"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "O de 2, o de 4 ou o de 6 quilos: a soma 28 menos o peso de fora tem de ser par, e dá para equilibrar em cada caso.",
+            "referencia": "ref-canguru-2023-e-q10",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-pedacos",
+            "uso": "pratica",
+            "enunciado": "Numa caixa há 4 pedaços de cartolina. A cada vez, a Lia pega um pedaço e o rasga em 3, ou o Téo pega um pedaço e o rasga em 7. Os pedaços voltam para a caixa. Qual destes números de pedaços pode aparecer na caixa?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "51"
+                  },
+                  {
+                    "texto": "75"
+                  },
+                  {
+                    "texto": "99"
+                  },
+                  {
+                    "texto": "100"
+                  },
+                  {
+                    "texto": "2.025"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "100 pode aparecer: rasgar em 3 soma 2 pedaços e rasgar em 7 soma 6, então o total só muda de um número par. Começa com 4, e só aparecem pares.",
+            "referencia": "ref-obmep-2024-n1-f2-q2",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-trocas",
+            "uso": "pratica",
+            "enunciado": "O Rui, a Sol e o Téo estão sentados em fila, nessa ordem. Exatamente 7 vezes, dois deles trocam de lugar. Qual destas ordens pode aparecer no fim?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Rui, Sol, Téo"
+                  },
+                  {
+                    "texto": "Sol, Téo, Rui"
+                  },
+                  {
+                    "texto": "Téo, Rui, Sol"
+                  },
+                  {
+                    "texto": "Sol, Rui, Téo"
+                  },
+                  {
+                    "texto": "Nenhuma: é impossível",
+                    "erro": "e-testa-um-caso"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Sol, Rui, Téo: cada troca inverte a paridade da ordem, e 7 trocas é um número ímpar. Essa ordem sai de 1 troca; as outras três pedem um número par.",
+            "referencia": "ref-opm-2023-q3",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

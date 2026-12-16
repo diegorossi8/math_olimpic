@@ -1,0 +1,18 @@
+{
+  "descricao": "entrada escrita de novo na síntese",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/4/passos/-",
+      "valor": {
+        "escrever": "q-metodo-1"
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "quadro-reescrito",
+      "caminho": "etapas[4].passos[2].escrever"
+    }
+  ]
+}

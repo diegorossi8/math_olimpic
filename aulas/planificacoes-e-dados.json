@@ -1,0 +1,798 @@
+{
+  "versao_formato": 1,
+  "id": "planificacoes-e-dados",
+  "titulo": "Planificações e dados: faces opostas",
+  "topico": "Visão espacial: planificações do cubo e dados",
+  "plano": {
+    "ponto_central": "Numa planificação com uma fileira de 4 casas, as faces opostas são as que pulam uma na fileira, e as duas abas (uma de cada lado da fileira) são opostas entre si; faces que se encostam na planificação nunca são opostas. No dado comum, as opostas somam 7 e as seis faces somam 21",
+    "ponto_dificil": "Tomar faces lado a lado como opostas; achar que as pontas da fileira são opostas; esquecer a face de baixo; num canto, escolher duas faces opostas; responder a face oposta em vez da pedida",
+    "ponto_chave": "Pular uma na fileira; montar o cubo na cabeça a partir de uma base; eliminar as 4 vizinhas",
+    "pre_requisito": "Aulas pilhas-de-cubos e girar-e-espelhar"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2019-n1-q9",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "fase": 1,
+      "questao": 9,
+      "observacao": "Só a estrutura: duas vistas do mesmo cubo, com uma face em comum, mostram vizinhas de faces diferentes; acha-se a oposta de uma face. Aqui são cores, duas fotos ditas em palavras e a pergunta sobre outra face"
+    },
+    {
+      "id": "ref-obmep-2022-n1-q16",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 1,
+      "questao": 16,
+      "observacao": "Só a estrutura: dados iguais montados de uma planificação formam um bloco; para a menor soma à mostra, em cada dado aparecem três faces vizinhas, e opostas não se encontram. Aqui são quatro cubos numerados num bloco de 2 por 2 apoiado na mesa"
+    },
+    {
+      "id": "ref-obmep-2024-n1-q18",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 1,
+      "questao": 18,
+      "observacao": "Só a estrutura: dados comuns empilhados com faces encostadas de soma fixa; um número visível na lateral decide a pilha. Aqui são quatro dados, soma 8, o 4 no terceiro, e pede-se a face na mesa"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-lado-a-lado",
+      "tipo": "conceito",
+      "descricao": "Toma faces que se encostam como opostas: 6 em vez de 3",
+      "origem": "Confunde estar ao lado na planificação com estar do outro lado do cubo",
+      "reacao": "Faces que se encostam, na planificação ou na foto, não são opostas."
+    },
+    {
+      "id": "e-pontas-opostas",
+      "tipo": "conceito",
+      "descricao": "Toma as pontas da fileira como opostas: 2 em vez de 4",
+      "origem": "Acha que a casa mais longe na fileira fica do outro lado",
+      "reacao": "As pontas da fileira de 4 se encostam ao fechar; opostas são as que pulam uma."
+    },
+    {
+      "id": "e-esquece-a-de-baixo",
+      "tipo": "execucao",
+      "descricao": "Tira só a face de cima da soma das seis: 19 em vez de 16",
+      "origem": "Esquece que a face de baixo também fica fora dos lados",
+      "reacao": "A face de baixo também sai da soma: é a oposta da de cima."
+    },
+    {
+      "id": "e-ignora-opostas",
+      "tipo": "conceito",
+      "descricao": "Num canto, junta faces opostas: 6 em vez de 7",
+      "origem": "Escolhe os menores números sem ver que duas são opostas",
+      "reacao": "Num canto se encontram três faces vizinhas; duas opostas nunca se encontram."
+    },
+    {
+      "id": "e-oposta-em-vez-da-face",
+      "tipo": "leitura",
+      "descricao": "Responde a oposta da face pedida: 3 em vez de 4",
+      "origem": "Acha a face certa e depois responde a que fica do outro lado",
+      "reacao": "Confira qual face a pergunta pede: a que você achou ou a oposta a ela?"
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "fileira 1 2 6 5; 3 sobre o 2; 4 sob o 6"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "oposto do 3: 4"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "6 oposto ao 1: casa 3 = 1 + 2"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "2 em cima: 21 − 2 − 5 = 14"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-pular",
+            "texto": "1–6, 2–5, 3–4"
+          },
+          {
+            "id": "q-montar",
+            "texto": "base 2: teto 5; 3 e 4 frente e fundo"
+          },
+          {
+            "id": "q-eliminar",
+            "texto": "vizinhas do 3: 2, 1, 6, 5"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "pontas da fileira se encostam"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-pontas",
+            "texto": "2 4 5 3: 2–5, 4–3"
+          },
+          {
+            "id": "q-var-mesa",
+            "texto": "17 → embaixo 21 − 17 = 4"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "fileira de 4: pule uma; as duas abas são opostas"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "dado comum: opostas somam 7; tudo soma 21"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-soma-de-1-a-6",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 1 + 2 + 3 + 4 + 5 + 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "21"
+              }
+            },
+            "explicacao": "21: 1 + 2 + 3 = 6, 4 + 5 + 6 = 15, e 6 + 15 = 21."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-21-menos-7",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 21 − 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "14"
+              }
+            },
+            "explicacao": "14: 21 − 7 = 14, porque 14 + 7 = 21."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-7-menos-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 7 − 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "5"
+              }
+            },
+            "explicacao": "5: 7 − 2 = 5, porque 5 + 2 = 7."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem num dado."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é o cubo aberto numa folha. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Planificação é o cubo aberto e esticado: 6 quadrados ligados pelos lados."
+        },
+        {
+          "fala": "Faces opostas são as que ficam em lados contrários do cubo, sem se encostar."
+        },
+        {
+          "fala": "Esta planificação tem uma fileira de 4 casas, com 1, 2, 6 e 5, da esquerda para a direita."
+        },
+        {
+          "fala": "O 3 fica encostado em cima do 2, e o 4, encostado embaixo do 6. Esses dois são as abas."
+        },
+        {
+          "fala": "Montado o cubo, que número fica oposto ao 3?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe a planificação no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: pular uma. Na fileira, o 1 é oposto ao 6, e o 2, ao 5."
+        },
+        {
+          "fala": "Sobram o 3 e o 4, as duas abas: eles são opostos entre si."
+        },
+        {
+          "escrever": "q-pular"
+        },
+        {
+          "fala": "Segundo jeito: montar o cubo. Com o 2 como base, o 1 e o 6 sobem dos lados."
+        },
+        {
+          "fala": "O 5 dobra e vira o teto, e as abas fecham a frente e o fundo: o 4 fica de frente para o 3."
+        },
+        {
+          "escrever": "q-montar"
+        },
+        {
+          "fala": "Terceiro jeito: eliminar. Ao fechar, o 3 encosta no 2, no 1, no 6 e no 5."
+        },
+        {
+          "fala": "O único que não encosta no 3 é o 4. Então o 4 é o oposto."
+        },
+        {
+          "escrever": "q-eliminar"
+        },
+        {
+          "fala": "Cuidado: o 1 e o 5 estão nas pontas da fileira, mas se encostam ao fechar. Não são opostos."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Os três jeitos deram o mesmo: o oposto do 3 é o 4."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "As abas são opostas mesmo em casas diferentes da fileira: o 3 sobre o 2, o 4 sob o 6."
+        },
+        {
+          "fala": "Agora o caminho inverso: em que casa da fileira o 6 fica oposto ao 1?"
+        },
+        {
+          "fala": "O 1 está na 1ª casa. Pulando uma, o oposto está duas casas depois: a 3ª, a casa do 6."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo: o dado comum, em que as faces opostas somam 7."
+        },
+        {
+          "fala": "As seis faces somam 1 + 2 + 3 + 4 + 5 + 6 = 21."
+        },
+        {
+          "fala": "Com o 2 em cima, embaixo fica 7 − 2 = 5. Os quatro lados somam 21 − 2 − 5 = 14."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Canto do cubo é onde três faces se encontram."
+        },
+        {
+          "fala": "Dado na mesa: a face de baixo não aparece, e as outras cinco ficam à mostra."
+        },
+        {
+          "fala": "Agora é a sua vez, num problema novo: a fileira tem 2, 6, 3 e 1."
+        },
+        {
+          "fala": "O 4 fica encostado em cima do 6, e o 5, encostado embaixo do 6."
+        },
+        {
+          "pergunta": {
+            "id": "ex-oposto-do-2",
+            "uso": "verificacao",
+            "enunciado": "Uma planificação de cubo tem uma fileira de 4 casas com 2, 6, 3 e 1, da esquerda para a direita. O 4 fica encostado em cima do 6, e o 5, encostado embaixo do 6. Montado o cubo, que número fica oposto ao 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-lado-a-lado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: na fileira, pulando uma casa, o 2 e o 3 são opostos."
+          }
+        },
+        {
+          "fala": "Agora, uma das abas."
+        },
+        {
+          "pergunta": {
+            "id": "ex-oposto-do-4",
+            "uso": "verificacao",
+            "enunciado": "Uma planificação de cubo tem uma fileira de 4 casas com 2, 6, 3 e 1, da esquerda para a direita. O 4 fica encostado em cima do 6, e o 5, encostado embaixo do 6. Montado o cubo, que número fica oposto ao 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-lado-a-lado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5: o 4 e o 5 são as duas abas, e as abas são opostas."
+          }
+        },
+        {
+          "fala": "Agora, o cubo na mesa."
+        },
+        {
+          "pergunta": {
+            "id": "ex-lados",
+            "uso": "verificacao",
+            "enunciado": "Uma planificação de cubo tem uma fileira de 4 casas com 2, 6, 3 e 1, da esquerda para a direita. O 4 fica encostado em cima do 6, e o 5, encostado embaixo do 6. Montado, o cubo fica na mesa com o 2 em cima. Quanto somam as quatro faces dos lados?",
+            "resposta": {
+              "numerica": {
+                "valor": "16",
+                "erros": [
+                  {
+                    "valor": "19",
+                    "erro": "e-esquece-a-de-baixo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "16: as seis faces somam 21; o 2 está em cima e o 3, oposto a ele, embaixo; 21 − 2 − 3 = 16."
+          }
+        },
+        {
+          "fala": "Agora, um canto."
+        },
+        {
+          "pergunta": {
+            "id": "ex-canto",
+            "uso": "verificacao",
+            "enunciado": "Uma planificação de cubo tem uma fileira de 4 casas com 2, 6, 3 e 1, da esquerda para a direita. O 4 fica encostado em cima do 6, e o 5, encostado embaixo do 6. Montado o cubo, qual é a menor soma dos números das três faces que se encontram num canto?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-ignora-opostas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "7: num canto há uma face de cada par de opostas, e o menor de cada par dá 1 + 2 + 4 = 7."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, outra planificação do mesmo tipo."
+        },
+        {
+          "pergunta": {
+            "id": "v-cruz",
+            "uso": "variacao",
+            "enunciado": "Uma planificação de cubo tem uma fileira de 4 casas com 3, 5, 4 e 2, da esquerda para a direita. O 1 fica encostado em cima do 4, e o 6, encostado embaixo do 4. Montado o cubo, que número fica oposto ao 5?",
+            "resposta": {
+              "numerica": {
+                "valor": "2"
+              }
+            },
+            "explicacao": "2: na fileira, pulando uma casa, o 5 e o 2 são opostos.",
+            "variacao": {
+              "funcao": "Achar o oposto em outra planificação de fileira",
+              "muda": "os números e a casa das abas",
+              "permanece": "pular uma casa na fileira",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora a planificação em escada, sem fileira de 4."
+        },
+        {
+          "pergunta": {
+            "id": "v-escada",
+            "uso": "variacao",
+            "enunciado": "Uma planificação de cubo é uma escada de 6 casas: o 1 e o 2 lado a lado; embaixo do 2, o 3, e à direita do 3, o 4; embaixo do 4, o 5, e à direita do 5, o 6. Montado o cubo, que número fica oposto ao 1?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-lado-a-lado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: na escada de 6 casas, a oposta fica 3 casas adiante na sequência: o 1 e o 4 são opostos.",
+            "variacao": {
+              "funcao": "Achar o oposto numa planificação em escada",
+              "muda": "a forma: uma escada, e não uma fileira",
+              "permanece": "faces que se encostam não são opostas",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora as pontas da fileira."
+        },
+        {
+          "pergunta": {
+            "id": "v-pontas",
+            "uso": "variacao",
+            "enunciado": "Uma planificação de cubo tem uma fileira de 4 casas com 2, 4, 5 e 3, da esquerda para a direita. O 1 fica encostado em cima do 4, e o 6, encostado embaixo do 4. Montado o cubo, que número fica oposto ao 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-pontas-opostas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: na fileira, pulando uma casa, o 3 e o 4 são opostos; o 2, na outra ponta, encosta no 3 ao fechar.",
+            "variacao": {
+              "funcao": "Ver que as pontas da fileira não são opostas",
+              "muda": "a pergunta: o oposto de uma ponta",
+              "permanece": "pular uma casa na fileira",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-pontas"
+        },
+        {
+          "fala": "Agora as duas abas nas pontas da fileira."
+        },
+        {
+          "pergunta": {
+            "id": "v-tampas-nas-pontas",
+            "uso": "variacao",
+            "enunciado": "Uma planificação de cubo tem uma fileira de 4 casas com 1, 2, 3 e 4, da esquerda para a direita. O 5 fica encostado em cima do 1, e o 6, encostado embaixo do 4. Montado o cubo, que número fica oposto ao 5?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "1",
+                    "erro": "e-lado-a-lado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: as duas abas são sempre opostas, mesmo nas pontas; o 5 encosta no 1, que não é o oposto.",
+            "variacao": {
+              "funcao": "Pôr as abas nas pontas da fileira",
+              "muda": "a posição das abas: nas pontas",
+              "permanece": "as duas abas são opostas",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho inverso: o dado comum."
+        },
+        {
+          "pergunta": {
+            "id": "v-mesa",
+            "uso": "variacao",
+            "enunciado": "Um dado comum está na mesa. As cinco faces à mostra somam 17. Que número está na face de baixo?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-oposta-em-vez-da-face"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: as seis faces somam 21, e 21 − 17 = 4 é a face que não aparece, a de baixo.",
+            "variacao": {
+              "funcao": "Inverter: dada a soma à mostra, achar a face de baixo",
+              "muda": "o que se pede: a face escondida",
+              "permanece": "as seis faces somam 21",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-mesa"
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Um dado comum está na mesa com o número N em cima. As quatro faces dos lados somam",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "21 − 2 × N"
+                  },
+                  {
+                    "texto": "7 + N"
+                  },
+                  {
+                    "texto": "Sempre 14"
+                  },
+                  {
+                    "texto": "21 − N",
+                    "erro": "e-esquece-a-de-baixo"
+                  },
+                  {
+                    "texto": "14 − N"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Sempre 14: as seis faces somam 21, e saem a de cima e a de baixo, que juntas valem 7; 21 − 7 = 14.",
+            "variacao": {
+              "funcao": "Generalizar a soma dos lados do dado comum",
+              "muda": "o número de cima vira uma letra",
+              "permanece": "as seis faces somam 21 e opostas somam 7",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: numa fileira de 4, pule uma casa; as duas abas são opostas."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "No dado comum, as faces opostas somam 7, e as seis faces somam 21."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-cinco-a-mostra",
+            "uso": "verificacao",
+            "enunciado": "Um dado comum está na mesa com o 5 em cima. Quanto somam as cinco faces à mostra?",
+            "resposta": {
+              "numerica": {
+                "valor": "19"
+              }
+            },
+            "explicacao": "19: a face de baixo é 7 − 5 = 2, e as cinco à mostra somam 21 − 2 = 19."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-oposto",
+            "uso": "saida",
+            "enunciado": "Uma planificação de cubo tem uma fileira de 4 casas com 6, 2, 1 e 5, da esquerda para a direita. O 3 fica encostado em cima do 1, e o 4, encostado embaixo do 1. Montado o cubo, que número fica oposto ao 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "1",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-lado-a-lado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "1: na fileira, pulando uma casa, o 6 e o 1 são opostos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-mesa",
+            "uso": "saida",
+            "enunciado": "Um dado comum está na mesa. As cinco faces à mostra somam 20. Que número está na face de cima?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "1",
+                    "erro": "e-oposta-em-vez-da-face"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: a face de baixo é 21 − 20 = 1, e a de cima é a oposta a ela, 6."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-canto",
+            "uso": "saida",
+            "enunciado": "Num cubo numerado, o 1 é oposto ao 2, o 3 ao 4 e o 5 ao 6. Qual é a menor soma dos números das três faces que se encontram num canto?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-ignora-opostas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "9: num canto há uma face de cada par de opostas, e o menor de cada par dá 1 + 3 + 5 = 9."
+          }
+        },
+        {
+          "fala": "Agora, três problemas de prova. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-fotos",
+            "uso": "pratica",
+            "enunciado": "Um cubo tem cada face de uma cor: azul, verde, roxa, preta, branca e cinza. Numa foto, a face de cima é azul, a da frente é verde e a da direita é roxa. Noutra, a de cima é azul, a da frente é preta e a da direita é branca. Que cor fica oposta à verde?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "A roxa",
+                    "erro": "e-lado-a-lado"
+                  },
+                  {
+                    "texto": "A cinza"
+                  },
+                  {
+                    "texto": "A azul",
+                    "erro": "e-lado-a-lado"
+                  },
+                  {
+                    "texto": "A preta"
+                  },
+                  {
+                    "texto": "A branca"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "A preta: a cinza fica embaixo; em volta da azul, em ordem, ficam verde, roxa, preta e branca; a verde é oposta à preta.",
+            "referencia": "ref-obmep-2019-n1-q9",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-quatro-dados",
+            "uso": "pratica",
+            "enunciado": "Quatro cubos numerados iguais foram montados a partir da mesma planificação: uma fileira de 4 casas com 1, 3, 2 e 6, com o 4 encostado em cima do 3 e o 5, encostado embaixo do 2. Os quatro formam um bloco de 2 por 2 apoiado na mesa. Qual é a menor soma possível dos números à mostra, isto é, os de cima e os dos lados de fora do bloco?",
+            "resposta": {
+              "numerica": {
+                "valor": "32",
+                "erros": [
+                  {
+                    "valor": "24",
+                    "erro": "e-ignora-opostas"
+                  }
+                ]
+              }
+            },
+            "explicacao": "32: em cada cubo aparecem três faces de um canto, e a menor soma de um canto é 1 + 3 + 4 = 8; 4 × 8 = 32.",
+            "referencia": "ref-obmep-2022-n1-q16",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-pilha-dados",
+            "uso": "pratica",
+            "enunciado": "Quatro dados comuns estão empilhados na mesa. Em cada par de faces encostadas, a de cima de um dado e a de baixo do seguinte, a soma é 8. Na frente do terceiro dado, contando de baixo, aparece o 4. Que número está encostado na mesa?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-oposta-em-vez-da-face"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: a face de baixo de cada dado é 1 a mais que a do anterior; só começando em 3 o 4 fica de lado no 3º dado.",
+            "referencia": "ref-obmep-2024-n1-q18",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

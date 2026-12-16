@@ -1,0 +1,16 @@
+{
+  "descricao": "figura só com espaços",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/figura",
+      "valor": "  "
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "questoes[1].figura"
+    }
+  ]
+}

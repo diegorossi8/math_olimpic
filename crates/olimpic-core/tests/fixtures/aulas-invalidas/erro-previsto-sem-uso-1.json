@@ -1,0 +1,22 @@
+{
+  "descricao": "erro previsto que nada aponta",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/erros_previstos/-",
+      "valor": {
+        "id": "e-sinal",
+        "tipo": "verificacao",
+        "descricao": "d",
+        "origem": "o",
+        "reacao": "r"
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "erro-previsto-sem-uso",
+      "caminho": "erros_previstos[2]"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "s3 com alternativas repetidas",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/5/passos/2/pergunta/resposta/multipla_escolha/alternativas/3/texto",
+      "valor": " 30 e 20 "
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "alternativas",
+      "caminho": "etapas[5].passos[2].pergunta.resposta.multipla_escolha.alternativas[3].texto"
+    }
+  ]
+}

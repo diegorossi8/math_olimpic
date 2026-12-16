@@ -1,0 +1,100 @@
+{
+  "versao_formato": 1,
+  "areas": [
+    { "id": "area-1", "nome": "Primeira área" },
+    { "id": "area-2", "nome": "Segunda área" }
+  ],
+  "topicos": [
+    {
+      "id": "topico-a",
+      "nome": "Tópico A",
+      "area": "area-1",
+      "descricao": "O que o tópico A ensina.",
+      "aulas_previstas": 2,
+      "aulas": ["aula-a"]
+    },
+    {
+      "id": "topico-b",
+      "nome": "Tópico B",
+      "area": "area-2",
+      "descricao": "O que o tópico B ensina.",
+      "pre_requisitos": ["topico-a"],
+      "aulas_previstas": 1
+    },
+    {
+      "id": "topico-c",
+      "nome": "Tópico C",
+      "area": "area-2",
+      "descricao": "Tópico sem questão na amostra, só com evidência.",
+      "pre_requisitos": ["topico-b"],
+      "aulas_previstas": 1,
+      "evidencias": [
+        {
+          "id": "ev-obm-2019-q3",
+          "prova": "OBM",
+          "nivel": "Nível 1",
+          "ano": 2019,
+          "questao": 3,
+          "observacao": "Só a estrutura: fixture de teste"
+        }
+      ]
+    }
+  ],
+  "blocos": [
+    { "id": "bloco-1", "nome": "Primeiro bloco", "topicos": ["topico-a", "topico-b"] },
+    { "id": "bloco-2", "nome": "Segundo bloco", "topicos": ["topico-c"] }
+  ],
+  "fontes": [
+    {
+      "id": "obmep-2025-f1",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questoes": 2,
+      "acesso": "publico",
+      "onde": "https://exemplo.org/obmep-2025.pdf",
+      "observacao": "Fixture de teste"
+    },
+    {
+      "id": "canguru-2025",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2025,
+      "questoes": 2,
+      "acesso": "arquivo_do_usuario",
+      "onde": "provas/canguru-2025.pdf (origem: https://exemplo.org/canguru)",
+      "observacao": "Fixture de teste"
+    },
+    {
+      "id": "obm-2025",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "questoes": 2,
+      "acesso": "publico",
+      "onde": "https://exemplo.org/obm-2025.pdf",
+      "observacao": "Fixture de teste"
+    },
+    {
+      "id": "opm-2025",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2025,
+      "questoes": 2,
+      "acesso": "publico",
+      "onde": "http://exemplo.org/opm-2025.pdf",
+      "observacao": "Fixture de teste"
+    }
+  ],
+  "classificacao": [
+    { "fonte": "obmep-2025-f1", "questao": 1, "topico": "topico-a" },
+    { "fonte": "obmep-2025-f1", "questao": 2, "topico": "topico-a" },
+    { "fonte": "canguru-2025", "questao": 1, "topico": "topico-a" },
+    { "fonte": "canguru-2025", "questao": 2, "topico": "topico-a" },
+    { "fonte": "obm-2025", "questao": 1, "topico": "topico-a" },
+    { "fonte": "obm-2025", "questao": 2, "topico": "topico-b" },
+    { "fonte": "opm-2025", "questao": 1, "topico": "topico-a" },
+    { "fonte": "opm-2025", "questao": 2, "topico": "topico-b" }
+  ]
+}

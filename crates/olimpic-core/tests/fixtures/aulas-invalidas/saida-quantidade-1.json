@@ -1,0 +1,15 @@
+{
+  "descricao": "só 2 itens de saída (s3 removida)",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/etapas/5/passos/2"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "saida-quantidade",
+      "caminho": "etapas[5]"
+    }
+  ]
+}

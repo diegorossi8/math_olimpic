@@ -1,0 +1,16 @@
+{
+  "descricao": "solução sem passos",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/solucao",
+      "valor": []
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "solucao-ausente",
+      "caminho": "questoes[0].solucao"
+    }
+  ]
+}

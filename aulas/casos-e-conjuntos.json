@@ -1,0 +1,786 @@
+{
+  "versao_formato": 1,
+  "id": "casos-e-conjuntos",
+  "titulo": "Grupos que se cruzam: contar sem repetir",
+  "topico": "Contagem por casos e conjuntos: grupos que se cruzam e complementar",
+  "plano": {
+    "ponto_central": "Quando dois grupos se cruzam, quem está nos dois foi contado duas vezes na soma: tire essa parte uma vez, e quem não está em nenhum é o total menos os que estão em pelo menos um",
+    "ponto_dificil": "Somar os grupos sem tirar quem está nos dois; tirar os do meio duas vezes; confundir \"faz inglês\" com \"só inglês\" e \"pelo menos um\" com \"nenhum\"",
+    "ponto_chave": "Começar o diagrama pelo meio (quem está nos dois) e separar a turma em quatro casos sem sobra: só um grupo, só o outro, os dois e nenhum",
+    "pre_requisito": "Princípio multiplicativo e listagem organizada (bloco de contagem I) e contas de cabeça com dezenas"
+  },
+  "referencias": [
+    {
+      "id": "ref-canguru-2023-e-q12",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2023,
+      "questao": 12,
+      "observacao": "Só a estrutura: o mesmo grupo é cortado de dois jeitos que se cruzam, e a conta precisa não contar duas vezes quem está nos dois cortes. Aqui o grupo é de crianças, os cortes são saber nadar e usar boné, e se pede quem fica fora dos dois"
+    },
+    {
+      "id": "ref-canguru-2024-e-q3",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2024,
+      "questao": 3,
+      "observacao": "Só a estrutura: num quadriculado, pintam-se linhas e colunas inteiras e contam-se os quadradinhos sem repetir os do cruzamento. Aqui se pede quantos têm tinta, e a questão pede quantos ficam sem"
+    },
+    {
+      "id": "ref-obmep-2022-n1-q6",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 1,
+      "questao": 6,
+      "observacao": "Só a estrutura: três grupos com itens comuns a só dois deles e itens comuns aos três; contar sem repetir os comuns. Aqui os grupos são alunos de uma escola, os pares incluem os dos três e se pede quem não está em nenhum"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-conta-duas-vezes",
+      "tipo": "conceito",
+      "descricao": "Soma os grupos sem tirar quem está nos dois: 22 + 17 = 39 em vez de 30",
+      "origem": "Acha que somar os grupos já conta cada aluno uma vez, sem ver que quem está nos dois entra em ambos",
+      "reacao": "Quem está nos dois grupos entra duas vezes na soma. Tire essa parte uma vez."
+    },
+    {
+      "id": "e-tira-duas-vezes",
+      "tipo": "execucao",
+      "descricao": "Tira quem está nos dois grupos mais de uma vez: 22 + 17 − 18 = 21 em vez de 30",
+      "origem": "Tira o grupo do meio nos dois lados, quando a soma só o repetiu uma vez",
+      "reacao": "Você tirou os que estão nos dois grupos mais de uma vez. Tire essa parte só uma vez."
+    },
+    {
+      "id": "e-so-e-todos",
+      "tipo": "leitura",
+      "descricao": "Confunde \"faz inglês\" com \"só inglês\", ou \"só uma\" com \"pelo menos uma\": 22 em vez de 13",
+      "origem": "Lê o grupo inteiro onde o pedido é só a parte que não se cruza, ou o contrário",
+      "reacao": "Releia o pedido: \"só um\" não inclui quem está nos dois, e \"pelo menos um\" inclui."
+    },
+    {
+      "id": "e-esquece-o-complementar",
+      "tipo": "leitura",
+      "descricao": "Responde os que estão em pelo menos um quando a pergunta é \"nenhum\": 30 em vez de 10",
+      "origem": "Para na soma dos grupos e esquece de olhar para quem ficou de fora",
+      "reacao": "O pedido é de quem não está em nenhum. Do total, tire quem está em pelo menos um."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "30 alunos: 18 futebol, 15 vôlei, 7 os dois"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "nenhum dos dois: 4"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "4 em nenhum → os dois: 18 + 15 − 26 = 7"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "1 a 30, múltiplos de 2 ou de 3: 15 + 10 − 5 = 20"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-diagrama",
+            "texto": "só futebol 11 + os dois 7 + só vôlei 8 = 26"
+          },
+          {
+            "id": "q-soma",
+            "texto": "18 + 15 − 7 = 26; 30 − 26 = 4"
+          },
+          {
+            "id": "q-tabela",
+            "texto": "vôlei não: 30 − 15 = 15 = 11 + 4"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "18 + 15 = 33 conta os 7 duas vezes"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-dentro",
+            "texto": "vôlei dentro do futebol: 30 − 19 = 11"
+          },
+          {
+            "id": "q-var-impossivel",
+            "texto": "18 + 14 − 5 = 27 passa de 25: impossível"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "comece pelo meio: quem está nos dois entra uma vez só"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "nenhum = total − pelo menos um"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-18-mais-15",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 18 + 15?",
+            "resposta": {
+              "numerica": {
+                "valor": "33"
+              }
+            },
+            "explicacao": "33: 18 + 10 = 28 e 28 + 5 = 33."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-33-menos-7",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 33 − 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "26"
+              }
+            },
+            "explicacao": "26: 33 − 3 = 30 e 30 − 4 = 26."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-15-menos-7",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 15 − 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "8"
+              }
+            },
+            "explicacao": "8: 15 − 5 = 10 e 10 − 2 = 8."
+          }
+        },
+        {
+          "fala": "Guarde 33, 26 e 8: esses números aparecem já, já, num problema de esportes."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é contar grupos que se cruzam sem contar ninguém duas vezes."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Numa turma de 30 alunos, 18 jogam futebol, 15 jogam vôlei e 7 jogam os dois."
+        },
+        {
+          "fala": "Quantos alunos não jogam nenhum dos dois esportes?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe os dois círculos no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: o diagrama. Começo pelo meio, onde ficam os 7 que jogam os dois."
+        },
+        {
+          "fala": "Só futebol: 18 − 7 = 11. Só vôlei: 15 − 7 = 8. Em pelo menos um: 11 + 7 + 8 = 26."
+        },
+        {
+          "escrever": "q-diagrama"
+        },
+        {
+          "fala": "Segundo jeito: some e tire o que se repete. Os 7 dos dois entram duas vezes em 18 + 15."
+        },
+        {
+          "fala": "Então 18 + 15 − 7 = 26 jogam algum esporte. Os outros são 30 − 26 = 4."
+        },
+        {
+          "escrever": "q-soma"
+        },
+        {
+          "fala": "Terceiro jeito: a tabela. Nas linhas, joga futebol, sim ou não. Nas colunas, vôlei, sim ou não."
+        },
+        {
+          "fala": "Sim e sim: 7. Futebol sem vôlei: 11. Vôlei sem futebol: 8. Falta a casa do não e não."
+        },
+        {
+          "fala": "A coluna do vôlei não tem 30 − 15 = 15 alunos, e 15 = 11 + 4. A casa que falta vale 4."
+        },
+        {
+          "escrever": "q-tabela"
+        },
+        {
+          "fala": "Cuidado: 18 + 15 = 33 passa de 30, porque os 7 foram contados duas vezes."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora o caminho inverso: se 4 não jogam nenhum, quantos jogam os dois?"
+        },
+        {
+          "fala": "Em pelo menos um esporte estão 30 − 4 = 26. Como 18 + 15 − 26 = 7, são 7 nos dois."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo: de 1 a 30, quantos números são múltiplos de 2 ou de 3?"
+        },
+        {
+          "fala": "Os múltiplos de 2 são 15 e os de 3 são 10. Os de 6 estão nos dois grupos: são 5."
+        },
+        {
+          "fala": "Então 15 + 10 − 5 = 20 são múltiplos de 2 ou de 3. Nenhum dos dois: 30 − 20 = 10."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema: uma escola de idiomas."
+        },
+        {
+          "fala": "A escola tem 40 alunos. 22 fazem inglês, 17 fazem espanhol e 9 fazem as duas línguas."
+        },
+        {
+          "pergunta": {
+            "id": "ex-so-ingles",
+            "uso": "verificacao",
+            "enunciado": "Quantos alunos fazem só inglês?",
+            "resposta": {
+              "numerica": {
+                "valor": "13",
+                "erros": [
+                  {
+                    "valor": "22",
+                    "erro": "e-so-e-todos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "13: dos 22 do inglês, 9 também fazem espanhol, e 22 − 9 = 13 fazem só inglês."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-pelo-menos-um",
+            "uso": "verificacao",
+            "enunciado": "Quantos alunos fazem pelo menos uma das duas línguas?",
+            "resposta": {
+              "numerica": {
+                "valor": "30",
+                "erros": [
+                  {
+                    "valor": "39",
+                    "erro": "e-conta-duas-vezes"
+                  },
+                  {
+                    "valor": "21",
+                    "erro": "e-tira-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "30: 22 + 17 conta os 9 duas vezes, então 22 + 17 − 9 = 30."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-nenhum",
+            "uso": "verificacao",
+            "enunciado": "Quantos alunos não fazem nenhuma das duas línguas?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "30",
+                    "erro": "e-esquece-o-complementar"
+                  },
+                  {
+                    "valor": "1",
+                    "erro": "e-conta-duas-vezes"
+                  },
+                  {
+                    "valor": "19",
+                    "erro": "e-tira-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "10: 30 fazem pelo menos uma língua, e 40 − 30 = 10 não fazem nenhuma."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-os-dois",
+            "uso": "verificacao",
+            "enunciado": "Em outra escola, com 40 alunos, 22 fazem inglês, 17 fazem espanhol e 6 não fazem nenhuma das duas. Quantos fazem as duas?",
+            "resposta": {
+              "numerica": {
+                "valor": "5"
+              }
+            },
+            "explicacao": "5: 40 − 6 = 34 fazem pelo menos uma, e 22 + 17 − 34 = 5 fazem as duas."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Agora os grupos são múltiplos, e não alunos. Dois números formam os dois grupos."
+        },
+        {
+          "pergunta": {
+            "id": "v-multiplos-2-ou-5",
+            "uso": "variacao",
+            "enunciado": "Quantos números de 1 a 50 são múltiplos de 2 ou de 5?",
+            "resposta": {
+              "numerica": {
+                "valor": "30",
+                "erros": [
+                  {
+                    "valor": "35",
+                    "erro": "e-conta-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "30: são 25 múltiplos de 2 e 10 de 5, e os 5 de 10 estão nos dois: 25 + 10 − 5 = 30.",
+            "variacao": {
+              "funcao": "Contar múltiplos de dois números sem repetir",
+              "muda": "os grupos são de números, e não de alunos",
+              "permanece": "somar e tirar o que está nos dois",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora todo mundo de um grupo também está no outro. Pense em como fica o diagrama."
+        },
+        {
+          "pergunta": {
+            "id": "v-dentro",
+            "uso": "variacao",
+            "enunciado": "Numa turma de 30 alunos, 19 jogam futebol e 8 jogam vôlei, e todo mundo que joga vôlei também joga futebol. Quantos não jogam nenhum dos dois?",
+            "resposta": {
+              "numerica": {
+                "valor": "11",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-conta-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "11: os 8 do vôlei já estão entre os 19 do futebol, e 30 − 19 = 11 ficam de fora.",
+            "variacao": {
+              "funcao": "Ver um grupo inteiro dentro do outro",
+              "muda": "todo aluno do vôlei também joga futebol",
+              "permanece": "o diagrama começa pelo meio",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-dentro"
+        },
+        {
+          "fala": "Agora confira com cuidado os números desta turma."
+        },
+        {
+          "pergunta": {
+            "id": "v-impossivel",
+            "uso": "variacao",
+            "enunciado": "Numa turma de 25 alunos, 18 leem gibi, 14 leem livro e 5 leem os dois. Quantos não leem nenhum dos dois?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "0"
+                  },
+                  {
+                    "texto": "2"
+                  },
+                  {
+                    "texto": "5"
+                  },
+                  {
+                    "texto": "7"
+                  },
+                  {
+                    "texto": "Nenhum valor: 18 + 14 − 5 = 27 passa dos 25 alunos"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Nenhum valor: 18 + 14 − 5 = 27 passa dos 25 alunos, então uma turma assim não existe.",
+            "variacao": {
+              "funcao": "Mostrar que a turma não pode existir",
+              "muda": "os grupos somados passam do total",
+              "permanece": "somar e tirar o que está nos dois",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-impossivel"
+        },
+        {
+          "fala": "Agora todos os alunos jogam alguma coisa. Descubra quantos estão nos dois."
+        },
+        {
+          "pergunta": {
+            "id": "v-todos-jogam",
+            "uso": "variacao",
+            "enunciado": "Os 30 alunos de uma turma jogam pelo menos um dos dois esportes: 18 jogam futebol e 15 jogam vôlei. Quantos jogam os dois?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "33",
+                    "erro": "e-conta-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: 18 + 15 = 33 passa dos 30 por 3, e esses 3 foram contados duas vezes: 18 + 15 − 30 = 3.",
+            "variacao": {
+              "funcao": "Ver o caso em que ninguém fica de fora",
+              "muda": "nenhum aluno fica fora dos dois esportes",
+              "permanece": "somar e tirar o que está nos dois",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho de volta: dado quem fica de fora, ache o tamanho da turma."
+        },
+        {
+          "pergunta": {
+            "id": "v-total",
+            "uso": "variacao",
+            "enunciado": "Numa turma, 14 alunos fazem natação, 11 fazem judô, 4 fazem os dois e 6 não fazem nenhum. Quantos alunos tem a turma?",
+            "resposta": {
+              "numerica": {
+                "valor": "27",
+                "erros": [
+                  {
+                    "valor": "31",
+                    "erro": "e-conta-duas-vezes"
+                  },
+                  {
+                    "valor": "23",
+                    "erro": "e-tira-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "27: 14 + 11 − 4 = 21 fazem algum esporte, e 21 + 6 = 27 alunos.",
+            "variacao": {
+              "funcao": "Inverter: dado quem fica de fora, achar o total",
+              "muda": "o que se pede (o total, e não quem fica de fora)",
+              "permanece": "os quatro casos da turma",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Numa turma de T alunos, F estão num grupo, V estão no outro e D estão nos dois. Os alunos que não estão em nenhum são",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "T − F − V",
+                    "erro": "e-conta-duas-vezes"
+                  },
+                  {
+                    "texto": "T − (F + V − 2 × D)",
+                    "erro": "e-tira-duas-vezes"
+                  },
+                  {
+                    "texto": "T − (F + V − D)"
+                  },
+                  {
+                    "texto": "F + V − D",
+                    "erro": "e-esquece-o-complementar"
+                  },
+                  {
+                    "texto": "T − D"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "T − (F + V − D): F + V conta os D duas vezes, então tira-se D uma vez e o resultado sai do total T.",
+            "variacao": {
+              "funcao": "Generalizar a conta de quem não está em nenhum",
+              "muda": "os números viram letras",
+              "permanece": "total menos os que estão em pelo menos um",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: comece pelo meio. Quem está nos dois grupos entra uma vez só."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Para quem não está em nenhum grupo, tire do total os que estão em pelo menos um."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-2-ou-3-ate-20",
+            "uso": "verificacao",
+            "enunciado": "Quantos números de 1 a 20 são múltiplos de 2 ou de 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "13",
+                "erros": [
+                  {
+                    "valor": "16",
+                    "erro": "e-conta-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "13: são 10 múltiplos de 2 e 6 de 3, e os 3 de 6 estão nos dois: 10 + 6 − 3 = 13."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-nenhum",
+            "uso": "saida",
+            "enunciado": "Numa turma de 32 alunos, 20 gostam de pizza, 15 gostam de lasanha e 8 gostam das duas. Quantos não gostam de nenhuma?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "13",
+                    "erro": "e-tira-duas-vezes"
+                  },
+                  {
+                    "valor": "27",
+                    "erro": "e-esquece-o-complementar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5: 20 + 15 − 8 = 27 gostam de alguma, e 32 − 27 = 5 não gostam de nenhuma."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-so-um",
+            "uso": "saida",
+            "enunciado": "Numa festa com 40 convidados, 26 comeram bolo, 19 comeram torta e 11 comeram os dois. Quantos comeram só uma das duas coisas?",
+            "resposta": {
+              "numerica": {
+                "valor": "23",
+                "erros": [
+                  {
+                    "valor": "34",
+                    "erro": "e-so-e-todos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "23: só bolo são 26 − 11 = 15, só torta são 19 − 11 = 8, e 15 + 8 = 23."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-multiplos-3-ou-4",
+            "uso": "saida",
+            "enunciado": "Quantos números de 1 a 48 são múltiplos de 3 ou de 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "24",
+                "erros": [
+                  {
+                    "valor": "28",
+                    "erro": "e-conta-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "24: são 16 múltiplos de 3 e 12 de 4, e os 4 de 12 estão nos dois: 16 + 12 − 4 = 24."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo do Canguru e da OBMEP. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-creche",
+            "uso": "pratica",
+            "enunciado": "Numa creche há 20 crianças. 12 sabem nadar e 9 usam boné. Entre as que usam boné, 5 sabem nadar. Quantas crianças não sabem nadar e não usam boné?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "16",
+                    "erro": "e-esquece-o-complementar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: 12 + 9 − 5 = 16 sabem nadar ou usam boné, e 20 − 16 = 4 não fazem nenhuma das duas coisas.",
+            "referencia": "ref-canguru-2023-e-q12",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-azulejos",
+            "uso": "pratica",
+            "enunciado": "Uma parede tem 5 fileiras de azulejos, com 8 azulejos em cada. O Teo pintou 2 fileiras inteiras e 3 colunas inteiras. Quantos azulejos foram pintados?",
+            "resposta": {
+              "numerica": {
+                "valor": "25",
+                "erros": [
+                  {
+                    "valor": "31",
+                    "erro": "e-conta-duas-vezes"
+                  },
+                  {
+                    "valor": "19",
+                    "erro": "e-tira-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "25: as fileiras cobrem 2 × 8 = 16, as colunas 3 × 5 = 15, e os 2 × 3 = 6 do cruzamento contam uma vez: 16 + 15 − 6 = 25.",
+            "referencia": "ref-canguru-2024-e-q3",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-tres-instrumentos",
+            "uso": "pratica",
+            "enunciado": "Numa escola de música há 38 alunos. 18 tocam violão, 15 tocam flauta e 12 tocam teclado. 7 tocam violão e flauta, 5 tocam flauta e teclado e 6 tocam violão e teclado, contando em cada par quem toca os três. 3 alunos tocam os três. Quantos não tocam nenhum dos três?",
+            "resposta": {
+              "numerica": {
+                "valor": "8"
+              }
+            },
+            "explicacao": "8: pelas regiões do diagrama, 8 + 6 + 4 + 4 + 2 + 3 + 3 = 30 tocam algum, e 38 − 30 = 8 não tocam nenhum.",
+            "referencia": "ref-obmep-2022-n1-q6",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

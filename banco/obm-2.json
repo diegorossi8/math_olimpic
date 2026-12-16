@@ -1,0 +1,859 @@
+{
+  "versao_formato": 1,
+  "id": "obm-2",
+  "titulo": "Simulado 2 – OBM Nível 1",
+  "simulado": "obm",
+  "questoes": [
+    {
+      "id": "obm-2-q1",
+      "estilo": "obm",
+      "topico": "visao-espacial",
+      "valor": 50,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBM",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "questao": 1,
+        "observacao": "Só a estrutura: um sólido montado com cubinhos em camadas que crescem de cima para baixo, pintado por fora inclusive embaixo; contar os cubinhos e quantos têm um certo número de faces pintadas, pela posição de cada um na camada."
+      },
+      "enunciado": "Telma empilha camadas quadradas de cubinhos iguais, grudados uns nos outros, e faz assim torres em degraus. Cada camada tem 2 cubinhos a mais de lado que a camada logo acima dela (3 × 3, depois 5 × 5, depois 7 × 7, e assim por diante), e a camada logo acima fica centrada sobre ela: sobra uma volta de cubinhos de cada lado. A camada do topo de toda torre é um único cubinho; a camada mais baixa é a base. Terminada a torre, Telma pinta toda face que fica de fora, e também a face de baixo da base, que está apoiada na mesa. Uma face fica pintada quando não encosta em outro cubinho. A figura mostra a torre de 4 camadas vista de frente: cada [] é um cubinho da fileira da frente de uma camada.",
+      "figura": "      []\n    [][][]\n  [][][][][]\n[][][][][][][]",
+      "erros_previstos": [
+        {
+          "id": "e-soma-os-lados",
+          "tipo": "conceito",
+          "descricao": "Responde 25: soma os lados das camadas (1 + 3 + 5 + 7 + 9) em vez de somar os cubinhos de cada camada.",
+          "origem": "Trata o lado de cada camada como se fosse a quantidade de cubinhos dela.",
+          "reacao": "Confira se o que você somou é a quantidade pedida ou apenas uma medida usada para chegar a ela."
+        },
+        {
+          "id": "e-so-a-base",
+          "tipo": "estrategia",
+          "descricao": "Responde 81: conta só os cubinhos da base (9 × 9) e esquece as outras camadas.",
+          "origem": "Acha que o total da torre é o que a base tem.",
+          "reacao": "Releia a pergunta e confira se a sua conta usa todas as partes da figura, e não só uma."
+        },
+        {
+          "id": "e-so-uma-camada",
+          "tipo": "estrategia",
+          "descricao": "Responde 12 no item (b) ou 25 no item (c): olha só uma camada (a de 5 × 5 em (b), o miolo da de 7 × 7 em (c)) e esquece as outras.",
+          "origem": "Para na primeira camada em que acha cubinhos do tipo pedido e não procura nas outras.",
+          "reacao": "Uma parte só não basta: veja se as outras partes também entram na contagem."
+        },
+        {
+          "id": "e-esquece-o-fundo",
+          "tipo": "leitura",
+          "descricao": "Responde 36 no item (b) ou 84 no item (c): trata a base como se o fundo não fosse pintado e conta também 20 (em (b)) ou 49 (em (c)) cubinhos dela.",
+          "origem": "Esquece que a face de baixo da base também é pintada, então os cubinhos de dentro dela não ficam sem tinta e os da beira têm mais uma face.",
+          "reacao": "Volte às definições do enunciado e confira se a sua contagem as respeita em todos os casos."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quantos cubinhos tem a torre de 5 camadas?",
+              "resposta": {
+                "numerica": {
+                  "valor": "165",
+                  "erros": [
+                    {
+                      "valor": "25",
+                      "erro": "e-soma-os-lados"
+                    },
+                    {
+                      "valor": "81",
+                      "erro": "e-so-a-base"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 165.",
+                  "pontos": 4
+                },
+                {
+                  "id": "a-camadas",
+                  "tipo": "justificativa",
+                  "descricao": "Calcula os cubinhos de cada camada pelo lado ao quadrado (1, 9, 25, 49 e 81) e soma: 1 + 9 + 25 + 49 + 81 = 165.",
+                  "pontos": 6,
+                  "erro": "e-soma-os-lados"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Na torre de 4 camadas, quantos cubinhos têm exatamente duas faces pintadas?",
+              "resposta": {
+                "numerica": {
+                  "valor": "16",
+                  "erros": [
+                    {
+                      "valor": "12",
+                      "erro": "e-so-uma-camada"
+                    },
+                    {
+                      "valor": "36",
+                      "erro": "e-esquece-o-fundo"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 16.",
+                  "pontos": 5
+                },
+                {
+                  "id": "b-fundo",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que na base todo cubinho tem a face de baixo pintada: os da beira que não são cantos têm também a face de cima e uma do lado, e os cantos têm quatro faces, então nenhum deles tem exatamente duas.",
+                  "pontos": 8,
+                  "erro": "e-esquece-o-fundo"
+                },
+                {
+                  "id": "b-conta",
+                  "tipo": "justificativa",
+                  "descricao": "Conta, nas camadas entre o topo e a base, os cubinhos da beira que não são cantos, que têm só a face de cima e uma do lado: 3 × 4 = 12 na de 5 × 5 e 1 × 4 = 4 na de 3 × 3, 16 ao todo.",
+                  "pontos": 7,
+                  "erro": "e-so-uma-camada"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Na torre de 5 camadas, quantos cubinhos ficam sem nenhuma face pintada?",
+              "resposta": {
+                "numerica": {
+                  "valor": "35",
+                  "erros": [
+                    {
+                      "valor": "84",
+                      "erro": "e-esquece-o-fundo"
+                    },
+                    {
+                      "valor": "25",
+                      "erro": "e-so-uma-camada"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 35.",
+                  "pontos": 5
+                },
+                {
+                  "id": "c-miolo",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que na base todos os cubinhos têm o fundo pintado e que, em cada camada entre o topo e a base, o miolo fica coberto pela camada logo acima e cercado de outros cubinhos da mesma camada.",
+                  "pontos": 8,
+                  "erro": "e-esquece-o-fundo"
+                },
+                {
+                  "id": "c-soma",
+                  "tipo": "justificativa",
+                  "descricao": "Soma um miolo por camada entre o topo e a base, de 1, 3 × 3 e 5 × 5 cubinhos: 1 + 9 + 25 = 35.",
+                  "pontos": 7,
+                  "erro": "e-so-uma-camada"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Os lados das camadas, de cima para baixo, são 1, 3, 5, 7 e 9, e cada camada é um quadrado: tem 1 × 1 = 1, 3 × 3 = 9, 5 × 5 = 25, 7 × 7 = 49 e 9 × 9 = 81 cubinhos. Somando, 1 + 9 + 25 + 49 + 81 = 165 cubinhos.",
+        "(b) Na torre de 4 camadas, os lados são 1, 3, 5 e 7. Na base, todo cubinho tem a face de baixo pintada: os da beira têm também a face de cima e uma do lado (3 faces, ou 4 nos cantos) e os de dentro só o fundo (1 face), então nenhum tem exatamente duas. Nas camadas de 5 × 5 e de 3 × 3, os cubinhos da beira que não são cantos têm só a face de cima e uma do lado, e os cantos têm uma face a mais; o miolo (os cubinhos de dentro) fica coberto. São 3 × 4 = 12 na camada de 5 × 5 e 1 × 4 = 4 na de 3 × 3. O cubinho do topo tem 5 faces. Ao todo, 12 + 4 = 16 cubinhos com exatamente duas faces pintadas.",
+        "(c) Um cubinho sem nenhuma face pintada tem de estar coberto em cima e embaixo e cercado de outros cubinhos dos lados. Na base, de 9 × 9, todos têm o fundo pintado, e o cubinho do topo tem a face de cima pintada. Em cada camada entre o topo e a base, de 3 × 3, 5 × 5 e 7 × 7, o miolo fica sob a camada logo acima e cercado pelos outros da mesma camada: ele é de 1 × 1, 3 × 3 e 5 × 5, com 1, 9 e 25 cubinhos. Então 1 + 9 + 25 = 35 cubinhos ficam sem tinta."
+      ],
+      "ideia": "A pintura de cada cubinho depende da posição dele na camada e do que está em cima e embaixo dele: separe os cubinhos por posição e conte cada grupo."
+    },
+    {
+      "id": "obm-2-q2",
+      "estilo": "obm",
+      "topico": "perimetro-e-area",
+      "valor": 50,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBM",
+        "nivel": "Nível 1",
+        "ano": 2018,
+        "questao": 1,
+        "observacao": "Só a estrutura: quatro retângulos iguais em volta de um buraco quadrado formam um quadrado, como as pás de um catavento; o lado de fora é comprimento + largura e o buraco é comprimento − largura; contar as escolhas de medidas inteiras que cumprem uma condição."
+      },
+      "enunciado": "Saulo tem quatro tábuas retangulares iguais, de medidas inteiras em centímetros; em cada tábua, o comprimento é maior que a largura. Ele as coloca no chão em volta de um buraco quadrado, como as pás de um catavento: cada tábua encosta uma ponta (o lado menor) no lado maior da tábua seguinte, e nenhuma se sobrepõe a outra. O contorno das quatro tábuas é um quadrado, o quadrado de fora, e o buraco fica no meio dele. A figura mostra uma montagem desse tipo, com outras medidas: cada letra é uma tábua e cada ponto é uma parte do buraco.",
+      "figura": "A A A A A B B\nA A A A A B B\nD D . . . B B\nD D . . . B B\nD D . . . B B\nD D C C C C C\nD D C C C C C",
+      "erros_previstos": [
+        {
+          "id": "e-lado-e-perimetro",
+          "tipo": "conceito",
+          "descricao": "Responde 20: dá o lado do quadrado de fora (80 ÷ 4), que é só o comprimento mais a largura de uma tábua, e não o perímetro dela.",
+          "origem": "Confunde a soma de duas medidas da tábua com o contorno inteiro dela.",
+          "reacao": "Confira se a medida que você achou é a que a pergunta pede, e não uma etapa do caminho."
+        },
+        {
+          "id": "e-area-do-buraco",
+          "tipo": "leitura",
+          "descricao": "Responde 64: calcula a área do buraco (8 × 8) em vez da área de uma tábua.",
+          "origem": "Usa o lado do buraco, que é o dado do item, para calcular a figura errada.",
+          "reacao": "Veja de que figura você calculou a área e confira se é a figura que a pergunta pede."
+        },
+        {
+          "id": "e-buraco-e-a-largura",
+          "tipo": "conceito",
+          "descricao": "Responde 96: toma a largura da tábua igual ao lado do buraco (8) e calcula 8 × 12.",
+          "origem": "Acha que o lado do buraco é a largura da tábua, em vez da diferença entre as duas medidas.",
+          "reacao": "Antes de igualar duas medidas, confira na figura se elas são mesmo a mesma."
+        },
+        {
+          "id": "e-conta-todas",
+          "tipo": "leitura",
+          "descricao": "Responde 9: conta todas as tábuas possíveis, sem aplicar a condição de comparar as áreas.",
+          "origem": "Para na lista das escolhas e não confere a condição em cada uma.",
+          "reacao": "Reveja a condição pedida e confira se ela vale em todos os casos que você contou."
+        },
+        {
+          "id": "e-compara-com-as-quatro",
+          "tipo": "execucao",
+          "descricao": "Responde 2: compara a área do buraco com a das quatro tábuas juntas, e só as duas primeiras tábuas possíveis passam.",
+          "origem": "Troca a área de uma tábua pela área das quatro.",
+          "reacao": "Compare as grandezas que o enunciado manda comparar, uma a uma, sem trocar nenhuma delas."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "O quadrado de fora tem 80 cm de perímetro. Qual é o perímetro de cada tábua?",
+              "resposta": {
+                "numerica": {
+                  "valor": "40",
+                  "unidade": "centímetros",
+                  "erros": [
+                    {
+                      "valor": "20",
+                      "erro": "e-lado-e-perimetro"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 40.",
+                  "pontos": 4
+                },
+                {
+                  "id": "a-lado",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que o lado do quadrado de fora é o comprimento de uma tábua mais a largura da tábua seguinte: 80 ÷ 4 = 20; o perímetro da tábua é 2 × 20 = 40.",
+                  "pontos": 6,
+                  "erro": "e-lado-e-perimetro"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Numa montagem em que o quadrado de fora tem 80 cm de perímetro e o buraco tem 8 cm de lado, qual é a área de cada tábua?",
+              "resposta": {
+                "numerica": {
+                  "valor": "84",
+                  "unidade": "centímetros quadrados",
+                  "erros": [
+                    {
+                      "valor": "64",
+                      "erro": "e-area-do-buraco"
+                    },
+                    {
+                      "valor": "96",
+                      "erro": "e-buraco-e-a-largura"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 84.",
+                  "pontos": 5
+                },
+                {
+                  "id": "b-buraco",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que o lado do buraco é o comprimento menos a largura da tábua, então a diferença entre as duas medidas é 8.",
+                  "pontos": 8,
+                  "erro": "e-buraco-e-a-largura"
+                },
+                {
+                  "id": "b-medidas",
+                  "tipo": "justificativa",
+                  "descricao": "Com soma 20 e diferença 8, acha comprimento 14 e largura 6, e a área 14 × 6 = 84.",
+                  "pontos": 7,
+                  "erro": "e-area-do-buraco"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Uma tábua possível é uma tábua de medidas inteiras (comprimento maior que a largura) com a qual quatro iguais a ela formam um quadrado de fora de 80 cm de perímetro; tábuas de medidas diferentes são tábuas possíveis diferentes. Em quantas tábuas possíveis a área do buraco é maior que a área de uma tábua?",
+              "resposta": {
+                "numerica": {
+                  "valor": "5",
+                  "erros": [
+                    {
+                      "valor": "9",
+                      "erro": "e-conta-todas"
+                    },
+                    {
+                      "valor": "2",
+                      "erro": "e-compara-com-as-quatro"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 5.",
+                  "pontos": 5
+                },
+                {
+                  "id": "c-lista",
+                  "tipo": "justificativa",
+                  "descricao": "Lista as tábuas possíveis: são 9, com a largura de 1 a 9, o comprimento igual a 20 menos a largura e o lado do buraco igual a 20 − 2 × largura.",
+                  "pontos": 8,
+                  "erro": "e-conta-todas"
+                },
+                {
+                  "id": "c-compara",
+                  "tipo": "justificativa",
+                  "descricao": "Compara as áreas: do buraco contra a da tábua, 324 > 19, 256 > 36, 196 > 51, 144 > 64 e 100 > 75 para a largura de 1 a 5; para a largura 6, 64 < 84, e daí em diante o buraco só diminui e a tábua só aumenta.",
+                  "pontos": 7,
+                  "erro": "e-compara-com-as-quatro"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) O contorno do quadrado de fora tem 4 lados iguais, então cada lado mede 80 ÷ 4 = 20 centímetros. Esse lado é o comprimento de uma tábua mais a largura da tábua seguinte, então comprimento + largura = 20, que é metade do perímetro da tábua. O perímetro de cada tábua é 2 × 20 = 40 centímetros.",
+        "(b) Ao longo de um lado do quadrado de fora, uma tábua cobre o comprimento todo e o buraco só começa depois da largura da tábua vizinha: o lado do buraco é o comprimento menos a largura, e comprimento − largura = 8. Com comprimento + largura = 20, o comprimento é (20 + 8) ÷ 2 = 14 e a largura é (20 − 8) ÷ 2 = 6. A área de cada tábua é 14 × 6 = 84 centímetros quadrados.",
+        "(c) Como o comprimento, 20 menos a largura, tem de passar da largura, a largura vai de 1 a 9: são 9 tábuas possíveis. O lado do buraco é o comprimento menos a largura, 20 − 2 × largura, e a área da tábua é largura × comprimento. Comparando a área do buraco com a da tábua: largura 1: 324 contra 19; largura 2: 256 contra 36; largura 3: 196 contra 51; largura 4: 144 contra 64; largura 5: 100 contra 75; largura 6: 64 contra 84. Daí em diante o buraco só diminui e a tábua só aumenta, e o buraco nunca mais ganha. O buraco é maior em 5 tábuas possíveis."
+      ],
+      "ideia": "O quadrado de fora junta o comprimento e a largura de uma tábua, e o buraco guarda a diferença entre elas: as duas medidas saem de uma soma e de uma diferença."
+    },
+    {
+      "id": "obm-2-q3",
+      "estilo": "obm",
+      "topico": "areas-por-decomposicao",
+      "valor": 50,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBM",
+        "nivel": "Nível 1",
+        "ano": 2021,
+        "questao": 3,
+        "observacao": "Só a estrutura: uma região retangular dividida por uma linha reta oblíqua; a área de cada parte sai de decompor em retângulos e triângulos, e a posição da linha que dá a fração pedida da área sai dessa conta."
+      },
+      "enunciado": "Matilde pinta uma bandeira retangular ABCD, com AB = 42 cm e BC = 24 cm. O vértice A fica embaixo à esquerda, B embaixo à direita, C em cima à direita e D em cima à esquerda. Em cada item, ela risca uma linha reta que vai de um ponto do lado de baixo, AB, até um ponto Q do lado de cima, DC, e pinta de cores diferentes as duas partes em que essa linha divide a bandeira. Em todos os itens, DQ é a distância de D até Q, medida sobre o lado de cima.",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-a-metade",
+          "tipo": "conceito",
+          "descricao": "Responde 360: calcula 24 × 15, a área do retângulo, e esquece que o triângulo é só metade dele.",
+          "origem": "Usa a fórmula do retângulo no triângulo.",
+          "reacao": "Confira a fórmula da área da figura que você calculou e veja se ela vale para o formato dela."
+        },
+        {
+          "id": "e-terco-do-lado",
+          "tipo": "conceito",
+          "descricao": "Responde 14: divide o lado DC em três (42 ÷ 3), como se o triângulo ocupasse do lado a mesma fração que ocupa da área.",
+          "origem": "Acha que uma terça parte da área corresponde a uma terça parte da medida.",
+          "reacao": "Uma fração da área nem sempre é a mesma fração da medida: refaça a conta pela área."
+        },
+        {
+          "id": "e-linha-em-pe",
+          "tipo": "leitura",
+          "descricao": "Responde 10: põe a linha em pé, com DQ igual a AP, e a parte da esquerda vira um retângulo.",
+          "origem": "Esquece que a linha é inclinada e que Q fica mais longe de D do que P de A.",
+          "reacao": "Releia o enunciado e confira se a figura que você montou é mesmo a descrita nele."
+        },
+        {
+          "id": "e-meio-do-lado",
+          "tipo": "estrategia",
+          "descricao": "Responde 21: põe Q no meio do lado DC (42 ÷ 2) sem calcular a área das duas partes.",
+          "origem": "Supõe que a linha divide a bandeira em partes iguais quando termina no meio do lado.",
+          "reacao": "Um palpite não é uma conta: confira se a sua escolha cumpre a condição pedida."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "A linha vai de A até o ponto Q, com DQ = 15 cm. Qual é a área do triângulo ADQ?",
+              "resposta": {
+                "numerica": {
+                  "valor": "180",
+                  "unidade": "centímetros quadrados",
+                  "erros": [
+                    {
+                      "valor": "360",
+                      "erro": "e-esquece-a-metade"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 180.",
+                  "pontos": 4
+                },
+                {
+                  "id": "a-triangulo",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que o triângulo é metade do retângulo de lados 24 e 15: 24 × 15 ÷ 2 = 180.",
+                  "pontos": 6,
+                  "erro": "e-esquece-a-metade"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Agora a linha vai de A até um ponto Q, e o triângulo ADQ tem a terça parte da área da bandeira (a bandeira inteira tem três vezes a área do triângulo). Quanto mede DQ?",
+              "resposta": {
+                "numerica": {
+                  "valor": "28",
+                  "unidade": "centímetros",
+                  "erros": [
+                    {
+                      "valor": "14",
+                      "erro": "e-terco-do-lado"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 28.",
+                  "pontos": 5
+                },
+                {
+                  "id": "b-area",
+                  "tipo": "justificativa",
+                  "descricao": "Calcula a área da bandeira, 42 × 24 = 1008 centímetros quadrados, e a terça parte dela, 336.",
+                  "pontos": 8
+                },
+                {
+                  "id": "b-lado",
+                  "tipo": "justificativa",
+                  "descricao": "Iguala a área do triângulo, 12 vezes DQ, a 336 e acha DQ = 28, que são dois terços do lado.",
+                  "pontos": 7,
+                  "erro": "e-terco-do-lado"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Agora a linha vai de um ponto P do lado AB, com AP = 10 cm, até um ponto Q, e as duas partes têm a mesma área. Quanto mede DQ?",
+              "resposta": {
+                "numerica": {
+                  "valor": "32",
+                  "unidade": "centímetros",
+                  "erros": [
+                    {
+                      "valor": "10",
+                      "erro": "e-linha-em-pe"
+                    },
+                    {
+                      "valor": "21",
+                      "erro": "e-meio-do-lado"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 32.",
+                  "pontos": 5
+                },
+                {
+                  "id": "c-decompoe",
+                  "tipo": "justificativa",
+                  "descricao": "Decompõe a parte da esquerda, APQD, em um retângulo de altura 24 e um triângulo ao lado dele, em vez de tratá-la como um retângulo.",
+                  "pontos": 8,
+                  "erro": "e-linha-em-pe"
+                },
+                {
+                  "id": "c-metade",
+                  "tipo": "justificativa",
+                  "descricao": "Usa que cada parte tem metade da bandeira, 504; ao lado do retângulo de 240, o triângulo tem 264, com base 22, e DQ = 10 + 22 = 32.",
+                  "pontos": 7,
+                  "erro": "e-meio-do-lado"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) O triângulo ADQ é metade do retângulo de lados AD = 24 e DQ = 15, que tem 24 × 15 = 360 centímetros quadrados. Então a área do triângulo é 360 ÷ 2 = 180 centímetros quadrados.",
+        "(b) A bandeira tem 42 × 24 = 1008 centímetros quadrados, e a terça parte é 1008 ÷ 3 = 336 centímetros quadrados. O triângulo ADQ é metade de um retângulo de lados 24 e DQ, então a área dele é 12 vezes DQ. Para dar 336, DQ = 336 ÷ 12 = 28 centímetros. Confere: DQ é 2 × 42 ÷ 3 = 28, dois terços do lado DC, e não um terço, porque o triângulo tem só metade da área do retângulo de mesma altura.",
+        "(c) Cada parte tem metade da bandeira: 1008 ÷ 2 = 504 centímetros quadrados. A parte da esquerda, APQD, tem um retângulo de base AP = 10 e altura 24, com 10 × 24 = 240, e um triângulo ao lado dele, que precisa ter 504 − 240 = 264. Esse triângulo tem altura 24, então a base dele é 264 × 2 ÷ 24 = 22. Logo DQ = 10 + 22 = 32 centímetros. Confere: Q fica a 42 − 10 = 32 de D, tão longe de C quanto P está de A, e a linha passa pelo centro da bandeira."
+      ],
+      "ideia": "Uma linha reta divide a bandeira em figuras que se decompõem em retângulos e triângulos: compare a área de cada parte com a fração da bandeira que o item pede."
+    },
+    {
+      "id": "obm-2-q4",
+      "estilo": "obm",
+      "topico": "contagem-por-listagem",
+      "valor": 50,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBM",
+        "nivel": "Nível 1",
+        "ano": 2025,
+        "questao": 5,
+        "observacao": "Só a estrutura: arrumações de uma fila em que cada elemento só pode ir para uma posição perto da sua; listar os casos pequenos organizando pelo que acontece com o primeiro e contar os casos grandes pela regra que aparece."
+      },
+      "enunciado": "Dario tem uma prateleira com lugares numerados 1, 2, 3, ... da esquerda para a direita, e há tantos lugares quanto livros. O livro 1 mora no lugar 1, o livro 2 no lugar 2, e assim por diante. Ele tira todos os livros da prateleira e depois os recoloca, um em cada lugar, de modo que cada livro volte ao seu lugar ou vá para um lugar vizinho, isto é, o de número 1 a mais ou 1 a menos que o seu. Uma disposição é a ordem em que os livros ficam na prateleira, lugar por lugar, e a ordem de antes, com todos nos seus lugares, também é uma disposição. Por exemplo, com 3 livros há exatamente 3 disposições: 123, 213 e 132. Um livro fica no seu lugar quando volta ao lugar que tinha antes.",
+      "erros_previstos": [
+        {
+          "id": "e-trocas-independentes",
+          "tipo": "estrategia",
+          "descricao": "Responde 16 no item (a) ou 512 no item (b): vê cada par de lugares vizinhos como uma troca que pode ou não acontecer e multiplica as escolhas (2 × 2 × 2 × 2 no item (a)), sem notar que duas trocas não podem usar o mesmo livro.",
+          "origem": "Supõe que as trocas entre lugares vizinhos não se atrapalham.",
+          "reacao": "Veja se as escolhas que você contou separadamente não se atrapalham umas às outras."
+        },
+        {
+          "id": "e-esquece-a-original",
+          "tipo": "leitura",
+          "descricao": "Responde 7 no item (a) ou 88 no item (b): chega ao total certo menos 1, porque não conta a disposição em que nenhum livro sai do lugar.",
+          "origem": "Esquece que o enunciado manda contar também a ordem de antes.",
+          "reacao": "Confira se a sua contagem inclui o caso em que nada muda."
+        },
+        {
+          "id": "e-escolhe-quaisquer-dois",
+          "tipo": "conceito",
+          "descricao": "Responde 66: escolhe 2 dos 12 lugares para os livros parados, sem notar que os outros 10 livros precisam trocar de lugar dois a dois.",
+          "origem": "Conta só a escolha dos lugares parados e esquece de verificar o resto da disposição.",
+          "reacao": "Escolher os itens pedidos não basta: confira se o restante também respeita as regras."
+        },
+        {
+          "id": "e-separa-os-dois",
+          "tipo": "leitura",
+          "descricao": "Responde 6: só aceita os dois livros parados longe um do outro e longe das pontas da prateleira.",
+          "origem": "Acha que cada livro parado precisa ter uma troca de cada lado, então não aceita parados vizinhos nem parados nas pontas da prateleira.",
+          "reacao": "Reveja se você excluiu algum caso permitido ao impor uma condição que o enunciado não pede."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Com 5 livros, quantas disposições há?",
+              "resposta": {
+                "numerica": {
+                  "valor": "8",
+                  "erros": [
+                    {
+                      "valor": "16",
+                      "erro": "e-trocas-independentes"
+                    },
+                    {
+                      "valor": "7",
+                      "erro": "e-esquece-a-original"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 8.",
+                  "pontos": 4
+                },
+                {
+                  "id": "a-lista",
+                  "tipo": "justificativa",
+                  "descricao": "Lista as 8 disposições organizadas pelo livro 1: ele fica no lugar 1 e sobram as disposições dos outros 4 livros, ou troca com o livro 2 e sobram as dos outros 3.",
+                  "pontos": 6,
+                  "erro": "e-trocas-independentes"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Com 10 livros, quantas disposições há?",
+              "resposta": {
+                "numerica": {
+                  "valor": "89",
+                  "erros": [
+                    {
+                      "valor": "512",
+                      "erro": "e-trocas-independentes"
+                    },
+                    {
+                      "valor": "88",
+                      "erro": "e-esquece-a-original"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 89.",
+                  "pontos": 5
+                },
+                {
+                  "id": "b-regra",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que o livro 1 fica no lugar ou troca com o 2, e por isso o total de uma prateleira é a soma dos totais das duas prateleiras menores.",
+                  "pontos": 8,
+                  "erro": "e-trocas-independentes"
+                },
+                {
+                  "id": "b-sequencia",
+                  "tipo": "justificativa",
+                  "descricao": "Monta a sequência 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, contando a disposição de antes em cada passo.",
+                  "pontos": 7,
+                  "erro": "e-esquece-a-original"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Com 12 livros, em quantas disposições exatamente dois livros ficam no seu lugar?",
+              "resposta": {
+                "numerica": {
+                  "valor": "21",
+                  "erros": [
+                    {
+                      "valor": "66",
+                      "erro": "e-escolhe-quaisquer-dois"
+                    },
+                    {
+                      "valor": "6",
+                      "erro": "e-separa-os-dois"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 21.",
+                  "pontos": 5
+                },
+                {
+                  "id": "c-blocos",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que os outros 10 livros formam 5 trocas de lugares vizinhos, então a disposição é uma sequência de 7 blocos: 5 trocas e 2 livros parados.",
+                  "pontos": 8,
+                  "erro": "e-escolhe-quaisquer-dois"
+                },
+                {
+                  "id": "c-conta",
+                  "tipo": "justificativa",
+                  "descricao": "Conta as escolhas de quais 2 dos 7 blocos são os livros parados, inclusive lado a lado e nas pontas: 21.",
+                  "pontos": 7,
+                  "erro": "e-separa-os-dois"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Organize pelo livro 1: ele fica no lugar 1 e os outros livros se colocam nos outros lugares, como numa prateleira menor, ou ele troca de lugar com o livro 2, que só pode ir para o lugar 1, e os livros restantes se colocam como numa prateleira ainda menor. Com 1 livro há 1 disposição; com 2 livros há 2, que são 12 e 21; com 3 livros, 2 + 1 = 3; com 4 livros, 3 + 2 = 5; com 5 livros, 5 + 3 = 8 disposições.",
+        "(b) O mesmo raciocínio vale em qualquer prateleira: o total é a soma dos totais das duas prateleiras menores. Continuando a sequência, com a disposição de antes contada em cada passo: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. Com 10 livros há 89 disposições.",
+        "(c) Olhe o primeiro lugar, da esquerda para a direita, que não está com o seu livro: os lugares à esquerda dele já estão resolvidos, então o livro que o ocupa veio do lugar seguinte, e o livro que morava nele só pode ter ido para o lugar seguinte: os dois trocam. Repita a partir do lugar depois dessa troca. Assim, os livros que não ficam no seu lugar formam trocas de lugares vizinhos, de um único jeito. Com exatamente dois livros parados, os outros 10 formam 5 trocas. A disposição é então uma sequência de 7 blocos, 5 trocas e 2 livros parados, e fica decidida por quais 2 dos 7 blocos são os livros parados: 7 × 6 ÷ 2 = 21 escolhas, porque cada par aparece duas vezes na conta, e isso inclui os parados lado a lado e nas pontas. Há 21 disposições."
+      ],
+      "ideia": "Cada livro fica ou troca com o vizinho, e uma troca ocupa dois lugares: ao contar a prateleira pelo que acontece com o primeiro livro, os casos grandes saem dos pequenos."
+    },
+    {
+      "id": "obm-2-q5",
+      "estilo": "obm",
+      "topico": "paridade",
+      "valor": 50,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBM",
+        "nivel": "Nível 1",
+        "ano": 2026,
+        "questao": 5,
+        "observacao": "Só a estrutura: uma lousa com números em que cada jogada apaga dois números, sob uma condição de paridade, e escreve um só; o que a jogada conserva decide o que pode sobrar no fim, e uma sequência de jogadas mostra o que é possível."
+      },
+      "enunciado": "Na lousa de Heloísa estão escritos alguns números inteiros positivos. A cada jogada, ela escolhe dois números da lousa que sejam ambos pares ou ambos ímpares e os junta: apaga os dois e escreve no lugar a soma deles mais 1. Se a lousa tiver dois números iguais, ela também pode juntar esses dois. O jogo acaba quando não restam dois números pares nem dois números ímpares. Por exemplo, se a lousa tem 5, 8 e 11, uma jogada possível junta 5 e 11 e escreve 17; sobram 8 e 17, e o jogo acaba.",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-o-mais-um",
+          "tipo": "leitura",
+          "descricao": "Responde 36: soma só os números do começo, como se cada jogada escrevesse a soma dos dois sem o mais 1.",
+          "origem": "Deixa de fora o acréscimo que a regra manda fazer em cada jogada.",
+          "reacao": "Releia a regra e confira se a sua conta usa tudo o que ela manda fazer."
+        },
+        {
+          "id": "e-uma-jogada-a-mais",
+          "tipo": "execucao",
+          "descricao": "Responde 44: conta 8 jogadas, uma por número do começo, e soma 36 + 8.",
+          "origem": "Conta as jogadas pelo número de números, sem notar que cada jogada tira dois e põe um.",
+          "reacao": "Confira quantas vezes a regra foi repetida, contando de novo com um caso menor."
+        },
+        {
+          "id": "e-so-um-exemplo",
+          "tipo": "verificacao",
+          "descricao": "Mostra uma partida em que o jogo acaba com dois números, sem provar que isso acontece em toda partida.",
+          "origem": "Confunde mostrar um exemplo com provar.",
+          "reacao": "Um exemplo mostra que pode acontecer, não que acontece sempre: prove para todos os casos."
+        },
+        {
+          "id": "e-acha-que-sobra-um",
+          "tipo": "conceito",
+          "descricao": "Responde 64: soma os 55 do começo com 9 jogadas, como se o jogo acabasse com um número só.",
+          "origem": "Esquece de usar o resultado do item anterior, que diz que sobram dois números.",
+          "reacao": "Confira com a regra se o final que você imaginou realmente acontece."
+        },
+        {
+          "id": "e-guarda-o-maior-par",
+          "tipo": "estrategia",
+          "descricao": "Responde 53: deixa o 10 como o número par que sobra, e o outro número fica 63 − 10.",
+          "origem": "Acha que guardar o maior número par dá o maior resultado.",
+          "reacao": "Teste a sua escolha: confira se ela de fato leva ao maior valor entre as possíveis."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "No começo, a lousa tem os números 1, 2, 3, 4, 5, 6, 7 e 8, e o jogo acaba com um número só. Qual é esse número?",
+              "resposta": {
+                "numerica": {
+                  "valor": "43",
+                  "erros": [
+                    {
+                      "valor": "36",
+                      "erro": "e-esquece-o-mais-um"
+                    },
+                    {
+                      "valor": "44",
+                      "erro": "e-uma-jogada-a-mais"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 43.",
+                  "pontos": 4
+                },
+                {
+                  "id": "a-soma",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que cada jogada aumenta em 1 a soma da lousa e que de 8 números para 1 são 7 jogadas: 36 + 7 = 43.",
+                  "pontos": 6,
+                  "erro": "e-esquece-o-mais-um"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "No começo, a lousa tem os números 1, 2, 3, ..., 10. Mostre que o jogo nunca acaba com um número só.",
+              "criterios": [
+                {
+                  "id": "b-pares",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que juntar dois pares tira 2 pares e põe um ímpar, e que juntar dois ímpares não muda quantos pares há; como começa com 5 pares, há sempre uma quantidade ímpar de pares, nunca 0, em qualquer ordem de jogadas e não só numa partida.",
+                  "pontos": 12,
+                  "erro": "e-so-um-exemplo"
+                },
+                {
+                  "id": "b-impares",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que a quantidade de ímpares só diminui quando dois ímpares viram um, o que pede ao menos 2; então sempre há ao menos 1 ímpar, e no fim há ao menos um par e um ímpar.",
+                  "pontos": 8
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Com a lousa começando em 1, 2, 3, ..., 10, qual é o maior número que pode ficar na lousa quando o jogo acaba?",
+              "resposta": {
+                "numerica": {
+                  "valor": "61",
+                  "erros": [
+                    {
+                      "valor": "64",
+                      "erro": "e-acha-que-sobra-um"
+                    },
+                    {
+                      "valor": "53",
+                      "erro": "e-guarda-o-maior-par"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 61.",
+                  "pontos": 5
+                },
+                {
+                  "id": "c-sobra",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que o jogo acaba com um par e um ímpar, que o par é um dos números do começo (nunca foi apagado) e que são 8 jogadas, então os dois números somam 55 + 8 = 63.",
+                  "pontos": 8,
+                  "erro": "e-acha-que-sobra-um"
+                },
+                {
+                  "id": "c-conta",
+                  "tipo": "justificativa",
+                  "descricao": "Conclui que o ímpar é 63 menos o par e é maior quando o par é 2, dando 61, e mostra uma sequência de jogadas que chega a isso.",
+                  "pontos": 7,
+                  "erro": "e-guarda-o-maior-par"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Cada jogada troca dois números pela soma deles mais 1, então a soma de tudo o que está na lousa aumenta 1 a cada jogada. De 8 números para 1 número são 7 jogadas, porque cada jogada tira um número da lousa. A soma de começo é 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36, e depois de 7 jogadas ela vale 36 + 7 = 43. Esse é o número que fica.",
+        "(b) Olhe os pares. Juntar dois pares tira 2 pares e escreve um ímpar; juntar dois ímpares escreve um ímpar (a soma deles é par, e mais 1 dá ímpar) e não muda quantos pares há. Então a quantidade de pares muda de 2 em 2, e como começa com 5 pares (2, 4, 6, 8 e 10), é sempre ímpar: nunca chega a 0, seja qual for a ordem das jogadas. Olhe agora os ímpares: toda jogada escreve um ímpar, e a quantidade de ímpares só diminui quando dois ímpares viram um, o que pede ao menos 2 ímpares e deixa ao menos 1. Então sempre há ao menos um par e ao menos um ímpar, e o jogo não acaba com um número só.",
+        "(c) Pelo item (b), o jogo acaba com um par e um ímpar. O par nunca foi apagado, porque toda jogada escreve um ímpar; então ele é um dos números do começo: 2, 4, 6, 8 ou 10. De 10 números para 2 números são 8 jogadas, e a soma da lousa sobe de 55 para 55 + 8 = 63. Os dois números do fim somam 63, então o ímpar é 63 menos o par, e é o maior quando o par é o menor, 2: 63 − 2 = 61. Isso acontece: junte 4 e 6 (escreve 11), 8 e 10 (escreve 19), 1 e 3 (escreve 5), 5 e 5 (escreve 11), 7 e 9 (escreve 17), 11 e 11 (escreve 23), 17 e 19 (escreve 37) e, por fim, 23 e 37 (escreve 61). Ficam o 2 e o 61."
+      ],
+      "ideia": "A jogada sempre escreve um ímpar e muda de um modo previsível quantos pares há e quanto vale a soma da lousa: use o que se conserva para decidir o que pode sobrar."
+    }
+  ]
+}

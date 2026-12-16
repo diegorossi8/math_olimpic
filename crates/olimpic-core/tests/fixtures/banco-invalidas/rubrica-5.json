@@ -1,0 +1,20 @@
+{
+  "descricao": "discursiva sem itens",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/gabarito/discursiva/itens",
+      "valor": []
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "rubrica",
+      "caminho": "questoes[1].gabarito.discursiva"
+    },
+    {
+      "regra": "erro-previsto-sem-uso",
+      "caminho": "questoes[1].erros_previstos[0]"
+    }
+  ]
+}

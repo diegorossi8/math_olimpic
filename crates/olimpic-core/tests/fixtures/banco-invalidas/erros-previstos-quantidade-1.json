@@ -1,0 +1,20 @@
+{
+  "descricao": "nenhum erro previsto",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/erros_previstos",
+      "valor": []
+    },
+    {
+      "op": "remover",
+      "caminho": "/questoes/0/gabarito/objetiva/alternativas/1/erro"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "erros-previstos-quantidade",
+      "caminho": "questoes[0].erros_previstos"
+    }
+  ]
+}

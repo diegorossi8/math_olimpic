@@ -1,0 +1,102 @@
+{
+  "versao_formato": 1,
+  "id": "minima",
+  "titulo": "Lista mínima do banco (fixture de teste, não é conteúdo do curso)",
+  "questoes": [
+    {
+      "id": "minima-q1",
+      "estilo": "obmep-f1",
+      "topico": "topico-a",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 1,
+        "questao": 2,
+        "observacao": "Só a estrutura: uma conta com parênteses e a ordem das operações."
+      },
+      "enunciado": "Quanto é 6 + 6 × 7?",
+      "erros_previstos": [
+        {
+          "id": "e-ordem",
+          "tipo": "execucao",
+          "descricao": "Soma antes de multiplicar.",
+          "origem": "Lê a conta da esquerda para a direita.",
+          "reacao": "Lembre: a multiplicação vem antes da soma."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            { "texto": "48" },
+            { "texto": "84", "erro": "e-ordem" },
+            { "texto": "42" },
+            { "texto": "36" },
+            { "texto": "13" }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "Primeiro a multiplicação: 6 × 7 = 42.",
+        "Depois a soma: 6 + 42 = 48."
+      ],
+      "ideia": "A multiplicação é feita antes da soma."
+    },
+    {
+      "id": "minima-q2",
+      "estilo": "obmep-f2",
+      "topico": "topico-b",
+      "valor": 20,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2023,
+        "fase": 2,
+        "questao": 3,
+        "observacao": "Só a estrutura: dois itens, o segundo pede uma justificativa."
+      },
+      "enunciado": "Uma figura de 3 linhas e dois itens.",
+      "figura": "+---+---+\n| 1 | 2 |\n+---+---+",
+      "erros_previstos": [
+        {
+          "id": "e-x",
+          "tipo": "conceito",
+          "descricao": "Confunde dobro com quadrado.",
+          "origem": "Mistura as duas palavras.",
+          "reacao": "Dobro é vezes 2."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quanto é o dobro de 6?",
+              "resposta": { "numerica": { "valor": "12" } },
+              "criterios": [
+                { "id": "a-resposta", "tipo": "resposta", "descricao": "Responde 12.", "pontos": 4 },
+                { "id": "a-conta", "tipo": "justificativa", "descricao": "Mostra que 6 × 2 = 12.", "pontos": 6, "erro": "e-x" }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Explique por que o dobro de um número par é par.",
+              "criterios": [
+                { "id": "b-prova", "tipo": "justificativa", "descricao": "Explica que 2 × n é múltiplo de 2.", "pontos": 10 }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "O dobro de 6 é 6 × 2 = 12.",
+        "O dobro de qualquer número é múltiplo de 2, então é par."
+      ],
+      "ideia": "Dobrar é multiplicar por 2."
+    }
+  ]
+}

@@ -1,0 +1,814 @@
+{
+  "versao_formato": 1,
+  "id": "obm-1",
+  "titulo": "Simulado 1 – OBM Nível 1",
+  "simulado": "obm",
+  "questoes": [
+    {
+      "id": "obm-1-q1",
+      "estilo": "obm",
+      "topico": "contagem-por-listagem",
+      "valor": 50,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBM",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "questao": 2,
+        "observacao": "Só a estrutura: peças de dois tipos com alcances diferentes num tabuleiro pequeno; o tabuleiro fica completo quando toda casa tem peça ou é alcançada; achar o menor número de peças e contar as maneiras de completá-lo."
+      },
+      "enunciado": "A horta de Dora tem 8 canteiros, em 2 fileiras de 4 canteiros cada. As colunas são numeradas de 1 a 4, da esquerda para a direita, e a 1ª fileira é a de cima. Dora pode pôr em cada canteiro um regador ou um borrifador, mas no máximo um aparelho por canteiro. O regador molha o canteiro em que está e os canteiros vizinhos de lado, isto é, os que têm um lado em comum com ele. O borrifador molha o canteiro em que está e os canteiros vizinhos de canto, isto é, os que têm só um canto em comum com ele. Os regadores são todos iguais entre si, e os borrifadores também. Duas maneiras de pôr os aparelhos são diferentes quando algum canteiro tem aparelho em uma delas e não na outra; a ordem em que Dora põe os aparelhos não conta. A figura mostra duas cópias da horta: na da esquerda há um regador (R) no canteiro da 1ª fileira e 2ª coluna; na da direita há um borrifador (B) no canteiro da 2ª fileira e 4ª coluna. Em cada cópia, os asteriscos (*) marcam os outros canteiros que o aparelho molha.",
+      "figura": "Regador (R)         Borrifador (B)\n+---+---+---+---+   +---+---+---+---+\n| * | R | * |   |   |   |   | * |   |\n+---+---+---+---+   +---+---+---+---+\n|   | * |   |   |   |   |   |   | B |\n+---+---+---+---+   +---+---+---+---+",
+      "erros_previstos": [
+        {
+          "id": "e-divide-pelo-alcance",
+          "tipo": "estrategia",
+          "descricao": "Responde 2: divide os 8 canteiros por 4, o máximo que um regador molha, como se os alcances coubessem lado a lado sem se sobrepor.",
+          "origem": "Supõe que os canteiros molhados por aparelhos diferentes nunca se repetem.",
+          "reacao": "Confira se as partes que você está contando não se sobrepõem antes de dividir."
+        },
+        {
+          "id": "e-conta-a-ordem",
+          "tipo": "conceito",
+          "descricao": "Responde 72: multiplica as 12 maneiras por 6, contando também a ordem em que os três regadores são postos.",
+          "origem": "Trata regadores iguais como se fossem diferentes.",
+          "reacao": "Itens iguais que só trocam de lugar entre si formam a mesma maneira."
+        },
+        {
+          "id": "e-conta-todas-as-escolhas",
+          "tipo": "verificacao",
+          "descricao": "Responde 56: conta todas as escolhas de 3 canteiros entre os 8, sem conferir se elas molham a horta toda.",
+          "origem": "Esquece de conferir a condição de que todos os canteiros fiquem molhados.",
+          "reacao": "Depois de contar, confira se cada escolha contada cumpre a condição do problema."
+        },
+        {
+          "id": "e-soma-as-cores",
+          "tipo": "conceito",
+          "descricao": "Responde 8: soma as 4 maneiras de cada cor em vez de multiplicá-las.",
+          "origem": "Esquece que cada maneira de uma cor combina com todas as maneiras da outra cor.",
+          "reacao": "Quando duas escolhas são independentes, cada uma combina com todas as da outra."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Usando só regadores, qual é o menor número deles que molha todos os canteiros da horta?",
+              "resposta": {
+                "numerica": {
+                  "valor": "3",
+                  "erros": [
+                    {
+                      "valor": "2",
+                      "erro": "e-divide-pelo-alcance"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 3.",
+                  "pontos": 4
+                },
+                {
+                  "id": "a-exemplo",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra 3 regadores que molham todos os canteiros, por exemplo nos canteiros da 1ª fileira e 1ª coluna, da 2ª fileira e 3ª coluna e da 1ª fileira e 4ª coluna.",
+                  "pontos": 2
+                },
+                {
+                  "id": "a-limite",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que 2 regadores não bastam: um regador molha no máximo 4 canteiros, e só os das 2 colunas do meio molham 4; dois desses sempre molham algum canteiro em comum e qualquer outro molha 3 ou menos, então 2 regadores molham no máximo 7 canteiros.",
+                  "pontos": 4,
+                  "erro": "e-divide-pelo-alcance"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "De quantas maneiras Dora pode escolher 3 canteiros para pôr regadores de modo que todos os canteiros da horta fiquem molhados?",
+              "resposta": {
+                "numerica": {
+                  "valor": "12",
+                  "erros": [
+                    {
+                      "valor": "72",
+                      "erro": "e-conta-a-ordem"
+                    },
+                    {
+                      "valor": "56",
+                      "erro": "e-conta-todas-as-escolhas"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 12.",
+                  "pontos": 5
+                },
+                {
+                  "id": "b-metades",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que os canteiros da 1ª coluna só são molhados por regadores das 2 primeiras colunas, e os da 4ª coluna, por regadores das 2 últimas; com 3 regadores, uma dessas metades fica com um só, e ele precisa estar na coluna da ponta para molhar os 2 canteiros dela.",
+                  "pontos": 8,
+                  "erro": "e-conta-todas-as-escolhas"
+                },
+                {
+                  "id": "b-conta",
+                  "tipo": "justificativa",
+                  "descricao": "Conta as escolhas sem a ordem: com o regador solitário na ponta da esquerda, são 2 posições para ele, o regador da 3ª coluna na fileira oposta fica forçado e o último tem 3 escolhas; 2 × 3 = 6 maneiras, e outras 6 com o solitário na direita, 12 ao todo.",
+                  "pontos": 7,
+                  "erro": "e-conta-a-ordem"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Agora Dora usa só borrifadores. De quantas maneiras ela pode molhar todos os canteiros usando o menor número possível de borrifadores?",
+              "resposta": {
+                "numerica": {
+                  "valor": "16",
+                  "erros": [
+                    {
+                      "valor": "8",
+                      "erro": "e-soma-as-cores"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 16.",
+                  "pontos": 5
+                },
+                {
+                  "id": "c-cores",
+                  "tipo": "justificativa",
+                  "descricao": "Pinta a horta como um tabuleiro de xadrez e percebe que cada borrifador só molha canteiros da cor em que está; cada cor tem 4 canteiros e um borrifador molha no máximo 3 deles, então cada cor precisa de pelo menos 2 borrifadores e o menor total é 4.",
+                  "pontos": 8
+                },
+                {
+                  "id": "c-conta",
+                  "tipo": "justificativa",
+                  "descricao": "Conta, em cada cor, os pares de borrifadores que molham os 4 canteiros dela (4 pares) e multiplica as duas cores: 4 × 4 = 16.",
+                  "pontos": 7,
+                  "erro": "e-soma-as-cores"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Um regador molha no máximo 4 canteiros, e só quando está numa das 2 colunas do meio; dois regadores dessas colunas sempre molham algum canteiro em comum, e qualquer outro regador molha 3 canteiros ou menos. Então 2 regadores molham no máximo 7 dos 8 canteiros e não bastam. Três bastam: por exemplo, regadores nos canteiros da 1ª fileira e 1ª coluna, da 2ª fileira e 3ª coluna e da 1ª fileira e 4ª coluna. O menor número é 3.",
+        "(b) Chame de metade da esquerda as 2 primeiras colunas e de metade da direita as 2 últimas. Os canteiros da 1ª coluna só são molhados por regadores da metade da esquerda, e os da 4ª coluna, por regadores da metade da direita. Com 3 regadores, uma das metades fica com um só, e ele precisa estar na coluna da ponta para molhar os 2 canteiros dela: 2 posições. Se ele está na ponta da esquerda, na fileira de cima, o canteiro da 2ª coluna da fileira de baixo só pode ser molhado por um regador na 3ª coluna da fileira de baixo, que fica forçado, e o último regador tem 3 escolhas. São 2 × 3 = 6 maneiras com o regador solitário na esquerda e outras 6 com ele na direita: 12 maneiras, sem contar a ordem.",
+        "(c) Pinte a horta como um tabuleiro de xadrez: cada borrifador só molha canteiros da cor em que está, e cada cor tem 4 canteiros. Em cada cor, um borrifador molha no máximo 3 canteiros, então cada cor precisa de pelo menos 2 borrifadores, e o menor total é 4, com 2 de cada cor. Em cada cor, 4 pares de canteiros molham os 4 canteiros da cor. As duas cores se resolvem separadas, e cada maneira de uma combina com todas as da outra: 4 × 4 = 16 maneiras."
+      ],
+      "ideia": "Divida a conta em partes que não se misturam, descubra quanto cada peça alcança e conte as escolhas de cada parte; no fim, multiplique."
+    },
+    {
+      "id": "obm-1-q2",
+      "estilo": "obm",
+      "topico": "figuras-e-angulos",
+      "valor": 50,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBM",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "questao": 3,
+        "observacao": "Só a estrutura: polígono regular de ângulo interno dado, com lados prolongados até se encontrarem; o ângulo interno mostra que as figuras formadas são de um tipo conhecido, e daí saem medidas de segmentos."
+      },
+      "enunciado": "Um hexágono regular ABCDEF tem 6 lados de 4 centímetros cada, e os 6 ângulos internos são iguais entre si e medem 120 graus. Os vértices estão nessa ordem, dando a volta no hexágono: cada vértice é vizinho do seguinte, e o F é vizinho do A. Prolongar o lado AB além de B é continuar a reta que vai de A a B depois do ponto B, e o mesmo vale para os outros lados. Os prolongamentos de AB além de B e de CD além de C se encontram no ponto P. A figura mostra só o hexágono.",
+      "figura": "        E ----- D\n       /         \\\n      /           \\\n   F <             > C\n      \\           /\n       \\         /\n        A ----- B",
+      "erros_previstos": [
+        {
+          "id": "e-angulo-do-hexagono",
+          "tipo": "leitura",
+          "descricao": "Responde 120: dá o ângulo interno do hexágono, que o enunciado já informa, em vez do ângulo BPC.",
+          "origem": "Não confere qual ângulo a pergunta nomeia.",
+          "reacao": "Releia o que a pergunta pede e responda exatamente isso, não um dado que o enunciado já traz."
+        },
+        {
+          "id": "e-esquece-o-lado-do-meio",
+          "tipo": "execucao",
+          "descricao": "Responde 24: em cada lado do triângulo grande soma só os dois pedaços de 4 centímetros dos triângulos dos cantos, 3 × (4 + 4), e esquece o lado do hexágono que fica entre eles.",
+          "origem": "Percorre o lado do triângulo grande sem somar todos os pedaços que o formam.",
+          "reacao": "Percorra o caminho inteiro, do começo ao fim, e some todos os pedaços."
+        },
+        {
+          "id": "e-responde-o-lado",
+          "tipo": "leitura",
+          "descricao": "Responde 12: dá o comprimento de um lado do triângulo grande, 4 + 4 + 4, e esquece de somar os três lados.",
+          "origem": "Para na medida de um lado, sem conferir se a pergunta pede o contorno todo.",
+          "reacao": "Confira se o que você calculou é exatamente a grandeza que a pergunta pede."
+        },
+        {
+          "id": "e-inverte-a-razao",
+          "tipo": "leitura",
+          "descricao": "Responde 3/2: divide a área do triângulo grande pela do hexágono, 9 ÷ 6, em vez de dividir a do hexágono pela do triângulo.",
+          "origem": "Não identifica qual região é o todo da fração.",
+          "reacao": "Em uma fração de um todo, o todo fica embaixo: confira qual é o todo."
+        },
+        {
+          "id": "e-troca-as-regioes",
+          "tipo": "leitura",
+          "descricao": "Responde 1/3: dá a fração dos três triângulos dos cantos, 3 de 9, em vez da fração do hexágono.",
+          "origem": "Calcula a fração da região que sobra em volta do hexágono.",
+          "reacao": "Veja de qual parte a pergunta fala antes de dar a resposta."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quanto mede o ângulo BPC?",
+              "resposta": {
+                "numerica": {
+                  "valor": "60",
+                  "unidade": "graus",
+                  "erros": [
+                    {
+                      "valor": "120",
+                      "erro": "e-angulo-do-hexagono"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 60 graus.",
+                  "pontos": 4
+                },
+                {
+                  "id": "a-suplemento",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que os ângulos PBC e PCB medem 180 − 120 = 60 graus cada um, porque cada um forma uma reta com um ângulo de 120 graus do hexágono, e que o ângulo em P mede 180 − 60 − 60 = 60 graus.",
+                  "pontos": 6,
+                  "erro": "e-angulo-do-hexagono"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Considere agora as retas que passam pelos lados AB, CD e EF. Elas se encontram duas a duas e formam um triângulo que tem o hexágono dentro dele. Qual é o perímetro desse triângulo?",
+              "resposta": {
+                "numerica": {
+                  "valor": "36",
+                  "unidade": "centímetros",
+                  "erros": [
+                    {
+                      "valor": "24",
+                      "erro": "e-esquece-o-lado-do-meio"
+                    },
+                    {
+                      "valor": "12",
+                      "erro": "e-responde-o-lado"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 36 centímetros.",
+                  "pontos": 5
+                },
+                {
+                  "id": "b-equilateros",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que os três triângulos construídos sobre os lados BC, DE e FA têm os três ângulos de 60 graus, logo têm os três lados iguais, e cada lado mede 4 centímetros, como o lado do hexágono.",
+                  "pontos": 8
+                },
+                {
+                  "id": "b-lado",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que cada lado do triângulo grande é formado por 3 segmentos de 4 centímetros (dois lados de triângulos dos cantos e um lado do hexágono), 4 + 4 + 4 = 12 centímetros, e que o perímetro é 3 × 12 = 36 centímetros.",
+                  "pontos": 7,
+                  "erro": "e-esquece-o-lado-do-meio"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "A área do hexágono é que fração da área desse triângulo?",
+              "resposta": {
+                "numerica": {
+                  "valor": "2/3",
+                  "erros": [
+                    {
+                      "valor": "3/2",
+                      "erro": "e-inverte-a-razao"
+                    },
+                    {
+                      "valor": "1/3",
+                      "erro": "e-troca-as-regioes"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 2/3.",
+                  "pontos": 5
+                },
+                {
+                  "id": "c-decompoe",
+                  "tipo": "justificativa",
+                  "descricao": "Divide o triângulo grande em 9 triângulos iguais aos dos cantos (o lado de 12 centímetros é 3 vezes o de 4 centímetros) e percebe que 3 deles ficam fora do hexágono, que é formado pelos outros 6.",
+                  "pontos": 8,
+                  "erro": "e-troca-as-regioes"
+                },
+                {
+                  "id": "c-razao",
+                  "tipo": "justificativa",
+                  "descricao": "Conclui que o hexágono ocupa 6 dos 9 triângulos, ou seja, 6/9 = 2/3 da área do triângulo grande.",
+                  "pontos": 7,
+                  "erro": "e-inverte-a-razao"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Em B, o ângulo do hexágono mede 120 graus e, junto com o ângulo PBC, forma uma reta de 180 graus; então PBC mede 180 − 120 = 60 graus. O mesmo vale em C: PCB mede 60 graus. Os ângulos de um triângulo somam 180 graus, então o ângulo em P mede 180 − 60 − 60 = 60 graus.",
+        "(b) Pelo mesmo raciocínio, os triângulos construídos sobre os lados BC, DE e FA têm os três ângulos de 60 graus, então os três lados de cada um são iguais, e cada lado mede 4 centímetros, como o lado do hexágono. Cada lado do triângulo grande tem 4 + 4 + 4 = 12 centímetros: dois lados de triângulos dos cantos e um lado do hexágono. O perímetro é 3 × 12 = 36 centímetros.",
+        "(c) O triângulo grande tem lado 12 centímetros, 3 vezes o lado de 4 centímetros dos triângulos dos cantos, e se divide em 3 × 3 = 9 triângulos iguais a eles. Três são os dos cantos, e o hexágono é formado pelos outros 6. A área do hexágono é 6 de 9, ou seja, 2/3 da área do triângulo grande."
+      ],
+      "ideia": "Com ângulos de 120 graus, os prolongamentos formam triângulos de 60 graus em cada canto: a figura toda vira uma contagem de triângulos iguais."
+    },
+    {
+      "id": "obm-1-q3",
+      "estilo": "obm",
+      "topico": "torneios-e-pontuacao",
+      "valor": 50,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBM",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "questao": 4,
+        "observacao": "Só a estrutura: torneio em que cada time joga uma vez com cada outro, com 3 pontos por vitória, 1 por empate e 0 por derrota; contar as vitórias pelo número de partidas para provar o que é impossível e estudar o time de mais pontos com poucas vitórias."
+      },
+      "enunciado": "Cinco equipes disputam um torneio de xadrez em que cada equipe joga uma partida contra cada uma das outras. Em cada partida, a equipe que vence ganha 3 pontos e a que perde ganha 0; se a partida termina empatada, as duas equipes recebem 1 ponto cada. Ao final do torneio, a soma dos pontos de todas as equipes foi 26.",
+      "erros_previstos": [
+        {
+          "id": "e-empate-da-um-ponto-so",
+          "tipo": "conceito",
+          "descricao": "Responde 2: acha que a partida empatada dá 1 ponto ao todo e resolve 3 × (10 − empates) + empates = 26, que dá 2 empates.",
+          "origem": "Lê \"1 ponto no empate\" como 1 ponto para a partida, e não 1 para cada equipe.",
+          "reacao": "Releia a regra de pontuação e confira quem recebe pontos em cada caso."
+        },
+        {
+          "id": "e-so-um-exemplo",
+          "tipo": "verificacao",
+          "descricao": "Mostra um torneio em que uma equipe tem no máximo uma vitória, sem provar que isso vale em todo torneio com esses dados.",
+          "origem": "Confunde mostrar um exemplo com provar.",
+          "reacao": "Um exemplo mostra que pode acontecer, não que acontece sempre: prove para todos os casos."
+        },
+        {
+          "id": "e-esquece-os-jogos-dos-outros",
+          "tipo": "estrategia",
+          "descricao": "Responde 3: conta só a vitória da campeã e esquece os empates dela e as partidas das outras equipes.",
+          "origem": "Para no primeiro resultado que a campeã consegue, sem olhar as outras equipes.",
+          "reacao": "Confira se as condições sobre os demais também valem: é isso que decide o que é possível."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quantas partidas terminaram empatadas?",
+              "resposta": {
+                "numerica": {
+                  "valor": "4",
+                  "erros": [
+                    {
+                      "valor": "2",
+                      "erro": "e-empate-da-um-ponto-so"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 4.",
+                  "pontos": 4
+                },
+                {
+                  "id": "a-total",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que são 5 × 4 ÷ 2 = 10 partidas, que a partida com vencedor dá 3 pontos ao todo e a empatada dá 2, e que com todas decididas seriam 30 pontos: cada empate tira 1, então 30 − 26 = 4 empates.",
+                  "pontos": 6,
+                  "erro": "e-empate-da-um-ponto-so"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Mostre que, nesse torneio, alguma equipe venceu no máximo uma partida.",
+              "criterios": [
+                {
+                  "id": "b-vitorias",
+                  "tipo": "justificativa",
+                  "descricao": "Conclui que 10 − 4 = 6 partidas tiveram vencedor, então o torneio todo teve 6 vitórias.",
+                  "pontos": 12
+                },
+                {
+                  "id": "b-conclusao",
+                  "tipo": "justificativa",
+                  "descricao": "Argumenta que, se cada uma das 5 equipes tivesse 2 ou mais vitórias, haveria pelo menos 10 vitórias, mais que as 6 que existem; logo alguma equipe tem no máximo 1, e isso vale em qualquer torneio com esses dados.",
+                  "pontos": 8,
+                  "erro": "e-so-um-exemplo"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Em outro torneio, também com cinco equipes e as mesmas regras de pontos, a equipe campeã fez mais pontos que cada uma das outras quatro equipes e venceu uma única partida. Quantos pontos ela fez?",
+              "resposta": {
+                "numerica": {
+                  "valor": "6",
+                  "erros": [
+                    {
+                      "valor": "3",
+                      "erro": "e-esquece-os-jogos-dos-outros"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 6.",
+                  "pontos": 5
+                },
+                {
+                  "id": "c-empates",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que a campeã, com uma vitória, faz 3 pontos mais 1 por empate, no máximo 6, e que ela não perdeu nenhuma das outras 3 partidas: cada derrota tira 1 ponto dela e dá 2 pontos a mais às outras, que não conseguiriam ficar todas abaixo dela.",
+                  "pontos": 8,
+                  "erro": "e-esquece-os-jogos-dos-outros"
+                },
+                {
+                  "id": "c-exemplo",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra um torneio em que isso acontece: a campeã vence uma equipe e empata com as outras 3, e as outras quatro empatam todas as partidas entre si, ficando com 3, 4, 4 e 4 pontos.",
+                  "pontos": 7
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Cada equipe joga 4 partidas, então são 5 × 4 ÷ 2 = 10 partidas. Uma partida com vencedor dá 3 pontos ao todo, e uma empatada dá 1 + 1 = 2. Se as 10 partidas tivessem vencedor, seriam 30 pontos, e cada empate tira 1 ponto desse total. Como foram 26 pontos, 30 − 26 = 4 partidas terminaram empatadas.",
+        "(b) Das 10 partidas, 4 foram empates, então 10 − 4 = 6 tiveram vencedor: o torneio todo teve 6 vitórias. Se cada uma das 5 equipes tivesse vencido 2 ou mais partidas, haveria pelo menos 5 × 2 = 10 vitórias, mais que 6. Logo alguma equipe venceu no máximo uma partida, qualquer que seja o torneio com esses dados.",
+        "(c) Com uma vitória, a campeã faz 3 pontos mais 1 por empate, no máximo 3 + 3 = 6. As 6 partidas entre as outras quatro equipes dão pelo menos 2 pontos cada uma, 12 ao todo. Se a campeã perdesse 1 partida, ela teria 5 pontos e cada uma das outras teria no máximo 4, 16 ao todo, mas elas somariam pelo menos 12 + 2 + 3 = 17: impossível. Com 2 derrotas, ela teria 4 pontos e as outras no máximo 12 ao todo, contra pelo menos 12 + 1 + 6 = 19; com 3 derrotas, ela teria 3 pontos e as outras no máximo 8, contra pelo menos 12 + 9 = 21. Então a campeã empatou as 3 partidas que não venceu e fez 6 pontos. Isso acontece: ela vence uma equipe, empata com as outras 3, e as outras quatro empatam todas as partidas entre si, ficando com 3, 4, 4 e 4 pontos."
+      ],
+      "ideia": "Compare os pontos de cada tipo de partida: contar quanto vale uma vitória e um empate mostra o que é impossível e o que é o limite."
+    },
+    {
+      "id": "obm-1-q4",
+      "estilo": "obm",
+      "topico": "maximos-e-minimos",
+      "valor": 50,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBM",
+        "nivel": "Nível 1",
+        "ano": 2026,
+        "questao": 4,
+        "observacao": "Só a estrutura: jogo de uma pessoa só, em que cada jogada põe uma peça numa casa vazia do tabuleiro e a pontuação depende do que já está nele; pedir a maior pontuação possível com um exemplo e um argumento de que não há mais."
+      },
+      "enunciado": "Uma régua tem 7 casas em fila, numeradas de 1 a 7, como mostra a figura. Caio põe 7 fichas na régua, uma por vez, sempre numa casa que ainda está vazia. Depois de pôr cada ficha, ele ganha tantos pontos quantas são as fichas do bloco dessa ficha. O bloco de uma ficha é o maior grupo de fichas em casas seguidas, sem casa vazia no meio, que inclui essa ficha. Por exemplo, se só as casas 5 e 6 têm fichas e Caio põe uma ficha na casa 7, o bloco dessa ficha tem 3 fichas e Caio ganha 3 pontos.",
+      "figura": "+---+---+---+---+---+---+---+\n| 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n+---+---+---+---+---+---+---+",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-a-propria-ficha",
+          "tipo": "leitura",
+          "descricao": "Responde 17: em cada jogada conta só as fichas que já estavam no bloco e esquece a ficha que acabou de pôr, 24 − 7.",
+          "origem": "Lê o bloco como o grupo que a ficha encontra, sem incluí-la.",
+          "reacao": "Releia a regra de contagem e confira se você incluiu tudo o que ela manda contar."
+        },
+        {
+          "id": "e-esquece-a-ultima-ficha",
+          "tipo": "execucao",
+          "descricao": "Responde 21: soma 1 + 2 + 3 + 4 + 5 + 6 e esquece a última ficha.",
+          "origem": "Para a soma uma parcela antes do fim.",
+          "reacao": "Confira se a sua soma tem uma parcela para cada etapa do problema."
+        },
+        {
+          "id": "e-duas-escolhas-sempre",
+          "tipo": "estrategia",
+          "descricao": "Responde 128: acha que cada uma das 7 fichas tem 2 escolhas, 2 × 2 × 2 × 2 × 2 × 2 × 2.",
+          "origem": "Conta duas pontas também para a primeira ficha, que sozinha não tem ponta a escolher.",
+          "reacao": "Confira se a regra das duas escolhas vale também no primeiro e no último passo."
+        },
+        {
+          "id": "e-so-em-ordem",
+          "tipo": "estrategia",
+          "descricao": "Responde 2: conta só a ordem da casa 1 à 7 e a da casa 7 à 1.",
+          "origem": "Acha que só as ordens mais simples cumprem a condição.",
+          "reacao": "Procure outras ordens que cumprem a condição antes de dizer que só há essas."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Caio põe as fichas nas casas 4, 2, 6, 3, 5, 1 e 7, nessa ordem. Quantos pontos ele faz ao todo?",
+              "resposta": {
+                "numerica": {
+                  "valor": "24",
+                  "erros": [
+                    {
+                      "valor": "17",
+                      "erro": "e-esquece-a-propria-ficha"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 24.",
+                  "pontos": 4
+                },
+                {
+                  "id": "a-jogadas",
+                  "tipo": "justificativa",
+                  "descricao": "Calcula os pontos de cada jogada, 1, 1, 1, 3, 5, 6 e 7, contando em cada uma a ficha que acabou de ser posta, e soma: 24.",
+                  "pontos": 6,
+                  "erro": "e-esquece-a-propria-ficha"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Qual é o maior total de pontos que Caio pode fazer, escolhendo a ordem das casas como quiser?",
+              "resposta": {
+                "numerica": {
+                  "valor": "28",
+                  "erros": [
+                    {
+                      "valor": "21",
+                      "erro": "e-esquece-a-ultima-ficha"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 28.",
+                  "pontos": 5
+                },
+                {
+                  "id": "b-limite",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que na 1ª jogada a régua tem 1 ficha, na 2ª tem 2 e assim até a 7ª, que tem 7: o bloco nunca tem mais fichas que isso, então o total é no máximo 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28.",
+                  "pontos": 8,
+                  "erro": "e-esquece-a-ultima-ficha"
+                },
+                {
+                  "id": "b-exemplo",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra uma ordem que chega a 28: pondo as fichas da casa 1 à casa 7, cada uma encostada na anterior, os pontos são 1, 2, 3, 4, 5, 6 e 7.",
+                  "pontos": 7
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "De quantas ordens diferentes Caio pode pôr as fichas para fazer esse maior total? Uma ordem é a lista das casas, na sequência em que recebem as fichas.",
+              "resposta": {
+                "numerica": {
+                  "valor": "64",
+                  "erros": [
+                    {
+                      "valor": "128",
+                      "erro": "e-duas-escolhas-sempre"
+                    },
+                    {
+                      "valor": "2",
+                      "erro": "e-so-em-ordem"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 64.",
+                  "pontos": 5
+                },
+                {
+                  "id": "c-um-bloco",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que, para chegar ao total máximo, o bloco de cada ficha tem de ter todas as fichas já postas: as fichas formam sempre um bloco só, e cada ficha nova encosta numa das pontas dele.",
+                  "pontos": 8,
+                  "erro": "e-so-em-ordem"
+                },
+                {
+                  "id": "c-conta",
+                  "tipo": "justificativa",
+                  "descricao": "Conta as ordens de trás para a frente: a última ficha fica numa das 2 pontas do bloco de 7 casas, a penúltima numa das 2 pontas do bloco de 6, e assim até a 2ª; a 1ª não tem escolha: 2 × 2 × 2 × 2 × 2 × 2 = 64.",
+                  "pontos": 7,
+                  "erro": "e-duas-escolhas-sempre"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Cada jogada ganha o tamanho do bloco da ficha posta. Casa 4: 1 ponto. Casa 2: 1 ponto. Casa 6: 1 ponto. Casa 3: liga as casas 2, 3 e 4, 3 pontos. Casa 5: liga as casas 2 a 6, 5 pontos. Casa 1: liga as casas 1 a 6, 6 pontos. Casa 7: liga as casas 1 a 7, 7 pontos. Total: 1 + 1 + 1 + 3 + 5 + 6 + 7 = 24.",
+        "(b) Na 1ª jogada a régua tem 1 ficha, na 2ª tem 2 e assim até a 7ª, que tem 7. O bloco da ficha posta nunca tem mais fichas que isso, então o total é no máximo 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28. Pondo as fichas da casa 1 à casa 7, cada uma encostada na anterior, os pontos são 1, 2, 3, 4, 5, 6 e 7, e o total é 28. O maior total é 28.",
+        "(c) Para fazer 28, o bloco de cada ficha tem de ter todas as fichas já postas: as fichas formam sempre um bloco só, e cada ficha nova encosta numa das pontas dele. Contando de trás para a frente, a 7ª ficha ocupa a casa 1 ou a casa 7 (2 escolhas); tirando-a, sobra um bloco de 6 casas, e a 6ª ocupa uma das 2 pontas dele; e assim até a 2ª ficha, que ocupa uma das 2 pontas do bloco de 2 casas. A 1ª ficha ocupa a casa que sobra. São 6 vezes 2 escolhas: 2 × 2 × 2 × 2 × 2 × 2 = 64 ordens."
+      ],
+      "ideia": "O máximo de pontos limita cada jogada; para chegar a ele, cada passo tem de ser o melhor possível, e isso restringe as ordens que se pode contar."
+    },
+    {
+      "id": "obm-1-q5",
+      "estilo": "obm",
+      "topico": "sistema-decimal-e-algarismos",
+      "valor": 50,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBM",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "questao": 5,
+        "observacao": "Só a estrutura: número cortado em duas partes de algarismos (o começo e o fim), com uma igualdade entre o número e uma conta feita com as partes; achar todos os números que a cumprem."
+      },
+      "enunciado": "Um número de três algarismos (o primeiro não é 0) é amarrado por uma chave quando ele é igual à chave vezes a soma de duas partes: o número formado pelos seus dois primeiros algarismos e o seu último algarismo. Por exemplo, o 230 é amarrado pela chave 10, pois os dois primeiros algarismos dele formam 23, o último é 0 e 10 × (23 + 0) = 230. Já o 371 não é amarrado pela chave 3, pois os dois primeiros algarismos dele formam 37, o último é 1 e 3 × (37 + 1) = 114, que não é 371.",
+      "erros_previstos": [
+        {
+          "id": "e-aceita-dois-algarismos",
+          "tipo": "verificacao",
+          "descricao": "Conta ou soma também números de dois algarismos: responde 9 em (a), contando o 81, e 945 em (b), somando também 21, 42, 63 e 84.",
+          "origem": "Não confere se o número tem mesmo três algarismos.",
+          "reacao": "Confira se cada número que você achou obedece a todas as condições do enunciado."
+        },
+        {
+          "id": "e-toda-chave-serve",
+          "tipo": "estrategia",
+          "descricao": "Responde 9: acha que cada uma das chaves de 1 a 9 amarra algum número de três algarismos.",
+          "origem": "Generaliza a partir dos casos que já viu, sem testar as chaves pequenas.",
+          "reacao": "Antes de dizer que sempre existe, teste os casos pequenos e os extremos."
+        },
+        {
+          "id": "e-so-os-dos-itens",
+          "tipo": "estrategia",
+          "descricao": "Responde 2: conta só as chaves 7 e 9, que apareceram nos itens (a) e (b), sem testar as outras.",
+          "origem": "Supõe que os itens anteriores já trazem a lista toda.",
+          "reacao": "O que apareceu nos itens anteriores não é a lista toda: teste os outros casos."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quantos números de três algarismos são amarrados pela chave 9?",
+              "resposta": {
+                "numerica": {
+                  "valor": "8",
+                  "erros": [
+                    {
+                      "valor": "9",
+                      "erro": "e-aceita-dois-algarismos"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 8.",
+                  "pontos": 4
+                },
+                {
+                  "id": "a-regra",
+                  "tipo": "justificativa",
+                  "descricao": "Escreve o número como 10 vezes os dois primeiros algarismos mais o último, iguala a 9 vezes a soma das partes e conclui que os dois primeiros formam 8 vezes o último; como o número tem três algarismos, os dois primeiros formam de 10 a 99 e o último vai de 2 a 9, pois com 1 os dois primeiros seriam 8, menos que 10.",
+                  "pontos": 6,
+                  "erro": "e-aceita-dois-algarismos"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Qual é a soma de todos os números de três algarismos amarrados pela chave 7?",
+              "resposta": {
+                "numerica": {
+                  "valor": "735",
+                  "erros": [
+                    {
+                      "valor": "945",
+                      "erro": "e-aceita-dois-algarismos"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 735.",
+                  "pontos": 5
+                },
+                {
+                  "id": "b-regra",
+                  "tipo": "justificativa",
+                  "descricao": "Chega a que os dois primeiros algarismos formam o dobro do último, e que, como os dois primeiros formam de 10 a 99, o último vai de 5 a 9: 105, 126, 147, 168 e 189.",
+                  "pontos": 8,
+                  "erro": "e-aceita-dois-algarismos"
+                },
+                {
+                  "id": "b-soma",
+                  "tipo": "justificativa",
+                  "descricao": "Soma os cinco números, por exemplo vendo que cada um é 21 vezes o último algarismo: 21 × (5 + 6 + 7 + 8 + 9) = 21 × 35 = 735.",
+                  "pontos": 7
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Entre as chaves de 1 a 9, quantas amarram ao menos um número de três algarismos?",
+              "resposta": {
+                "numerica": {
+                  "valor": "4",
+                  "erros": [
+                    {
+                      "valor": "9",
+                      "erro": "e-toda-chave-serve"
+                    },
+                    {
+                      "valor": "2",
+                      "erro": "e-so-os-dos-itens"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "c-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 4.",
+                  "pontos": 5
+                },
+                {
+                  "id": "c-limite",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que as chaves de 1 a 5 não amarram nenhum: passando as partes para um lado, os dois primeiros vezes (10 menos a chave) é igual ao último vezes (a chave menos 1); o lado esquerdo é pelo menos 10 × 5 = 50 e o direito é no máximo 4 × 9 = 36.",
+                  "pontos": 8,
+                  "erro": "e-toda-chave-serve"
+                },
+                {
+                  "id": "c-exemplos",
+                  "tipo": "justificativa",
+                  "descricao": "Dá um exemplo para cada uma das chaves 6, 7, 8 e 9: 108, 105, 144 e 162.",
+                  "pontos": 7,
+                  "erro": "e-so-os-dos-itens"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Um número amarrado pela chave 9 tem 10 × (dois primeiros) + último = 9 × (dois primeiros) + 9 × último. Tirando de cada lado 9 vezes os dois primeiros e uma vez o último, sobra: dois primeiros = 8 × último. Os dois primeiros formam um número de 10 a 99, porque o número tem três algarismos, então o último vai de 2 a 9 (com 1 seriam 8, de um só algarismo, e com 0 seriam 0): 162, 243, 324, 405, 486, 567, 648 e 729. São 8 números.",
+        "(b) Para a chave 7, 10 × (dois primeiros) + último = 7 × (dois primeiros) + 7 × último, então 3 × (dois primeiros) = 6 × último, e os dois primeiros = 2 × último. Como os dois primeiros formam um número de 10 a 99, o último vai de 5 a 9: 105, 126, 147, 168 e 189. Cada um é 21 vezes o último, e a soma é 21 × (5 + 6 + 7 + 8 + 9) = 21 × 35 = 735.",
+        "(c) Para uma chave de 1 a 5, passando as partes para um lado, (10 − a chave) × (dois primeiros) = (a chave − 1) × último. O lado esquerdo é pelo menos 5 × 10 = 50, e o direito é no máximo 4 × 9 = 36: é impossível. Por exemplo, a chave 5 pede 5 × (dois primeiros) = 4 × último, no máximo 36. Para as outras há exemplos: 108 para a chave 6, 105 para a chave 7, 144 para a chave 8 e 162 para a chave 9. São 4 chaves."
+      ],
+      "ideia": "Escreva a condição como uma igualdade entre as partes e use os limites dos algarismos para listar todas as soluções."
+    }
+  ]
+}

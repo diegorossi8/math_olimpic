@@ -1,0 +1,845 @@
+{
+  "versao_formato": 1,
+  "id": "calculo-esperto",
+  "titulo": "Cálculo esperto: agrupar, distribuir e compensar",
+  "topico": "Operações e cálculo esperto: propriedades que encurtam a conta",
+  "plano": {
+    "ponto_central": "Antes de armar a conta, olhe os números: agrupe o que dá 10, 100 ou 1.000, distribua a multiplicação pelas parcelas e compense o que arredondou",
+    "ponto_dificil": "Corrigir pelo grupo inteiro (99 × 8 é 800 − 8, e não 800 − 1) e multiplicar todas as parcelas (25 × (20 + 8) é 25 × 20 + 25 × 8)",
+    "ponto_chave": "Ler a multiplicação como grupos iguais: 99 grupos de 8 são 100 grupos de 8 menos 1 grupo de 8",
+    "pre_requisito": "Tabuada, multiplicar e dividir por 10 e por 100, e 25 × 4 = 100"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2022-n1-q1",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 1,
+      "questao": 1,
+      "observacao": "Só a estrutura: produto de um número redondo pelo seu vizinho, com alternativas escritas por extenso"
+    },
+    {
+      "id": "ref-canguru-2022-e-q10",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2022,
+      "questao": 10,
+      "observacao": "Só a estrutura: idades de seis pessoas e a soma de quatro delas; achar as outras duas pelo total menos a parte"
+    },
+    {
+      "id": "ref-obmep-2024-n1-q6",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 1,
+      "questao": 6,
+      "observacao": "Só a estrutura: fileiras iguais, retirada de uma fileira inteira e de um item de cada fileira que sobrou; contar o que resta"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-agrupa-somando",
+      "tipo": "conceito",
+      "descricao": "Agrupa dois fatores, mas soma o terceiro: 25 × 4 × 7 vira 25 × 4 + 7 = 107",
+      "origem": "Depois de juntar 25 × 4 = 100, esquece que ainda falta multiplicar pelo resto",
+      "reacao": "Você somou o último número. Depois de 25 × 4 = 100, ainda falta multiplicar pelo resto."
+    },
+    {
+      "id": "e-distribui-so-um",
+      "tipo": "conceito",
+      "descricao": "Multiplica só uma parcela: 25 × (20 + 8) vira 25 × 20 + 8 = 508",
+      "origem": "Esquece que o número de fora multiplica cada parcela de dentro",
+      "reacao": "O 25 multiplica as duas parcelas. Faça 25 × 20 e também 25 × 8, e depois some."
+    },
+    {
+      "id": "e-valor-da-casa",
+      "tipo": "conceito",
+      "descricao": "Lê o 28 como 2 + 8 e faz 25 × 2 + 25 × 8 = 250",
+      "origem": "Trata os algarismos como parcelas de valor 2 e 8, e não 20 e 8",
+      "reacao": "O 2 de 28 vale 20, e não 2. Decomponha em 20 + 8 antes de distribuir."
+    },
+    {
+      "id": "e-compensa-errado",
+      "tipo": "execucao",
+      "descricao": "Corrige 1 em vez de 1 grupo: 99 × 8 vira 800 − 1 = 799",
+      "origem": "Corrige o número que arredondou, e não o que ele multiplica",
+      "reacao": "Você arredondou 99 para 100: sobrou um grupo de 8, e não só 1. Tire o grupo inteiro."
+    },
+    {
+      "id": "e-desfaz-errado",
+      "tipo": "estrategia",
+      "descricao": "Desfaz a multiplicação subtraindo (700 − 25 = 675) ou divide só por 100 (700 ÷ 100 = 7)",
+      "origem": "Não vê que dividir por 25 é dividir por 100 e multiplicar por 4",
+      "reacao": "Para desfazer × 25, divida por 100 e multiplique por 4. Subtrair não desfaz a conta."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "25 caixas, 36 lápis cada: 25 × 36"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "900 lápis"
+          },
+          {
+            "id": "q-inversa",
+            "texto": "25 × n = 900 → n = 36"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "99 × 8 = 800 − 8 = 792"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Quatro jeitos",
+        "entradas": [
+          {
+            "id": "q-agrupar",
+            "texto": "agrupar: 25 × 4 × 9 = 100 × 9 = 900"
+          },
+          {
+            "id": "q-distribuir",
+            "texto": "distribuir: 25 × 30 + 25 × 6 = 750 + 150 = 900"
+          },
+          {
+            "id": "q-compensar",
+            "texto": "compensar: 25 × 40 − 25 × 4 = 1.000 − 100 = 900"
+          },
+          {
+            "id": "q-dobro-metade",
+            "texto": "dobro e metade: 50 × 18 = 100 × 9 = 900"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-cuidado",
+            "texto": "25 × 43 = 25 × 40 + 25 × 3"
+          },
+          {
+            "id": "q-var-geral",
+            "texto": "99 × n = 100 × n − n"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "agrupe: 25 × 4 = 100 e 125 × 8 = 1.000"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "distribua todas as parcelas; compense o grupo inteiro"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-25-vezes-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 25 × 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "100"
+              }
+            },
+            "explicacao": "25 × 4 = 100: 25 + 25 = 50 e 50 + 50 = 100."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-100-vezes-9",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 100 × 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "900"
+              }
+            },
+            "explicacao": "100 × 9 = 900: multiplicar por 100 acrescenta dois zeros."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-25-vezes-6",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 25 × 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "150"
+              }
+            },
+            "explicacao": "25 × 6 = 150: 25 × 4 = 100, mais 25 × 2 = 50."
+          }
+        },
+        {
+          "fala": "Guarde 100, 900 e 150: são as peças da conta de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é cálculo esperto: olhar os números antes de armar a conta."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Uma escola comprou 25 caixas com 36 lápis cada uma. Quantos lápis ela comprou?"
+        },
+        {
+          "fala": "Vou resolver de quatro jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, arme a conta no rascunho e compare."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: agrupar. O 36 é 4 × 9, então 25 × 36 é igual a 25 × 4 × 9."
+        },
+        {
+          "fala": "Junto o 25 com o 4, que dão 100: 25 × 4 × 9 = 100 × 9 = 900."
+        },
+        {
+          "escrever": "q-agrupar"
+        },
+        {
+          "fala": "Procure sempre estes pares: 25 × 4 = 100 e 125 × 8 = 1.000. Eles deixam a conta redonda."
+        },
+        {
+          "fala": "Segundo jeito: distribuir. O 36 é 30 + 6, e o 25 multiplica cada parcela."
+        },
+        {
+          "fala": "25 × 30 + 25 × 6 = 750 + 150 = 900. O 25 entra nas duas parcelas, sem esquecer nenhuma."
+        },
+        {
+          "escrever": "q-distribuir"
+        },
+        {
+          "fala": "Cuidado: 25 × 30 + 6 daria 756, e está errado. O 25 também multiplica o 6."
+        },
+        {
+          "fala": "Terceiro jeito: compensar. O 36 está perto de 40, que é redondo. Começo por 25 × 40."
+        },
+        {
+          "fala": "25 × 40 = 1.000, mas usei 4 a mais. Tiro 4 grupos de 25, que são 100."
+        },
+        {
+          "fala": "Na conta: 25 × 40 − 25 × 4 = 1.000 − 100 = 900."
+        },
+        {
+          "escrever": "q-compensar"
+        },
+        {
+          "fala": "Quarto jeito: dobro e metade. Dobro um fator e divido o outro por 2, e o produto não muda."
+        },
+        {
+          "fala": "Dobro o 25 e tiro a metade do 36: sai 50 × 18. Faço de novo: 100 × 9."
+        },
+        {
+          "fala": "50 × 18 = 100 × 9 = 900. A conta ficou bem mais fácil."
+        },
+        {
+          "escrever": "q-dobro-metade"
+        },
+        {
+          "fala": "Quatro caminhos, uma só resposta: 900 lápis."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora o contrário: 25 vezes um número dá 900. Que número é esse?"
+        },
+        {
+          "fala": "Dividir por 25 é dividir por 100 e multiplicar por 4: 900 ÷ 100 = 9 e 9 × 4 = 36."
+        },
+        {
+          "fala": "Isso funciona porque 100 tem quatro 25: cada 100 da conta rende quatro grupos."
+        },
+        {
+          "escrever": "q-inversa"
+        },
+        {
+          "fala": "Segundo exemplo: 99 × 8. Leia como 99 grupos de 8, que são 100 grupos de 8 menos um grupo."
+        },
+        {
+          "fala": "100 × 8 = 800. Tiro um grupo de 8: 800 − 8 = 792. Tiro o 8, e não só o 1."
+        },
+        {
+          "fala": "Confira por outro caminho: 99 × 8 = 90 × 8 + 9 × 8 = 720 + 72 = 792."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, num problema novo: 25 caixas com 28 canetas cada uma. Use cada jeito."
+        },
+        {
+          "pergunta": {
+            "id": "ex-agrupar",
+            "uso": "verificacao",
+            "enunciado": "Uma escola comprou 25 caixas com 28 canetas cada uma. Escreva 28 como 4 × 7 e agrupe o 25 com o 4. Quantas canetas ela comprou?",
+            "resposta": {
+              "numerica": {
+                "valor": "700",
+                "erros": [
+                  {
+                    "valor": "107",
+                    "erro": "e-agrupa-somando"
+                  }
+                ]
+              }
+            },
+            "explicacao": "28 = 4 × 7. Então 25 × 4 × 7 = 100 × 7 = 700 canetas."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-distribuir",
+            "uso": "verificacao",
+            "enunciado": "Qual destas contas é igual a 25 × 28?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "25 × 20 + 8",
+                    "erro": "e-distribui-so-um"
+                  },
+                  {
+                    "texto": "20 × 28 + 5",
+                    "erro": "e-distribui-so-um"
+                  },
+                  {
+                    "texto": "25 × 2 + 25 × 8",
+                    "erro": "e-valor-da-casa"
+                  },
+                  {
+                    "texto": "25 × 20 + 25 × 8"
+                  },
+                  {
+                    "texto": "25 × 20 × 8"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "25 × 28 = 25 × 20 + 25 × 8 = 500 + 200 = 700: o 25 multiplica as duas parcelas."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-compensar",
+            "uso": "verificacao",
+            "enunciado": "Para calcular 25 × 28, parta de 25 × 30 = 750 e tire os grupos de 25 que sobraram. Quanto é 25 × 28?",
+            "resposta": {
+              "numerica": {
+                "valor": "700",
+                "erros": [
+                  {
+                    "valor": "748",
+                    "erro": "e-compensa-errado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "28 é 2 a menos que 30: tiro 2 grupos de 25, que são 50. 750 − 50 = 700."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-inversa",
+            "uso": "verificacao",
+            "enunciado": "25 vezes um número dá 700. Que número é esse?",
+            "resposta": {
+              "numerica": {
+                "valor": "28",
+                "erros": [
+                  {
+                    "valor": "675",
+                    "erro": "e-desfaz-errado"
+                  },
+                  {
+                    "valor": "7",
+                    "erro": "e-desfaz-errado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "700 ÷ 100 = 7 e 7 × 4 = 28. Confira: 25 × 28 = 700."
+          }
+        },
+        {
+          "fala": "Conferindo: pelos quatro jeitos, 25 × 28 dá 700 canetas."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-25-vezes-16",
+            "uso": "variacao",
+            "enunciado": "Uma escola comprou 25 caixas com 16 gizes cada uma. Quantos gizes ela comprou?",
+            "resposta": {
+              "numerica": {
+                "valor": "400",
+                "erros": [
+                  {
+                    "valor": "104",
+                    "erro": "e-agrupa-somando"
+                  }
+                ]
+              }
+            },
+            "explicacao": "16 = 4 × 4. Então 25 × 4 × 4 = 100 × 4 = 400 gizes.",
+            "variacao": {
+              "funcao": "Fixar o agrupamento do 25 com o 4 em outro número",
+              "muda": "o segundo fator (36 vira 16)",
+              "permanece": "o 25 e o método de agrupar",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-125-vezes-24",
+            "uso": "variacao",
+            "enunciado": "Quanto é 125 × 24? Lembre que 125 × 8 = 1.000.",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "750",
+                    "erro": "e-valor-da-casa"
+                  },
+                  {
+                    "texto": "1.003",
+                    "erro": "e-agrupa-somando"
+                  },
+                  {
+                    "texto": "2.504",
+                    "erro": "e-distribui-so-um"
+                  },
+                  {
+                    "texto": "3.000"
+                  },
+                  {
+                    "texto": "3.125"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "24 = 8 × 3. Então 125 × 8 × 3 = 1.000 × 3 = 3.000.",
+            "variacao": {
+              "funcao": "Estender o agrupamento a outro par que dá uma conta redonda",
+              "muda": "o 25 vira 125 e o par vira 8 (125 × 8 = 1.000)",
+              "permanece": "agrupar o fator redondo antes de multiplicar",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-conta-da-bia",
+            "uso": "variacao",
+            "enunciado": "Bia calculou 25 × 43 assim: 25 × 40 + 3 = 1.003. Quanto é 25 × 43 de verdade?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "175",
+                    "erro": "e-valor-da-casa"
+                  },
+                  {
+                    "texto": "1.003",
+                    "erro": "e-distribui-so-um"
+                  },
+                  {
+                    "texto": "1.043",
+                    "erro": "e-distribui-so-um"
+                  },
+                  {
+                    "texto": "1.075"
+                  },
+                  {
+                    "texto": "1.100"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "25 × 43 = 25 × 40 + 25 × 3 = 1.000 + 75 = 1.075. O 25 multiplica o 40 e também o 3.",
+            "variacao": {
+              "funcao": "Mostrar o erro de distribuir só uma parcela e como corrigi-lo",
+              "muda": "a conta já vem pronta, e com um erro",
+              "permanece": "o 25 e a ideia de decompor o 43 em 40 + 3",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: o 25 multiplica o 40 e também o 3. Por isso entram 25 × 3 = 75, e não só 3."
+        },
+        {
+          "escrever": "q-var-cuidado"
+        },
+        {
+          "pergunta": {
+            "id": "v-compensacao-some",
+            "uso": "variacao",
+            "enunciado": "Quanto é 99 × 8 + 8?",
+            "resposta": {
+              "numerica": {
+                "valor": "800",
+                "erros": [
+                  {
+                    "valor": "807",
+                    "erro": "e-compensa-errado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "99 × 8 + 8 = 100 × 8 = 800: o 8 que sobra completa o grupo que faltava.",
+            "variacao": {
+              "funcao": "Testar o limite da compensação: o que sobra completa o grupo",
+              "muda": "soma-se mais um grupo de 8 à conta 99 × 8",
+              "permanece": "99 = 100 − 1 e os grupos de 8",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-fator-que-falta",
+            "uso": "variacao",
+            "enunciado": "25 vezes um número dá 800. Qual é o número?",
+            "resposta": {
+              "numerica": {
+                "valor": "32",
+                "erros": [
+                  {
+                    "valor": "775",
+                    "erro": "e-desfaz-errado"
+                  },
+                  {
+                    "valor": "8",
+                    "erro": "e-desfaz-errado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "800 ÷ 100 = 8 e 8 × 4 = 32. Confira: 25 × 32 = 800.",
+            "variacao": {
+              "funcao": "Inverter: dado o produto, achar o fator",
+              "muda": "o que se pede: o número que multiplica o 25",
+              "permanece": "o 25 e a ligação entre ÷ 100 e × 4",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-99-vezes-n",
+            "uso": "variacao",
+            "enunciado": "Para qualquer número n, 99 × n é igual a qual destas contas?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "100 × n − 1",
+                    "erro": "e-compensa-errado"
+                  },
+                  {
+                    "texto": "100 × n − n"
+                  },
+                  {
+                    "texto": "100 × n − 99"
+                  },
+                  {
+                    "texto": "99 × 100 − n"
+                  },
+                  {
+                    "texto": "100 × n + n"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "99 × n = 100 × n − n: sai um grupo de n, e não só 1.",
+            "variacao": {
+              "funcao": "Generalizar a compensação para qualquer número",
+              "muda": "o 8 vira n",
+              "permanece": "99 = 100 − 1 e a ideia de compensar o grupo inteiro",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        },
+        {
+          "fala": "Vale para qualquer n: 99 grupos de n são 100 grupos de n menos um grupo de n."
+        },
+        {
+          "escrever": "q-var-geral"
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: antes de armar a conta, procure pares que dão 100 ou 1.000."
+        },
+        {
+          "fala": "Ao distribuir, o número de fora multiplica todas as parcelas. Ao compensar, corrija o grupo inteiro."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-4-3-25",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 4 × 3 × 25?",
+            "resposta": {
+              "numerica": {
+                "valor": "300"
+              }
+            },
+            "explicacao": "Junto 4 × 25 = 100, e 100 × 3 = 300."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-25-vezes-24",
+            "uso": "saida",
+            "enunciado": "Quanto é 25 × 24?",
+            "resposta": {
+              "numerica": {
+                "valor": "600",
+                "erros": [
+                  {
+                    "valor": "106",
+                    "erro": "e-agrupa-somando"
+                  }
+                ]
+              }
+            },
+            "explicacao": "24 = 4 × 6. Então 25 × 4 × 6 = 100 × 6 = 600."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-99-vezes-7",
+            "uso": "saida",
+            "enunciado": "Quanto é 99 × 7?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "630"
+                  },
+                  {
+                    "texto": "693"
+                  },
+                  {
+                    "texto": "699",
+                    "erro": "e-compensa-errado"
+                  },
+                  {
+                    "texto": "707"
+                  },
+                  {
+                    "texto": "792"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "99 × 7 = 700 − 7 = 693: sai um grupo de 7, e não só 1."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-junta-os-25",
+            "uso": "saida",
+            "enunciado": "Quanto é 12 × 25 + 8 × 25?",
+            "resposta": {
+              "numerica": {
+                "valor": "500",
+                "erros": [
+                  {
+                    "valor": "308",
+                    "erro": "e-distribui-so-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "12 × 25 + 8 × 25 = (12 + 8) × 25 = 20 × 25 = 500."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-mil-vezes-mil-e-um",
+            "uso": "pratica",
+            "enunciado": "Um estádio tem 1.000 setores com 1.001 lugares cada um. Quantos lugares tem o estádio ao todo?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "101.000"
+                  },
+                  {
+                    "texto": "1.000.001",
+                    "erro": "e-compensa-errado"
+                  },
+                  {
+                    "texto": "1.001.000"
+                  },
+                  {
+                    "texto": "1.100.000"
+                  },
+                  {
+                    "texto": "10.001.000"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "1.000 × 1.001 = 1.000 × 1.000 + 1.000 × 1 = 1.000.000 + 1.000 = 1.001.000.",
+            "referencia": "ref-obmep-2022-n1-q1",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-idades",
+            "uso": "pratica",
+            "enunciado": "Seis primos têm 2, 4, 7, 9, 11 e 13 anos. As idades de quatro deles somam 30 anos. Quais são as idades dos outros dois?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "2 e 13"
+                  },
+                  {
+                    "texto": "4 e 11"
+                  },
+                  {
+                    "texto": "4 e 13"
+                  },
+                  {
+                    "texto": "7 e 9"
+                  },
+                  {
+                    "texto": "9 e 11"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "2 + 13 = 15 e 4 + 11 = 15 dão 30. Sobram 7 e 9.",
+            "referencia": "ref-canguru-2022-e-q10",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-estantes",
+            "uso": "pratica",
+            "enunciado": "Uma biblioteca tem estantes iguais, com 25 livros cada uma. Uma estante inteira foi para o conserto. Em cada uma das estantes que ficaram, tiraram 1 livro, e ao todo tiraram 12 livros. Quantos livros ainda há nas estantes que ficaram?",
+            "resposta": {
+              "numerica": {
+                "valor": "288"
+              }
+            },
+            "explicacao": "Ficaram 12 estantes, de 24 livros cada: 12 × 24 = 288.",
+            "referencia": "ref-obmep-2024-n1-q6",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "fonte pública sem URL",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/fontes/0/onde",
+      "valor": "obmep-2025.pdf"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "prova-invalida",
+      "caminho": "fontes[0].onde"
+    }
+  ]
+}

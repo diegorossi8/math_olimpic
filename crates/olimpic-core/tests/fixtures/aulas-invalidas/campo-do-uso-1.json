@@ -1,0 +1,19 @@
+{
+  "descricao": "item de variação sem `variacao` (a inversão perde a função)",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/etapas/3/passos/4/pergunta/variacao"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "campo-do-uso",
+      "caminho": "etapas[3].passos[4].pergunta"
+    },
+    {
+      "regra": "variacao-cobertura",
+      "caminho": "etapas[3]"
+    }
+  ]
+}

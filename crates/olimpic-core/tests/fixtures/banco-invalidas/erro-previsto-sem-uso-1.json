@@ -1,0 +1,15 @@
+{
+  "descricao": "erro que nada aponta",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/questoes/0/gabarito/objetiva/alternativas/1/erro"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "erro-previsto-sem-uso",
+      "caminho": "questoes[0].erros_previstos[0]"
+    }
+  ]
+}

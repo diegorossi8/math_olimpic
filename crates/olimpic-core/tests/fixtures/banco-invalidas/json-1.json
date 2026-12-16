@@ -1,0 +1,18 @@
+{
+  "descricao": "variante desconhecida no gabarito",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/gabarito",
+      "valor": {
+        "oral": {}
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "json",
+      "caminho": "questoes[0].gabarito"
+    }
+  ]
+}

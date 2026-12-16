@@ -1,0 +1,785 @@
+{
+  "versao_formato": 1,
+  "id": "voltas-e-ultimo-algarismo",
+  "titulo": "Voltas, idas e vindas e o último algarismo",
+  "topico": "Divisão e restos: voltas e último algarismo",
+  "plano": {
+    "ponto_central": "Quando algo anda em volta (roda, ida e volta, produtos repetidos), escreva os primeiros casos até ver a repetição; o tamanho do ciclo nem sempre é o número de lugares; depois use o resto",
+    "ponto_dificil": "Achar o ciclo certo (ida e volta por 5 andares tem ciclo 8; numa roda de 6 com passe de 2 em 2, só 3 crianças recebem), tratar o resto 0 como o fim do ciclo e confundir 50 fatores iguais a 2 com 2 × 50",
+    "ponto_chave": "No último algarismo só os últimos algarismos importam, e os finais de 2, 3, 7 e 8 se repetem a cada 4 fatores",
+    "pre_requisito": "Resto da divisão em padrões que se repetem (aula de ciclos e calendário)"
+  },
+  "referencias": [
+    {
+      "id": "ref-canguru-2023-e-q14",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2023,
+      "questao": 14,
+      "observacao": "Só a estrutura: um veículo para em todos os pontos de uma linha reta e volta ao chegar às pontas, e o ciclo de ida e volta resolve; a prova tem 6 estações, começa na segunda, sobe e pergunta a estação da 96ª parada; aqui são 7 portos, a 1ª parada é no porto 5, o barco desce e se pergunta em que parada ele chega a um porto pela terceira vez"
+    },
+    {
+      "id": "ref-canguru-2024-e-q4",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2024,
+      "questao": 4,
+      "observacao": "Só a estrutura: jogadores numerados numa roda passam a bola sempre um número fixo de lugares, e o ciclo da bola resolve; aqui o passe vai para trás, o ciclo não passa por todas as crianças e se pergunta em que passe a bola chega a uma criança pela segunda vez"
+    },
+    {
+      "id": "ref-canguru-2026-e-q21",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2026,
+      "questao": 21,
+      "observacao": "Só a estrutura: três pessoas com palitos de tamanhos diferentes colocam um por vez, em ordem fixa, formando uma linha de comprimento dado; o resto do comprimento por uma rodada decide quem pôs o último"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-ciclo-errado",
+      "tipo": "conceito",
+      "descricao": "Usa o número de lugares como ciclo: ida e volta por 5 andares tratada como ciclo de 5 ou de 10; roda de 6 com passe de 2 tratada como ciclo de 6",
+      "origem": "Acha que o ciclo tem sempre o tamanho do número de lugares",
+      "reacao": "O ciclo nem sempre tem o tamanho do número de lugares. Escreva os casos até repetir."
+    },
+    {
+      "id": "e-resto-zero-primeiro",
+      "tipo": "conceito",
+      "descricao": "Acha que resto 0 é o primeiro do ciclo: 48 fatores iguais a 2 dão 2 em vez de 6",
+      "origem": "Confunde \"não sobrou nada\" com \"voltou ao começo\"",
+      "reacao": "Resto 0 quer dizer que o ciclo fechou: é o último item do ciclo, e não o primeiro."
+    },
+    {
+      "id": "e-multiplica-a-base",
+      "tipo": "leitura",
+      "descricao": "Troca 50 fatores iguais a 2 por 2 × 50: o final vira 0",
+      "origem": "Lê \"fatores iguais\" como uma multiplicação da base pela quantidade",
+      "reacao": "Não é a base vezes a quantidade. Multiplique a base por ela mesma, uma vez por fator."
+    },
+    {
+      "id": "e-nao-acha-o-inicio",
+      "tipo": "execucao",
+      "descricao": "Começa a contar do lugar errado, contando a posição de partida como um passo: 9 em vez de 3 na roda de 10",
+      "origem": "Não separa o ponto de partida do primeiro passo",
+      "reacao": "Confira onde a contagem começa: um passo a mais ou a menos muda a resposta."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "50 fatores iguais a 2: final?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "2, 4, 8, 6, 2, ... → 50 = 12 × 4 + 2 → 4"
+          },
+          {
+            "id": "q-acima-de-50",
+            "texto": "final 8: resto 3 → 51 fatores"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "roda de 6, passe 2: 1, 3, 5, 1 → ciclo 3; 20 = 6 × 3 + 2 → criança 5"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos e um cuidado",
+        "entradas": [
+          {
+            "id": "q-ciclo",
+            "texto": "finais 2, 4, 8, 6: ciclo de 4"
+          },
+          {
+            "id": "q-ultimo",
+            "texto": "só o último: 6 × 2 = 12 → 2"
+          },
+          {
+            "id": "q-blocos",
+            "texto": "2 × 2 × 2 × 2 = 16 → 6; 6 × 6 = 36 → 6; 6 × 4 = 24 → 4"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "2 × 50 = 100: não é 2 vezes 50, são 50 fatores"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-elevador",
+            "texto": "térreo, 1, 2, 3, 4, 3, 2, 1: ciclo de 8"
+          },
+          {
+            "id": "q-var-roda",
+            "texto": "1, 3, 5: a criança 4 nunca recebe"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "escreva os casos até repetir: o ciclo nem sempre é o número de lugares"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "último algarismo: só os finais importam; 2, 3, 7 e 8 repetem a cada 4 fatores; resto 0 = o quarto do ciclo"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-quatro-dois",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 2 × 2 × 2 × 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "16"
+              }
+            },
+            "explicacao": "2 × 2 × 2 × 2 = 16, porque 2 × 2 = 4, 4 × 2 = 8 e 8 × 2 = 16."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-resto-50-por-4",
+            "uso": "verificacao",
+            "enunciado": "Qual é o resto de 50 na divisão por 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "2"
+              }
+            },
+            "explicacao": "2, porque 4 × 12 = 48 e 50 − 48 = 2."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-6-vezes-6",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 6 × 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "36"
+              }
+            },
+            "explicacao": "6 × 6 = 36, porque 6 × 5 = 30 e 30 + 6 = 36."
+          }
+        },
+        {
+          "fala": "Guarde 16, 2 e 36: eles vão aparecer na conta do problema de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é achar o ciclo e usar o resto, em produtos e em voltas."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O produto é 2 × 2 × 2 e assim por diante, com 50 fatores iguais a 2."
+        },
+        {
+          "fala": "Qual é o algarismo das unidades dele?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, liste os produtos no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: achar o ciclo dos finais. Os produtos são 2, 4, 8, 16, 32, 64 e assim por diante."
+        },
+        {
+          "fala": "Os finais são 2, 4, 8, 6, 2, 4: o ciclo tem 4 finais e depois se repete."
+        },
+        {
+          "fala": "50 = 12 × 4 + 2. Sobram 2 passos no ciclo, então o final é o segundo do ciclo: 4."
+        },
+        {
+          "escrever": "q-ciclo"
+        },
+        {
+          "fala": "Segundo jeito: só o último algarismo importa. Para continuar a lista, multiplique só o final."
+        },
+        {
+          "fala": "6 × 2 = 12, então o final é 2. Depois, 2 × 2 = 4. Não precisa guardar o número inteiro."
+        },
+        {
+          "escrever": "q-ultimo"
+        },
+        {
+          "fala": "Terceiro jeito: blocos de 4 fatores. 2 × 2 × 2 × 2 = 16, que termina em 6."
+        },
+        {
+          "fala": "6 × 6 = 36 também termina em 6. Então 48 fatores terminam em 6, e faltam 2 fatores."
+        },
+        {
+          "fala": "Dois fatores 2 a mais multiplicam o final por 4: 6 × 4 = 24, que termina em 4."
+        },
+        {
+          "escrever": "q-blocos"
+        },
+        {
+          "fala": "Cuidado: 2 × 50 = 100 não tem nada a ver. São 50 fatores iguais, e não 2 vezes 50."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Os três jeitos dão 4."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora o contrário: acima de 50, qual é o menor número de fatores 2 com produto terminando em 8?"
+        },
+        {
+          "fala": "O 8 é o terceiro final do ciclo, então o resto tem de ser 3. O 50 tem resto 2, e o 51 tem resto 3."
+        },
+        {
+          "escrever": "q-acima-de-50"
+        },
+        {
+          "fala": "Segundo exemplo, que não é de produto: seis crianças numa roda, numeradas de 1 a 6."
+        },
+        {
+          "fala": "A bola começa na criança 1, e cada passe vai 2 lugares à frente: 1, 3, 5 e de novo 1."
+        },
+        {
+          "fala": "O ciclo tem 3 crianças, e não 6. Depois de 20 passes: 20 = 6 × 3 + 2, são 6 voltas e mais 2 passes."
+        },
+        {
+          "fala": "Seis voltas completas voltam à criança 1, e mais 2 passes levam a bola à criança 5."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema: produtos de fatores iguais a 3."
+        },
+        {
+          "pergunta": {
+            "id": "ex-30-fatores",
+            "uso": "verificacao",
+            "enunciado": "Qual é o algarismo das unidades do produto de 30 fatores iguais a 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "0",
+                    "erro": "e-multiplica-a-base"
+                  }
+                ]
+              }
+            },
+            "explicacao": "9: os produtos 3, 9, 27 e 81 terminam em 3, 9, 7 e 1, o ciclo tem 4 finais, e 30 = 7 × 4 + 2, então é o segundo do ciclo."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-so-o-ultimo",
+            "uso": "verificacao",
+            "enunciado": "O produto de 5 fatores iguais a 3 é 243. Em que algarismo termina o produto de 8 fatores iguais a 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "1",
+                "erros": [
+                  {
+                    "valor": "7",
+                    "erro": "e-nao-acha-o-inicio"
+                  }
+                ]
+              }
+            },
+            "explicacao": "1, porque de 5 para 8 fatores faltam 3 multiplicações por 3, e só o último algarismo importa: 3 × 3 = 9, 9 × 3 = 27 → 7 e 7 × 3 = 21 → 1."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-40-fatores",
+            "uso": "verificacao",
+            "enunciado": "O produto de 4 fatores iguais a 3 é 81. Em que algarismo termina o produto de 40 fatores iguais a 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "1",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-resto-zero-primeiro"
+                  },
+                  {
+                    "valor": "0",
+                    "erro": "e-multiplica-a-base"
+                  }
+                ]
+              }
+            },
+            "explicacao": "1: o produto de 4 fatores termina em 1, 40 = 10 × 4, e 10 blocos de 4 fatores terminam em 1, porque 1 × 1 = 1."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-menor-com-7",
+            "uso": "verificacao",
+            "enunciado": "Qual é o menor número de fatores iguais a 3, acima de 30, com o produto terminando em 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "31"
+              }
+            },
+            "explicacao": "31: o 7 é o terceiro final do ciclo 3, 9, 7 e 1, então o resto na divisão por 4 tem de ser 3, e 31 = 7 × 4 + 3 é o primeiro acima de 30."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, o mesmo tipo de problema, com outra base."
+        },
+        {
+          "pergunta": {
+            "id": "v-fatores-7",
+            "uso": "variacao",
+            "enunciado": "Qual é o algarismo das unidades do produto de 26 fatores iguais a 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-multiplica-a-base"
+                  }
+                ]
+              }
+            },
+            "explicacao": "9: os finais dos produtos de fatores 7 são 7, 9, 3 e 1, o ciclo tem 4 finais, e 26 = 6 × 4 + 2, então é o segundo do ciclo.",
+            "variacao": {
+              "funcao": "Fixar o ciclo dos finais com outra base",
+              "muda": "a base (3 vira 7) e o número de fatores",
+              "permanece": "achar o ciclo e usar o resto da divisão por 4",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora uma ida e volta, em vez de um produto."
+        },
+        {
+          "pergunta": {
+            "id": "v-elevador",
+            "uso": "variacao",
+            "enunciado": "Um elevador para no térreo, no primeiro, no segundo, no terceiro e no quarto andar, depois desce parando no terceiro, no segundo, no primeiro e no térreo, e repete. A parada número 1 é no térreo. Onde é a parada número 50?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "No quarto andar",
+                    "erro": "e-ciclo-errado"
+                  },
+                  {
+                    "texto": "No segundo andar"
+                  },
+                  {
+                    "texto": "No primeiro andar"
+                  },
+                  {
+                    "texto": "No térreo",
+                    "erro": "e-ciclo-errado"
+                  },
+                  {
+                    "texto": "No terceiro andar"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "No primeiro andar, porque as paradas se repetem a cada 8 (térreo, 1, 2, 3, 4, 3, 2, 1), e 50 = 6 × 8 + 2, que é a segunda parada do ciclo.",
+            "variacao": {
+              "funcao": "Trocar o produto por um ciclo de ida e volta",
+              "muda": "o ciclo tem 8 paradas, e não 5",
+              "permanece": "escrever o ciclo e usar o resto",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-elevador"
+        },
+        {
+          "fala": "Agora a roda do exemplo, com outra pergunta."
+        },
+        {
+          "pergunta": {
+            "id": "v-crianca-4",
+            "uso": "variacao",
+            "enunciado": "Seis crianças estão numa roda, numeradas de 1 a 6. A bola começa na criança 1, e cada passe vai 2 lugares à frente. Em que passe a bola chega à criança 4 pela primeira vez?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "2"
+                  },
+                  {
+                    "texto": "3",
+                    "erro": "e-ciclo-errado"
+                  },
+                  {
+                    "texto": "Nenhum: a bola só passa pelas crianças 1, 3 e 5"
+                  },
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "9"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum: a bola só passa pelas crianças 1, 3 e 5, e depois volta à criança 1. A criança 4 nunca recebe a bola.",
+            "variacao": {
+              "funcao": "Ver que o ciclo pode não passar por todos os lugares",
+              "muda": "a pergunta é sobre a criança 4",
+              "permanece": "a roda de 6 e o passe de 2 lugares",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-roda"
+        },
+        {
+          "fala": "Agora um número de fatores que fecha um ciclo inteiro."
+        },
+        {
+          "pergunta": {
+            "id": "v-48-fatores",
+            "uso": "variacao",
+            "enunciado": "Qual é o algarismo das unidades do produto de 48 fatores iguais a 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-resto-zero-primeiro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: 48 = 12 × 4 + 0, então o resto é 0 e o final é o último do ciclo 2, 4, 8 e 6.",
+            "variacao": {
+              "funcao": "Ver o caso do resto 0",
+              "muda": "o número de fatores é múltiplo de 4",
+              "permanece": "o ciclo dos finais de 2",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho inverso: você sabe o final e procura o número de fatores."
+        },
+        {
+          "pergunta": {
+            "id": "v-quantos-fatores",
+            "uso": "variacao",
+            "enunciado": "O produto de N fatores iguais a 7 termina em 3. Qual é o maior N menor que 50?",
+            "resposta": {
+              "numerica": {
+                "valor": "47"
+              }
+            },
+            "explicacao": "47: o 3 é o terceiro final de 7, 9, 3 e 1, então N deixa resto 3 na divisão por 4, e o maior abaixo de 50 é 47 = 11 × 4 + 3.",
+            "variacao": {
+              "funcao": "Inverter: dado o final, achar o número de fatores",
+              "muda": "o final é dado e o número de fatores é a incógnita",
+              "permanece": "o ciclo dos finais de 7",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral para uma roda."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Numa roda de R crianças, a bola começa numa delas e cada passe vai P lugares à frente. Ela volta à criança do começo, pela primeira vez, depois de",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "R passes",
+                    "erro": "e-ciclo-errado"
+                  },
+                  {
+                    "texto": "P passes"
+                  },
+                  {
+                    "texto": "R ÷ (o maior divisor comum de R e P) passes"
+                  },
+                  {
+                    "texto": "R × P passes"
+                  },
+                  {
+                    "texto": "R ÷ P passes"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "R ÷ (o maior divisor comum de R e P) passes, porque a bola só volta ao começo quando o total de lugares andados é múltiplo de R e de P.",
+            "variacao": {
+              "funcao": "Generalizar o tamanho do ciclo de uma roda",
+              "muda": "a roda tem R crianças e o passe vai P lugares",
+              "permanece": "o ciclo termina quando a bola volta ao começo",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: escreva os casos até repetir. O ciclo nem sempre tem o tamanho do número de lugares."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "No último algarismo, só os finais importam. Com 2, 3, 7 e 8, eles se repetem a cada 4 fatores."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-fatores-8",
+            "uso": "verificacao",
+            "enunciado": "Qual é o algarismo das unidades do produto de 22 fatores iguais a 8?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-multiplica-a-base"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: os finais dos produtos de fatores 8 são 8, 4, 2 e 6, o ciclo tem 4 finais, e 22 = 5 × 4 + 2, então é o segundo do ciclo."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-43-fatores",
+            "uso": "saida",
+            "enunciado": "Qual é o algarismo das unidades do produto de 43 fatores iguais a 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "9",
+                    "erro": "e-multiplica-a-base"
+                  }
+                ]
+              }
+            },
+            "explicacao": "7: os finais dos produtos de fatores 3 são 3, 9, 7 e 1, e 43 = 10 × 4 + 3, então é o terceiro do ciclo."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-roda",
+            "uso": "saida",
+            "enunciado": "Dez crianças estão numa roda, numeradas de 1 a 10. A bola começa na criança 1 e cada passe vai 4 lugares à frente. Que criança recebe o passe número 23?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "9",
+                    "erro": "e-nao-acha-o-inicio"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: a bola passa pelas crianças 1, 5, 9, 3 e 7 e volta à 1, então o ciclo tem 5 passes, 23 = 4 × 5 + 3, e depois de 3 passes ela está na criança 3."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-postes",
+            "uso": "saida",
+            "enunciado": "Um vigia anda numa fila de 6 postes, numerados de 1 a 6. Ele anda do poste 1 até o 6, volta andando até o 1, e repete, sempre contando um número em cada poste por onde passa. Ele conta 1 no poste 1. Em que poste ele conta 40?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-ciclo-errado"
+                  },
+                  {
+                    "valor": "1",
+                    "erro": "e-resto-zero-primeiro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "2: os postes se repetem a cada 10 (1, 2, 3, 4, 5, 6, 5, 4, 3, 2), e 40 = 4 × 10 + 0, então é o último do ciclo: o poste 2."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-portos",
+            "uso": "pratica",
+            "enunciado": "Sete portos ficam em fila ao longo de um rio, numerados de 1 a 7. Um barco só para nesses portos e, ao chegar a uma ponta, volta no sentido contrário. Na parada número 1 ele está no porto 5 e segue para o 4. Em que parada ele chega ao porto 1 pela terceira vez?",
+            "resposta": {
+              "numerica": {
+                "valor": "29",
+                "erros": [
+                  {
+                    "valor": "19",
+                    "erro": "e-ciclo-errado"
+                  },
+                  {
+                    "valor": "28",
+                    "erro": "e-nao-acha-o-inicio"
+                  }
+                ]
+              }
+            },
+            "explicacao": "29, porque as paradas se repetem a cada 12 (5, 4, 3, 2, 1, 2, 3, 4, 5, 6, 7, 6) e o porto 1 é a 5ª: 5 + 2 × 12 = 29.",
+            "referencia": "ref-canguru-2023-e-q14",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-roda-de-passes",
+            "uso": "pratica",
+            "enunciado": "Dezesseis crianças se sentam em círculo, numeradas de 1 a 16 no sentido horário. Quem está com a bola a passa para a criança que está 6 lugares atrás, no sentido contrário ao dos números, e a bola começa com a criança 1. Em que passe a bola chega à criança 9 pela segunda vez?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "20",
+                    "erro": "e-ciclo-errado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "12: a bola passa pelas crianças 1, 11, 5, 15, 9, 3, 13 e 7 e volta à 1, o ciclo tem 8 passes, a criança 9 chega no passe 4 e de novo em 4 + 8 = 12.",
+            "referencia": "ref-canguru-2024-e-q4",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-fitas",
+            "uso": "pratica",
+            "enunciado": "O Davi, o Gil e o Rui têm fitas: um só tem fitas de 2 centímetros, outro só de 3 e outro só de 4. Eles colam fitas numa fila, uma de cada vez, nesta ordem: Davi, Gil, Rui, Davi, Gil, Rui, e assim por diante. O Davi colou a primeira, e a fila acabou com exatamente 58 centímetros. Quantas fitas foram coladas ao todo?",
+            "resposta": {
+              "numerica": {
+                "valor": "19"
+              }
+            },
+            "explicacao": "19: cada rodada junta 9 centímetros, e 58 = 6 × 9 + 4, são 18 fitas e mais a do Davi, de 4 centímetros.",
+            "referencia": "ref-canguru-2026-e-q21",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

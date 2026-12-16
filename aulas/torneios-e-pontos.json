@@ -1,0 +1,783 @@
+{
+  "versao_formato": 1,
+  "id": "torneios-e-pontos",
+  "titulo": "Torneios: partidas e pontos",
+  "topico": "Torneios e pontuação: partidas e pontos por partida",
+  "plano": {
+    "ponto_central": "Num torneio em que todos jogam contra todos uma vez, cada time joga um a menos que o total de times e cada partida tem 2 times, então há N × (N − 1) ÷ 2 partidas; cada partida dá 3 pontos (vitória) ou 2 (empate), e a soma dos pontos é 3 × partidas − empates",
+    "ponto_dificil": "Esquecer de dividir por 2; contar o time contra ele mesmo; achar que o empate tira 2 pontos da soma; trocar empates por vitórias na resposta",
+    "ponto_chave": "Montar a tabela de times por times (a diagonal fica vazia e cada partida aparece duas vezes) e olhar os pontos por partida, e não por time",
+    "pre_requisito": "Listar em ordem e escolher em etapas (aulas listagem-organizada e escolhas-em-etapas)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2014-n1-q17",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2014,
+      "fase": 1,
+      "questao": 17,
+      "observacao": "Só a estrutura: a tabela final de um torneio todos contra todos dá os pontos de cada time, e deles se deduzem os empates. Aqui os 4 times têm só os pontos, e se pede quantas partidas empataram, e não com quem"
+    },
+    {
+      "id": "ref-obm-2026-n1-q3",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2026,
+      "questao": 3,
+      "observacao": "Só a estrutura: torneio todos contra todos em que todos os times terminam com a mesma pontuação; a soma dos pontos revela o valor dessa pontuação. Aqui são 5 times sem empates, e se pede a pontuação comum"
+    },
+    {
+      "id": "ref-obm-2024-n1-q5",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "questao": 5,
+      "observacao": "Só a estrutura: torneio todos contra todos em que todos os times terminam com pontuações diferentes; a soma dos pontos limita o que cada time pode ter. Aqui não há empates, e se pede a pontuação do segundo colocado, e não a menor do primeiro"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-nao-divide",
+      "tipo": "conceito",
+      "descricao": "Multiplica N × (N − 1) e não divide por 2: 8 × 7 = 56 em vez de 28",
+      "origem": "Conta as partidas de cada time e soma, sem ver que cada partida foi contada uma vez por time",
+      "reacao": "Cada partida foi contada duas vezes, uma por time. Divida o resultado por 2."
+    },
+    {
+      "id": "e-conta-a-si-mesmo",
+      "tipo": "execucao",
+      "descricao": "Conta o time contra ele mesmo: 8 × 8 ÷ 2 = 32, ou 8 partidas por time",
+      "origem": "Usa o total de times como número de adversários, sem tirar o próprio time",
+      "reacao": "Nenhum time joga contra si mesmo: cada time tem um adversário a menos que o total."
+    },
+    {
+      "id": "e-empate-tira-2",
+      "tipo": "conceito",
+      "descricao": "Acha que cada empate tira 2 pontos da soma: (84 − 78) ÷ 2 = 3 empates em vez de 6",
+      "origem": "Confunde os 2 pontos que o empate dá com os pontos que ele tira em relação à vitória",
+      "reacao": "Cada empate dá 2 pontos, e não 3: em relação à vitória, ele tira só 1 ponto da soma."
+    },
+    {
+      "id": "e-ignora-a-regra",
+      "tipo": "leitura",
+      "descricao": "Ignora uma condição ou o que se pede: 10 em vez de 20 (ida e volta), ou 8 em vez de 7 (empates, e não vitórias)",
+      "origem": "Resolve o problema mais simples e esquece de reler o enunciado",
+      "reacao": "Releia o enunciado: confira o que ele pede e cada condição dada antes de responder."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "6 times, todos contra todos: quantas partidas?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "15 partidas"
+          },
+          {
+            "id": "q-pontos",
+            "texto": "soma dos pontos: de 15 × 2 = 30 a 15 × 3 = 45"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "soma 41 → 45 − 41 = 4 empates"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-tabela",
+            "texto": "6 × 6 = 36; sem a diagonal, 30; 30 ÷ 2 = 15"
+          },
+          {
+            "id": "q-lista",
+            "texto": "5 + 4 + 3 + 2 + 1 = 15"
+          },
+          {
+            "id": "q-pontas",
+            "texto": "cada time joga 5: 6 × 5 = 30 pontas; 30 ÷ 2 = 15"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "vitória: 3 pontos na partida; empate: 1 + 1 = 2"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-ida-e-volta",
+            "texto": "ida e volta: 5 × 4 = 20"
+          },
+          {
+            "id": "q-var-pontos-demais",
+            "texto": "4 times: 6 partidas, no máximo 18 pontos"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "partidas: N × (N − 1) ÷ 2"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "soma dos pontos = 3 × partidas − empates"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-6-vezes-5",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 6 × 5?",
+            "resposta": {
+              "numerica": {
+                "valor": "30"
+              }
+            },
+            "explicacao": "30: 6 × 5 = 30, são cinco vezes seis."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-15-vezes-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 15 × 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "45"
+              }
+            },
+            "explicacao": "45: 10 × 3 = 30 e 5 × 3 = 15, e 30 + 15 = 45."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-45-menos-41",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 45 − 41?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "4: de 41 até 45 faltam 4."
+          }
+        },
+        {
+          "fala": "Guarde 30, 45 e 4: esses números aparecem já, já, num campeonato de futebol."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é contar as partidas de um campeonato e os pontos que elas dão."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Num campeonato com 6 times, cada time joga uma vez contra cada um dos outros."
+        },
+        {
+          "fala": "Vitória vale 3 pontos, empate vale 1 ponto para cada time e derrota vale 0."
+        },
+        {
+          "fala": "Quantas partidas há no campeonato?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe a tabela no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: a tabela. Seis times nas linhas e seis nas colunas: 6 × 6 = 36 casas."
+        },
+        {
+          "fala": "A diagonal é o time contra ele mesmo: 36 − 6 = 30 casas. Cada partida aparece duas vezes."
+        },
+        {
+          "fala": "Então 30 ÷ 2 = 15 partidas."
+        },
+        {
+          "escrever": "q-tabela"
+        },
+        {
+          "fala": "Segundo jeito: a lista em ordem. O primeiro time joga com 5; o segundo, com mais 4 novos."
+        },
+        {
+          "fala": "O terceiro, com mais 3; o quarto, com mais 2; o quinto, com mais 1: 5 + 4 + 3 + 2 + 1 = 15."
+        },
+        {
+          "escrever": "q-lista"
+        },
+        {
+          "fala": "Terceiro jeito: as pontas. Cada time joga 5 partidas: 6 × 5 = 30 pontas de partida."
+        },
+        {
+          "fala": "Cada partida tem 2 pontas, uma de cada time. Então 30 ÷ 2 = 15 partidas."
+        },
+        {
+          "escrever": "q-pontas"
+        },
+        {
+          "fala": "Cuidado: 6 × 5 = 30 conta cada partida duas vezes."
+        },
+        {
+          "fala": "E 6 × 6 = 36 inclui o time contra ele mesmo."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora os pontos. Com vencedor, saem 3 pontos: 3 para quem ganha, 0 para quem perde."
+        },
+        {
+          "fala": "Se a partida empata, saem 1 + 1 = 2 pontos. Então cada partida dá 2 ou 3 pontos."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Com 15 partidas, a soma dos pontos dos 6 times vai de 15 × 2 = 30 até 15 × 3 = 45."
+        },
+        {
+          "escrever": "q-pontos"
+        },
+        {
+          "fala": "Segundo exemplo: a soma dos pontos foi 41. Cada empate tira 1 ponto dos 45 possíveis."
+        },
+        {
+          "fala": "Então houve 45 − 41 = 4 empates."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez: 8 times, todos contra todos, com as mesmas regras."
+        },
+        {
+          "pergunta": {
+            "id": "ex-cada-time",
+            "uso": "verificacao",
+            "enunciado": "No campeonato de 8 times, quantas partidas cada time joga?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "8",
+                    "erro": "e-conta-a-si-mesmo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "7: cada time joga contra os outros times, e 8 − 1 = 7 partidas."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-partidas",
+            "uso": "verificacao",
+            "enunciado": "No campeonato de 8 times, quantas partidas há ao todo?",
+            "resposta": {
+              "numerica": {
+                "valor": "28",
+                "erros": [
+                  {
+                    "valor": "56",
+                    "erro": "e-nao-divide"
+                  },
+                  {
+                    "valor": "32",
+                    "erro": "e-conta-a-si-mesmo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "28: 8 × 7 = 56 conta cada partida duas vezes, e 56 ÷ 2 = 28."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-maximo-de-pontos",
+            "uso": "verificacao",
+            "enunciado": "No campeonato de 8 times, qual é a maior soma possível dos pontos de todos os times juntos?",
+            "resposta": {
+              "numerica": {
+                "valor": "84",
+                "erros": [
+                  {
+                    "valor": "168",
+                    "erro": "e-nao-divide"
+                  }
+                ]
+              }
+            },
+            "explicacao": "84: são 28 partidas, cada uma com no máximo 3 pontos, e 28 × 3 = 84."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-empates",
+            "uso": "verificacao",
+            "enunciado": "No campeonato de 8 times, a soma dos pontos de todos foi 78. Quantas partidas terminaram empatadas?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-empate-tira-2"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: 84 − 78 = 6 pontos a menos, e cada empate tira 1 ponto, então foram 6 empates."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Agora são mais times. O jeito de contar é o mesmo."
+        },
+        {
+          "pergunta": {
+            "id": "v-dez-times",
+            "uso": "variacao",
+            "enunciado": "Quantas partidas há num torneio de 10 times, todos contra todos?",
+            "resposta": {
+              "numerica": {
+                "valor": "45",
+                "erros": [
+                  {
+                    "valor": "90",
+                    "erro": "e-nao-divide"
+                  },
+                  {
+                    "valor": "50",
+                    "erro": "e-conta-a-si-mesmo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "45: 10 × 9 = 90 conta cada partida duas vezes, e 90 ÷ 2 = 45.",
+            "variacao": {
+              "funcao": "Contar as partidas com mais times",
+              "muda": "o número de times",
+              "permanece": "a tabela, a lista e as pontas dão o mesmo total",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora cada time joga duas vezes contra cada outro: uma partida de ida e uma de volta."
+        },
+        {
+          "pergunta": {
+            "id": "v-ida-e-volta",
+            "uso": "variacao",
+            "enunciado": "Num torneio de 5 times, cada time joga duas vezes contra cada um dos outros, uma de ida e uma de volta. Quantas partidas há?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "10",
+                    "erro": "e-ignora-a-regra"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20: são 5 × 4 ÷ 2 = 10 partidas de ida, e a volta repete todas: 10 × 2 = 20.",
+            "variacao": {
+              "funcao": "Dobrar as partidas com ida e volta",
+              "muda": "cada dupla de times joga duas vezes",
+              "permanece": "contar as duplas de times",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-ida-e-volta"
+        },
+        {
+          "fala": "Agora a soma dos pontos é dada. Confira se ela cabe nas regras."
+        },
+        {
+          "pergunta": {
+            "id": "v-pontos-demais",
+            "uso": "variacao",
+            "enunciado": "Num torneio de 4 times, todos contra todos, a soma dos pontos de todos foi 20. Quantas partidas empataram?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "1"
+                  },
+                  {
+                    "texto": "2"
+                  },
+                  {
+                    "texto": "Nenhum valor: 6 partidas dão no máximo 6 × 3 = 18 pontos"
+                  },
+                  {
+                    "texto": "4"
+                  },
+                  {
+                    "texto": "6"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum valor: 6 partidas dão no máximo 6 × 3 = 18 pontos, e 20 passa disso.",
+            "variacao": {
+              "funcao": "Mostrar que a soma não cabe nas regras",
+              "muda": "a soma passa do máximo de pontos",
+              "permanece": "3 pontos por partida com vencedor e 2 por empate",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-pontos-demais"
+        },
+        {
+          "fala": "Agora todas as partidas terminam do mesmo jeito. Veja o que sobra para cada time."
+        },
+        {
+          "pergunta": {
+            "id": "v-tudo-empate",
+            "uso": "variacao",
+            "enunciado": "No campeonato de 6 times, todas as partidas empataram. Quantos pontos fez cada time?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-conta-a-si-mesmo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5: cada time joga 6 − 1 = 5 partidas e faz 1 ponto em cada empate, então 5 pontos.",
+            "variacao": {
+              "funcao": "Ver o caso em que todas as partidas empatam",
+              "muda": "todas as partidas terminam em empate",
+              "permanece": "cada time joga uma vez contra cada outro",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho de volta: dado o número de partidas, ache o número de times."
+        },
+        {
+          "pergunta": {
+            "id": "v-quantos-times",
+            "uso": "variacao",
+            "enunciado": "Um torneio, todos contra todos, teve 36 partidas. Quantos times jogaram?",
+            "resposta": {
+              "numerica": {
+                "valor": "9"
+              }
+            },
+            "explicacao": "9: com 9 times, cada um joga 8 partidas, e 9 × 8 ÷ 2 = 36 partidas.",
+            "variacao": {
+              "funcao": "Inverter: dado o total de partidas, achar os times",
+              "muda": "o que se pede (os times, e não as partidas)",
+              "permanece": "cada time joga com todos os outros",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com uma letra no lugar do número de times."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Com N times, cada um jogando uma vez contra cada um dos outros, o número de partidas é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "N × (N − 1)",
+                    "erro": "e-nao-divide"
+                  },
+                  {
+                    "texto": "N × N ÷ 2",
+                    "erro": "e-conta-a-si-mesmo"
+                  },
+                  {
+                    "texto": "N × (N − 1) ÷ 2"
+                  },
+                  {
+                    "texto": "N × 3"
+                  },
+                  {
+                    "texto": "N + N − 1"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "N × (N − 1) ÷ 2: cada um dos N times joga N − 1 partidas, e cada partida foi contada duas vezes, uma por time.",
+            "variacao": {
+              "funcao": "Generalizar o número de partidas",
+              "muda": "o número de times vira uma letra",
+              "permanece": "cada time joga com os outros e cada partida tem 2 times",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: cada time joga um a menos que o total de times, e cada partida tem 2 times."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Cada partida dá 3 pontos com vencedor e 2 se empata. Cada empate tira 1 ponto da soma."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-doze-times",
+            "uso": "verificacao",
+            "enunciado": "Quantas partidas há num torneio de 12 times, todos contra todos?",
+            "resposta": {
+              "numerica": {
+                "valor": "66",
+                "erros": [
+                  {
+                    "valor": "132",
+                    "erro": "e-nao-divide"
+                  }
+                ]
+              }
+            },
+            "explicacao": "66: 12 × 11 = 132 conta cada partida duas vezes, e 132 ÷ 2 = 66."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-sete-times",
+            "uso": "saida",
+            "enunciado": "Quantas partidas há num torneio de 7 times, todos contra todos?",
+            "resposta": {
+              "numerica": {
+                "valor": "21",
+                "erros": [
+                  {
+                    "valor": "42",
+                    "erro": "e-nao-divide"
+                  }
+                ]
+              }
+            },
+            "explicacao": "21: 7 × 6 = 42 conta cada partida duas vezes, e 42 ÷ 2 = 21."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-soma-com-empates",
+            "uso": "saida",
+            "enunciado": "Num torneio de 5 times, todos contra todos, houve 3 empates. Qual é a soma dos pontos de todos?",
+            "resposta": {
+              "numerica": {
+                "valor": "27",
+                "erros": [
+                  {
+                    "valor": "24",
+                    "erro": "e-empate-tira-2"
+                  }
+                ]
+              }
+            },
+            "explicacao": "27: são 10 partidas, que dariam 30 pontos, e cada empate tira 1: 30 − 3 = 27."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-vitorias",
+            "uso": "saida",
+            "enunciado": "Num torneio de 6 times, todos contra todos, a soma dos pontos foi 37. Quantas partidas tiveram vencedor?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "11",
+                    "erro": "e-empate-tira-2"
+                  },
+                  {
+                    "valor": "8",
+                    "erro": "e-ignora-a-regra"
+                  }
+                ]
+              }
+            },
+            "explicacao": "7: 15 partidas dariam 45 pontos, faltam 8, então 8 empates e 15 − 8 = 7 com vencedor."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e da OBM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-tabela",
+            "uso": "pratica",
+            "enunciado": "Num torneio de 4 times, todos contra todos, vitória vale 3 pontos, empate vale 1 e derrota vale 0. No fim, a Aurora fez 7 pontos, a Brisa 5, o Cometa 4 e o Delta 0. Quantas partidas terminaram empatadas?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "1",
+                    "erro": "e-empate-tira-2"
+                  },
+                  {
+                    "texto": "4",
+                    "erro": "e-ignora-a-regra"
+                  },
+                  {
+                    "texto": "2"
+                  },
+                  {
+                    "texto": "3"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "2: as 6 partidas dariam 18 pontos e a soma foi 7 + 5 + 4 + 0 = 16, então 18 − 16 = 2 partidas empataram.",
+            "referencia": "ref-obmep-2014-n1-q17",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-mesma-pontuacao",
+            "uso": "pratica",
+            "enunciado": "Num torneio de 5 times, todos contra todos, não houve empates e os 5 times terminaram com a mesma pontuação. Quantos pontos fez cada time?",
+            "resposta": {
+              "numerica": {
+                "valor": "6"
+              }
+            },
+            "explicacao": "6: são 10 partidas e 10 × 3 = 30 pontos para 5 times, e 30 ÷ 5 = 6 pontos cada, como numa roda em que cada time vence 2.",
+            "referencia": "ref-obm-2026-n1-q3",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-segundo-colocado",
+            "uso": "pratica",
+            "enunciado": "Num torneio de 5 times, todos contra todos, não houve empates e os 5 times terminaram com pontuações diferentes. Quantos pontos fez o segundo colocado?",
+            "resposta": {
+              "numerica": {
+                "valor": "9"
+              }
+            },
+            "explicacao": "9: cada time tem de 0 a 4 vitórias, e 5 números diferentes de 0 a 4 só podem ser 0, 1, 2, 3 e 4, então o segundo tem 3 vitórias: 9 pontos.",
+            "referencia": "ref-obm-2024-n1-q5",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

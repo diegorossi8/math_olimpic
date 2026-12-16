@@ -1,0 +1,20 @@
+{
+  "descricao": "v2 com 4 alternativas",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/etapas/3/passos/3/pergunta/resposta/multipla_escolha/alternativas/4"
+    },
+    {
+      "op": "trocar",
+      "caminho": "/etapas/3/passos/3/pergunta/resposta/multipla_escolha/correta",
+      "valor": "D"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "alternativas",
+      "caminho": "etapas[3].passos[3].pergunta.resposta.multipla_escolha.alternativas"
+    }
+  ]
+}

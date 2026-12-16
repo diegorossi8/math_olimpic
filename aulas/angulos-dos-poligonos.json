@@ -1,0 +1,832 @@
+{
+  "versao_formato": 1,
+  "id": "angulos-dos-poligonos",
+  "titulo": "Ângulos de triângulos e polígonos",
+  "topico": "Figuras planas e ângulos: soma dos ângulos de triângulos e polígonos",
+  "plano": {
+    "ponto_central": "Os três ângulos de um triângulo somam 180 graus; de um vértice, as diagonais cortam um polígono de N lados em N − 2 triângulos, e os ângulos dele somam (N − 2) × 180; no polígono regular, os N ângulos são iguais",
+    "ponto_dificil": "Cortar em N triângulos em vez de N − 2; trocar o ângulo de dentro pela virada de fora; no triângulo isósceles, não dividir o que sobra entre os dois ângulos iguais; somar 360 num triângulo",
+    "ponto_chave": "Cortar a partir de um vértice; andar em volta do polígono: as viradas somam uma volta, 360, e cada ângulo de dentro é 180 menos a virada",
+    "pre_requisito": "Aula angulos-numa-volta: a volta tem 360 graus, a meia-volta 180 e o quarto de volta 90"
+  },
+  "referencias": [
+    {
+      "id": "ref-obm-2023-n1-q3",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "questao": 3,
+      "observacao": "Só a estrutura: dentro de um polígono regular constroem-se quadrados sobre os lados; o ângulo pedido sai do ângulo interno menos 90. Aqui é um decágono com um quadrado e só o ângulo entre os lados"
+    },
+    {
+      "id": "ref-obm-2022-n1-q3",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "questao": 3,
+      "observacao": "Só a estrutura: o ângulo interno do polígono regular é (n − 2) × 180 ÷ n, e quatro vértices seguidos formam um quadrilátero com dois lados iguais; os ângulos dele saem do ângulo interno e da soma 360. Aqui é um polígono de 12 lados e só o ângulo da ponta"
+    },
+    {
+      "id": "ref-opm-2020-q2",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2020,
+      "questao": 2,
+      "observacao": "Só a estrutura: numa figura com um triângulo equilátero ligado a um ângulo reto, o ângulo marcado sai dos 60 graus do equilátero, do ângulo reto e da soma 180 do triângulo com dois lados iguais. Aqui são um quadrado e um equilátero sobre ele"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-n-triangulos",
+      "tipo": "conceito",
+      "descricao": "Corta em N triângulos em vez de N − 2: no decágono, 10 × 180 = 1.800 em vez de 8 × 180 = 1.440",
+      "origem": "Conta um triângulo por lado e esquece que os dois lados vizinhos do vértice não formam triângulo",
+      "reacao": "De um vértice, os triângulos são sempre 2 a menos que os lados."
+    },
+    {
+      "id": "e-virada-e-angulo",
+      "tipo": "leitura",
+      "descricao": "Troca o ângulo de dentro pela virada de fora: no decágono, 144 em vez de 36 (ou 36 em vez de 144)",
+      "origem": "Confunde o ângulo de dentro com a virada, que somam 180",
+      "reacao": "Ângulo de dentro e virada de fora somam 180. Veja qual dos dois a pergunta pede."
+    },
+    {
+      "id": "e-base-isosceles",
+      "tipo": "execucao",
+      "descricao": "Não divide o que sobra entre os dois ângulos iguais: 180 − 36 = 144 em vez de 72",
+      "origem": "Acha o que sobra para os dois ângulos da base e para ali, sem repartir",
+      "reacao": "O que sobra se divide igualmente entre os dois ângulos iguais: divida por 2."
+    },
+    {
+      "id": "e-soma-360",
+      "tipo": "conceito",
+      "descricao": "Acha que os ângulos do triângulo somam 360: (360 − 36) ÷ 2 = 162 em vez de 72",
+      "origem": "Confunde a soma do triângulo, meia-volta, com a volta inteira",
+      "reacao": "Os três ângulos de um triângulo somam 180, meia-volta, e não 360."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "hexágono regular: cada ângulo?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "120°"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "140° → virada 40°; 360 ÷ 40 = 9 lados"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "pentágono 108°; 108 − 90 = 18; (180 − 18) ÷ 2 = 81"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-triangulos",
+            "texto": "6 − 2 = 4 triângulos; 4 × 180 = 720; 720 ÷ 6 = 120"
+          },
+          {
+            "id": "q-viradas",
+            "texto": "360 ÷ 6 = 60; 180 − 60 = 120"
+          },
+          {
+            "id": "q-centro",
+            "texto": "(180 − 60) ÷ 2 = 60; 60 + 60 = 120"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "6 triângulos? 1.080 ÷ 6 = 180: não"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-isosceles",
+            "texto": "40° no topo ou na base: 70 ou 100"
+          },
+          {
+            "id": "q-var-retos",
+            "texto": "90 + 90 = 180: não sobra ângulo"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "triângulo: 180°; N lados: N − 2 triângulos, (N − 2) × 180"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "viradas somam 360°; dentro = 180 − virada"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-4-vezes-180",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 4 × 180?",
+            "resposta": {
+              "numerica": {
+                "valor": "720"
+              }
+            },
+            "explicacao": "720: 4 × 18 = 72, e com o zero, 4 × 180 = 720."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-360-por-6",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 360 ÷ 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "60"
+              }
+            },
+            "explicacao": "60: 6 × 60 = 360, então 360 ÷ 6 = 60."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-108-menos-90",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 108 − 90?",
+            "resposta": {
+              "numerica": {
+                "valor": "18"
+              }
+            },
+            "explicacao": "18: 90 + 18 = 108, então 108 − 90 = 18."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem num hexágono e num pentágono."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto são os ângulos de triângulos e de polígonos. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Um hexágono regular tem 6 lados iguais e 6 ângulos iguais."
+        },
+        {
+          "fala": "Quanto mede, em graus, cada ângulo interno dele? É o ângulo de dentro, em cada canto."
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe um hexágono no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Diagonal é a linha que liga dois vértices que não são vizinhos."
+        },
+        {
+          "fala": "Primeiro jeito: as diagonais de um vértice cortam o hexágono em 6 − 2 = 4 triângulos."
+        },
+        {
+          "fala": "Cada triângulo soma 180 graus: 4 × 180 = 720. Dividindo pelos 6 ângulos: 720 ÷ 6 = 120."
+        },
+        {
+          "escrever": "q-triangulos"
+        },
+        {
+          "fala": "Segundo jeito: as viradas. Andando pelos lados, em cada canto você vira o mesmo tanto."
+        },
+        {
+          "fala": "As 6 viradas dão uma volta, 360 graus: 360 ÷ 6 = 60. O ângulo de dentro é 180 − 60 = 120."
+        },
+        {
+          "escrever": "q-viradas"
+        },
+        {
+          "fala": "Terceiro jeito: pelo centro. Ligando o centro aos 6 vértices, saem 6 triângulos iguais."
+        },
+        {
+          "fala": "No centro, cada triângulo tem 360 ÷ 6 = 60 graus. Os dois lados que saem dele são iguais."
+        },
+        {
+          "fala": "Então os ângulos da base medem (180 − 60) ÷ 2 = 60."
+        },
+        {
+          "fala": "Cada ângulo do hexágono junta dois deles: 60 + 60 = 120."
+        },
+        {
+          "escrever": "q-centro"
+        },
+        {
+          "fala": "Cuidado: 6 triângulos dariam 6 × 180 = 1.080, e 1.080 ÷ 6 = 180, um ângulo raso."
+        },
+        {
+          "fala": "Ângulo raso é uma reta, e não um canto de polígono."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Os três jeitos deram o mesmo ângulo: 120 graus."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "E o caminho inverso? Um polígono regular tem ângulos de 140 graus. Quantos lados ele tem?"
+        },
+        {
+          "fala": "A virada é 180 − 140 = 40, e 360 ÷ 40 = 9 lados."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo: no pentágono regular, os ângulos somam 3 × 180 = 540."
+        },
+        {
+          "fala": "Cada ângulo mede 540 ÷ 5 = 108. Desenhe dentro dele um quadrado sobre um lado."
+        },
+        {
+          "fala": "No vértice desse lado, entre o lado do quadrado e o lado vizinho do pentágono, sobram 108 − 90 = 18."
+        },
+        {
+          "fala": "Esses dois lados têm o mesmo tamanho. Ligando as pontas, sai um triângulo com dois lados iguais."
+        },
+        {
+          "fala": "Triângulo com dois lados iguais se chama isósceles."
+        },
+        {
+          "fala": "Os ângulos da base dele medem (180 − 18) ÷ 2 = 81."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, num problema novo: um decágono regular, com 10 lados iguais e ângulos iguais."
+        },
+        {
+          "pergunta": {
+            "id": "ex-soma",
+            "uso": "verificacao",
+            "enunciado": "Quanto dá a soma dos 10 ângulos internos do decágono, em graus?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "1.800",
+                    "erro": "e-n-triangulos"
+                  },
+                  {
+                    "texto": "360",
+                    "erro": "e-virada-e-angulo"
+                  },
+                  {
+                    "texto": "2.880",
+                    "erro": "e-soma-360"
+                  },
+                  {
+                    "texto": "1.440"
+                  },
+                  {
+                    "texto": "1.260"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "1.440: de um vértice saem 10 − 2 = 8 triângulos, e 8 × 180 = 1.440 graus."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-virada",
+            "uso": "verificacao",
+            "enunciado": "Andando em volta do decágono, quanto você vira, em graus, em cada canto?",
+            "resposta": {
+              "numerica": {
+                "valor": "36",
+                "erros": [
+                  {
+                    "valor": "144",
+                    "erro": "e-virada-e-angulo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "36: as 10 viradas dão uma volta, e 360 ÷ 10 = 36 graus."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-base-centro",
+            "uso": "verificacao",
+            "enunciado": "Ligando o centro do decágono aos 10 vértices, saem triângulos com dois lados iguais. Quanto mede, em graus, cada ângulo da base deles?",
+            "resposta": {
+              "numerica": {
+                "valor": "72",
+                "erros": [
+                  {
+                    "valor": "144",
+                    "erro": "e-base-isosceles"
+                  },
+                  {
+                    "valor": "162",
+                    "erro": "e-soma-360"
+                  }
+                ]
+              }
+            },
+            "explicacao": "72: no centro o ângulo é 360 ÷ 10 = 36, e (180 − 36) ÷ 2 = 72 graus em cada ângulo da base."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-lados",
+            "uso": "verificacao",
+            "enunciado": "Outro polígono regular tem ângulos internos de 156 graus. Quantos lados ele tem?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "15: a virada é 180 − 156 = 24, e 360 ÷ 24 = 15 lados."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, o mesmo método com outro número de lados."
+        },
+        {
+          "pergunta": {
+            "id": "v-doze-lados",
+            "uso": "variacao",
+            "enunciado": "Quanto mede, em graus, cada ângulo interno de um polígono regular de 12 lados?",
+            "resposta": {
+              "numerica": {
+                "valor": "150",
+                "erros": [
+                  {
+                    "valor": "30",
+                    "erro": "e-virada-e-angulo"
+                  },
+                  {
+                    "valor": "180",
+                    "erro": "e-n-triangulos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "150: de um vértice saem 12 − 2 = 10 triângulos, 10 × 180 = 1.800, e 1.800 ÷ 12 = 150 graus.",
+            "variacao": {
+              "funcao": "Aplicar o mesmo método a outro número de lados",
+              "muda": "o número de lados: 12 em vez de 6",
+              "permanece": "cortar em triângulos e dividir pelos ângulos iguais",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora um triângulo com dois lados iguais e um ângulo conhecido."
+        },
+        {
+          "pergunta": {
+            "id": "v-isosceles-40",
+            "uso": "variacao",
+            "enunciado": "Um triângulo isósceles tem um ângulo de 40 graus. Quanto pode medir o maior ângulo dele?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Só 70 graus"
+                  },
+                  {
+                    "texto": "Só 140 graus",
+                    "erro": "e-base-isosceles"
+                  },
+                  {
+                    "texto": "Só 100 graus"
+                  },
+                  {
+                    "texto": "Só 160 graus",
+                    "erro": "e-soma-360"
+                  },
+                  {
+                    "texto": "Pode ser 70 ou 100 graus"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Pode ser 70 ou 100 graus: com 40 no topo, a base mede (180 − 40) ÷ 2 = 70; com 40 na base, o topo mede 180 − 40 − 40 = 100.",
+            "variacao": {
+              "funcao": "Ver que o ângulo conhecido pode estar no topo ou na base",
+              "muda": "o triângulo: isósceles, com um ângulo dado",
+              "permanece": "os três ângulos somam 180 e dois são iguais",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-isosceles"
+        },
+        {
+          "fala": "Agora um pedido diferente: um triângulo com dois ângulos retos."
+        },
+        {
+          "pergunta": {
+            "id": "v-dois-retos",
+            "uso": "variacao",
+            "enunciado": "Um triângulo tem dois ângulos retos. Quanto mede o terceiro ângulo, em graus?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "30"
+                  },
+                  {
+                    "texto": "45"
+                  },
+                  {
+                    "texto": "90"
+                  },
+                  {
+                    "texto": "Nenhum valor: 90 + 90 já dá 180"
+                  },
+                  {
+                    "texto": "180",
+                    "erro": "e-soma-360"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Nenhum valor: 90 + 90 já dá 180, e os três ângulos do triângulo somam 180 graus.",
+            "variacao": {
+              "funcao": "Mostrar que o pedido não tem solução",
+              "muda": "os dois ângulos dados: dois retos",
+              "permanece": "os três ângulos somam 180",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-retos"
+        },
+        {
+          "fala": "Agora o caso limite: o triângulo com todos os ângulos iguais."
+        },
+        {
+          "pergunta": {
+            "id": "v-equilatero",
+            "uso": "variacao",
+            "enunciado": "No triângulo equilátero, os três ângulos são iguais. Quanto mede cada um, em graus?",
+            "resposta": {
+              "numerica": {
+                "valor": "60",
+                "erros": [
+                  {
+                    "valor": "120",
+                    "erro": "e-soma-360"
+                  }
+                ]
+              }
+            },
+            "explicacao": "60: os três ângulos somam 180 graus, e 180 ÷ 3 = 60.",
+            "variacao": {
+              "funcao": "Ver o polígono regular de menos lados",
+              "muda": "o polígono: o triângulo, com 3 lados",
+              "permanece": "os ângulos iguais e a soma conhecida",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho inverso: você sabe a soma e descobre os lados."
+        },
+        {
+          "pergunta": {
+            "id": "v-onze-lados",
+            "uso": "variacao",
+            "enunciado": "Os ângulos internos de um polígono somam 1.620 graus. Quantos lados ele tem?",
+            "resposta": {
+              "numerica": {
+                "valor": "11",
+                "erros": [
+                  {
+                    "valor": "9",
+                    "erro": "e-n-triangulos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "11: 1.620 ÷ 180 = 9 triângulos, que são 2 a menos que os lados, e 9 + 2 = 11 lados.",
+            "variacao": {
+              "funcao": "Inverter: dada a soma, achar o número de lados",
+              "muda": "o que se pede (os lados, e não o ângulo)",
+              "permanece": "a soma é (lados − 2) × 180",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Num polígono regular de N lados, cada ângulo interno mede",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "360 ÷ N",
+                    "erro": "e-virada-e-angulo"
+                  },
+                  {
+                    "texto": "(N − 2) × 360 ÷ N",
+                    "erro": "e-soma-360"
+                  },
+                  {
+                    "texto": "(N − 2) × 180 ÷ N"
+                  },
+                  {
+                    "texto": "N × 180 ÷ N",
+                    "erro": "e-n-triangulos"
+                  },
+                  {
+                    "texto": "(N − 2) × 180"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "(N − 2) × 180 ÷ N: são N − 2 triângulos de 180 graus, repartidos entre os N ângulos iguais.",
+            "variacao": {
+              "funcao": "Generalizar o ângulo do polígono regular",
+              "muda": "os números viram letras",
+              "permanece": "N − 2 triângulos de 180 graus repartidos pelos ângulos iguais",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: os ângulos de um triângulo somam 180 graus."
+        },
+        {
+          "fala": "De um vértice, o polígono se corta em 2 triângulos a menos que o número de lados."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Outro jeito: as viradas somam uma volta, 360 graus, e o ângulo de dentro é 180 menos a virada."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-vinte-lados",
+            "uso": "verificacao",
+            "enunciado": "Quanto mede, em graus, cada ângulo interno de um polígono regular de 20 lados?",
+            "resposta": {
+              "numerica": {
+                "valor": "162",
+                "erros": [
+                  {
+                    "valor": "18",
+                    "erro": "e-virada-e-angulo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "162: a virada é 360 ÷ 20 = 18, e o ângulo de dentro é 180 − 18 = 162 graus."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-isosceles-50",
+            "uso": "saida",
+            "enunciado": "Num triângulo isósceles, o ângulo entre os dois lados iguais mede 50 graus. Quanto mede, em graus, cada um dos outros dois ângulos?",
+            "resposta": {
+              "numerica": {
+                "valor": "65",
+                "erros": [
+                  {
+                    "valor": "130",
+                    "erro": "e-base-isosceles"
+                  },
+                  {
+                    "valor": "155",
+                    "erro": "e-soma-360"
+                  }
+                ]
+              }
+            },
+            "explicacao": "65: sobram 180 − 50 = 130 graus, divididos entre os dois ângulos iguais: 130 ÷ 2 = 65."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-vinte-e-quatro",
+            "uso": "saida",
+            "enunciado": "Quanto mede, em graus, cada ângulo interno de um polígono regular de 24 lados?",
+            "resposta": {
+              "numerica": {
+                "valor": "165",
+                "erros": [
+                  {
+                    "valor": "15",
+                    "erro": "e-virada-e-angulo"
+                  },
+                  {
+                    "valor": "180",
+                    "erro": "e-n-triangulos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "165: a virada é 360 ÷ 24 = 15, e 180 − 15 = 165 graus."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-terceiro",
+            "uso": "saida",
+            "enunciado": "Um triângulo tem ângulos de 35 graus e 85 graus. Quanto mede o terceiro ângulo, em graus?",
+            "resposta": {
+              "numerica": {
+                "valor": "60",
+                "erros": [
+                  {
+                    "valor": "240",
+                    "erro": "e-soma-360"
+                  }
+                ]
+              }
+            },
+            "explicacao": "60: 35 + 85 = 120, e 180 − 120 = 60 graus."
+          }
+        },
+        {
+          "fala": "Agora, três problemas de prova. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-decagono-e-quadrado",
+            "uso": "pratica",
+            "enunciado": "Dentro de um decágono regular desenha-se um quadrado sobre um dos lados. Num vértice desse lado, quanto mede, em graus, o ângulo entre o lado do quadrado e o outro lado do decágono?",
+            "resposta": {
+              "numerica": {
+                "valor": "54",
+                "erros": [
+                  {
+                    "valor": "90",
+                    "erro": "e-n-triangulos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "54: cada ângulo do decágono mede 144 graus, e 144 − 90 = 54.",
+            "referencia": "ref-obm-2023-n1-q3",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-quatro-vertices",
+            "uso": "pratica",
+            "enunciado": "Num polígono regular de 12 lados, ligue um vértice ao terceiro vértice depois dele: sai um quadrilátero com esses 4 vértices seguidos do polígono. Quanto mede, em graus, o ângulo desse quadrilátero no vértice de onde você saiu?",
+            "resposta": {
+              "numerica": {
+                "valor": "30",
+                "erros": [
+                  {
+                    "valor": "60",
+                    "erro": "e-base-isosceles"
+                  }
+                ]
+              }
+            },
+            "explicacao": "30: os ângulos do quadrilátero somam 2 × 180 = 360; dois medem 150 e os outros dois, iguais, medem (360 − 2 × 150) ÷ 2 = 30.",
+            "referencia": "ref-obm-2022-n1-q3",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-casinha",
+            "uso": "pratica",
+            "enunciado": "Sobre o lado de cima de um quadrado desenha-se, para fora, um triângulo equilátero do mesmo lado. Ligue a ponta do triângulo ao vértice de baixo, à esquerda, do quadrado. Quanto mede, em graus, o ângulo entre essa linha e o lado de baixo do quadrado?",
+            "resposta": {
+              "numerica": {
+                "valor": "75",
+                "erros": [
+                  {
+                    "valor": "60",
+                    "erro": "e-base-isosceles"
+                  }
+                ]
+              }
+            },
+            "explicacao": "75: em cima, à esquerda, o ângulo mede 90 + 60 = 150; no triângulo com dois lados iguais, a base mede (180 − 150) ÷ 2 = 15, e 90 − 15 = 75.",
+            "referencia": "ref-opm-2020-q2",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

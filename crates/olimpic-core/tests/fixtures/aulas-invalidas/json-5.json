@@ -1,0 +1,16 @@
+{
+  "descricao": "número do gabarito escrito como número JSON, e não como texto",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/0/passos/1/pergunta/resposta/numerica/valor",
+      "valor": 8
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "json",
+      "caminho": "etapas[0].passos[1].pergunta.resposta.numerica.valor"
+    }
+  ]
+}

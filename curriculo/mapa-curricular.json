@@ -1,0 +1,1186 @@
+{
+  "versao_formato": 1,
+  "areas": [
+    {"id": "numeros", "nome": "Números e cálculo"},
+    {"id": "divisibilidade", "nome": "Divisibilidade e restos"},
+    {"id": "fracoes-e-proporcao", "nome": "Frações, proporção e dados"},
+    {"id": "algebra", "nome": "Padrões e pensamento algébrico"},
+    {"id": "problemas-tipo", "nome": "Problemas-tipo (metodologia 3.3)"},
+    {"id": "contagem", "nome": "Contagem"},
+    {"id": "logica", "nome": "Lógica e estratégia"},
+    {"id": "geometria", "nome": "Geometria"}
+  ],
+  "topicos": [
+    {
+      "id": "operacoes-e-calculo-esperto",
+      "nome": "Operações e cálculo esperto",
+      "area": "numeros",
+      "descricao": "Contas com os números naturais e inteiros, expressões, propriedades que encurtam o cálculo (distribuir, agrupar, compensar) e estimativa",
+      "aulas_previstas": 2,
+      "aulas": [
+        "calculo-esperto",
+        "estimativa-e-limites"
+      ]
+    },
+    {
+      "id": "sistema-decimal-e-algarismos",
+      "nome": "Sistema decimal e algarismos",
+      "area": "numeros",
+      "descricao": "Valor posicional, soma de algarismos, números formados por algarismos dados, contas armadas com letras e algarismos escondidos",
+      "pre_requisitos": [
+        "operacoes-e-calculo-esperto"
+      ],
+      "aulas_previstas": 2,
+      "aulas": [
+        "soma-dos-algarismos",
+        "contas-armadas"
+      ]
+    },
+    {
+      "id": "medidas-tempo-e-dinheiro",
+      "nome": "Medidas de tempo e dinheiro",
+      "area": "numeros",
+      "descricao": "Conversão entre horas, minutos e dias, troco, preços e valores por unidade",
+      "pre_requisitos": [
+        "operacoes-e-calculo-esperto"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "medidas-tempo-e-dinheiro"
+      ]
+    },
+    {
+      "id": "soma-e-diferenca",
+      "nome": "Soma e diferença",
+      "area": "problemas-tipo",
+      "descricao": "Conhecidas a soma e a diferença de duas quantidades: tirar a diferença, dividir o resto em duas partes iguais e somar de volta",
+      "pre_requisitos": [
+        "operacoes-e-calculo-esperto"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "soma-e-diferenca"
+      ]
+    },
+    {
+      "id": "galinhas-e-coelhos",
+      "nome": "Galinhas e coelhos (dois tipos, dois totais)",
+      "area": "problemas-tipo",
+      "descricao": "Suposição: supor todos de um tipo e dividir a diferença pelo efeito de cada troca",
+      "pre_requisitos": [
+        "operacoes-e-calculo-esperto"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "galinhas-e-coelhos"
+      ]
+    },
+    {
+      "id": "plantio-de-arvores",
+      "nome": "Plantio de árvores (intervalos e extremos)",
+      "area": "problemas-tipo",
+      "descricao": "Contar marcas e intervalos: n intervalos têm n + 1, n ou n − 1 pontos, em fila ou em círculo",
+      "pre_requisitos": [
+        "operacoes-e-calculo-esperto"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "plantio-de-arvores"
+      ]
+    },
+    {
+      "id": "padroes-e-sequencias",
+      "nome": "Padrões e sequências",
+      "area": "algebra",
+      "descricao": "Achar a regra de uma sequência de números ou figuras e usá-la para prever termos distantes",
+      "pre_requisitos": [
+        "operacoes-e-calculo-esperto"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "padroes-e-sequencias"
+      ]
+    },
+    {
+      "id": "equacoes-e-balancas",
+      "nome": "Equações e balanças",
+      "area": "algebra",
+      "descricao": "Igualdades com valores desconhecidos: balanças, somas iguais em linhas e colunas, sistemas pequenos lidos de figuras",
+      "pre_requisitos": [
+        "operacoes-e-calculo-esperto"
+      ],
+      "aulas_previstas": 2,
+      "aulas": [
+        "balancas-e-comparacao",
+        "somas-e-sistemas"
+      ]
+    },
+    {
+      "id": "de-tras-para-frente",
+      "nome": "De trás para frente",
+      "area": "algebra",
+      "descricao": "Raciocínio inverso: partir do resultado e desfazer cada operação na ordem contrária (metodologia 3.2)",
+      "pre_requisitos": [
+        "operacoes-e-calculo-esperto"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "de-tras-para-frente"
+      ]
+    },
+    {
+      "id": "multiplos-e-divisores",
+      "nome": "Múltiplos e divisores",
+      "area": "divisibilidade",
+      "descricao": "Critérios de divisibilidade, lista de divisores, múltiplos comuns e propriedades da soma e do produto",
+      "pre_requisitos": [
+        "operacoes-e-calculo-esperto",
+        "sistema-decimal-e-algarismos"
+      ],
+      "aulas_previstas": 2,
+      "aulas": [
+        "criterios-de-divisibilidade",
+        "divisores-e-multiplos"
+      ]
+    },
+    {
+      "id": "primos-e-fatoracao",
+      "nome": "Primos e fatoração",
+      "area": "divisibilidade",
+      "descricao": "Números primos, decomposição em fatores primos e o que ela revela (quadrados perfeitos, número de divisores)",
+      "pre_requisitos": [
+        "multiplos-e-divisores"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "primos-e-fatoracao"
+      ]
+    },
+    {
+      "id": "paridade",
+      "nome": "Paridade",
+      "area": "divisibilidade",
+      "descricao": "Pares e ímpares, invariantes que não mudam a cada passo e impossibilidade por paridade",
+      "pre_requisitos": [
+        "multiplos-e-divisores"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "paridade"
+      ]
+    },
+    {
+      "id": "mmc-e-mdc",
+      "nome": "MMC e MDC",
+      "area": "divisibilidade",
+      "descricao": "Eventos que se repetem em ciclos diferentes, agrupar sem sobra e quantas vezes algo coincide",
+      "pre_requisitos": [
+        "primos-e-fatoracao"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "mmc-e-mdc"
+      ]
+    },
+    {
+      "id": "divisao-e-restos",
+      "nome": "Divisão e restos",
+      "area": "divisibilidade",
+      "descricao": "Ciclos, calendário, voltas e último algarismo: o resto da divisão diz em que ponto do ciclo se está",
+      "pre_requisitos": [
+        "multiplos-e-divisores",
+        "padroes-e-sequencias"
+      ],
+      "aulas_previstas": 2,
+      "aulas": [
+        "ciclos-e-calendario",
+        "voltas-e-ultimo-algarismo"
+      ]
+    },
+    {
+      "id": "contagem-por-listagem",
+      "nome": "Contagem por listagem",
+      "area": "contagem",
+      "descricao": "Enumeração ordenada, árvore de possibilidades e contagem de caminhos sem repetir nem esquecer casos",
+      "aulas_previstas": 2,
+      "aulas": [
+        "listagem-organizada",
+        "arvores-e-caminhos"
+      ]
+    },
+    {
+      "id": "principio-multiplicativo",
+      "nome": "Princípio multiplicativo",
+      "area": "contagem",
+      "descricao": "Escolhas em etapas independentes: multiplicar as possibilidades, com restrições tratadas primeiro",
+      "pre_requisitos": [
+        "contagem-por-listagem"
+      ],
+      "aulas_previstas": 2,
+      "aulas": [
+        "escolhas-em-etapas",
+        "restricoes-primeiro"
+      ]
+    },
+    {
+      "id": "contagem-por-casos-e-conjuntos",
+      "nome": "Contagem por casos e conjuntos",
+      "area": "contagem",
+      "descricao": "Dividir em casos, contar pelo complementar e usar diagramas de conjuntos com sobreposição",
+      "pre_requisitos": [
+        "principio-multiplicativo"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "casos-e-conjuntos"
+      ]
+    },
+    {
+      "id": "torneios-e-pontuacao",
+      "nome": "Torneios e pontuação",
+      "area": "contagem",
+      "descricao": "Campeonatos em que todos se enfrentam: número de partidas, pontos por partida e quem pode ter feito quantos pontos",
+      "pre_requisitos": [
+        "contagem-por-listagem"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "torneios-e-pontos"
+      ]
+    },
+    {
+      "id": "casa-dos-pombos",
+      "nome": "Casa dos pombos",
+      "area": "contagem",
+      "descricao": "Garantia de existência no pior caso: quantos itens é preciso tirar para ter certeza de uma configuração",
+      "pre_requisitos": [
+        "contagem-por-listagem"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "casa-dos-pombos"
+      ],
+      "evidencias": [
+        {
+          "id": "ev-obmep-2017-f1-q20",
+          "prova": "OBMEP",
+          "nivel": "Nível 1",
+          "ano": 2017,
+          "fase": 1,
+          "questao": 20,
+          "observacao": "Só a estrutura: retirar bolas de uma caixa sem olhar, com quantidades por cor, e pedir o menor número de retiradas que garante um grupo com a composição dada, no pior caso. Prova do site da OBMEP, 1ª fase, Nível 1 (provas-2017.htm)"
+        }
+      ]
+    },
+    {
+      "id": "logica-e-deducao",
+      "nome": "Lógica e dedução",
+      "area": "logica",
+      "descricao": "Verdade e mentira, ordens e posições, tabelas de possibilidades, eliminação de casos e coloração mínima",
+      "aulas_previstas": 2,
+      "aulas": [
+        "verdade-e-mentira",
+        "tabelas-e-ordens"
+      ]
+    },
+    {
+      "id": "jogos-e-estrategias",
+      "nome": "Jogos e estratégias",
+      "area": "logica",
+      "descricao": "Jogos de dois jogadores: posições vencedoras e perdedoras, simetria e estratégia que garante a vitória",
+      "pre_requisitos": [
+        "paridade",
+        "logica-e-deducao"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "jogos-de-estrategia"
+      ]
+    },
+    {
+      "id": "maximos-e-minimos",
+      "nome": "Máximos e mínimos",
+      "area": "logica",
+      "descricao": "Achar o menor ou o maior valor possível: mostrar uma construção que atinge o valor e explicar por que não há melhor",
+      "pre_requisitos": [
+        "logica-e-deducao",
+        "operacoes-e-calculo-esperto"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "maior-e-menor-possivel"
+      ]
+    },
+    {
+      "id": "figuras-e-angulos",
+      "nome": "Figuras planas, ângulos e congruência",
+      "area": "geometria",
+      "descricao": "Polígonos, ângulos internos, triângulos congruentes e cálculo de ângulos e comprimentos em figuras",
+      "aulas_previstas": 2,
+      "aulas": [
+        "angulos-numa-volta",
+        "angulos-dos-poligonos"
+      ]
+    },
+    {
+      "id": "perimetro-e-area",
+      "nome": "Perímetro e área",
+      "area": "geometria",
+      "descricao": "Perímetro de figuras compostas, área de retângulos e triângulos, e leitura de medidas em quadriculados",
+      "pre_requisitos": [
+        "operacoes-e-calculo-esperto"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "perimetro-e-area"
+      ]
+    },
+    {
+      "id": "quebra-cabecas-visuais",
+      "nome": "Quebra-cabeças visuais",
+      "area": "geometria",
+      "descricao": "Encaixe de peças, cobertura de tabuleiros, caminhos, labirintos e nós: raciocínio de posição sem cálculo",
+      "pre_requisitos": [
+        "figuras-e-angulos"
+      ],
+      "aulas_previstas": 2,
+      "aulas": [
+        "cobrir-tabuleiros",
+        "pilhas-e-camadas"
+      ]
+    },
+    {
+      "id": "simetria-e-transformacoes",
+      "nome": "Simetria e transformações",
+      "area": "geometria",
+      "descricao": "Reflexão, rotação e dobraduras: o que se vê depois de girar, espelhar, dobrar e recortar",
+      "pre_requisitos": [
+        "figuras-e-angulos"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "girar-e-espelhar"
+      ]
+    },
+    {
+      "id": "areas-por-decomposicao",
+      "nome": "Áreas por decomposição",
+      "area": "geometria",
+      "descricao": "Dividir ou recompor uma figura em partes de área conhecida para achar a área pedida",
+      "pre_requisitos": [
+        "perimetro-e-area",
+        "figuras-e-angulos"
+      ],
+      "aulas_previstas": 2,
+      "aulas": [
+        "area-do-triangulo",
+        "cortar-e-completar"
+      ]
+    },
+    {
+      "id": "visao-espacial",
+      "nome": "Visão espacial",
+      "area": "geometria",
+      "descricao": "Cubos, empilhamentos, vistas, planificações e dados: imaginar o sólido a partir de desenhos",
+      "pre_requisitos": [
+        "perimetro-e-area"
+      ],
+      "aulas_previstas": 2,
+      "aulas": [
+        "pilhas-de-cubos",
+        "planificacoes-e-dados"
+      ]
+    },
+    {
+      "id": "fracoes",
+      "nome": "Frações",
+      "area": "fracoes-e-proporcao",
+      "descricao": "Fração de uma quantidade, comparação, soma e produto de frações, e a fração como parte de um todo",
+      "pre_requisitos": [
+        "mmc-e-mdc"
+      ],
+      "aulas_previstas": 2,
+      "aulas": [
+        "fracao-de-quantidade",
+        "somar-e-comparar-fracoes"
+      ]
+    },
+    {
+      "id": "decimais",
+      "nome": "Números decimais",
+      "area": "fracoes-e-proporcao",
+      "descricao": "Comparação e operações com decimais, e a ligação entre decimais e frações",
+      "pre_requisitos": [
+        "fracoes",
+        "sistema-decimal-e-algarismos"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "numeros-decimais"
+      ]
+    },
+    {
+      "id": "porcentagem",
+      "nome": "Porcentagem",
+      "area": "fracoes-e-proporcao",
+      "descricao": "Porcentagem como fração de 100, aumentos e descontos e fatores multiplicativos",
+      "pre_requisitos": [
+        "fracoes",
+        "decimais"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "porcentagem"
+      ]
+    },
+    {
+      "id": "razao-e-proporcao",
+      "nome": "Razão e proporção",
+      "area": "fracoes-e-proporcao",
+      "descricao": "Regra de três, escala, velocidade média e grandezas diretamente proporcionais",
+      "pre_requisitos": [
+        "fracoes"
+      ],
+      "aulas_previstas": 2,
+      "aulas": [
+        "razao-e-regra-de-tres",
+        "escala-e-velocidade"
+      ]
+    },
+    {
+      "id": "tabelas-graficos-e-media",
+      "nome": "Tabelas, gráficos e média",
+      "area": "fracoes-e-proporcao",
+      "descricao": "Ler tabelas e gráficos, calcular média e dividir igualmente uma quantidade total",
+      "pre_requisitos": [
+        "decimais"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "tabelas-e-media"
+      ]
+    },
+    {
+      "id": "soma-e-razao",
+      "nome": "Soma e razão",
+      "area": "problemas-tipo",
+      "descricao": "Conhecida a soma (ou a diferença) e a razão entre duas quantidades: contar partes iguais e dividir o total",
+      "pre_requisitos": [
+        "soma-e-diferenca",
+        "razao-e-proporcao"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "soma-e-razao"
+      ]
+    },
+    {
+      "id": "idades",
+      "nome": "Idades",
+      "area": "problemas-tipo",
+      "descricao": "A diferença entre as idades é constante no tempo: usar diferenças e comparações em vez de idades isoladas",
+      "pre_requisitos": [
+        "soma-e-razao"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "idades"
+      ],
+      "evidencias": [
+        {
+          "id": "ev-obm-2006-f1-q17",
+          "prova": "OBM",
+          "nivel": "Nível 1",
+          "ano": 2006,
+          "fase": 1,
+          "questao": 17,
+          "observacao": "Só a estrutura: a idade de uma pessoa é o dobro da de outra num ano e os dois anos de nascimento somam um total dado; a relação entre as idades e a soma dos anos de nascimento dão a idade pedida. Primeira Fase, Nível 1, do site da OBM"
+        }
+      ]
+    },
+    {
+      "id": "encontro-e-perseguicao",
+      "nome": "Encontro e perseguição",
+      "area": "problemas-tipo",
+      "descricao": "Movimento relativo: velocidades que se somam (encontro) ou se subtraem (perseguição) e ciclos em pista circular",
+      "pre_requisitos": [
+        "razao-e-proporcao"
+      ],
+      "aulas_previstas": 1,
+      "aulas": [
+        "encontro-e-perseguicao"
+      ],
+      "evidencias": [
+        {
+          "id": "ev-obm-2006-f1-q9",
+          "prova": "OBM",
+          "nivel": "Nível 1",
+          "ano": 2006,
+          "fase": 1,
+          "questao": 9,
+          "observacao": "Só a estrutura: dois amigos partem juntos, em sentidos opostos, numa pista circular, com velocidades constantes diferentes; pergunta quanto um espera o outro. Primeira Fase, Nível 1, do site da OBM"
+        },
+        {
+          "id": "ev-obm-2012-f1-q5",
+          "prova": "OBM",
+          "nivel": "Nível 1",
+          "ano": 2012,
+          "fase": 1,
+          "questao": 5,
+          "observacao": "Só a estrutura: duas pessoas fazem o mesmo trajeto com velocidades diferentes e chegam em horas diferentes; pergunta a distância que falta a quem chegou depois. Primeira Fase, Nível 1, do site da OBM"
+        }
+      ]
+    }
+  ],
+  "blocos": [
+    {"id": "aulas-numeros", "nome": "Números e algarismos", "topicos": ["operacoes-e-calculo-esperto", "sistema-decimal-e-algarismos"]},
+    {"id": "aulas-logica", "nome": "Lógica e dedução", "topicos": ["logica-e-deducao"]},
+    {"id": "aulas-problemas-tipo-1", "nome": "Problemas-tipo I", "topicos": ["soma-e-diferenca", "galinhas-e-coelhos", "plantio-de-arvores"]},
+    {"id": "aulas-padroes-e-equacoes", "nome": "Padrões e equações", "topicos": ["padroes-e-sequencias", "equacoes-e-balancas", "de-tras-para-frente"]},
+    {"id": "aulas-divisibilidade", "nome": "Divisibilidade", "topicos": ["multiplos-e-divisores", "primos-e-fatoracao", "paridade"]},
+    {"id": "aulas-restos-e-medidas", "nome": "Restos e medidas", "topicos": ["mmc-e-mdc", "divisao-e-restos", "medidas-tempo-e-dinheiro"]},
+    {"id": "aulas-contagem-1", "nome": "Contagem I", "topicos": ["contagem-por-listagem", "principio-multiplicativo"]},
+    {"id": "aulas-contagem-2", "nome": "Contagem II", "topicos": ["contagem-por-casos-e-conjuntos", "torneios-e-pontuacao", "casa-dos-pombos"]},
+    {"id": "aulas-estrategias", "nome": "Jogos, máximos e mínimos", "topicos": ["jogos-e-estrategias", "maximos-e-minimos"]},
+    {"id": "aulas-geometria-1", "nome": "Geometria I", "topicos": ["figuras-e-angulos", "perimetro-e-area"]},
+    {"id": "aulas-geometria-2", "nome": "Geometria II", "topicos": ["quebra-cabecas-visuais", "simetria-e-transformacoes"]},
+    {"id": "aulas-geometria-3", "nome": "Geometria III", "topicos": ["areas-por-decomposicao", "visao-espacial"]},
+    {"id": "aulas-fracoes", "nome": "Frações e decimais", "topicos": ["fracoes", "decimais", "porcentagem"]},
+    {"id": "aulas-proporcao", "nome": "Proporção e dados", "topicos": ["razao-e-proporcao", "tabelas-graficos-e-media", "soma-e-razao"]},
+    {"id": "aulas-problemas-tipo-2", "nome": "Problemas-tipo II", "topicos": ["idades", "encontro-e-perseguicao"]}
+  ],
+  "fontes": [
+    {
+      "id": "obmep-2019-f1",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "fase": 1,
+      "questoes": 20,
+      "acesso": "publico",
+      "onde": "https://drive.google.com/file/d/1F2iOxFkDwazxPCb2FbbXZbjKfvQ7F2Db/view",
+      "observacao": "1ª fase, caderno único do Nível 1, 6º e 7º anos; página https://www.obmep.org.br/provas-2019.htm"
+    },
+    {
+      "id": "obmep-2022-f1",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 1,
+      "questoes": 20,
+      "acesso": "publico",
+      "onde": "https://drive.google.com/file/d/1JguYNwwXsohIb8mfIiZwP6ZHB2pN7A_J/view",
+      "observacao": "1ª fase, caderno único do Nível 1, 6º e 7º anos; página https://www.obmep.org.br/provas-2022.htm"
+    },
+    {
+      "id": "obmep-2023-f1",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 1,
+      "questoes": 20,
+      "acesso": "publico",
+      "onde": "https://drive.google.com/file/d/1FmsUWfm05YtfrWLZIn0edsAArpXonxF0/view",
+      "observacao": "1ª fase, caderno único do Nível 1, 6º e 7º anos; página https://www.obmep.org.br/provas-2023.htm"
+    },
+    {
+      "id": "obmep-2024-f1",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 1,
+      "questoes": 20,
+      "acesso": "publico",
+      "onde": "https://drive.google.com/file/d/1z_MitHVqapoI4mPcW14-8Teo8QvLdFhg/view",
+      "observacao": "1ª fase, 1º caderno do Nível 1 (a página lista 5 cadernos com questões diferentes), 6º e 7º anos; página https://www.obmep.org.br/provas-2024.htm"
+    },
+    {
+      "id": "obmep-2025-f1",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questoes": 20,
+      "acesso": "publico",
+      "onde": "https://drive.google.com/file/d/10amPdrx4OVcfmGoQwQ0RHxvj5J_RN9ui/view",
+      "observacao": "1ª fase, 1º caderno do Nível 1 (a página lista 5 cadernos com questões diferentes), 6º e 7º anos; página https://www.obmep.org.br/provas-2025.htm"
+    },
+    {
+      "id": "obmep-2021-f2",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2021,
+      "fase": 2,
+      "questoes": 6,
+      "acesso": "publico",
+      "onde": "https://drive.google.com/file/d/1lHgErZPzzjSzYTiD212v1W3vZe-lptQ7/view",
+      "observacao": "2ª fase, Nível 1, 6º e 7º anos; página https://www.obmep.org.br/provas-2021.htm"
+    },
+    {
+      "id": "obmep-2022-f2",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 2,
+      "questoes": 6,
+      "acesso": "publico",
+      "onde": "https://drive.google.com/file/d/1qtJh6kcxjutTwM9NCqxnRfipeNlEWL4V/view",
+      "observacao": "2ª fase, Nível 1, 6º e 7º anos; página https://www.obmep.org.br/provas-2022.htm"
+    },
+    {
+      "id": "obmep-2023-f2",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 2,
+      "questoes": 6,
+      "acesso": "publico",
+      "onde": "https://drive.google.com/file/d/1TCtUWruWWr6UMvWlGXZJchKPK25ufWYX/view",
+      "observacao": "2ª fase, Nível 1, 6º e 7º anos; página https://www.obmep.org.br/provas-2023.htm"
+    },
+    {
+      "id": "obmep-2024-f2",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 2,
+      "questoes": 6,
+      "acesso": "publico",
+      "onde": "https://drive.google.com/file/d/1AtEuTwqIQUyxqKnj8rznB-l7yV7U5Zx3/view",
+      "observacao": "2ª fase, Nível 1, 6º e 7º anos; página https://www.obmep.org.br/provas-2024.htm"
+    },
+    {
+      "id": "obmep-2025-f2",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 2,
+      "questoes": 6,
+      "acesso": "publico",
+      "onde": "https://drive.google.com/file/d/1zgEC42MpOvoNDaY2bK-_GSOPZ2lT18Mu/view",
+      "observacao": "2ª fase, Nível 1, 6º e 7º anos; página https://www.obmep.org.br/provas-2025.htm"
+    },
+    {
+      "id": "obm-2018",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2018,
+      "questoes": 5,
+      "acesso": "publico",
+      "onde": "https://www.obm.org.br/content/uploads/2018/11/Prova_Nivel_1.pdf",
+      "observacao": "Fase única, Nível 1 (6º ou 7º ano); página https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/"
+    },
+    {
+      "id": "obm-2019",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "questoes": 5,
+      "acesso": "publico",
+      "onde": "https://www.obm.org.br/content/uploads/2019/11/Prova_Nivel_1_OBM_2019.pdf",
+      "observacao": "Fase única, Nível 1 (6º e 7º ano); página https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/"
+    },
+    {
+      "id": "obm-2020",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2020,
+      "questoes": 5,
+      "acesso": "publico",
+      "onde": "https://www.obm.org.br/content/uploads/2021/03/OBM_2020_Nivel1.pdf",
+      "observacao": "Fase única, Nível 1 (6º ou 7º ano); página https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/"
+    },
+    {
+      "id": "obm-2021",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2021,
+      "questoes": 5,
+      "acesso": "publico",
+      "onde": "https://www.obm.org.br/content/uploads/2022/02/obm2021_nivel1.pdf",
+      "observacao": "Nível 1 (6º ou 7º ano), prova única de 5 problemas; o cabeçalho diz \"Primeiro dia\", como o arquivo de 2024; página https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/"
+    },
+    {
+      "id": "obm-2022",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "questoes": 5,
+      "acesso": "publico",
+      "onde": "https://www.obm.org.br/content/uploads/2022/11/obm2022_nivel1.pdf",
+      "observacao": "Fase única, Nível 1 (6º ou 7º ano); página https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/"
+    },
+    {
+      "id": "obm-2023",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "questoes": 5,
+      "acesso": "publico",
+      "onde": "https://www.obm.org.br/content/uploads/2023/10/Nivel_1_OBM_2023.pdf",
+      "observacao": "Fase única, Nível 1 (6º ou 7º ano); página https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/"
+    },
+    {
+      "id": "obm-2024",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "questoes": 5,
+      "acesso": "publico",
+      "onde": "https://www.obm.org.br/content/uploads/2024/10/OBM2024_N1_Dia_1.pdf",
+      "observacao": "Fase única, Nível 1 (6º ou 7º ano); página https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/"
+    },
+    {
+      "id": "obm-2025",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "questoes": 5,
+      "acesso": "publico",
+      "onde": "https://www.obm.org.br/content/uploads/2025/10/prova_obm_2025_nivel_1.pdf",
+      "observacao": "Fase única, Nível 1 (6º ou 7º ano); página https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/"
+    },
+    {
+      "id": "obm-2026",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2026,
+      "questoes": 5,
+      "acesso": "publico",
+      "onde": "https://www.obm.org.br/content/uploads/2026/10/prova-2026-nivel_1.pdf",
+      "observacao": "Fase única, Nível 1 (6º ou 7º ano); página https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/"
+    },
+    {
+      "id": "opm-2020",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2020,
+      "questoes": 7,
+      "acesso": "publico",
+      "onde": "http://opm.mat.br/static/archive/opm_2020_1.pdf",
+      "observacao": "Fase única; só o bloco \"Nível α (6º e 7º anos do Ensino Fundamental)\" do PDF, que traz os 3 níveis; 7 problemas, o aluno resolve 5; página http://opm.mat.br/provas"
+    },
+    {
+      "id": "opm-2021",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2021,
+      "questoes": 7,
+      "acesso": "publico",
+      "onde": "http://opm.mat.br/static/archive/opm_2021_1.pdf",
+      "observacao": "Fase única; só o bloco \"Nível α (6º e 7º anos do Ensino Fundamental)\" do PDF, que traz os 3 níveis; 7 problemas, o aluno resolve 5; página http://opm.mat.br/provas"
+    },
+    {
+      "id": "opm-2022",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2022,
+      "questoes": 7,
+      "acesso": "publico",
+      "onde": "http://opm.mat.br/static/archive/opm_2022_1.pdf",
+      "observacao": "Fase única; só o bloco \"Nível α (6º e 7º anos do Ensino Fundamental)\" do PDF, que traz os 3 níveis; 7 problemas, o aluno resolve 5; página http://opm.mat.br/provas"
+    },
+    {
+      "id": "opm-2023",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2023,
+      "questoes": 7,
+      "acesso": "publico",
+      "onde": "http://opm.mat.br/static/archive/opm_2023_1.pdf",
+      "observacao": "Fase única; só o bloco \"Nível α (6º e 7º anos do Ensino Fundamental)\" do PDF, que traz os 3 níveis; 7 problemas, o aluno resolve 5; página http://opm.mat.br/provas"
+    },
+    {
+      "id": "opm-2024",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2024,
+      "questoes": 7,
+      "acesso": "publico",
+      "onde": "http://opm.mat.br/static/archive/opm_2024_1.pdf",
+      "observacao": "Fase única; só o bloco \"Nível α (6º e 7º anos do Ensino Fundamental)\" do PDF, que traz os 3 níveis; 7 problemas, o aluno resolve 5; página http://opm.mat.br/provas"
+    },
+    {
+      "id": "canguru-2022",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2022,
+      "questoes": 24,
+      "acesso": "arquivo_do_usuario",
+      "onde": "provas/Prova+Nível+E+2022.pdf (arquivo do usuário, fora do git); origem: https://cangurudematematicabrasil.com.br/pt-br/o-concurso/provas-anteriores",
+      "observacao": "Nível E (Ecolier), 24 questões: 1 a 8 de 3 pontos, 9 a 16 de 4 e 17 a 24 de 5."
+    },
+    {
+      "id": "canguru-2023",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2023,
+      "questoes": 24,
+      "acesso": "arquivo_do_usuario",
+      "onde": "provas/Prova+Nível+E+2023.pdf (arquivo do usuário, fora do git); origem: https://cangurudematematicabrasil.com.br/pt-br/o-concurso/provas-anteriores",
+      "observacao": "Nível E (Ecolier), 24 questões: 1 a 8 de 3 pontos, 9 a 16 de 4 e 17 a 24 de 5."
+    },
+    {
+      "id": "canguru-2024",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2024,
+      "questoes": 24,
+      "acesso": "arquivo_do_usuario",
+      "onde": "provas/ProvaE_PT.pdf (arquivo do usuário, fora do git); origem: https://cangurudematematicabrasil.com.br/pt-br/o-concurso/provas-anteriores",
+      "observacao": "Nível E (Ecolier), 24 questões: 1 a 8 de 3 pontos, 9 a 16 de 4 e 17 a 24 de 5. O cabeçalho do arquivo diz \"Kangourou Sans Frontières 2024 – Nível E\"."
+    },
+    {
+      "id": "canguru-2025",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2025,
+      "questoes": 24,
+      "acesso": "arquivo_do_usuario",
+      "onde": "provas/02_Nivel_E_CANGURU2025_PROVA_PORT.pdf (arquivo do usuário, fora do git); origem: https://cangurudematematicabrasil.com.br/pt-br/o-concurso/provas-anteriores",
+      "observacao": "Nível E (Ecolier), 24 questões: 1 a 8 de 3 pontos, 9 a 16 de 4 e 17 a 24 de 5. O texto do PDF é desenhado em curvas; lido página a página."
+    },
+    {
+      "id": "canguru-2026",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2026,
+      "questoes": 24,
+      "acesso": "arquivo_do_usuario",
+      "onde": "provas/F_02_Nivel_E_CANGURU2026_PROVA_PORT.pdf (arquivo do usuário, fora do git); origem: https://cangurudematematicabrasil.com.br/pt-br/o-concurso/provas-anteriores",
+      "observacao": "Nível E (Ecolier), 24 questões: 1 a 8 de 3 pontos, 9 a 16 de 4 e 17 a 24 de 5."
+    }
+  ],
+  "classificacao": [
+    {"fonte": "obmep-2019-f1", "questao": 1, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2019-f1", "questao": 2, "topico": "fracoes"},
+    {"fonte": "obmep-2019-f1", "questao": 3, "topico": "simetria-e-transformacoes"},
+    {"fonte": "obmep-2019-f1", "questao": 4, "topico": "areas-por-decomposicao"},
+    {"fonte": "obmep-2019-f1", "questao": 5, "topico": "simetria-e-transformacoes"},
+    {"fonte": "obmep-2019-f1", "questao": 6, "topico": "fracoes"},
+    {"fonte": "obmep-2019-f1", "questao": 7, "topico": "primos-e-fatoracao"},
+    {"fonte": "obmep-2019-f1", "questao": 8, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2019-f1", "questao": 9, "topico": "visao-espacial"},
+    {"fonte": "obmep-2019-f1", "questao": 10, "topico": "divisao-e-restos"},
+    {"fonte": "obmep-2019-f1", "questao": 11, "topico": "areas-por-decomposicao"},
+    {"fonte": "obmep-2019-f1", "questao": 12, "topico": "contagem-por-listagem"},
+    {"fonte": "obmep-2019-f1", "questao": 13, "topico": "simetria-e-transformacoes"},
+    {"fonte": "obmep-2019-f1", "questao": 14, "topico": "padroes-e-sequencias"},
+    {"fonte": "obmep-2019-f1", "questao": 15, "topico": "padroes-e-sequencias"},
+    {"fonte": "obmep-2019-f1", "questao": 16, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2019-f1", "questao": 17, "topico": "fracoes"},
+    {"fonte": "obmep-2019-f1", "questao": 18, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2019-f1", "questao": 19, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2019-f1", "questao": 20, "topico": "simetria-e-transformacoes"},
+    {"fonte": "obmep-2022-f1", "questao": 1, "topico": "operacoes-e-calculo-esperto"},
+    {"fonte": "obmep-2022-f1", "questao": 2, "topico": "padroes-e-sequencias"},
+    {"fonte": "obmep-2022-f1", "questao": 3, "topico": "decimais"},
+    {"fonte": "obmep-2022-f1", "questao": 4, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2022-f1", "questao": 5, "topico": "perimetro-e-area"},
+    {"fonte": "obmep-2022-f1", "questao": 6, "topico": "contagem-por-casos-e-conjuntos"},
+    {"fonte": "obmep-2022-f1", "questao": 7, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2022-f1", "questao": 8, "topico": "areas-por-decomposicao"},
+    {"fonte": "obmep-2022-f1", "questao": 9, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2022-f1", "questao": 10, "topico": "divisao-e-restos"},
+    {"fonte": "obmep-2022-f1", "questao": 11, "topico": "divisao-e-restos"},
+    {"fonte": "obmep-2022-f1", "questao": 12, "topico": "divisao-e-restos"},
+    {"fonte": "obmep-2022-f1", "questao": 13, "topico": "areas-por-decomposicao"},
+    {"fonte": "obmep-2022-f1", "questao": 14, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2022-f1", "questao": 15, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2022-f1", "questao": 16, "topico": "visao-espacial"},
+    {"fonte": "obmep-2022-f1", "questao": 17, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2022-f1", "questao": 18, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2022-f1", "questao": 19, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2022-f1", "questao": 20, "topico": "de-tras-para-frente"},
+    {"fonte": "obmep-2023-f1", "questao": 1, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2023-f1", "questao": 2, "topico": "tabelas-graficos-e-media"},
+    {"fonte": "obmep-2023-f1", "questao": 3, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "obmep-2023-f1", "questao": 4, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "obmep-2023-f1", "questao": 5, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "obmep-2023-f1", "questao": 6, "topico": "decimais"},
+    {"fonte": "obmep-2023-f1", "questao": 7, "topico": "areas-por-decomposicao"},
+    {"fonte": "obmep-2023-f1", "questao": 8, "topico": "soma-e-diferenca"},
+    {"fonte": "obmep-2023-f1", "questao": 9, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "obmep-2023-f1", "questao": 10, "topico": "fracoes"},
+    {"fonte": "obmep-2023-f1", "questao": 11, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "obmep-2023-f1", "questao": 12, "topico": "divisao-e-restos"},
+    {"fonte": "obmep-2023-f1", "questao": 13, "topico": "galinhas-e-coelhos"},
+    {"fonte": "obmep-2023-f1", "questao": 14, "topico": "operacoes-e-calculo-esperto"},
+    {"fonte": "obmep-2023-f1", "questao": 15, "topico": "visao-espacial"},
+    {"fonte": "obmep-2023-f1", "questao": 16, "topico": "fracoes"},
+    {"fonte": "obmep-2023-f1", "questao": 17, "topico": "medidas-tempo-e-dinheiro"},
+    {"fonte": "obmep-2023-f1", "questao": 18, "topico": "perimetro-e-area"},
+    {"fonte": "obmep-2023-f1", "questao": 19, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2023-f1", "questao": 20, "topico": "principio-multiplicativo"},
+    {"fonte": "obmep-2024-f1", "questao": 1, "topico": "tabelas-graficos-e-media"},
+    {"fonte": "obmep-2024-f1", "questao": 2, "topico": "divisao-e-restos"},
+    {"fonte": "obmep-2024-f1", "questao": 3, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2024-f1", "questao": 4, "topico": "galinhas-e-coelhos"},
+    {"fonte": "obmep-2024-f1", "questao": 5, "topico": "figuras-e-angulos"},
+    {"fonte": "obmep-2024-f1", "questao": 6, "topico": "operacoes-e-calculo-esperto"},
+    {"fonte": "obmep-2024-f1", "questao": 7, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2024-f1", "questao": 8, "topico": "fracoes"},
+    {"fonte": "obmep-2024-f1", "questao": 9, "topico": "principio-multiplicativo"},
+    {"fonte": "obmep-2024-f1", "questao": 10, "topico": "operacoes-e-calculo-esperto"},
+    {"fonte": "obmep-2024-f1", "questao": 11, "topico": "plantio-de-arvores"},
+    {"fonte": "obmep-2024-f1", "questao": 12, "topico": "contagem-por-listagem"},
+    {"fonte": "obmep-2024-f1", "questao": 13, "topico": "perimetro-e-area"},
+    {"fonte": "obmep-2024-f1", "questao": 14, "topico": "principio-multiplicativo"},
+    {"fonte": "obmep-2024-f1", "questao": 15, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2024-f1", "questao": 16, "topico": "perimetro-e-area"},
+    {"fonte": "obmep-2024-f1", "questao": 17, "topico": "principio-multiplicativo"},
+    {"fonte": "obmep-2024-f1", "questao": 18, "topico": "visao-espacial"},
+    {"fonte": "obmep-2024-f1", "questao": 19, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2024-f1", "questao": 20, "topico": "visao-espacial"},
+    {"fonte": "obmep-2025-f1", "questao": 1, "topico": "contagem-por-listagem"},
+    {"fonte": "obmep-2025-f1", "questao": 2, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "obmep-2025-f1", "questao": 3, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2025-f1", "questao": 4, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2025-f1", "questao": 5, "topico": "padroes-e-sequencias"},
+    {"fonte": "obmep-2025-f1", "questao": 6, "topico": "fracoes"},
+    {"fonte": "obmep-2025-f1", "questao": 7, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2025-f1", "questao": 8, "topico": "porcentagem"},
+    {"fonte": "obmep-2025-f1", "questao": 9, "topico": "perimetro-e-area"},
+    {"fonte": "obmep-2025-f1", "questao": 10, "topico": "operacoes-e-calculo-esperto"},
+    {"fonte": "obmep-2025-f1", "questao": 11, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2025-f1", "questao": 12, "topico": "razao-e-proporcao"},
+    {"fonte": "obmep-2025-f1", "questao": 13, "topico": "principio-multiplicativo"},
+    {"fonte": "obmep-2025-f1", "questao": 14, "topico": "sistema-decimal-e-algarismos"},
+    {"fonte": "obmep-2025-f1", "questao": 15, "topico": "areas-por-decomposicao"},
+    {"fonte": "obmep-2025-f1", "questao": 16, "topico": "primos-e-fatoracao"},
+    {"fonte": "obmep-2025-f1", "questao": 17, "topico": "visao-espacial"},
+    {"fonte": "obmep-2025-f1", "questao": 18, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2025-f1", "questao": 19, "topico": "paridade"},
+    {"fonte": "obmep-2025-f1", "questao": 20, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2021-f2", "questao": 1, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2021-f2", "questao": 2, "topico": "divisao-e-restos"},
+    {"fonte": "obmep-2021-f2", "questao": 3, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "obmep-2021-f2", "questao": 4, "topico": "contagem-por-listagem"},
+    {"fonte": "obmep-2021-f2", "questao": 5, "topico": "principio-multiplicativo"},
+    {"fonte": "obmep-2021-f2", "questao": 6, "topico": "contagem-por-listagem"},
+    {"fonte": "obmep-2022-f2", "questao": 1, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2022-f2", "questao": 2, "topico": "divisao-e-restos"},
+    {"fonte": "obmep-2022-f2", "questao": 3, "topico": "maximos-e-minimos"},
+    {"fonte": "obmep-2022-f2", "questao": 4, "topico": "areas-por-decomposicao"},
+    {"fonte": "obmep-2022-f2", "questao": 5, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2022-f2", "questao": 6, "topico": "contagem-por-listagem"},
+    {"fonte": "obmep-2023-f2", "questao": 1, "topico": "divisao-e-restos"},
+    {"fonte": "obmep-2023-f2", "questao": 2, "topico": "perimetro-e-area"},
+    {"fonte": "obmep-2023-f2", "questao": 3, "topico": "multiplos-e-divisores"},
+    {"fonte": "obmep-2023-f2", "questao": 4, "topico": "multiplos-e-divisores"},
+    {"fonte": "obmep-2023-f2", "questao": 5, "topico": "contagem-por-listagem"},
+    {"fonte": "obmep-2023-f2", "questao": 6, "topico": "paridade"},
+    {"fonte": "obmep-2024-f2", "questao": 1, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2024-f2", "questao": 2, "topico": "paridade"},
+    {"fonte": "obmep-2024-f2", "questao": 3, "topico": "areas-por-decomposicao"},
+    {"fonte": "obmep-2024-f2", "questao": 4, "topico": "multiplos-e-divisores"},
+    {"fonte": "obmep-2024-f2", "questao": 5, "topico": "visao-espacial"},
+    {"fonte": "obmep-2024-f2", "questao": 6, "topico": "contagem-por-listagem"},
+    {"fonte": "obmep-2025-f2", "questao": 1, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2025-f2", "questao": 2, "topico": "contagem-por-casos-e-conjuntos"},
+    {"fonte": "obmep-2025-f2", "questao": 3, "topico": "logica-e-deducao"},
+    {"fonte": "obmep-2025-f2", "questao": 4, "topico": "equacoes-e-balancas"},
+    {"fonte": "obmep-2025-f2", "questao": 5, "topico": "areas-por-decomposicao"},
+    {"fonte": "obmep-2025-f2", "questao": 6, "topico": "multiplos-e-divisores"},
+    {"fonte": "obm-2018", "questao": 1, "topico": "perimetro-e-area"},
+    {"fonte": "obm-2018", "questao": 2, "topico": "divisao-e-restos"},
+    {"fonte": "obm-2018", "questao": 3, "topico": "maximos-e-minimos"},
+    {"fonte": "obm-2018", "questao": 4, "topico": "principio-multiplicativo"},
+    {"fonte": "obm-2018", "questao": 5, "topico": "visao-espacial"},
+    {"fonte": "obm-2019", "questao": 1, "topico": "operacoes-e-calculo-esperto"},
+    {"fonte": "obm-2019", "questao": 2, "topico": "principio-multiplicativo"},
+    {"fonte": "obm-2019", "questao": 3, "topico": "padroes-e-sequencias"},
+    {"fonte": "obm-2019", "questao": 4, "topico": "equacoes-e-balancas"},
+    {"fonte": "obm-2019", "questao": 5, "topico": "perimetro-e-area"},
+    {"fonte": "obm-2020", "questao": 1, "topico": "areas-por-decomposicao"},
+    {"fonte": "obm-2020", "questao": 2, "topico": "visao-espacial"},
+    {"fonte": "obm-2020", "questao": 3, "topico": "divisao-e-restos"},
+    {"fonte": "obm-2020", "questao": 4, "topico": "primos-e-fatoracao"},
+    {"fonte": "obm-2020", "questao": 5, "topico": "paridade"},
+    {"fonte": "obm-2021", "questao": 1, "topico": "sistema-decimal-e-algarismos"},
+    {"fonte": "obm-2021", "questao": 2, "topico": "multiplos-e-divisores"},
+    {"fonte": "obm-2021", "questao": 3, "topico": "areas-por-decomposicao"},
+    {"fonte": "obm-2021", "questao": 4, "topico": "primos-e-fatoracao"},
+    {"fonte": "obm-2021", "questao": 5, "topico": "maximos-e-minimos"},
+    {"fonte": "obm-2022", "questao": 1, "topico": "visao-espacial"},
+    {"fonte": "obm-2022", "questao": 2, "topico": "sistema-decimal-e-algarismos"},
+    {"fonte": "obm-2022", "questao": 3, "topico": "figuras-e-angulos"},
+    {"fonte": "obm-2022", "questao": 4, "topico": "torneios-e-pontuacao"},
+    {"fonte": "obm-2022", "questao": 5, "topico": "sistema-decimal-e-algarismos"},
+    {"fonte": "obm-2023", "questao": 1, "topico": "galinhas-e-coelhos"},
+    {"fonte": "obm-2023", "questao": 2, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "obm-2023", "questao": 3, "topico": "figuras-e-angulos"},
+    {"fonte": "obm-2023", "questao": 4, "topico": "contagem-por-listagem"},
+    {"fonte": "obm-2023", "questao": 5, "topico": "maximos-e-minimos"},
+    {"fonte": "obm-2024", "questao": 1, "topico": "sistema-decimal-e-algarismos"},
+    {"fonte": "obm-2024", "questao": 2, "topico": "contagem-por-listagem"},
+    {"fonte": "obm-2024", "questao": 3, "topico": "figuras-e-angulos"},
+    {"fonte": "obm-2024", "questao": 4, "topico": "primos-e-fatoracao"},
+    {"fonte": "obm-2024", "questao": 5, "topico": "torneios-e-pontuacao"},
+    {"fonte": "obm-2025", "questao": 1, "topico": "multiplos-e-divisores"},
+    {"fonte": "obm-2025", "questao": 2, "topico": "areas-por-decomposicao"},
+    {"fonte": "obm-2025", "questao": 3, "topico": "jogos-e-estrategias"},
+    {"fonte": "obm-2025", "questao": 4, "topico": "multiplos-e-divisores"},
+    {"fonte": "obm-2025", "questao": 5, "topico": "contagem-por-listagem"},
+    {"fonte": "obm-2026", "questao": 1, "topico": "perimetro-e-area"},
+    {"fonte": "obm-2026", "questao": 2, "topico": "sistema-decimal-e-algarismos"},
+    {"fonte": "obm-2026", "questao": 3, "topico": "torneios-e-pontuacao"},
+    {"fonte": "obm-2026", "questao": 4, "topico": "maximos-e-minimos"},
+    {"fonte": "obm-2026", "questao": 5, "topico": "paridade"},
+    {"fonte": "opm-2020", "questao": 1, "topico": "razao-e-proporcao"},
+    {"fonte": "opm-2020", "questao": 2, "topico": "figuras-e-angulos"},
+    {"fonte": "opm-2020", "questao": 3, "topico": "principio-multiplicativo"},
+    {"fonte": "opm-2020", "questao": 4, "topico": "divisao-e-restos"},
+    {"fonte": "opm-2020", "questao": 5, "topico": "principio-multiplicativo"},
+    {"fonte": "opm-2020", "questao": 6, "topico": "areas-por-decomposicao"},
+    {"fonte": "opm-2020", "questao": 7, "topico": "logica-e-deducao"},
+    {"fonte": "opm-2021", "questao": 1, "topico": "tabelas-graficos-e-media"},
+    {"fonte": "opm-2021", "questao": 2, "topico": "porcentagem"},
+    {"fonte": "opm-2021", "questao": 3, "topico": "razao-e-proporcao"},
+    {"fonte": "opm-2021", "questao": 4, "topico": "contagem-por-listagem"},
+    {"fonte": "opm-2021", "questao": 5, "topico": "figuras-e-angulos"},
+    {"fonte": "opm-2021", "questao": 6, "topico": "fracoes"},
+    {"fonte": "opm-2021", "questao": 7, "topico": "visao-espacial"},
+    {"fonte": "opm-2022", "questao": 1, "topico": "tabelas-graficos-e-media"},
+    {"fonte": "opm-2022", "questao": 2, "topico": "razao-e-proporcao"},
+    {"fonte": "opm-2022", "questao": 3, "topico": "equacoes-e-balancas"},
+    {"fonte": "opm-2022", "questao": 4, "topico": "multiplos-e-divisores"},
+    {"fonte": "opm-2022", "questao": 5, "topico": "figuras-e-angulos"},
+    {"fonte": "opm-2022", "questao": 6, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "opm-2022", "questao": 7, "topico": "sistema-decimal-e-algarismos"},
+    {"fonte": "opm-2023", "questao": 1, "topico": "medidas-tempo-e-dinheiro"},
+    {"fonte": "opm-2023", "questao": 2, "topico": "multiplos-e-divisores"},
+    {"fonte": "opm-2023", "questao": 3, "topico": "paridade"},
+    {"fonte": "opm-2023", "questao": 4, "topico": "figuras-e-angulos"},
+    {"fonte": "opm-2023", "questao": 5, "topico": "porcentagem"},
+    {"fonte": "opm-2023", "questao": 6, "topico": "contagem-por-listagem"},
+    {"fonte": "opm-2023", "questao": 7, "topico": "sistema-decimal-e-algarismos"},
+    {"fonte": "opm-2024", "questao": 1, "topico": "razao-e-proporcao"},
+    {"fonte": "opm-2024", "questao": 2, "topico": "figuras-e-angulos"},
+    {"fonte": "opm-2024", "questao": 3, "topico": "multiplos-e-divisores"},
+    {"fonte": "opm-2024", "questao": 4, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "opm-2024", "questao": 5, "topico": "fracoes"},
+    {"fonte": "opm-2024", "questao": 6, "topico": "areas-por-decomposicao"},
+    {"fonte": "opm-2024", "questao": 7, "topico": "divisao-e-restos"},
+    {"fonte": "canguru-2022", "questao": 1, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2022", "questao": 2, "topico": "simetria-e-transformacoes"},
+    {"fonte": "canguru-2022", "questao": 3, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2022", "questao": 4, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2022", "questao": 5, "topico": "padroes-e-sequencias"},
+    {"fonte": "canguru-2022", "questao": 6, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2022", "questao": 7, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2022", "questao": 8, "topico": "visao-espacial"},
+    {"fonte": "canguru-2022", "questao": 9, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2022", "questao": 10, "topico": "operacoes-e-calculo-esperto"},
+    {"fonte": "canguru-2022", "questao": 11, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2022", "questao": 12, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2022", "questao": 13, "topico": "plantio-de-arvores"},
+    {"fonte": "canguru-2022", "questao": 14, "topico": "simetria-e-transformacoes"},
+    {"fonte": "canguru-2022", "questao": 15, "topico": "principio-multiplicativo"},
+    {"fonte": "canguru-2022", "questao": 16, "topico": "visao-espacial"},
+    {"fonte": "canguru-2022", "questao": 17, "topico": "contagem-por-casos-e-conjuntos"},
+    {"fonte": "canguru-2022", "questao": 18, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2022", "questao": 19, "topico": "visao-espacial"},
+    {"fonte": "canguru-2022", "questao": 20, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2022", "questao": 21, "topico": "mmc-e-mdc"},
+    {"fonte": "canguru-2022", "questao": 22, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2022", "questao": 23, "topico": "simetria-e-transformacoes"},
+    {"fonte": "canguru-2022", "questao": 24, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2023", "questao": 1, "topico": "tabelas-graficos-e-media"},
+    {"fonte": "canguru-2023", "questao": 2, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2023", "questao": 3, "topico": "simetria-e-transformacoes"},
+    {"fonte": "canguru-2023", "questao": 4, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2023", "questao": 5, "topico": "tabelas-graficos-e-media"},
+    {"fonte": "canguru-2023", "questao": 6, "topico": "simetria-e-transformacoes"},
+    {"fonte": "canguru-2023", "questao": 7, "topico": "contagem-por-listagem"},
+    {"fonte": "canguru-2023", "questao": 8, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2023", "questao": 9, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2023", "questao": 10, "topico": "paridade"},
+    {"fonte": "canguru-2023", "questao": 11, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2023", "questao": 12, "topico": "contagem-por-casos-e-conjuntos"},
+    {"fonte": "canguru-2023", "questao": 13, "topico": "galinhas-e-coelhos"},
+    {"fonte": "canguru-2023", "questao": 14, "topico": "divisao-e-restos"},
+    {"fonte": "canguru-2023", "questao": 15, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2023", "questao": 16, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2023", "questao": 17, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2023", "questao": 18, "topico": "simetria-e-transformacoes"},
+    {"fonte": "canguru-2023", "questao": 19, "topico": "contagem-por-listagem"},
+    {"fonte": "canguru-2023", "questao": 20, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2023", "questao": 21, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2023", "questao": 22, "topico": "simetria-e-transformacoes"},
+    {"fonte": "canguru-2023", "questao": 23, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2023", "questao": 24, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2024", "questao": 1, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2024", "questao": 2, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2024", "questao": 3, "topico": "contagem-por-casos-e-conjuntos"},
+    {"fonte": "canguru-2024", "questao": 4, "topico": "divisao-e-restos"},
+    {"fonte": "canguru-2024", "questao": 5, "topico": "sistema-decimal-e-algarismos"},
+    {"fonte": "canguru-2024", "questao": 6, "topico": "contagem-por-listagem"},
+    {"fonte": "canguru-2024", "questao": 7, "topico": "visao-espacial"},
+    {"fonte": "canguru-2024", "questao": 8, "topico": "padroes-e-sequencias"},
+    {"fonte": "canguru-2024", "questao": 9, "topico": "galinhas-e-coelhos"},
+    {"fonte": "canguru-2024", "questao": 10, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2024", "questao": 11, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2024", "questao": 12, "topico": "galinhas-e-coelhos"},
+    {"fonte": "canguru-2024", "questao": 13, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2024", "questao": 14, "topico": "contagem-por-listagem"},
+    {"fonte": "canguru-2024", "questao": 15, "topico": "simetria-e-transformacoes"},
+    {"fonte": "canguru-2024", "questao": 16, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2024", "questao": 17, "topico": "sistema-decimal-e-algarismos"},
+    {"fonte": "canguru-2024", "questao": 18, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2024", "questao": 19, "topico": "mmc-e-mdc"},
+    {"fonte": "canguru-2024", "questao": 20, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2024", "questao": 21, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2024", "questao": 22, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2024", "questao": 23, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2024", "questao": 24, "topico": "visao-espacial"},
+    {"fonte": "canguru-2025", "questao": 1, "topico": "visao-espacial"},
+    {"fonte": "canguru-2025", "questao": 2, "topico": "operacoes-e-calculo-esperto"},
+    {"fonte": "canguru-2025", "questao": 3, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2025", "questao": 4, "topico": "simetria-e-transformacoes"},
+    {"fonte": "canguru-2025", "questao": 5, "topico": "visao-espacial"},
+    {"fonte": "canguru-2025", "questao": 6, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2025", "questao": 7, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2025", "questao": 8, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2025", "questao": 9, "topico": "medidas-tempo-e-dinheiro"},
+    {"fonte": "canguru-2025", "questao": 10, "topico": "tabelas-graficos-e-media"},
+    {"fonte": "canguru-2025", "questao": 11, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2025", "questao": 12, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2025", "questao": 13, "topico": "soma-e-razao"},
+    {"fonte": "canguru-2025", "questao": 14, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2025", "questao": 15, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2025", "questao": 16, "topico": "areas-por-decomposicao"},
+    {"fonte": "canguru-2025", "questao": 17, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2025", "questao": 18, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2025", "questao": 19, "topico": "simetria-e-transformacoes"},
+    {"fonte": "canguru-2025", "questao": 20, "topico": "divisao-e-restos"},
+    {"fonte": "canguru-2025", "questao": 21, "topico": "visao-espacial"},
+    {"fonte": "canguru-2025", "questao": 22, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2025", "questao": 23, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2025", "questao": 24, "topico": "sistema-decimal-e-algarismos"},
+    {"fonte": "canguru-2026", "questao": 1, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2026", "questao": 2, "topico": "operacoes-e-calculo-esperto"},
+    {"fonte": "canguru-2026", "questao": 3, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2026", "questao": 4, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2026", "questao": 5, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2026", "questao": 6, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2026", "questao": 7, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2026", "questao": 8, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2026", "questao": 9, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2026", "questao": 10, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2026", "questao": 11, "topico": "visao-espacial"},
+    {"fonte": "canguru-2026", "questao": 12, "topico": "quebra-cabecas-visuais"},
+    {"fonte": "canguru-2026", "questao": 13, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2026", "questao": 14, "topico": "galinhas-e-coelhos"},
+    {"fonte": "canguru-2026", "questao": 15, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2026", "questao": 16, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2026", "questao": 17, "topico": "visao-espacial"},
+    {"fonte": "canguru-2026", "questao": 18, "topico": "equacoes-e-balancas"},
+    {"fonte": "canguru-2026", "questao": 19, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2026", "questao": 20, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2026", "questao": 21, "topico": "divisao-e-restos"},
+    {"fonte": "canguru-2026", "questao": 22, "topico": "visao-espacial"},
+    {"fonte": "canguru-2026", "questao": 23, "topico": "logica-e-deducao"},
+    {"fonte": "canguru-2026", "questao": 24, "topico": "logica-e-deducao"}
+  ]
+}

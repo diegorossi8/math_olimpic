@@ -1,0 +1,20 @@
+{
+  "descricao": "simulado obmep-f2 com 2 questões, uma de outro estilo",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/simulado",
+      "valor": "obmep-f2"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "simulado",
+      "caminho": "questoes[0].estilo"
+    },
+    {
+      "regra": "simulado",
+      "caminho": "questoes"
+    }
+  ]
+}

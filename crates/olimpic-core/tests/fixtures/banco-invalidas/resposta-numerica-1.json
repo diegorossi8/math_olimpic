@@ -1,0 +1,16 @@
+{
+  "descricao": "tolerância negativa",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/0/resposta/numerica/tolerancia",
+      "valor": "-1"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "resposta-numerica",
+      "caminho": "questoes[1].gabarito.discursiva.itens[0].resposta.numerica.tolerancia"
+    }
+  ]
+}

@@ -1,0 +1,735 @@
+{
+  "versao_formato": 1,
+  "id": "porcentagem",
+  "titulo": "Porcentagem: partes de 100, aumentos e descontos",
+  "topico": "Porcentagem: porcentagem de um valor, aumentos, descontos e o caminho inverso",
+  "plano": {
+    "ponto_central": "X por cento é a fração X/100: 10% é a décima parte, 5% é a metade disso, 25% a quarta parte e 50% a metade; desconto de X% deixa (100 − X)% do preço e aumento de X% deixa (100 + X)%; porcentagens seguidas se aplicam uma depois da outra, sobre o valor novo",
+    "ponto_dificil": "Tratar X% como X reais; dar só a parte que muda; no caminho inverso, aplicar a porcentagem ao valor final; somar porcentagens seguidas",
+    "ponto_chave": "Montar com 10%, 5% e 1%; pensar no que fica (85% depois de 15% de desconto)",
+    "pre_requisito": "Aulas fracao-de-quantidade e numeros-decimais"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2025-n1-q8",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questao": 8,
+      "observacao": "Só a estrutura: o peso de uma carga com o recipiente não deve passar de uma porcentagem de outro peso. Na aula, a carga de um barco, 25% do peso dele, e se pede o peso do barco (o caminho inverso)"
+    },
+    {
+      "id": "ref-opm-2021-q2",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2021,
+      "questao": 2,
+      "observacao": "Só a estrutura: um preço é multiplicado por fatores seguidos e acha-se a variação percentual de um ciclo. Na aula, um aumento e um desconto inteiros"
+    },
+    {
+      "id": "ref-opm-2023-q5",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2023,
+      "questao": 5,
+      "observacao": "Só a estrutura: a cada passo sai 10% do que há, e o que sai depende do valor novo. Na aula, um tanque que só perde água"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-porcento-como-reais",
+      "tipo": "conceito",
+      "descricao": "Trata X% como X reais (ex.: 205 em vez de 156 para 35% de desconto em 240 reais)",
+      "origem": "Confunde a porcentagem com um valor em reais, e não com uma parte do preço",
+      "reacao": "Por cento é parte do preço, não reais: ache a parte antes de somar ou tirar."
+    },
+    {
+      "id": "e-responde-a-parte",
+      "tipo": "leitura",
+      "descricao": "Dá só a parte que muda (ex.: 84 em vez de 156 para 35% de desconto em 240 reais)",
+      "origem": "Acha a parte certa, mas não relê que a pergunta pede o valor novo",
+      "reacao": "Essa é só a parte que muda; some ou tire do valor para achar o novo."
+    },
+    {
+      "id": "e-inverso-aplica",
+      "tipo": "conceito",
+      "descricao": "No caminho inverso, aplica a porcentagem ao valor dado (ex.: 135 em vez de 180 quando o preço subiu 50% e foi a 270)",
+      "origem": "Não vê que a porcentagem é do valor que se procura, e não do dado",
+      "reacao": "A porcentagem é do número que você procura, não do que foi dado."
+    },
+    {
+      "id": "e-soma-porcentagens",
+      "tipo": "conceito",
+      "descricao": "Soma porcentagens seguidas (ex.: 160 em vez de 162 para dois descontos de 10% sobre 200 reais)",
+      "origem": "Não vê que a segunda porcentagem é sobre o valor que já mudou",
+      "reacao": "A segunda porcentagem é sobre o valor novo: faça um passo de cada vez."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "tênis 80; 15% de desconto"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "68"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "75% = 45 → 25% = 15 → 60"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "50 → 60 → 48"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-dez",
+            "texto": "10% = 8; 5% = 4; 80 − 12 = 68"
+          },
+          {
+            "id": "q-fracao",
+            "texto": "15/100 = 3/20; 80 ÷ 20 × 3 = 12"
+          },
+          {
+            "id": "q-fica",
+            "texto": "80 × 0,85 = 68"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "15% ≠ 15 reais"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-dois",
+            "texto": "200 → 180 → 162"
+          },
+          {
+            "id": "q-var-cem",
+            "texto": "+100% = dobro"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "X% = X/100; 10% = ÷ 10"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "seguidas: uma depois da outra, sobre o valor novo"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-80-por-10",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 80 ÷ 10?",
+            "resposta": {
+              "numerica": {
+                "valor": "8"
+              }
+            },
+            "explicacao": "80 ÷ 10 = 8, porque 8 × 10 = 80."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-8-por-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 8 ÷ 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "8 ÷ 2 = 4, porque 4 × 2 = 8."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-8-mais-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 8 + 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "8 + 4 = 12."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem numa loja."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o problema é uma compra. Um tênis custa 80 reais."
+        },
+        {
+          "fala": "Ele está com 15% de desconto."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O problema: quanto o tênis custa com o desconto?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, arme as contas no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Por cento quer dizer por cem: 15% são 15 partes de cada 100, ou seja, quinze centésimos."
+        },
+        {
+          "fala": "Desconto é o que se tira do preço, e aumento é o que se soma a ele."
+        },
+        {
+          "fala": "Primeiro jeito: 10% e 5%. 10% de 80 é a décima parte: 80 ÷ 10 = 8."
+        },
+        {
+          "fala": "5% é a metade de 10%: 8 ÷ 2 = 4. Então 15% é 8 + 4 = 12."
+        },
+        {
+          "fala": "O desconto é 12 reais, e o tênis custa 80 − 12 = 68 reais."
+        },
+        {
+          "escrever": "q-dez"
+        },
+        {
+          "fala": "Segundo jeito: a fração. 15% é 15/100 = 3/20, e 80 ÷ 20 × 3 = 12 reais de desconto."
+        },
+        {
+          "escrever": "q-fracao"
+        },
+        {
+          "fala": "Terceiro jeito: o que fica. Com 15% a menos, paga-se 85% do preço."
+        },
+        {
+          "fala": "85% é 0,85, e 80 × 0,85 = 68 reais."
+        },
+        {
+          "escrever": "q-fica"
+        },
+        {
+          "fala": "Os três jeitos dão 68 reais."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Cuidado: 15% não são 15 reais. 80 − 15 = 65 está errado."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Agora o caminho inverso. Com 25% de desconto, o Davi pagou 45 reais. Qual era o preço?"
+        },
+        {
+          "fala": "Ele pagou 75% do preço. Se 75% são 45, então 25% são 45 ÷ 3 = 15."
+        },
+        {
+          "fala": "O preço inteiro, 100%, é 4 vezes isso: 15 × 4 = 60 reais."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo, porcentagens seguidas: 50 reais sobem 20%. 20% de 50 é 10, e 50 + 10 = 60."
+        },
+        {
+          "fala": "Depois descem 20%, mas de 60: 20% de 60 é 12, e 60 − 12 = 48. Não voltam a 50."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema. Use os jeitos que vimos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-dez",
+            "uso": "verificacao",
+            "enunciado": "Uma bicicleta custa 240 reais. Quanto é 10% do preço?",
+            "resposta": {
+              "numerica": {
+                "valor": "24"
+              }
+            },
+            "explicacao": "24: 10% é a décima parte, e 240 ÷ 10 = 24."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-desconto-35",
+            "uso": "verificacao",
+            "enunciado": "Uma bicicleta custa 240 reais. Com 35% de desconto, quanto ela custa?",
+            "resposta": {
+              "numerica": {
+                "valor": "156",
+                "erros": [
+                  {
+                    "valor": "205",
+                    "erro": "e-porcento-como-reais"
+                  },
+                  {
+                    "valor": "84",
+                    "erro": "e-responde-a-parte"
+                  }
+                ]
+              }
+            },
+            "explicacao": "156: 10% de 240 é 24, então 30% são 72 e 5% são 12; 35% são 84, e 240 − 84 = 156."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-aumento-25",
+            "uso": "verificacao",
+            "enunciado": "Uma bicicleta custa 240 reais. Se o preço subir 25%, para quanto vai?",
+            "resposta": {
+              "numerica": {
+                "valor": "300",
+                "erros": [
+                  {
+                    "valor": "60",
+                    "erro": "e-responde-a-parte"
+                  }
+                ]
+              }
+            },
+            "explicacao": "300: 25% de 240 é a quarta parte, 240 ÷ 4 = 60, e 240 + 60 = 300."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-inverso",
+            "uso": "verificacao",
+            "enunciado": "Outra bicicleta subiu 50% e passou a custar 270 reais. Quanto custava antes?",
+            "resposta": {
+              "numerica": {
+                "valor": "180",
+                "erros": [
+                  {
+                    "valor": "135",
+                    "erro": "e-inverso-aplica"
+                  }
+                ]
+              }
+            },
+            "explicacao": "180: depois do aumento ela custa 150% do preço antigo. 270 ÷ 3 = 90 é 50%, e 90 × 2 = 180 é o preço antigo."
+          }
+        },
+        {
+          "fala": "Conferindo: 10% de 240 é 24, com 35% de desconto ela custa 156, e a outra custava 180."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-padrao",
+            "uso": "variacao",
+            "enunciado": "Quanto é 30% de 150?",
+            "resposta": {
+              "numerica": {
+                "valor": "45"
+              }
+            },
+            "explicacao": "45: 10% de 150 é 15, e 30% são 3 × 15 = 45.",
+            "variacao": {
+              "funcao": "Aplicar o método a outra porcentagem e a outro valor",
+              "muda": "a porcentagem e o valor",
+              "permanece": "montar a porcentagem com 10%, 5% e 1%",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-mais-de-cem",
+            "uso": "variacao",
+            "enunciado": "Quanto é 150% de 40?",
+            "resposta": {
+              "numerica": {
+                "valor": "60"
+              }
+            },
+            "explicacao": "60: 100% de 40 é 40 e 50% é 20, e 40 + 20 = 60.",
+            "variacao": {
+              "funcao": "Usar uma porcentagem acima de 100",
+              "muda": "a porcentagem: 150%, mais que o todo",
+              "permanece": "montar a porcentagem com 100% e 50%",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-dois-descontos",
+            "uso": "variacao",
+            "enunciado": "Um preço de 200 reais tem desconto de 10% e, depois, mais 10% sobre o novo preço. Quanto o preço fica?",
+            "resposta": {
+              "numerica": {
+                "valor": "162",
+                "erros": [
+                  {
+                    "valor": "160",
+                    "erro": "e-soma-porcentagens"
+                  }
+                ]
+              }
+            },
+            "explicacao": "162: 10% de 200 é 20 e o preço vai a 180; 10% de 180 é 18, e 180 − 18 = 162.",
+            "variacao": {
+              "funcao": "Desmentir a soma de dois descontos",
+              "muda": "o que se pede: dois descontos seguidos",
+              "permanece": "cada porcentagem se aplica ao valor que sobrou",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: o segundo desconto é sobre 180, e não sobre 200. Por isso o resultado não é 160."
+        },
+        {
+          "escrever": "q-var-dois"
+        },
+        {
+          "pergunta": {
+            "id": "v-cem",
+            "uso": "variacao",
+            "enunciado": "Um produto de 35 reais tem aumento de 100%. Quanto passa a custar?",
+            "resposta": {
+              "numerica": {
+                "valor": "70",
+                "erros": [
+                  {
+                    "valor": "135",
+                    "erro": "e-porcento-como-reais"
+                  }
+                ]
+              }
+            },
+            "explicacao": "70: 100% de 35 é 35, e 35 + 35 = 70: o preço dobra.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: aumento de 100%",
+              "muda": "a porcentagem: 100%, o valor inteiro",
+              "permanece": "somar a parte ao valor",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: aumentar 100% é somar o preço inteiro a ele, ou seja, dobrar."
+        },
+        {
+          "escrever": "q-var-cem"
+        },
+        {
+          "pergunta": {
+            "id": "v-inverso",
+            "uso": "variacao",
+            "enunciado": "36 é 45% de que número?",
+            "resposta": {
+              "numerica": {
+                "valor": "80",
+                "erros": [
+                  {
+                    "valor": "16,2",
+                    "erro": "e-inverso-aplica"
+                  }
+                ]
+              }
+            },
+            "explicacao": "80: 45% são 36, então 5% são 36 ÷ 9 = 4, e 100% são 20 × 4 = 80.",
+            "variacao": {
+              "funcao": "Inverter: a parte é dada e a pergunta é o todo",
+              "muda": "o que se dá e o que se pede",
+              "permanece": "a porcentagem liga a parte ao todo",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Um preço P sobe X% e depois desce X%. O preço final é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "P − X"
+                  },
+                  {
+                    "texto": "P",
+                    "erro": "e-soma-porcentagens"
+                  },
+                  {
+                    "texto": "P − P × X × X ÷ 10.000"
+                  },
+                  {
+                    "texto": "P × X ÷ 100"
+                  },
+                  {
+                    "texto": "P − P × X ÷ 100"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "P − P × X × X ÷ 10.000: o preço vira P × (100 + X) × (100 − X) ÷ 10.000, e (100 + X) × (100 − X) é 10.000 − X × X.",
+            "variacao": {
+              "funcao": "Generalizar um aumento seguido de um desconto iguais",
+              "muda": "os números viram letras: P e X",
+              "permanece": "cada porcentagem se aplica ao valor novo",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: por cento é por cem, e 10% de um valor é ele dividido por 10."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Porcentagens seguidas se aplicam uma depois da outra, sobre o valor novo."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-desconto-20",
+            "uso": "verificacao",
+            "enunciado": "Com 20% de desconto, quanto fica um preço de 45 reais?",
+            "resposta": {
+              "numerica": {
+                "valor": "36"
+              }
+            },
+            "explicacao": "36: 10% de 45 é 4,5, então 20% são 9, e 45 − 9 = 36."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-aumento",
+            "uso": "saida",
+            "enunciado": "Um produto de 900 reais tem aumento de 10%. Quanto passa a custar?",
+            "resposta": {
+              "numerica": {
+                "valor": "990",
+                "erros": [
+                  {
+                    "valor": "910",
+                    "erro": "e-porcento-como-reais"
+                  }
+                ]
+              }
+            },
+            "explicacao": "990: 10% de 900 é 90, e 900 + 90 = 990."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-desconto",
+            "uso": "saida",
+            "enunciado": "Um produto de 64 reais tem desconto de 25%. Quanto passa a custar?",
+            "resposta": {
+              "numerica": {
+                "valor": "48",
+                "erros": [
+                  {
+                    "valor": "16",
+                    "erro": "e-responde-a-parte"
+                  }
+                ]
+              }
+            },
+            "explicacao": "48: 25% de 64 é a quarta parte, 64 ÷ 4 = 16, e 64 − 16 = 48."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-inverso",
+            "uso": "saida",
+            "enunciado": "Com 10% de desconto, a Lia pagou 81 reais. Qual era o preço?",
+            "resposta": {
+              "numerica": {
+                "valor": "90",
+                "erros": [
+                  {
+                    "valor": "89,1",
+                    "erro": "e-inverso-aplica"
+                  }
+                ]
+              }
+            },
+            "explicacao": "90: ela pagou 90% do preço; 81 ÷ 9 = 9 é 10%, e 9 × 10 = 90."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e da OPM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-barco",
+            "uso": "pratica",
+            "enunciado": "Um barco pequeno pode levar carga de até 25% do próprio peso. O Davi pôs 12,5 quilos de peixe e uma caixa de 3,5 quilos, e a carga ficou exatamente no limite. Quantos quilos pesa o barco?",
+            "resposta": {
+              "numerica": {
+                "valor": "64",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-inverso-aplica"
+                  }
+                ]
+              }
+            },
+            "explicacao": "64: a carga é 12,5 + 3,5 = 16 quilos, que são 25% do barco, e 16 × 4 = 64.",
+            "referencia": "ref-obmep-2025-n1-q8",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-preco",
+            "uso": "pratica",
+            "enunciado": "O preço de um jogo subiu 50% e, depois, caiu 10%. Ao todo, o preço subiu quantos por cento?",
+            "resposta": {
+              "numerica": {
+                "valor": "35",
+                "erros": [
+                  {
+                    "valor": "40",
+                    "erro": "e-soma-porcentagens"
+                  }
+                ]
+              }
+            },
+            "explicacao": "35: com um preço de 100 reais, 100 + 50 = 150, e cai 10% de 150, que são 15: 150 − 15 = 135. Subiu 35 em 100, isto é, 35%.",
+            "referencia": "ref-opm-2021-q2",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-tanque",
+            "uso": "pratica",
+            "enunciado": "Um tanque tem 800 litros de água e, a cada hora, perde 10% da água que tem. Quantos litros sobram depois de 2 horas?",
+            "resposta": {
+              "numerica": {
+                "valor": "648",
+                "erros": [
+                  {
+                    "valor": "640",
+                    "erro": "e-soma-porcentagens"
+                  }
+                ]
+              }
+            },
+            "explicacao": "648: na primeira hora perde 80 e sobram 720; na segunda perde 72, e 720 − 72 = 648.",
+            "referencia": "ref-opm-2023-q5",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

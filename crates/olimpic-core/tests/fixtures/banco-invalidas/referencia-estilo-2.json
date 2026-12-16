@@ -1,0 +1,16 @@
+{
+  "descricao": "fase 2 num obmep-f1",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/referencia/fase",
+      "valor": 2
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-estilo",
+      "caminho": "questoes[0].referencia.fase"
+    }
+  ]
+}

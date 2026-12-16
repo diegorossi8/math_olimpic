@@ -1,0 +1,16 @@
+{
+  "descricao": "número `1/0` no gabarito",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/0/passos/1/pergunta/resposta/numerica/valor",
+      "valor": "1/0"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "json",
+      "caminho": "etapas[0].passos[1].pergunta.resposta.numerica.valor"
+    }
+  ]
+}

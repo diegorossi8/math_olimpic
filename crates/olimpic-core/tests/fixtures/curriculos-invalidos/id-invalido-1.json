@@ -1,0 +1,16 @@
+{
+  "descricao": "id de bloco com maiúscula e espaço",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/blocos/1/id",
+      "valor": "Bloco 2"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "id-invalido",
+      "caminho": "blocos[1].id"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "item de variação sem função declarada",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/3/passos/1/pergunta/variacao/funcao",
+      "valor": ""
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "etapas[3].passos[1].pergunta.variacao.funcao"
+    }
+  ]
+}

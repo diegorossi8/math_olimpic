@@ -1,0 +1,426 @@
+{
+  "versao_formato": 1,
+  "id": "soma-e-diferenca-minima",
+  "titulo": "Soma e diferença (fixture mínima de teste)",
+  "topico": "Problemas-tipo: soma e diferença",
+  "plano": {
+    "ponto_central": "Com a soma S e a diferença D de dois números, o maior é (S + D) ÷ 2 e o menor é (S − D) ÷ 2",
+    "ponto_dificil": "Perceber que, tirando a diferença, sobram duas partes iguais",
+    "ponto_chave": "Diagrama de segmentos: igualar as duas barras",
+    "pre_requisito": "Metade de um número par; somar e subtrair até 100"
+  },
+  "referencias": [
+    {
+      "id": "ref-teste",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "observacao": "Dado de teste: só a estrutura soma e diferença; não é conteúdo do curso"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-soma-metade",
+      "tipo": "conceito",
+      "descricao": "Divide a soma por 2 e acha os dois números iguais",
+      "origem": "Ignora a diferença",
+      "reacao": "Teste 10 e 10: a diferença dá 0, e não 4. Volte ao diagrama."
+    },
+    {
+      "id": "e-esquece-dividir",
+      "tipo": "execucao",
+      "descricao": "Responde S + D sem dividir por 2",
+      "origem": "Esquece que as duas barras foram somadas",
+      "reacao": "Confira: o \"maior\" passou da soma."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema-âncora",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "Soma 20, diferença 4"
+          }
+        ]
+      },
+      {
+        "id": "q-metodo",
+        "titulo": "Método",
+        "entradas": [
+          {
+            "id": "q-metodo-1",
+            "texto": "20 − 4 = 16; 16 ÷ 2 = 8 (menor)"
+          },
+          {
+            "id": "q-metodo-2",
+            "texto": "maior = 8 + 4 = 12"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-1",
+            "texto": "S = 21, D = 5 → 13 e 8"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sintese-1",
+            "texto": "maior = (S + D) ÷ 2; menor = (S − D) ÷ 2"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes de começar, vamos lembrar de metades."
+        },
+        {
+          "pergunta": {
+            "id": "r1",
+            "uso": "verificacao",
+            "enunciado": "Quanto é metade de 16?",
+            "resposta": {
+              "numerica": {
+                "valor": "8"
+              }
+            },
+            "explicacao": "16 ÷ 2 = 8."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 5,
+      "passos": [
+        {
+          "fala": "Este é o problema de hoje."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "pergunta": {
+            "id": "a1",
+            "uso": "ancora",
+            "enunciado": "Dois números somam 20 e a diferença entre eles é 4. Qual é o maior?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "10",
+                    "erro": "e-soma-metade"
+                  },
+                  {
+                    "valor": "24",
+                    "erro": "e-esquece-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20 − 4 = 16; 16 ÷ 2 = 8 é o menor; o maior é 8 + 4 = 12.",
+            "referencia": "ref-teste"
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 10,
+      "passos": [
+        {
+          "fala": "Tirando a diferença, sobram duas barras iguais."
+        },
+        {
+          "pausa": 20
+        },
+        {
+          "escrever": "q-metodo-1"
+        },
+        {
+          "escrever": "q-metodo-2"
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora mudamos uma coisa de cada vez."
+        },
+        {
+          "pergunta": {
+            "id": "v1",
+            "uso": "variacao",
+            "enunciado": "Soma 21, diferença 5: qual é o menor?",
+            "resposta": {
+              "numerica": {
+                "valor": "8"
+              }
+            },
+            "explicacao": "21 − 5 = 16; 16 ÷ 2 = 8.",
+            "variacao": {
+              "funcao": "Mostrar que o método vale com números ímpares",
+              "muda": "a soma e a diferença ficam ímpares",
+              "permanece": "a estrutura soma e diferença",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-1"
+        },
+        {
+          "pergunta": {
+            "id": "v2",
+            "uso": "variacao",
+            "enunciado": "Dois números inteiros somam 20 e a diferença entre eles é 5. Qual é o maior?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "10",
+                    "erro": "e-soma-metade"
+                  },
+                  {
+                    "texto": "12,5"
+                  },
+                  {
+                    "texto": "13"
+                  },
+                  {
+                    "texto": "15"
+                  },
+                  {
+                    "texto": "Não existem dois inteiros assim"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "20 − 5 = 15 e 15 ÷ 2 não é inteiro: não existem dois inteiros assim.",
+            "variacao": {
+              "funcao": "Mostrar que nem toda soma e diferença têm solução inteira",
+              "muda": "a diferença passa a ser ímpar com soma par",
+              "permanece": "a estrutura soma e diferença",
+              "categorias": [
+                "impossibilidade",
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v3",
+            "uso": "variacao",
+            "enunciado": "O maior de dois números é 15 e a soma é 24. Qual é a diferença?",
+            "resposta": {
+              "numerica": {
+                "valor": "6"
+              }
+            },
+            "explicacao": "O menor é 24 − 15 = 9; a diferença é 15 − 9 = 6.",
+            "variacao": {
+              "funcao": "Inverter o problema: dos dados ao resultado",
+              "muda": "o que se pede passa a ser a diferença",
+              "permanece": "a estrutura soma e diferença",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v4",
+            "uso": "variacao",
+            "enunciado": "Soma S e diferença D: qual expressão dá o maior?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "(S + D) ÷ 2"
+                  },
+                  {
+                    "texto": "S ÷ 2",
+                    "erro": "e-soma-metade"
+                  },
+                  {
+                    "texto": "S + D",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "texto": "(S − D) ÷ 2"
+                  },
+                  {
+                    "texto": "S − D"
+                  }
+                ],
+                "correta": "A"
+              }
+            },
+            "explicacao": "O maior é o menor mais D, ou seja, (S − D) ÷ 2 + D = (S + D) ÷ 2.",
+            "variacao": {
+              "funcao": "Generalizar: trocar os números por letras",
+              "muda": "os números viram S e D",
+              "permanece": "a estrutura soma e diferença",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo, o maior e o menor saem da soma e da diferença."
+        },
+        {
+          "escrever": "q-sintese-1"
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 6,
+      "passos": [
+        {
+          "pergunta": {
+            "id": "s1",
+            "uso": "saida",
+            "enunciado": "Soma 30, diferença 6: qual é o maior?",
+            "resposta": {
+              "numerica": {
+                "valor": "18"
+              }
+            },
+            "explicacao": "30 + 6 = 36; 36 ÷ 2 = 18."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s2",
+            "uso": "saida",
+            "enunciado": "Soma 17, diferença 3: qual é o menor?",
+            "resposta": {
+              "numerica": {
+                "valor": "7"
+              }
+            },
+            "explicacao": "17 − 3 = 14; 14 ÷ 2 = 7."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s3",
+            "uso": "saida",
+            "enunciado": "Soma 50, diferença 10: os números são",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "30 e 20"
+                  },
+                  {
+                    "texto": "25 e 25",
+                    "erro": "e-soma-metade"
+                  },
+                  {
+                    "texto": "60 e 40",
+                    "erro": "e-esquece-dividir"
+                  },
+                  {
+                    "texto": "35 e 15"
+                  },
+                  {
+                    "texto": "40 e 10"
+                  }
+                ],
+                "correta": "A"
+              }
+            },
+            "explicacao": "(50 + 10) ÷ 2 = 30 e (50 − 10) ÷ 2 = 20."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p1",
+            "uso": "pratica",
+            "enunciado": "Três números somam 30; o segundo é 2 a mais que o primeiro e o terceiro é 2 a mais que o segundo. Qual é o maior?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "Tirando 2 e 4, sobram 24 em três partes iguais de 8; o maior é 8 + 4 = 12.",
+            "referencia": "ref-teste",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p2",
+            "uso": "pratica",
+            "enunciado": "Soma 14, diferença 2: qual é o maior?",
+            "resposta": {
+              "numerica": {
+                "valor": "8"
+              }
+            },
+            "explicacao": "14 + 2 = 16; 16 ÷ 2 = 8.",
+            "referencia": "ref-teste",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p3",
+            "uso": "pratica",
+            "enunciado": "O maior de dois números é 9 e a diferença é 2. Qual é a soma?",
+            "resposta": {
+              "numerica": {
+                "valor": "16"
+              }
+            },
+            "explicacao": "O menor é 9 − 2 = 7; a soma é 9 + 7 = 16.",
+            "referencia": "ref-teste",
+            "nivel": "variacao"
+          }
+        }
+      ]
+    }
+  ]
+}

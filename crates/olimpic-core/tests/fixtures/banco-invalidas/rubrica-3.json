@@ -1,0 +1,31 @@
+{
+  "descricao": "critério de resposta em item sem resposta",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/1/criterios/0/tipo",
+      "valor": "resposta"
+    },
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/1/criterios/0/pontos",
+      "valor": 5
+    },
+    {
+      "op": "inserir",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/1/criterios/-",
+      "valor": {
+        "id": "b-j",
+        "tipo": "justificativa",
+        "descricao": "Explica a conta.",
+        "pontos": 5
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "rubrica",
+      "caminho": "questoes[1].gabarito.discursiva.itens[1].criterios[0]"
+    }
+  ]
+}

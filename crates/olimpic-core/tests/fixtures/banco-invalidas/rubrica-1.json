@@ -1,0 +1,16 @@
+{
+  "descricao": "critérios somam 19",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/0/criterios/1/pontos",
+      "valor": 5
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "rubrica",
+      "caminho": "questoes[1].gabarito.discursiva"
+    }
+  ]
+}

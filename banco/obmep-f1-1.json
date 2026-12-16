@@ -1,0 +1,1366 @@
+{
+  "versao_formato": 1,
+  "id": "obmep-f1-1",
+  "titulo": "Simulado 1 – OBMEP Nível 1, 1ª fase",
+  "simulado": "obmep-f1",
+  "questoes": [
+    {
+      "id": "obmep-f1-1-q01",
+      "estilo": "obmep-f1",
+      "topico": "tabelas-graficos-e-media",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 1,
+        "questao": 1,
+        "observacao": "Só a estrutura: ler dois valores numa escala desenhada e dar a diferença entre eles."
+      },
+      "enunciado": "O gráfico mostra quantos livros quatro amigos leram no mês. Cada marca (#) vale 5 livros. Quantos livros a mais a Bia leu do que o Caio?",
+      "figura": "Livros lidos no mês (# = 5 livros)\n\nAna  ######\nBia  #########\nCaio ####\nDavi #######",
+      "erros_previstos": [
+        {
+          "id": "e-sem-escala",
+          "tipo": "leitura",
+          "descricao": "Responde 5: subtrai as quantidades de marcas (9 − 4) e não multiplica pelo valor de cada marca.",
+          "origem": "Lê só a quantidade de marcas e esquece a legenda da escala.",
+          "reacao": "Antes de contar, leia a legenda: cada marca de um gráfico pode valer mais de uma unidade."
+        },
+        {
+          "id": "e-uma-barra-so",
+          "tipo": "leitura",
+          "descricao": "Responde 20 ou 45: converte a barra de uma só pessoa (4 × 5 ou 9 × 5) e não compara as duas.",
+          "origem": "Responde com a primeira conta que faz, sem voltar à pergunta.",
+          "reacao": "Releia a pergunta no fim: se ela compara duas pessoas, a resposta usa as duas."
+        },
+        {
+          "id": "e-soma-as-barras",
+          "tipo": "leitura",
+          "descricao": "Responde 65: soma as barras da Bia e do Caio, (9 + 4) × 5, em vez de subtrair.",
+          "origem": "Entende \"a mais\" como juntar as duas quantidades.",
+          "reacao": "\"A mais\" pede comparar duas quantidades: é uma diferença, não uma soma."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "5",
+              "erro": "e-sem-escala"
+            },
+            {
+              "texto": "20",
+              "erro": "e-uma-barra-so"
+            },
+            {
+              "texto": "25"
+            },
+            {
+              "texto": "45",
+              "erro": "e-uma-barra-so"
+            },
+            {
+              "texto": "65",
+              "erro": "e-soma-as-barras"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "Cada marca (#) vale 5 livros.",
+        "Bia: 9 marcas, então 9 × 5 = 45 livros. Caio: 4 marcas, então 4 × 5 = 20 livros.",
+        "A diferença é 45 − 20 = 25: a Bia leu 25 livros a mais."
+      ],
+      "ideia": "Converta a barra de cada pessoa com a escala e só depois compare."
+    },
+    {
+      "id": "obmep-f1-1-q02",
+      "estilo": "obmep-f1",
+      "topico": "equacoes-e-balancas",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 1,
+        "questao": 3,
+        "observacao": "Só a estrutura: achar, entre cinco quantidades, a que é uma fração da soma das outras quatro, comparando com o total."
+      },
+      "enunciado": "Cinco amigos juntaram figurinhas: Ana tem 25, Beto tem 40, Caio tem 12, Dora tem 13 e Eli tem 30. Um deles tem exatamente um terço do que os outros quatro têm juntos. Quem é?",
+      "erros_previstos": [
+        {
+          "id": "e-terco-do-total",
+          "tipo": "conceito",
+          "descricao": "Escolhe o Beto: toma 40 como um terço da soma de todos (120 ÷ 3), mas o terço é só da soma dos outros quatro.",
+          "origem": "Divide o total dos cinco por 3 sem tirar o próprio número da soma.",
+          "reacao": "\"Dos outros\" não inclui quem está sendo comparado: tire-o da soma antes de dividir."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "Ana"
+            },
+            {
+              "texto": "Beto",
+              "erro": "e-terco-do-total"
+            },
+            {
+              "texto": "Caio"
+            },
+            {
+              "texto": "Dora"
+            },
+            {
+              "texto": "Eli"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "Eli é quem tem um terço do que os outros quatro têm juntos.",
+        "A soma das figurinhas dos cinco é 25 + 40 + 12 + 13 + 30 = 120.",
+        "Se um deles tem x, os outros quatro têm 120 − x, e x = (120 − x) ÷ 3.",
+        "Isso dá 4x = 120, então x = 30. Quem tem 30 figurinhas é Eli."
+      ],
+      "ideia": "Quem tem um terço do resto tem um quarto do total."
+    },
+    {
+      "id": "obmep-f1-1-q03",
+      "estilo": "obmep-f1",
+      "topico": "galinhas-e-coelhos",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 1,
+        "questao": 4,
+        "observacao": "Só a estrutura: dois tamanhos de pacote com preços diferentes e uma quantidade exata; achar quantos pacotes de cada e o gasto."
+      },
+      "enunciado": "A Lia precisa de exatamente 38 lápis e só pode comprar pacotes fechados. Na papelaria, o pacote de 10 lápis custa 11 reais e o de 6 lápis custa 7 reais. Quantos reais ela vai gastar?",
+      "erros_previstos": [
+        {
+          "id": "e-arredonda-com-grandes",
+          "tipo": "estrategia",
+          "descricao": "Responde 44: compra só pacotes de 10 lápis e arredonda para cima (4 pacotes de 11 reais), sem fechar os 38 exatos.",
+          "origem": "Usa só o pacote maior e arredonda a quantidade.",
+          "reacao": "Se a quantidade tem de ser exata, teste as combinações de pacotes até fechar o total."
+        },
+        {
+          "id": "e-troca-os-precos",
+          "tipo": "leitura",
+          "descricao": "Responde 47: acha os pacotes certos, mas troca os preços (11 × 3 + 7 × 2).",
+          "origem": "Liga cada preço ao pacote errado na conta final.",
+          "reacao": "Ao montar a conta final, confira qual preço vai com qual tamanho de pacote."
+        },
+        {
+          "id": "e-arredonda-com-pequenos",
+          "tipo": "estrategia",
+          "descricao": "Responde 49: compra só pacotes de 6 lápis e arredonda para cima (7 pacotes de 7 reais), sem fechar os 38 exatos.",
+          "origem": "Usa só o pacote menor e arredonda a quantidade.",
+          "reacao": "Pacotes arredondados passam do total: procure a combinação que dá exatamente a quantidade."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "41"
+            },
+            {
+              "texto": "43"
+            },
+            {
+              "texto": "44",
+              "erro": "e-arredonda-com-grandes"
+            },
+            {
+              "texto": "47",
+              "erro": "e-troca-os-precos"
+            },
+            {
+              "texto": "49",
+              "erro": "e-arredonda-com-pequenos"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "A Lia gastou 43 reais.",
+        "Teste o número de pacotes de 10 lápis: com 0, sobram 38 lápis; com 1, sobram 28; com 2, sobram 18; com 3, sobram 8.",
+        "Só 18 é múltiplo de 6: são 2 pacotes de 10 e 3 pacotes de 6.",
+        "O gasto é 3 × 7 + 2 × 11 = 21 + 22 = 43 reais."
+      ],
+      "ideia": "Teste o número de pacotes maiores e veja se o resto fecha em pacotes menores."
+    },
+    {
+      "id": "obmep-f1-1-q04",
+      "estilo": "obmep-f1",
+      "topico": "quebra-cabecas-visuais",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2023,
+        "fase": 1,
+        "questao": 5,
+        "observacao": "Só a estrutura: carimbos de desenho fixo sobrepostos no mesmo lugar; achar quais, juntos, formam a figura."
+      },
+      "enunciado": "Seis carimbos de 3 × 3 estão numerados na figura, e o # é a parte que deixa tinta. Sem girar nenhum, a Mara usou três carimbos diferentes, um sobre o outro, no mesmo quadrado, e obteve a figura de baixo. Quais carimbos ela usou?",
+      "figura": " 1   2   3   4   5   6\n### #.. ..# .#. #.. ...\n... #.. ..# .#. .#. ###\n... #.. ..# .#. ..# ...\n\nFigura carimbada:\n###\n##.\n#.#",
+      "erros_previstos": [
+        {
+          "id": "e-confere-so-parte",
+          "tipo": "verificacao",
+          "descricao": "Escolhe os carimbos 1, 2 e 4: as duas linhas de cima saem certas, mas a de baixo sai diferente da figura.",
+          "origem": "Para de conferir depois das primeiras linhas e não compara a figura inteira.",
+          "reacao": "Compare a figura inteira, linha por linha, antes de marcar: acertar uma parte não basta."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "1, 3 e 5"
+            },
+            {
+              "texto": "2, 5 e 6"
+            },
+            {
+              "texto": "1, 4 e 5"
+            },
+            {
+              "texto": "1, 2 e 5"
+            },
+            {
+              "texto": "1, 2 e 4",
+              "erro": "e-confere-so-parte"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "Os carimbos 1, 2 e 5 formam a figura.",
+        "Nenhum carimbo pode pintar um quadradinho que está vazio na figura.",
+        "O carimbo 3 pintaria o quadradinho da direita na linha do meio, e o 6 também; o 4 pintaria o do meio na linha de baixo. Os três ficam de fora.",
+        "Sobram os carimbos 1, 2 e 5, e juntos eles pintam exatamente a figura."
+      ],
+      "ideia": "Um carimbo que pinta um quadradinho vazio da figura está fora."
+    },
+    {
+      "id": "obmep-f1-1-q05",
+      "estilo": "obmep-f1",
+      "topico": "padroes-e-sequencias",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2025,
+        "fase": 1,
+        "questao": 5,
+        "observacao": "Só a estrutura: peças iguais encostadas em fila e o perímetro do contorno, contando os lados que ficam escondidos em cada encontro."
+      },
+      "enunciado": "Lajotas em forma de octógono regular, de lado 1 cm, são colocadas em fila: cada lajota encosta na seguinte por um lado inteiro. Qual é o perímetro do contorno da fila de 50 lajotas?",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-as-pontas",
+          "tipo": "conceito",
+          "descricao": "Responde 300 cm: conta 6 lados para cada lajota (6 × 50), mas as duas das pontas mostram 7 lados.",
+          "origem": "Trata as lajotas das pontas como as do meio da fila.",
+          "reacao": "As pontas são diferentes do meio da fila: confira o que acontece em cada extremo."
+        },
+        {
+          "id": "e-primeira-duas-vezes",
+          "tipo": "execucao",
+          "descricao": "Responde 308 cm: soma os 8 lados da primeira lajota a 6 lados para cada uma das 50 (8 + 6 × 50).",
+          "origem": "Conta a primeira lajota inteira e ainda a conta de novo entre as 50.",
+          "reacao": "Conte cada peça uma só vez: a que já entrou na conta não entra de novo."
+        },
+        {
+          "id": "e-desconta-um-lado",
+          "tipo": "conceito",
+          "descricao": "Responde 351 cm: tira só 1 lado por encontro (8 × 50 − 49), mas cada encontro esconde um lado de cada lajota.",
+          "origem": "Pensa que o lado encostado some uma vez só, e somem dois.",
+          "reacao": "Quando duas peças encostam, somem os dois lados do contorno: desconte os dois."
+        },
+        {
+          "id": "e-sem-desconto",
+          "tipo": "leitura",
+          "descricao": "Responde 400 cm: soma os 8 lados de todas as lajotas (8 × 50), sem descontar os lados encostados.",
+          "origem": "Esquece que os lados que se encostam ficam por dentro.",
+          "reacao": "Lados que encostam ficam por dentro: só o contorno entra no perímetro."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "302 cm"
+            },
+            {
+              "texto": "300 cm",
+              "erro": "e-esquece-as-pontas"
+            },
+            {
+              "texto": "308 cm",
+              "erro": "e-primeira-duas-vezes"
+            },
+            {
+              "texto": "351 cm",
+              "erro": "e-desconta-um-lado"
+            },
+            {
+              "texto": "400 cm",
+              "erro": "e-sem-desconto"
+            }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "O perímetro do contorno é 302 cm.",
+        "Cada lajota tem 8 lados de 1 cm. Com 50 lajotas, são 400 lados.",
+        "Há 49 encontros, e cada encontro esconde 2 lados (um de cada lajota): 2 × 49 = 98 lados escondidos.",
+        "O contorno tem 400 − 98 = 302 lados de 1 cm, ou seja, 302 cm."
+      ],
+      "ideia": "Cada encontro esconde dois lados: tire-os do total de lados."
+    },
+    {
+      "id": "obmep-f1-1-q06",
+      "estilo": "obmep-f1",
+      "topico": "fracoes",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2019,
+        "fase": 1,
+        "questao": 6,
+        "observacao": "Só a estrutura: várias contas com fração escritas de jeitos diferentes; achar a que dá um valor diferente das outras."
+      },
+      "enunciado": "A Lia quer saber quanto é 2/3 de 18 balas. Qual destas contas não dá esse valor?",
+      "erros_previstos": [
+        {
+          "id": "e-ordem-muda-o-valor",
+          "tipo": "conceito",
+          "descricao": "Escolhe 18 × 2 ÷ 3: acha que multiplicar antes de dividir muda o resultado, mas dá 12 do mesmo jeito.",
+          "origem": "Acredita que, com fração, só dividir primeiro dá certo.",
+          "reacao": "Multiplicar e dividir em outra ordem pode dar o mesmo valor: calcule a conta antes de descartá-la."
+        },
+        {
+          "id": "e-soma-nao-serve",
+          "tipo": "conceito",
+          "descricao": "Escolhe 18 ÷ 3 + 18 ÷ 3: acha que uma soma não calcula fração de um número, mas 6 + 6 = 12.",
+          "origem": "Só reconhece como conta de fração a que usa × ou ÷ sozinhos.",
+          "reacao": "Uma soma de partes iguais também calcula a fração: não descarte uma conta sem calculá-la."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "18 ÷ 3 × 2"
+            },
+            {
+              "texto": "18 × 2 ÷ 3",
+              "erro": "e-ordem-muda-o-valor"
+            },
+            {
+              "texto": "2/3 × 18"
+            },
+            {
+              "texto": "18 ÷ 3 + 18 ÷ 3",
+              "erro": "e-soma-nao-serve"
+            },
+            {
+              "texto": "18 ÷ 2 × 3"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "A conta que não serve é 18 ÷ 2 × 3.",
+        "2/3 de 18 é 18 ÷ 3 × 2 = 6 × 2 = 12.",
+        "As contas 18 × 2 ÷ 3, 2/3 × 18 e 18 ÷ 3 + 18 ÷ 3 também dão 12.",
+        "Já 18 ÷ 2 × 3 = 9 × 3 = 27: essa conta calcula 3/2 de 18, não 2/3."
+      ],
+      "ideia": "Calcule cada conta antes de descartar: a de valor diferente é a resposta."
+    },
+    {
+      "id": "obmep-f1-1-q07",
+      "estilo": "obmep-f1",
+      "topico": "areas-por-decomposicao",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2023,
+        "fase": 1,
+        "questao": 7,
+        "observacao": "Só a estrutura: retângulo em faixas de mesma altura com um triângulo dentro; achar a fração da área pintada em algumas faixas."
+      },
+      "enunciado": "Um retângulo foi dividido em 5 faixas horizontais de mesma altura. Dentro dele há um triângulo: a base é o lado de baixo do retângulo inteiro e o vértice de cima está no meio do lado de cima. A parte do triângulo que cai nas 2 faixas de baixo foi pintada. Que fração da área do retângulo está pintada?",
+      "figura": "+----------------------+\n|          /\\          |\n|         /  \\         |\n+        /    \\        +\n|       /      \\       |\n+      /        \\      +\n|     /          \\     |\n+    /############\\    +\n|   /##############\\   |\n+  /################\\  +\n| /##################\\ |\n+----------------------+\n\nCada faixa tem 2 linhas. # = pintado.",
+      "erros_previstos": [
+        {
+          "id": "e-faixas-de-cima",
+          "tipo": "leitura",
+          "descricao": "Responde 2/25: calcula a parte do triângulo nas 2 faixas de cima, não nas 2 de baixo.",
+          "origem": "Troca a região pedida pela região da ponta do triângulo.",
+          "reacao": "Marque na figura a região pedida antes de calcular, para não trocar uma região pela outra."
+        },
+        {
+          "id": "e-faixas-de-area-igual",
+          "tipo": "conceito",
+          "descricao": "Responde 1/5: toma 2 das 5 faixas do triângulo (2/5 de 1/2), como se todas tivessem a mesma área dentro dele.",
+          "origem": "Divide o triângulo em faixas de áreas iguais, mas a área dentro dele cresce para baixo.",
+          "reacao": "Faixas de mesma altura não têm a mesma área dentro de uma figura que alarga: calcule cada faixa."
+        },
+        {
+          "id": "e-faixas-inteiras",
+          "tipo": "conceito",
+          "descricao": "Responde 2/5: pinta 2 das 5 faixas inteiras (2/5 do retângulo) e ignora que só a parte do triângulo é pintada.",
+          "origem": "Esquece que o pintado é só a parte que está dentro do triângulo.",
+          "reacao": "Veja exatamente o que está pintado: a região pedida pode ser só uma parte de cada faixa."
+        },
+        {
+          "id": "e-complemento",
+          "tipo": "verificacao",
+          "descricao": "Responde 17/25: dá o que sobra do retângulo (1 − 8/25) em vez da parte pintada.",
+          "origem": "Acha a parte certa, mas responde a parte que falta.",
+          "reacao": "Confira o que a pergunta pede: a parte pintada ou a que sobra."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "2/25",
+              "erro": "e-faixas-de-cima"
+            },
+            {
+              "texto": "1/5",
+              "erro": "e-faixas-de-area-igual"
+            },
+            {
+              "texto": "8/25"
+            },
+            {
+              "texto": "2/5",
+              "erro": "e-faixas-inteiras"
+            },
+            {
+              "texto": "17/25",
+              "erro": "e-complemento"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "A parte pintada é 8/25 do retângulo.",
+        "O triângulo tem a mesma base e a mesma altura do retângulo, então sua área é 1/2 da área dele.",
+        "Marque na base 4 pontos que a dividem em 5 partes iguais e trace, a partir deles, linhas paralelas aos lados inclinados do triângulo; junto com as linhas das faixas, elas dividem o triângulo em 25 triângulos pequenos, todos iguais.",
+        "Da faixa de cima para a de baixo, as faixas têm 1, 3, 5, 7 e 9 triângulos pequenos.",
+        "As 2 faixas de baixo têm 7 + 9 = 16 dos 25 triângulos pequenos, ou seja, 16/25 do triângulo.",
+        "16/25 de 1/2 do retângulo é 8/25 do retângulo."
+      ],
+      "ideia": "Divida o triângulo em triângulos pequenos iguais e conte os que cabem nas faixas pintadas."
+    },
+    {
+      "id": "obmep-f1-1-q08",
+      "estilo": "obmep-f1",
+      "topico": "logica-e-deducao",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2019,
+        "fase": 1,
+        "questao": 8,
+        "observacao": "Só a estrutura: ordenar pessoas em uma fila com pistas de quem está à frente e de quem está logo atrás, e dizer quem fica em uma ponta."
+      },
+      "enunciado": "Rita, Zeca, Nina, Otto e Paulo formam uma fila. Zeca está logo atrás de Paulo, sem ninguém entre os dois. Otto está à frente de Nina. Nina está à frente de Rita. Rita não fica no fim da fila. Quem fica no fim da fila?",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-uma-pista",
+          "tipo": "verificacao",
+          "descricao": "Responde Rita: sem a pista de que Rita não fica no fim da fila, ela poderia ficar no fim.",
+          "origem": "Para de usar as pistas antes de usar todas.",
+          "reacao": "Use todas as pistas antes de responder: a que sobrou costuma decidir entre os casos."
+        },
+        {
+          "id": "e-atras-vira-frente",
+          "tipo": "leitura",
+          "descricao": "Responde Paulo: lê \"Zeca está logo atrás de Paulo\" como \"Zeca está logo à frente\", e então Paulo fica no fim.",
+          "origem": "Inverte atrás e à frente ao ler a pista.",
+          "reacao": "Leia \"atrás\" e \"à frente\" devagar e desenhe a fila: confira o sentido de cada pista."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "Rita",
+              "erro": "e-esquece-uma-pista"
+            },
+            {
+              "texto": "Zeca"
+            },
+            {
+              "texto": "Nina"
+            },
+            {
+              "texto": "Otto"
+            },
+            {
+              "texto": "Paulo",
+              "erro": "e-atras-vira-frente"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "Zeca fica no fim da fila.",
+        "Otto está à frente de Nina, e Nina à frente de Rita: a ordem é Otto, Nina, Rita.",
+        "Zeca está logo atrás de Paulo, então os dois formam um bloco: Paulo, Zeca.",
+        "O bloco pode ficar antes de Otto, entre Otto e Nina, entre Nina e Rita ou depois de Rita. Nos três primeiros casos Rita fica no fim, e a pista proíbe isso.",
+        "Sobra o bloco depois de Rita: a fila é Otto, Nina, Rita, Paulo, Zeca, e quem fica no fim é Zeca."
+      ],
+      "ideia": "Una as pistas de \"logo atrás\" em um bloco e teste onde o bloco cabe."
+    },
+    {
+      "id": "obmep-f1-1-q09",
+      "estilo": "obmep-f1",
+      "topico": "fracoes",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 1,
+        "questao": 8,
+        "observacao": "Só a estrutura: dividir uma quantidade por uma fração para saber quantas porções iguais cabem nela."
+      },
+      "enunciado": "Uma jarra tem 15 litros de suco. Cada copo cheio leva 3/4 de litro. Quantos copos cheios dá para servir com todo o suco da jarra?",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-o-numerador",
+          "tipo": "conceito",
+          "descricao": "Responde 60: divide 15 por 1/4 (15 × 4), esquecendo que cada copo leva 3 desses quartos.",
+          "origem": "Usa só o denominador da fração e esquece o numerador.",
+          "reacao": "Uma fração tem duas partes: o numerador conta as partes e o denominador diz o tamanho delas."
+        },
+        {
+          "id": "e-multiplica",
+          "tipo": "estrategia",
+          "descricao": "Responde 11,25: multiplica 15 por 3/4 em vez de ver quantas vezes 3/4 cabe em 15.",
+          "origem": "Multiplica quando a pergunta pede quantas porções cabem.",
+          "reacao": "Para saber quantas porções cabem, divida a quantidade pelo tamanho de cada porção."
+        },
+        {
+          "id": "e-divide-pelo-numerador",
+          "tipo": "conceito",
+          "descricao": "Responde 5: divide 15 por 3 e ignora o 4 do denominador.",
+          "origem": "Usa só o numerador da fração e esquece o denominador.",
+          "reacao": "Use a fração inteira: o denominador também muda a conta."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "20"
+            },
+            {
+              "texto": "60",
+              "erro": "e-esquece-o-numerador"
+            },
+            {
+              "texto": "11,25",
+              "erro": "e-multiplica"
+            },
+            {
+              "texto": "5",
+              "erro": "e-divide-pelo-numerador"
+            },
+            {
+              "texto": "18"
+            }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "Dá para encher 20 copos.",
+        "Em 3 litros cabem 4 copos de 3/4 de litro, pois 4 × 3/4 = 3.",
+        "Em 15 litros há 5 grupos de 3 litros, e 5 × 4 = 20 copos."
+      ],
+      "ideia": "Para saber quantas porções cabem, divida pelo tamanho da porção."
+    },
+    {
+      "id": "obmep-f1-1-q10",
+      "estilo": "obmep-f1",
+      "topico": "divisao-e-restos",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 1,
+        "questao": 10,
+        "observacao": "Só a estrutura: números em uma tabela que vai e volta, em zigue-zague; achar a coluna de um número grande pela divisão com resto."
+      },
+      "enunciado": "As cadeiras de um auditório são numeradas a partir do 1, em fileiras de 5 cadeiras. A 1ª fileira é numerada da esquerda para a direita, a 2ª da direita para a esquerda, a 3ª da esquerda para a direita, e assim por diante, alternando. Em que coluna, contando da esquerda, fica a cadeira 87?",
+      "erros_previstos": [
+        {
+          "id": "e-sem-zigue-zague",
+          "tipo": "leitura",
+          "descricao": "Responde 2ª coluna: acha a posição pelo resto da divisão de 86 por 5, que é 1, e conta sempre da esquerda para a direita.",
+          "origem": "Esquece que as fileiras pares são numeradas ao contrário.",
+          "reacao": "Veja o sentido da fileira em que o número cai: o zigue-zague inverte a ordem das colunas."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "5ª coluna"
+            },
+            {
+              "texto": "2ª coluna",
+              "erro": "e-sem-zigue-zague"
+            },
+            {
+              "texto": "1ª coluna"
+            },
+            {
+              "texto": "4ª coluna"
+            },
+            {
+              "texto": "3ª coluna"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "A cadeira 87 fica na 4ª coluna.",
+        "Como 17 × 5 = 85, as 17 primeiras fileiras vão até a cadeira 85.",
+        "A cadeira 87 é a 2ª da 18ª fileira. Fileiras pares são numeradas da direita para a esquerda.",
+        "Na 18ª fileira, a cadeira 86 fica na 5ª coluna e a 87, na 4ª coluna."
+      ],
+      "ideia": "Nas fileiras que voltam, a coluna é contada ao contrário."
+    },
+    {
+      "id": "obmep-f1-1-q11",
+      "estilo": "obmep-f1",
+      "topico": "equacoes-e-balancas",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2025,
+        "fase": 1,
+        "questao": 11,
+        "observacao": "Só a estrutura: duas peças com duas medidas cada e três somas conhecidas; a quarta soma sai somando e subtraindo as outras."
+      },
+      "enunciado": "Duas caixas, P e Q, são empilhadas, cada uma deitada ou em pé (em pé ela fica mais alta). A pilha tem 11 cm de altura com P deitada e Q deitada, 18 cm com P deitada e Q em pé, e 19 cm com P em pé e Q deitada. Qual é a altura da pilha com P em pé e Q em pé?",
+      "erros_previstos": [
+        {
+          "id": "e-so-a-diferenca",
+          "tipo": "estrategia",
+          "descricao": "Responde 7 cm: subtrai duas das alturas (18 − 11) e para aí, sem usar a terceira.",
+          "origem": "Acha uma diferença que parece útil e a toma como resposta.",
+          "reacao": "Use todas as informações dadas: confira se a sua conta usou cada uma delas."
+        },
+        {
+          "id": "e-subtrai-a-errada",
+          "tipo": "estrategia",
+          "descricao": "Responde 12 cm ou 10 cm: soma duas alturas e subtrai a que não devia (11 + 19 − 18 ou 11 + 18 − 19).",
+          "origem": "Combina as três somas, mas tira a que deixa medidas que não eram pedidas.",
+          "reacao": "Depois de combinar as somas, veja quais medidas sobraram: devem ser só as pedidas."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "7 cm",
+              "erro": "e-so-a-diferenca"
+            },
+            {
+              "texto": "26 cm"
+            },
+            {
+              "texto": "12 cm",
+              "erro": "e-subtrai-a-errada"
+            },
+            {
+              "texto": "10 cm",
+              "erro": "e-subtrai-a-errada"
+            },
+            {
+              "texto": "13 cm"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "A pilha com as duas em pé tem 26 cm.",
+        "Somando as duas últimas somas (18 e 19), as quatro medidas entram uma vez cada.",
+        "A primeira soma (11 cm) tem só as duas medidas das caixas deitadas.",
+        "Tirando as deitadas, sobram as duas em pé: 18 + 19 − 11 = 26 cm."
+      ],
+      "ideia": "Some as duas somas que cobrem as quatro medidas e tire a terceira."
+    },
+    {
+      "id": "obmep-f1-1-q12",
+      "estilo": "obmep-f1",
+      "topico": "contagem-por-listagem",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2024,
+        "fase": 1,
+        "questao": 12,
+        "observacao": "Só a estrutura: algarismos formados por segmentos, cada um com seu gasto; contar os números que gastam um total dado."
+      },
+      "enunciado": "No visor de uma calculadora, cada algarismo é formado por segmentos acesos, como mostra a tabela. Quantos números de 3 algarismos podem aparecer no visor com exatamente 9 segmentos acesos?",
+      "figura": "Segmentos acesos em cada algarismo:\n\n0:6  1:2  2:5  3:5  4:4\n5:5  6:6  7:3  8:7  9:6",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-a-ordem",
+          "tipo": "estrategia",
+          "descricao": "Responde 5: conta só os 5 grupos de algarismos que acendem 9 segmentos, sem trocar a ordem dos algarismos.",
+          "origem": "Acha os grupos certos e para antes de contar as ordens.",
+          "reacao": "Depois de achar os grupos, conte de quantas ordens diferentes cada grupo pode ser escrito."
+        },
+        {
+          "id": "e-seis-ordens",
+          "tipo": "conceito",
+          "descricao": "Responde 30: conta 6 ordens para cada um dos 5 grupos, mas grupos com algarismos repetidos têm menos ordens.",
+          "origem": "Usa 6 ordens para todo grupo, mesmo com algarismos iguais.",
+          "reacao": "Algarismos iguais não mudam o número quando trocam de lugar: conte só as ordens diferentes."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "5",
+              "erro": "e-esquece-a-ordem"
+            },
+            {
+              "texto": "12"
+            },
+            {
+              "texto": "16"
+            },
+            {
+              "texto": "24"
+            },
+            {
+              "texto": "30",
+              "erro": "e-seis-ordens"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "Dá para formar 16 números.",
+        "Cada algarismo usa ao menos 2 segmentos, então nenhum passa de 5 (senão sobrariam menos de 4 segmentos para os outros dois). Ficam os algarismos 1, 2, 3, 4, 5 e 7.",
+        "Os grupos que acendem 9 segmentos são 1-1-2, 1-1-3 e 1-1-5 (2 + 2 + 5), 1-4-7 (2 + 4 + 3) e 7-7-7 (3 + 3 + 3).",
+        "Os três primeiros têm um algarismo repetido: 3 ordens cada, 9 números. O grupo 1-4-7 tem três algarismos diferentes: 6 ordens. O 7-7-7 dá 1 número.",
+        "Total: 9 + 6 + 1 = 16 números."
+      ],
+      "ideia": "Primeiro ache os grupos de algarismos; depois conte as ordens de cada grupo."
+    },
+    {
+      "id": "obmep-f1-1-q13",
+      "estilo": "obmep-f1",
+      "topico": "simetria-e-transformacoes",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2019,
+        "fase": 1,
+        "questao": 13,
+        "observacao": "Só a estrutura: folha dobrada ao meio duas vezes e furada; contar os furos ao desdobrar conforme a posição de cada furo em relação às dobras."
+      },
+      "enunciado": "Uma folha quadrada é dobrada ao meio e, depois, dobrada ao meio outra vez na outra direção, de modo que as duas dobras se cruzam no centro da folha e ficam 4 camadas. Em seguida fazem-se 3 furos que atravessam todas as camadas: um longe das dobras, um sobre uma das dobras (longe do ponto em que elas se cruzam) e um exatamente no ponto em que as duas dobras se cruzam. Quantos furos a folha tem quando é aberta?",
+      "erros_previstos": [
+        {
+          "id": "e-nao-desdobra",
+          "tipo": "leitura",
+          "descricao": "Responde 3: conta os furos que fez e esquece que cada furo atravessa as 4 camadas.",
+          "origem": "Não imagina a folha aberta.",
+          "reacao": "Imagine a folha aberta: cada furo atravessa todas as camadas e se repete nelas."
+        },
+        {
+          "id": "e-dobra-como-livre",
+          "tipo": "conceito",
+          "descricao": "Responde 9: conta 4 furos para o furo sobre a dobra, que na verdade aparece só 2 vezes (4 + 4 + 1).",
+          "origem": "Trata o furo sobre a dobra como um furo solto.",
+          "reacao": "Um furo sobre uma dobra fica partido ao meio: ao abrir, aparece menos vezes que um furo solto."
+        },
+        {
+          "id": "e-centro-como-livre",
+          "tipo": "conceito",
+          "descricao": "Responde 10: conta 4 furos para o furo no cruzamento das dobras, que aparece só 1 vez (4 + 2 + 4).",
+          "origem": "Trata o furo do cruzamento das dobras como um furo solto.",
+          "reacao": "Um furo no ponto em que as dobras se cruzam não se repete: ao abrir, fica uma vez só."
+        },
+        {
+          "id": "e-quatro-de-cada",
+          "tipo": "conceito",
+          "descricao": "Responde 12: conta 4 furos para cada um dos 3 furos feitos (4 × 3), sem olhar as dobras.",
+          "origem": "Multiplica pelo número de camadas sem ver onde cada furo está.",
+          "reacao": "O número de furos de cada marca depende de onde ela está em relação às dobras."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "3",
+              "erro": "e-nao-desdobra"
+            },
+            {
+              "texto": "9",
+              "erro": "e-dobra-como-livre"
+            },
+            {
+              "texto": "10",
+              "erro": "e-centro-como-livre"
+            },
+            {
+              "texto": "12",
+              "erro": "e-quatro-de-cada"
+            },
+            {
+              "texto": "7"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "Ao abrir a folha, ela tem 7 furos.",
+        "O furo longe das dobras se repete nas 4 camadas: 4 furos.",
+        "O furo sobre uma dobra aparece 2 vezes: ele e o seu reflexo na outra dobra.",
+        "O furo no cruzamento das dobras fica no centro da folha: 1 furo.",
+        "Total: 4 + 2 + 1 = 7 furos."
+      ],
+      "ideia": "Cada furo aparece tantas vezes quantas são as posições que ele ocupa ao abrir a folha."
+    },
+    {
+      "id": "obmep-f1-1-q14",
+      "estilo": "obmep-f1",
+      "topico": "logica-e-deducao",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 1,
+        "questao": 15,
+        "observacao": "Só a estrutura: pessoas em lugares de dois, com pistas de quem senta com quem e de quem fica perto; achar o par de uma delas."
+      },
+      "enunciado": "Os meninos Beto, Caio e Fábio e as meninas Duda, Gina e Hana sentam em 3 bancos de 2 lugares, enfileirados. Cada banco tem um menino e uma menina. Fábio senta no mesmo banco que Hana. Beto senta em um banco vizinho ao de Gina, isto é, em outro banco, ao lado do dela. Com quem Gina senta?",
+      "erros_previstos": [
+        {
+          "id": "e-esquece-menino-e-menina",
+          "tipo": "verificacao",
+          "descricao": "Responde Duda: sem a regra de que cada banco tem um menino e uma menina, Gina poderia sentar com Duda.",
+          "origem": "Esquece uma regra do enunciado e passa a aceitar um caso proibido.",
+          "reacao": "Confira se o caso cumpre todas as regras do enunciado, uma por uma, antes de aceitá-lo."
+        },
+        {
+          "id": "e-esquece-o-vizinho",
+          "tipo": "leitura",
+          "descricao": "Responde Beto: Beto poderia sentar com Gina se a pista do banco vizinho fosse esquecida.",
+          "origem": "Ignora a pista do banco vizinho ou a lê como \"o mesmo banco\".",
+          "reacao": "\"Vizinho\" quer dizer outro lugar, ao lado: não é o mesmo lugar."
+        },
+        {
+          "id": "e-esquece-fabio-e-hana",
+          "tipo": "verificacao",
+          "descricao": "Responde Fábio: sem a pista de que Fábio senta com Hana, Fábio poderia sentar com Gina.",
+          "origem": "Esquece uma pista e aceita um caso que ela proibiria.",
+          "reacao": "Use todas as pistas: uma pista esquecida deixa passar um caso que ela proibiria."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "Duda",
+              "erro": "e-esquece-menino-e-menina"
+            },
+            {
+              "texto": "Beto",
+              "erro": "e-esquece-o-vizinho"
+            },
+            {
+              "texto": "Fábio",
+              "erro": "e-esquece-fabio-e-hana"
+            },
+            {
+              "texto": "Caio"
+            },
+            {
+              "texto": "Hana"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "Gina senta com Caio.",
+        "Fábio senta com Hana: esse banco está fechado.",
+        "Sobram Beto e Caio para sentar com Duda e Gina, um menino com uma menina em cada banco.",
+        "Beto senta em outro banco que o de Gina, então senta com Duda.",
+        "Assim Caio senta com Gina."
+      ],
+      "ideia": "Feche primeiro o par que a pista dá e deixe o resto para as outras pistas."
+    },
+    {
+      "id": "obmep-f1-1-q15",
+      "estilo": "obmep-f1",
+      "topico": "equacoes-e-balancas",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2022,
+        "fase": 1,
+        "questao": 17,
+        "observacao": "Só a estrutura: objetos de duas cores em um colar fechado, com a quantidade de um tipo de vizinho dada; achar a de outro tipo contando por grupos."
+      },
+      "enunciado": "Um colar fechado tem 38 contas, 21 claras e as outras escuras. Olhando as contas no sentido horário, exatamente 5 contas claras têm uma conta escura logo depois delas. Quantas contas escuras têm uma conta escura logo depois delas?",
+      "erros_previstos": [
+        {
+          "id": "e-mesmo-numero",
+          "tipo": "conceito",
+          "descricao": "Responde 5: acha que há tantas contas escuras com escura depois delas quanto claras com escura depois delas.",
+          "origem": "Confunde duas contagens diferentes e repete o número dado.",
+          "reacao": "Cada tipo de vizinho é uma contagem diferente: veja de quais contas a pergunta fala."
+        },
+        {
+          "id": "e-conta-as-claras",
+          "tipo": "leitura",
+          "descricao": "Responde 16: tira 5 do número de contas claras (21 − 5) e acaba contando claras, não escuras.",
+          "origem": "Responde sobre as contas claras, não sobre as escuras.",
+          "reacao": "Releia quais contas a pergunta quer contar e confira se a sua conta conta essas."
+        },
+        {
+          "id": "e-todas-as-escuras",
+          "tipo": "leitura",
+          "descricao": "Responde 17: conta todas as contas escuras (38 − 21), sem separar as que têm escura logo depois.",
+          "origem": "Para na primeira contagem e não aplica a condição.",
+          "reacao": "Aplique a condição da pergunta: nem todas as contas do grupo contado servem."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "12"
+            },
+            {
+              "texto": "5",
+              "erro": "e-mesmo-numero"
+            },
+            {
+              "texto": "16",
+              "erro": "e-conta-as-claras"
+            },
+            {
+              "texto": "17",
+              "erro": "e-todas-as-escuras"
+            },
+            {
+              "texto": "24"
+            }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "12 contas escuras têm uma escura logo depois.",
+        "Há 38 − 21 = 17 contas escuras.",
+        "Cada grupo seguido de contas escuras começa logo depois de uma conta clara. Como 5 contas claras têm uma escura depois delas, há 5 grupos.",
+        "Em cada grupo, só a última conta escura tem uma clara depois; todas as outras têm uma escura. São 5 contas escuras sem escura depois.",
+        "Então 17 − 5 = 12 contas escuras têm uma escura logo depois."
+      ],
+      "ideia": "Cada grupo de contas escuras tem uma só com conta clara logo depois."
+    },
+    {
+      "id": "obmep-f1-1-q16",
+      "estilo": "obmep-f1",
+      "topico": "visao-espacial",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2025,
+        "fase": 1,
+        "questao": 17,
+        "observacao": "Só a estrutura: percorrer sem repetir as ligações de uma figura de pontos e linhas e contar em quantos pontos o percurso pode terminar."
+      },
+      "enunciado": "Os canos de uma estrutura formam os lados de dois pentágonos iguais, um sobre o outro, e mais um cano que liga cada junção de um pentágono à junção que está acima ou abaixo dela. Um robô de limpeza parte de uma junção e percorre 4 canos seguidos, sem passar duas vezes pelo mesmo cano. Em quantas junções diferentes o percurso dele pode terminar?",
+      "erros_previstos": [
+        {
+          "id": "e-tres-canos",
+          "tipo": "leitura",
+          "descricao": "Responde 7: conta onde o percurso termina depois de 3 canos, não de 4.",
+          "origem": "Para o percurso um cano antes do pedido.",
+          "reacao": "Conte os passos pedidos: confira se o seu percurso tem o número certo de canos."
+        },
+        {
+          "id": "e-todas-as-juncoes",
+          "tipo": "estrategia",
+          "descricao": "Responde 10: conta todas as junções da estrutura, sem testar quais o percurso alcança.",
+          "origem": "Supõe que o robô chega a qualquer junção.",
+          "reacao": "Teste o que é possível: nem todo lugar pode ser alcançado com o número de passos dado."
+        },
+        {
+          "id": "e-conta-os-percursos",
+          "tipo": "estrategia",
+          "descricao": "Responde 24: conta os percursos de 4 canos (3 × 2 × 2 × 2), não as junções onde terminam.",
+          "origem": "Conta percursos, mas vários terminam na mesma junção.",
+          "reacao": "Repare no que a pergunta conta: percursos diferentes podem terminar na mesma junção."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "7",
+              "erro": "e-tres-canos"
+            },
+            {
+              "texto": "10",
+              "erro": "e-todas-as-juncoes"
+            },
+            {
+              "texto": "9"
+            },
+            {
+              "texto": "24",
+              "erro": "e-conta-os-percursos"
+            },
+            {
+              "texto": "8"
+            }
+          ],
+          "correta": "C"
+        }
+      },
+      "solucao": [
+        "O percurso pode terminar em 9 junções diferentes.",
+        "Chame de 0 a junção de partida, no pentágono de baixo, e de 0' a que fica acima dela. Numere as outras do pentágono de baixo de 1 a 4, dando a volta, e ponha ' nas de cima.",
+        "Começando pelo cano de 0 a 1, os percursos terminam em 0, 2, 4, 1', 3' e 4'. Começando pelo cano de 0 a 4, o caminho é simétrico e termina em 0, 3, 1, 4', 2' e 1'.",
+        "Começando pelo cano de 0 a 0', os percursos terminam em 0, 2, 3, 2' e 3'.",
+        "Juntando, o percurso termina em todas as junções, menos na 0': 9 junções."
+      ],
+      "ideia": "Liste os percursos e conte só as junções onde terminam, sem repetir."
+    },
+    {
+      "id": "obmep-f1-1-q17",
+      "estilo": "obmep-f1",
+      "topico": "perimetro-e-area",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2023,
+        "fase": 1,
+        "questao": 18,
+        "observacao": "Só a estrutura: contorno em escada, de ângulos retos, com poucas medidas dadas; o perímetro sai do retângulo que envolve a figura."
+      },
+      "enunciado": "A figura é uma escada de 4 degraus, e todos os ângulos são retos. Só a largura total e a altura total estão marcadas. Qual é o perímetro da escada?",
+      "figura": "        +---+\n        |   |\n        |   |\n        |   +-------+\n        |           |\n10 cm   |           +-----+\n        |                 |\n        |                 |\n        |                 |\n        |                 +---------+\n        +---------------------------+\n                    14 cm",
+      "erros_previstos": [
+        {
+          "id": "e-meio-contorno",
+          "tipo": "conceito",
+          "descricao": "Responde 24 cm: soma só a largura e a altura totais (14 + 10), que é metade do contorno.",
+          "origem": "Conta só um lado de cada direção e esquece os lados de volta.",
+          "reacao": "O contorno volta ao ponto de partida: cada direção é percorrida duas vezes."
+        },
+        {
+          "id": "e-area",
+          "tipo": "conceito",
+          "descricao": "Responde 140 cm: multiplica 14 por 10, que é a área do retângulo, não um perímetro.",
+          "origem": "Confunde perímetro com área.",
+          "reacao": "Perímetro é a soma dos lados do contorno; área é o que está dentro. Confira que conta fez."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "24 cm",
+              "erro": "e-meio-contorno"
+            },
+            {
+              "texto": "48 cm"
+            },
+            {
+              "texto": "44 cm"
+            },
+            {
+              "texto": "56 cm"
+            },
+            {
+              "texto": "140 cm",
+              "erro": "e-area"
+            }
+          ],
+          "correta": "B"
+        }
+      },
+      "solucao": [
+        "O perímetro da escada é 48 cm.",
+        "A borda em degraus anda 14 cm na horizontal e 10 cm na vertical, como um caminho que desce de um canto ao outro.",
+        "O lado de baixo mede 14 cm e o lado da esquerda, 10 cm.",
+        "Perímetro: 14 + 10 + 14 + 10 = 48 cm."
+      ],
+      "ideia": "Uma borda em degraus anda, no total, o mesmo que dois lados do retângulo."
+    },
+    {
+      "id": "obmep-f1-1-q18",
+      "estilo": "obmep-f1",
+      "topico": "logica-e-deducao",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2023,
+        "fase": 1,
+        "questao": 19,
+        "observacao": "Só a estrutura: cada pessoa afirma algo sobre as outras e só quem tem uma certa característica mente; testar cada caso e achar quem é quem."
+      },
+      "enunciado": "Davi, Lia, Rui e Tom vestem camisetas de cores diferentes: azul, verde, branca e preta. Davi diz: \"Rui não veste a camiseta branca\". Lia diz: \"Tom veste a camiseta verde\". Rui diz: \"Lia veste a camiseta branca\". Tom diz: \"Rui veste a camiseta azul\". Quem veste a camiseta azul sempre mente, e os outros três sempre dizem a verdade. Quem veste a camiseta preta?",
+      "erros_previstos": [
+        {
+          "id": "e-todos-dizem-verdade",
+          "tipo": "leitura",
+          "descricao": "Responde Davi: supõe que ninguém mente, e então Davi seria quem veste a camiseta preta.",
+          "origem": "Aceita as falas como verdadeiras sem testar quem mente.",
+          "reacao": "Use a regra de quem mente: teste cada pessoa como a que mente antes de aceitar as falas."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "Davi",
+              "erro": "e-todos-dizem-verdade"
+            },
+            {
+              "texto": "Tom"
+            },
+            {
+              "texto": "Rui"
+            },
+            {
+              "texto": "Não dá para saber"
+            },
+            {
+              "texto": "Lia"
+            }
+          ],
+          "correta": "E"
+        }
+      },
+      "solucao": [
+        "Lia é quem veste a camiseta preta.",
+        "Teste cada um como o da camiseta azul, que mente.",
+        "Se Davi veste azul, sua fala é falsa e Rui veste a branca; a fala de Rui, que é verdadeira, põe Lia de branca: impossível.",
+        "Se Lia veste azul, a fala de Rui, \"Lia veste a camiseta branca\", seria verdadeira: impossível. Se Tom veste azul, a fala de Lia, \"Tom veste a camiseta verde\", seria verdadeira: impossível.",
+        "Se Rui veste azul, as falas de Davi, Lia e Tom são verdadeiras: Tom veste a verde. A fala de Rui é falsa, então Lia não veste a branca.",
+        "Lia veste a preta e Davi a branca."
+      ],
+      "ideia": "Teste cada pessoa como a que mente e veja qual caso não se contradiz."
+    },
+    {
+      "id": "obmep-f1-1-q19",
+      "estilo": "obmep-f1",
+      "topico": "paridade",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2025,
+        "fase": 1,
+        "questao": 19,
+        "observacao": "Só a estrutura: um objeto que vai e volta trocando o estado de cada posição em que para; achar quantas ficam em um estado pela paridade das visitas."
+      },
+      "enunciado": "Dez lâmpadas, numeradas de 1 a 10, estão em fila e apagadas. Uma ficha começa na lâmpada 1 e anda de uma em uma até a 10, volta de uma em uma até a 1, e assim sem parar. A cada parada, a primeira na lâmpada 1, a ficha aperta o interruptor da lâmpada em que parou: se está apagada, acende; se está acesa, apaga. Depois de 50 paradas, quantas lâmpadas estão acesas?",
+      "erros_previstos": [
+        {
+          "id": "e-conta-as-apagadas",
+          "tipo": "verificacao",
+          "descricao": "Responde 4: dá o número de lâmpadas apagadas (10 − 6) em vez das acesas.",
+          "origem": "Acha o estado certo, mas responde o contrário.",
+          "reacao": "Confira o que a pergunta pede antes de responder: as acesas ou as apagadas?"
+        },
+        {
+          "id": "e-sem-volta",
+          "tipo": "leitura",
+          "descricao": "Responde 10: acha que a ficha recomeça na lâmpada 1 depois da 10, então cada lâmpada recebe 5 paradas.",
+          "origem": "Lê \"volta\" como \"recomeça\" e perde o caminho de volta.",
+          "reacao": "Siga o percurso na ordem do enunciado: a volta passa pelas mesmas lâmpadas ao contrário."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "6"
+            },
+            {
+              "texto": "4",
+              "erro": "e-conta-as-apagadas"
+            },
+            {
+              "texto": "5"
+            },
+            {
+              "texto": "10",
+              "erro": "e-sem-volta"
+            },
+            {
+              "texto": "3"
+            }
+          ],
+          "correta": "A"
+        }
+      },
+      "solucao": [
+        "Ficam 6 lâmpadas acesas.",
+        "Uma lâmpada fica acesa se foi apertada um número ímpar de vezes.",
+        "O percurso 1, 2, ..., 10, 9, ..., 2 se repete a cada 18 paradas. Em 36 paradas, as lâmpadas 1 e 10 foram apertadas 2 vezes e cada uma das outras, 4 vezes: todas ficam apagadas.",
+        "As 14 paradas que faltam são nas lâmpadas 1, 2, ..., 10, 9, 8, 7, 6. As lâmpadas 1, 2, 3, 4, 5 e 10 são apertadas 1 vez a mais, e as lâmpadas 6, 7, 8 e 9, 2 vezes a mais.",
+        "Ficam acesas as que receberam um número ímpar de apertos: 1, 2, 3, 4, 5 e 10, ou seja, 6 lâmpadas."
+      ],
+      "ideia": "Uma lâmpada fica acesa se foi apertada um número ímpar de vezes."
+    },
+    {
+      "id": "obmep-f1-1-q20",
+      "estilo": "obmep-f1",
+      "topico": "principio-multiplicativo",
+      "valor": 1,
+      "referencia": {
+        "id": "ref",
+        "prova": "OBMEP",
+        "nivel": "Nível 1",
+        "ano": 2023,
+        "fase": 1,
+        "questao": 20,
+        "observacao": "Só a estrutura: caminhos em uma malha só para a direita e para cima, contados com pontos marcados e com a subtração do que se conta duas vezes."
+      },
+      "enunciado": "Na malha da figura, de 5 quadradinhos de largura por 3 de altura, um caminho vai de A até B só para a direita ou para cima, sempre pelas linhas. Quantos caminhos diferentes passam por P ou por Q (ou pelos dois)?",
+      "figura": "+---+---+---+---+---B\n|   |   |   |   |   |\n+---+---+---+---Q---+\n|   |   |   |   |   |\n+---P---+---+---+---+\n|   |   |   |   |   |\nA---+---+---+---+---+",
+      "erros_previstos": [
+        {
+          "id": "e-os-que-evitam",
+          "tipo": "verificacao",
+          "descricao": "Responde 12: conta os caminhos que não passam por P nem por Q (56 − 44), o contrário do pedido.",
+          "origem": "Acha a contagem do que sobra e a entrega como resposta.",
+          "reacao": "Confira se o que contou é o que a pergunta pede ou o que sobra."
+        },
+        {
+          "id": "e-so-os-dois",
+          "tipo": "leitura",
+          "descricao": "Responde 16: conta só os caminhos que passam por P e por Q ao mesmo tempo.",
+          "origem": "Lê \"ou\" como \"e\".",
+          "reacao": "\"Ou\" inclui quem passa por um dos pontos ou pelos dois, não só pelos dois."
+        },
+        {
+          "id": "e-todos",
+          "tipo": "estrategia",
+          "descricao": "Responde 56: conta todos os caminhos de A até B, sem exigir passar por P ou por Q.",
+          "origem": "Para na contagem total, sem aplicar a condição.",
+          "reacao": "Aplique a condição da pergunta: nem todos os caminhos do total servem."
+        },
+        {
+          "id": "e-soma-sem-descontar",
+          "tipo": "conceito",
+          "descricao": "Responde 60: soma os caminhos por P (30) e por Q (30) e conta duas vezes os que passam pelos dois.",
+          "origem": "Soma as duas contagens sem tirar o que está nas duas.",
+          "reacao": "Ao somar grupos que se sobrepõem, tire uma vez o que foi contado duas."
+        }
+      ],
+      "gabarito": {
+        "objetiva": {
+          "alternativas": [
+            {
+              "texto": "12",
+              "erro": "e-os-que-evitam"
+            },
+            {
+              "texto": "16",
+              "erro": "e-so-os-dois"
+            },
+            {
+              "texto": "56",
+              "erro": "e-todos"
+            },
+            {
+              "texto": "44"
+            },
+            {
+              "texto": "60",
+              "erro": "e-soma-sem-descontar"
+            }
+          ],
+          "correta": "D"
+        }
+      },
+      "solucao": [
+        "Passam por P ou por Q 44 caminhos.",
+        "Por P: são 2 caminhos de A até P e 15 de P até B, então 2 × 15 = 30.",
+        "Por Q: são 15 caminhos de A até Q e 2 de Q até B, então 15 × 2 = 30.",
+        "Pelos dois: 2 de A até P, 4 de P até Q e 2 de Q até B, então 2 × 4 × 2 = 16. Esses foram contados nos dois grupos.",
+        "Total: 30 + 30 − 16 = 44 caminhos."
+      ],
+      "ideia": "Por P ou por Q: some os dois e tire uma vez o que está nos dois."
+    }
+  ]
+}

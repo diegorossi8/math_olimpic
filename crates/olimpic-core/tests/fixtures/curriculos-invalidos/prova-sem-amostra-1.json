@@ -1,0 +1,23 @@
+{
+  "descricao": "a OPM sai da amostra (fonte e classificação)",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/classificacao/7"
+    },
+    {
+      "op": "remover",
+      "caminho": "/classificacao/6"
+    },
+    {
+      "op": "remover",
+      "caminho": "/fontes/3"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "prova-sem-amostra",
+      "caminho": "fontes"
+    }
+  ]
+}

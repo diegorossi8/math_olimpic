@@ -1,0 +1,25 @@
+{
+  "descricao": "as três práticas todas `base` (p1 e p3 passam a base): faltam variacao e extensao",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/5/passos/3/pergunta/nivel",
+      "valor": "base"
+    },
+    {
+      "op": "trocar",
+      "caminho": "/etapas/5/passos/5/pergunta/nivel",
+      "valor": "base"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "pratica-niveis",
+      "caminho": "etapas[5]"
+    },
+    {
+      "regra": "pratica-niveis",
+      "caminho": "etapas[5]"
+    }
+  ]
+}

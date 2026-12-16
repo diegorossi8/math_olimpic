@@ -1,0 +1,18 @@
+{
+  "descricao": "sem caso-limite (v2 só `impossibilidade`; ela não substitui o caso-limite)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/3/passos/3/pergunta/variacao/categorias",
+      "valor": [
+        "impossibilidade"
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "variacao-cobertura",
+      "caminho": "etapas[3]"
+    }
+  ]
+}

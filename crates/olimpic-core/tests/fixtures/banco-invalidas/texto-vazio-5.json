@@ -1,0 +1,16 @@
+{
+  "descricao": "nível da referência vazio",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/referencia/nivel",
+      "valor": ""
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "questoes[0].referencia.nivel"
+    }
+  ]
+}

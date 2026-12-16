@@ -1,0 +1,791 @@
+{
+  "versao_formato": 1,
+  "id": "pilhas-de-cubos",
+  "titulo": "Pilhas de cubos: somar, andares e o que falta",
+  "topico": "Visão espacial: pilhas de cubos, vistas e o que falta para um bloco",
+  "plano": {
+    "ponto_central": "Os cubos de uma pilha se contam somando as alturas, andar por andar ou pelo bloco em volta menos o que falta; a vista de frente mostra, em cada coluna, só a pilha mais alta",
+    "ponto_dificil": "Contar só os cubos que aparecem; tomar a vista como o total; somar a coluna na vista; responder o que falta em vez do total; achar que duas vistas decidem a pilha",
+    "ponto_chave": "Escrever a altura de cada pilha no mapa visto de cima",
+    "pre_requisito": "Aula perimetro-e-area (contar quadradinhos); não confundir com pilhas-e-camadas, que é sobre papéis sobrepostos"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2024-n1-q20",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 1,
+      "questao": 20,
+      "observacao": "Só a estrutura: vistas de um sólido de cubos iguais dão a altura de cada coluna, e conta-se o total. Aqui a vista de cima é dita (todas as casas ocupadas) e as alturas de frente e de lado vêm em palavras"
+    },
+    {
+      "id": "ref-canguru-2026-e-q17",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2026,
+      "questao": 17,
+      "observacao": "Só a estrutura: torres de alturas dadas num quadriculado; olhando de um lado, uma torre some atrás de outra maior. Aqui são 3 fileiras de 4 prédios, olhando pelo lado direito, com a regra do empate dita, e contam-se os escondidos"
+    },
+    {
+      "id": "ref-opm-2021-q7",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2021,
+      "questao": 7,
+      "observacao": "Só a estrutura: num cubo de n por n por n feito de cubinhos, os de dentro, (n − 2) × (n − 2) × (n − 2), não aparecem. Aqui só se pedem os cubinhos sem tinta de um cubo de 5"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-esquece-escondidos",
+      "tipo": "conceito",
+      "descricao": "Conta só o que se vê de cima, um cubo por casa ocupada: 5 em vez de 11",
+      "origem": "Ignora os cubos que ficam embaixo dos de cima",
+      "reacao": "Há cubos escondidos embaixo dos de cima: conte todos os andares de cada pilha."
+    },
+    {
+      "id": "e-vista-e-total",
+      "tipo": "conceito",
+      "descricao": "Toma a vista de frente como o total: 8 em vez de 11",
+      "origem": "Confunde o que se enxerga com o que existe",
+      "reacao": "A vista mostra só a pilha mais alta de cada coluna; os cubos de trás ficam escondidos."
+    },
+    {
+      "id": "e-soma-a-coluna",
+      "tipo": "execucao",
+      "descricao": "Na vista, soma as alturas da coluna: 11 em vez de 8",
+      "origem": "Soma as pilhas da coluna em vez de ficar só com a mais alta",
+      "reacao": "Na vista, um cubo tampa o de trás: fica só a altura maior."
+    },
+    {
+      "id": "e-falta-e-total",
+      "tipo": "leitura",
+      "descricao": "Responde o outro número, o total em vez do que falta: 11 em vez de 13",
+      "origem": "Troca o que a pergunta pede: os cubos que há ou os que faltam",
+      "reacao": "Leia de novo o que se pede: os cubos que há ou os que faltam?"
+    },
+    {
+      "id": "e-vistas-decidem",
+      "tipo": "conceito",
+      "descricao": "Acha que as vistas decidem a pilha: responde que há 8 cubos",
+      "origem": "Não vê que pilhas diferentes dão as mesmas vistas",
+      "reacao": "Vistas iguais podem vir de pilhas diferentes; teste mais de uma montagem."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "trás 3 2 1 / meio 2 2 1 / frente 1 1 0"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "13"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "vista: 3 + 2 + 1 = 6"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "escada: 8 + 6 + 4 + 2 = 20"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-colunas",
+            "texto": "6 + 5 + 2 = 13"
+          },
+          {
+            "id": "q-camadas",
+            "texto": "8 + 4 + 1 = 13"
+          },
+          {
+            "id": "q-bloco",
+            "texto": "27 − 14 = 13"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "escondidos contam"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-vistas",
+            "texto": "mesmas vistas: de 4 a 8"
+          },
+          {
+            "id": "q-var-cheio",
+            "texto": "bloco cheio: 3 × 4 × 2"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "total = soma das alturas = soma dos andares"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "vista: a mais alta de cada coluna"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-3-mais-2-mais-1",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 3 + 2 + 1?",
+            "resposta": {
+              "numerica": {
+                "valor": "6"
+              }
+            },
+            "explicacao": "6: 3 + 2 + 1 = 6."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-2-mais-2-mais-1",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 2 + 2 + 1?",
+            "resposta": {
+              "numerica": {
+                "valor": "5"
+              }
+            },
+            "explicacao": "5: 2 + 2 + 1 = 5."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-3-vezes-3-vezes-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 3 × 3 × 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "27"
+              }
+            },
+            "explicacao": "27: 3 × 3 = 9 e 9 × 3 = 27."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem numa pilha de cubos."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é contar cubos em pilhas. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Num tabuleiro de 3 por 3 casas há pilhas de cubos iguais."
+        },
+        {
+          "fala": "A altura de uma pilha é quantos cubos ela tem. Cada nível de cubos é um andar."
+        },
+        {
+          "fala": "Fileira é uma fila de casas da esquerda para a direita. Coluna vai da frente para trás."
+        },
+        {
+          "fala": "Na fileira de trás, as alturas são 3, 2 e 1. Na do meio, 2, 2 e 1."
+        },
+        {
+          "fala": "Na fileira da frente, as alturas são 1, 1 e 0: a última casa fica sem cubos."
+        },
+        {
+          "fala": "Quantos cubos há ao todo?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe as pilhas no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: pilha por pilha. A fileira de trás tem 3 + 2 + 1 = 6 cubos."
+        },
+        {
+          "fala": "A do meio tem 2 + 2 + 1 = 5, e a da frente, 1 + 1 + 0 = 2."
+        },
+        {
+          "fala": "Somando as três fileiras: 6 + 5 + 2 = 13 cubos."
+        },
+        {
+          "escrever": "q-colunas"
+        },
+        {
+          "fala": "Segundo jeito: andar por andar. No 1º andar há cubos em 8 casas: são 8 cubos."
+        },
+        {
+          "fala": "No 2º andar, só 4 casas chegam lá: 4 cubos. No 3º andar, só 1: um cubo."
+        },
+        {
+          "fala": "Somando os andares: 8 + 4 + 1 = 13 cubos."
+        },
+        {
+          "escrever": "q-camadas"
+        },
+        {
+          "fala": "Terceiro jeito: o bloco menos o que falta. Bloco é uma pilha de andares cheios, sem buracos."
+        },
+        {
+          "fala": "O bloco de 3 por 3 por 3 tem 3 × 3 × 3 = 27 cubos. Contando os buracos, faltam 14."
+        },
+        {
+          "fala": "Então a pilha tem 27 − 14 = 13 cubos."
+        },
+        {
+          "escrever": "q-bloco"
+        },
+        {
+          "fala": "Cuidado: de fora você não vê todos os cubos. Os escondidos também contam."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Os três jeitos deram a mesma resposta: 13 cubos."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora a vista de frente: o que você enxerga olhando as pilhas de frente."
+        },
+        {
+          "fala": "Cada quadradinho da vista é a face de um cubo. Numa coluna, a pilha mais alta tampa as outras."
+        },
+        {
+          "fala": "Na âncora, as colunas mostram 3, 2 e 1: a vista tem 3 + 2 + 1 = 6 quadradinhos."
+        },
+        {
+          "fala": "São 6 quadradinhos, bem menos que os cubos que há."
+        },
+        {
+          "fala": "Na vista de lado é igual, mas olhando de lado: cada fileira mostra só a pilha mais alta."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo: uma escada de quatro degraus, de alturas 1, 2, 3 e 4, com 2 cubos de fundo."
+        },
+        {
+          "fala": "Andar por andar: no 1º andar há 8 cubos, no 2º, 6, no 3º, 4, e no 4º, 2."
+        },
+        {
+          "fala": "Somando: 8 + 6 + 4 + 2 = 20 cubos."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, num problema novo: pilhas sobre um tabuleiro de 2 fileiras de 3 casas."
+        },
+        {
+          "fala": "Atrás, as alturas são 4, 3 e 1. Na frente, 2, 0 e 1."
+        },
+        {
+          "pergunta": {
+            "id": "ex-total",
+            "uso": "verificacao",
+            "enunciado": "Pilhas de cubos iguais estão sobre um tabuleiro de 2 fileiras de 3 casas. Atrás, as alturas são 4, 3 e 1; na frente, 2, 0 e 1. Quantos cubos há?",
+            "resposta": {
+              "numerica": {
+                "valor": "11",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-esquece-escondidos"
+                  },
+                  {
+                    "valor": "8",
+                    "erro": "e-vista-e-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "11: 4 + 3 + 1 = 8 na fileira de trás e 2 + 0 + 1 = 3 na da frente; 8 + 3 = 11."
+          }
+        },
+        {
+          "fala": "Agora, os andares de cima."
+        },
+        {
+          "pergunta": {
+            "id": "ex-acima-do-primeiro",
+            "uso": "verificacao",
+            "enunciado": "Pilhas de cubos iguais estão sobre um tabuleiro de 2 fileiras de 3 casas. Atrás, as alturas são 4, 3 e 1; na frente, 2, 0 e 1. Quantos cubos estão acima do primeiro andar?",
+            "resposta": {
+              "numerica": {
+                "valor": "6"
+              }
+            },
+            "explicacao": "6: no 2º andar chegam 3 pilhas, no 3º, 2 e no 4º, 1; 3 + 2 + 1 = 6."
+          }
+        },
+        {
+          "fala": "Agora, o que falta para um bloco cheio."
+        },
+        {
+          "pergunta": {
+            "id": "ex-faltam",
+            "uso": "verificacao",
+            "enunciado": "Pilhas de cubos iguais estão sobre um tabuleiro de 2 fileiras de 3 casas. Atrás, as alturas são 4, 3 e 1; na frente, 2, 0 e 1. Quantos cubos faltam para completar um bloco de 2 por 3 por 4, isto é, 2 fileiras, 3 colunas e 4 andares?",
+            "resposta": {
+              "numerica": {
+                "valor": "13",
+                "erros": [
+                  {
+                    "valor": "11",
+                    "erro": "e-falta-e-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "13: o bloco tem 2 × 3 × 4 = 24 cubos, e como há 11, faltam 24 − 11 = 13."
+          }
+        },
+        {
+          "fala": "Agora, a vista de frente."
+        },
+        {
+          "pergunta": {
+            "id": "ex-vista-de-frente",
+            "uso": "verificacao",
+            "enunciado": "Pilhas de cubos iguais estão sobre um tabuleiro de 2 fileiras de 3 casas. Atrás, as alturas são 4, 3 e 1; na frente, 2, 0 e 1. Quantos quadradinhos tem a vista de frente?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "11",
+                    "erro": "e-soma-a-coluna"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8: em cada coluna só a pilha mais alta aparece: 4 + 3 + 1 = 8."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, outras pilhas, em outro tabuleiro."
+        },
+        {
+          "pergunta": {
+            "id": "v-padrao",
+            "uso": "variacao",
+            "enunciado": "Pilhas de cubos iguais estão sobre um tabuleiro de 2 fileiras de 2 casas. Atrás, as alturas são 5 e 3; na frente, 2 e 6. Quantos cubos há?",
+            "resposta": {
+              "numerica": {
+                "valor": "16",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-esquece-escondidos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "16: 5 + 3 = 8 atrás e 2 + 6 = 8 na frente; 8 + 8 = 16.",
+            "variacao": {
+              "funcao": "Contar os cubos de outras pilhas",
+              "muda": "o tabuleiro e as alturas",
+              "permanece": "total = soma das alturas",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora a figura vem descrita andar por andar, e não pelas alturas."
+        },
+        {
+          "pergunta": {
+            "id": "v-piramide",
+            "uso": "variacao",
+            "enunciado": "Uma camada de 3 por 3 cubos está no chão. Em cima dela, encostada num canto, fica uma camada de 2 por 2 cubos, e em cima desta, mais um cubo. Quantos cubos há?",
+            "resposta": {
+              "numerica": {
+                "valor": "14",
+                "erros": [
+                  {
+                    "valor": "9",
+                    "erro": "e-esquece-escondidos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "14: 3 × 3 = 9 no 1º andar, 2 × 2 = 4 no 2º e 1 no 3º; 9 + 4 + 1 = 14.",
+            "variacao": {
+              "funcao": "Contar andar por andar uma figura dada em camadas",
+              "muda": "a descrição: andares, e não alturas",
+              "permanece": "total = soma dos andares",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora as vistas: elas dizem as pilhas?"
+        },
+        {
+          "pergunta": {
+            "id": "v-vistas-nao-bastam",
+            "uso": "variacao",
+            "enunciado": "Sobre um tabuleiro de 2 por 2 casas há pilhas de cubos iguais. A vista de frente mostra duas colunas de altura 2, e a vista de lado também mostra duas fileiras de altura 2. Dá para saber quantos cubos há?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Sim: 8 cubos",
+                    "erro": "e-vistas-decidem"
+                  },
+                  {
+                    "texto": "Não: pode ter de 4 a 8 cubos"
+                  },
+                  {
+                    "texto": "Sim: 6 cubos"
+                  },
+                  {
+                    "texto": "Sim: 4 cubos",
+                    "erro": "e-vistas-decidem"
+                  },
+                  {
+                    "texto": "Não: pode ter de 2 a 4 cubos"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Não: pode ter de 4 a 8 cubos. Duas pilhas de 2 em diagonal dão as duas vistas, com 4 cubos; quatro pilhas de 2 também, com 8.",
+            "variacao": {
+              "funcao": "Ver que as vistas não decidem a pilha",
+              "muda": "o que se pergunta: se as vistas bastam",
+              "permanece": "as vistas mostram só a pilha mais alta",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-vistas"
+        },
+        {
+          "fala": "Agora o caso limite: todas as pilhas com a mesma altura."
+        },
+        {
+          "pergunta": {
+            "id": "v-cheio",
+            "uso": "variacao",
+            "enunciado": "Sobre um tabuleiro de 3 fileiras de 4 casas, todas as pilhas têm 2 cubos. Quantos cubos há?",
+            "resposta": {
+              "numerica": {
+                "valor": "24"
+              }
+            },
+            "explicacao": "24: são 3 × 4 = 12 pilhas de 2 cubos, e 12 × 2 = 24.",
+            "variacao": {
+              "funcao": "Contar um bloco cheio",
+              "muda": "todas as pilhas têm a mesma altura",
+              "permanece": "total = soma das alturas",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-cheio"
+        },
+        {
+          "fala": "Agora o caminho inverso: você sabe o total e descobre a altura."
+        },
+        {
+          "pergunta": {
+            "id": "v-altura",
+            "uso": "variacao",
+            "enunciado": "Sobre um tabuleiro de 2 fileiras de 3 casas, todas as pilhas têm a mesma altura, e há 24 cubos ao todo. Qual é a altura de cada pilha?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "4: são 2 × 3 = 6 pilhas iguais, e 24 ÷ 6 = 4 cubos em cada uma.",
+            "variacao": {
+              "funcao": "Inverter: dado o total, achar a altura",
+              "muda": "o que se pede: a altura",
+              "permanece": "total = soma das alturas",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Uma pilha cabe num bloco de L por C por H, e faltam F cubos para completá-lo. Quantos cubos ela tem?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "L × C × H + F"
+                  },
+                  {
+                    "texto": "L × C × H − F"
+                  },
+                  {
+                    "texto": "L × C − F"
+                  },
+                  {
+                    "texto": "L × C × H"
+                  },
+                  {
+                    "texto": "(L + C) × H − F"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "L × C × H − F: o bloco cheio tem L × C × H cubos, e a pilha é o bloco sem os F que faltam.",
+            "variacao": {
+              "funcao": "Generalizar o bloco menos o que falta",
+              "muda": "os números viram letras",
+              "permanece": "total = bloco cheio − o que falta",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: o total é a soma das alturas, ou a soma dos andares."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "E a vista de frente mostra, em cada coluna, só a pilha mais alta."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-bloco",
+            "uso": "verificacao",
+            "enunciado": "De um bloco de 3 por 3 por 3 cubos tiraram 4 cubos. Quantos cubos sobraram?",
+            "resposta": {
+              "numerica": {
+                "valor": "23",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-falta-e-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "23: o bloco tem 3 × 3 × 3 = 27 cubos, e 27 − 4 = 23."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-colunas",
+            "uso": "saida",
+            "enunciado": "Pilhas de cubos iguais estão sobre um tabuleiro de 2 fileiras de 3 casas. Atrás, as alturas são 1, 4 e 2; na frente, 3, 0 e 5. Quantos cubos há?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-esquece-escondidos"
+                  },
+                  {
+                    "valor": "12",
+                    "erro": "e-vista-e-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "15: 1 + 4 + 2 = 7 atrás e 3 + 0 + 5 = 8 na frente; 7 + 8 = 15."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-andares",
+            "uso": "saida",
+            "enunciado": "Uma fileira de 4 pilhas de cubos iguais tem alturas 4, 2, 5 e 1. Quantos cubos estão no segundo andar?",
+            "resposta": {
+              "numerica": {
+                "valor": "3"
+              }
+            },
+            "explicacao": "3: só as pilhas de altura 2 ou mais chegam ao 2º andar: a de 4, a de 2 e a de 5."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-vista",
+            "uso": "saida",
+            "enunciado": "Pilhas de cubos iguais estão sobre um tabuleiro de 2 fileiras de 2 casas. Atrás, as alturas são 1 e 4; na frente, 3 e 2. Quantos quadradinhos tem a vista de frente?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "10",
+                    "erro": "e-soma-a-coluna"
+                  }
+                ]
+              }
+            },
+            "explicacao": "7: em cada coluna só a pilha mais alta aparece: 3 + 4 = 7."
+          }
+        },
+        {
+          "fala": "Agora, três problemas de prova. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-tres-vistas",
+            "uso": "pratica",
+            "enunciado": "Sobre um tabuleiro de 2 fileiras de 3 casas, todas as casas têm uma pilha de cubos iguais, nenhuma vazia. De frente, as três colunas mostram alturas 2, 3 e 1. De lado, a fileira da frente mostra altura 1 e a de trás, altura 3. Quantos cubos há?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-esquece-escondidos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "9: a fileira da frente tem altura 1 em todas as casas, 3 cubos; atrás ficam 2, 3 e 1, 6 cubos; 3 + 6 = 9.",
+            "referencia": "ref-obmep-2024-n1-q20",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-maquete",
+            "uso": "pratica",
+            "enunciado": "Uma maquete tem 3 fileiras de 4 prédios. Da esquerda para a direita, as alturas são 2, 7, 3 e 1 na primeira fileira; 4, 1, 8 e 2 na segunda; e 3, 8, 2 e 6 na terceira. Olhando pelo lado direito, um prédio fica escondido se algum prédio mais à direita, na mesma fileira, é tão alto quanto ele ou mais. Quantos prédios ficam escondidos?",
+            "resposta": {
+              "numerica": {
+                "valor": "5"
+              }
+            },
+            "explicacao": "5: na 1ª fileira some o 2; na 2ª, o 4 e o 1; na 3ª, o 3 e o 2; 1 + 2 + 2 = 5.",
+            "referencia": "ref-canguru-2026-e-q17",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-sem-tinta",
+            "uso": "pratica",
+            "enunciado": "Um cubo de 5 por 5 por 5, montado com cubinhos iguais, foi pintado por fora. Quantos cubinhos ficaram sem nenhuma face pintada?",
+            "resposta": {
+              "numerica": {
+                "valor": "27"
+              }
+            },
+            "explicacao": "27: os de dentro formam um cubo de 5 − 2 = 3 cubinhos de lado, e 3 × 3 × 3 = 27.",
+            "referencia": "ref-opm-2021-q7",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

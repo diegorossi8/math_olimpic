@@ -1,0 +1,21 @@
+{
+  "descricao": "valor numérico errado aponta erro não declarado",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/0/resposta/numerica/erros",
+      "valor": [
+        {
+          "valor": "10",
+          "erro": "e-nao"
+        }
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "questoes[1].gabarito.discursiva.itens[0].resposta.numerica.erros[0].erro"
+    }
+  ]
+}

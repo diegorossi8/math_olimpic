@@ -1,0 +1,16 @@
+{
+  "descricao": "bloco com 5 aulas previstas (o máximo é 4)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/topicos/0/aulas_previstas",
+      "valor": 4
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "aulas-previstas",
+      "caminho": "blocos[0]"
+    }
+  ]
+}

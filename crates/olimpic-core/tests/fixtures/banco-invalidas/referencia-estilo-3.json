@@ -1,0 +1,15 @@
+{
+  "descricao": "sem número da questão",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/questoes/0/referencia/questao"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-estilo",
+      "caminho": "questoes[0].referencia.questao"
+    }
+  ]
+}

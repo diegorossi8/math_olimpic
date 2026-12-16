@@ -1,0 +1,18 @@
+{
+  "descricao": "tópico que é pré-requisito de si mesmo",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/topicos/0/pre_requisitos",
+      "valor": [
+        "topico-a"
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "pre-requisito-ciclo",
+      "caminho": "topicos[0].pre_requisitos[0]"
+    }
+  ]
+}

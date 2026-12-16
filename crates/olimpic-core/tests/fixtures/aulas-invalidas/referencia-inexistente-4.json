@@ -1,0 +1,16 @@
+{
+  "descricao": "resposta numérica errada aponta para erro que não existe",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/1/passos/2/pergunta/resposta/numerica/erros/0/erro",
+      "valor": "e-x"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-inexistente",
+      "caminho": "etapas[1].passos[2].pergunta.resposta.numerica.erros[0].erro"
+    }
+  ]
+}

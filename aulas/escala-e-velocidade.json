@@ -1,0 +1,732 @@
+{
+  "versao_formato": 1,
+  "id": "escala-e-velocidade",
+  "titulo": "Escala e velocidade: razões com unidades",
+  "topico": "Razão e proporção: velocidade (distância, tempo e velocidade média) e escala de mapas",
+  "plano": {
+    "ponto_central": "Velocidade é a razão entre distância e tempo: diz quanto se anda em cada hora ou em cada minuto. A distância é velocidade × tempo, e o tempo é distância ÷ velocidade. Uma hora tem 60 minutos, então 60 quilômetros por hora é 1 quilômetro por minuto. Velocidade média é a distância toda ÷ o tempo todo. Na escala 1 para N, cada centímetro do mapa vale N centímetros de verdade",
+    "ponto_dificil": "Ler 2 h 20 min como 2,2 horas; multiplicar quando é para dividir (o tempo); fazer a média das velocidades; trocar de unidade com o fator errado na escala",
+    "ponto_chave": "Contar em pedaços de 10 minutos; passar tudo para minutos; somar distâncias e tempos antes de dividir",
+    "pre_requisito": "A aula razao-e-regra-de-tres e a aula medidas-tempo-e-dinheiro"
+  },
+  "referencias": [
+    {
+      "id": "ref-opm-2020-q1",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2020,
+      "questao": 1,
+      "observacao": "Só a estrutura: uma velocidade em quilômetros por hora e um tempo em minutos; a hora vira 60 minutos. Na questão, um avião na pista (240 quilômetros por hora, 13 minutos), e pede-se o comprimento da pista. Na aula, um trem, e pede-se o tempo para uma distância dada"
+    },
+    {
+      "id": "ref-opm-2021-q3",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2021,
+      "questao": 3,
+      "observacao": "Só a estrutura: um ritmo dado em minutos por quilômetro vira velocidade. Na questão, dois irmãos numa corrida de 10 quilômetros (1 quilômetro a cada 6 minutos), com tempo total e metros por minuto. Na aula, uma corredora (1 a cada 5), e pede-se quilômetros por hora"
+    },
+    {
+      "id": "ref-obm-2007-n1-q18",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2007,
+      "fase": 1,
+      "questao": 18,
+      "observacao": "Só a estrutura: a mesma distância feita em dois tempos; a distância sai de uma velocidade e de um tempo, e a outra velocidade sai da distância e do outro tempo. Na questão, uma motorista que previa 12 minutos e levou 15. Na aula, ida e volta de carro, com 30 e 50 minutos"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-minuto-como-decimal",
+      "tipo": "execucao",
+      "descricao": "Lê 2 h 20 min como 2,2 horas, ou 1,5 hora como 1 h 50 min (ex.: 25,2 em vez de 30 para 1 h 40 min a 18 quilômetros por hora)",
+      "origem": "Trata os minutos como centésimos de hora, e não como parte de 60",
+      "reacao": "Uma hora tem 60 minutos, não 100: conte os minutos como parte de 60."
+    },
+    {
+      "id": "e-media-das-velocidades",
+      "tipo": "conceito",
+      "descricao": "Faz a média das velocidades (ex.: 50 em vez de 48 para ida a 60 e volta a 40)",
+      "origem": "Acha que a velocidade média é a média das velocidades, sem olhar o tempo de cada trecho",
+      "reacao": "Velocidade média é a distância toda dividida pelo tempo todo."
+    },
+    {
+      "id": "e-multiplica-no-tempo",
+      "tipo": "conceito",
+      "descricao": "Multiplica a distância pela velocidade para achar o tempo (ex.: 486 em vez de 90)",
+      "origem": "Confunde quando se multiplica e quando se divide pela velocidade",
+      "reacao": "Para achar o tempo, divida a distância pela velocidade."
+    },
+    {
+      "id": "e-unidade-errada",
+      "tipo": "execucao",
+      "descricao": "Passa de centímetros a quilômetros dividindo por 1.000 (ex.: 300 em vez de 3)",
+      "origem": "Usa o fator de metros para quilômetros, e não o de centímetros",
+      "reacao": "Um quilômetro tem 100.000 centímetros: divida por 100.000."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "60 km/h durante 2 h 20 min"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "140 km"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "150 ÷ 60 = 2,5 h = 2 h 30 min"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "1 : 500.000 → 1 cm = 5 km; 7 × 5 = 35 km"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-minuto",
+            "texto": "1 km por minuto; 140 min → 140 km"
+          },
+          {
+            "id": "q-partes",
+            "texto": "60 × 2 = 120; 60 ÷ 3 = 20; 120 + 20 = 140"
+          },
+          {
+            "id": "q-pedacos",
+            "texto": "10 min → 10 km; 14 × 10 = 140"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "2 h 20 min ≠ 2,2 h"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-media",
+            "texto": "240 km em 2 h + 3 h: 240 ÷ 5 = 48"
+          },
+          {
+            "id": "q-var-meio",
+            "texto": "meio minuto: 0,5 km"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "distância = velocidade × tempo; tempo = distância ÷ velocidade"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "1 hora = 60 minutos; escala 1 para N: vezes N"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-60-por-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 60 ÷ 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "20"
+              }
+            },
+            "explicacao": "20: 60 ÷ 3 = 20, porque 20 × 3 = 60."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-60-vezes-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 60 × 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "120"
+              }
+            },
+            "explicacao": "120: 60 × 2 = 120, porque 60 + 60 = 120."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-60-por-6",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 60 ÷ 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "10"
+              }
+            },
+            "explicacao": "10: 60 ÷ 6 = 10, porque 10 × 6 = 60."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem numa viagem de ônibus."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o problema é uma viagem de ônibus. Ele anda sempre a 60 quilômetros por hora."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O problema: quantos quilômetros ele anda em 2 horas e 20 minutos?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe uma linha do tempo no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Velocidade é a razão entre a distância e o tempo: quanto se anda em cada hora."
+        },
+        {
+          "fala": "60 quilômetros por hora quer dizer: em 1 hora, o ônibus anda 60 quilômetros."
+        },
+        {
+          "fala": "Primeiro jeito: por minuto. Uma hora tem 60 minutos: 60 ÷ 60 = 1 quilômetro por minuto."
+        },
+        {
+          "fala": "Um quilômetro por minuto são 1.000 metros por minuto."
+        },
+        {
+          "fala": "2 horas e 20 minutos são 2 × 60 + 20 = 140 minutos. Então são 140 quilômetros."
+        },
+        {
+          "escrever": "q-minuto"
+        },
+        {
+          "fala": "Segundo jeito: horas e um pedaço. Em 2 horas, 60 × 2 = 120 quilômetros."
+        },
+        {
+          "fala": "20 minutos são um terço de hora: 60 ÷ 3 = 20. Somando, 120 + 20 = 140."
+        },
+        {
+          "escrever": "q-partes"
+        },
+        {
+          "fala": "Terceiro jeito: pedaços de 10 minutos. A cada 10 minutos, 60 ÷ 6 = 10 quilômetros."
+        },
+        {
+          "fala": "2 horas e 20 minutos são 14 pedaços: 14 × 10 = 140."
+        },
+        {
+          "escrever": "q-pedacos"
+        },
+        {
+          "fala": "Os três jeitos dão 140 quilômetros."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Cuidado: 2 horas e 20 minutos não são 2,2 horas. 60 × 2,2 = 132 está errado."
+        },
+        {
+          "fala": "Uma hora tem 60 minutos, e não 100."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Agora o tempo. Para andar 150 quilômetros, são 150 ÷ 60 = 2,5 horas."
+        },
+        {
+          "fala": "2,5 horas são 2 horas e 30 minutos, porque meia hora são 30 minutos."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Velocidade média é a distância toda dividida pelo tempo todo."
+        },
+        {
+          "fala": "Quem anda 150 quilômetros em 2,5 horas faz 150 ÷ 2,5 = 60 quilômetros por hora de média."
+        },
+        {
+          "fala": "Segundo exemplo: a escala de um mapa. Na escala 1 para 500.000, 1 centímetro vale 500.000."
+        },
+        {
+          "fala": "Isto é, cada centímetro do mapa vale 500.000 centímetros de verdade."
+        },
+        {
+          "fala": "Um quilômetro tem 100.000 centímetros, então 500.000 ÷ 100.000 = 5 quilômetros."
+        },
+        {
+          "fala": "Duas cidades a 7 centímetros no mapa estão a 7 × 5 = 35 quilômetros."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema. Use os jeitos que vimos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-metros-por-minuto",
+            "uso": "verificacao",
+            "enunciado": "Uma ciclista pedala sempre a 18 quilômetros por hora. Quantos metros ela anda em 1 minuto?",
+            "resposta": {
+              "numerica": {
+                "valor": "300"
+              }
+            },
+            "explicacao": "300: em 1 hora ela anda 18.000 metros, e 18.000 ÷ 60 = 300 metros por minuto."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-uma-hora-e-quarenta",
+            "uso": "verificacao",
+            "enunciado": "Uma ciclista pedala sempre a 18 quilômetros por hora. Quantos quilômetros ela anda em 1 hora e 40 minutos?",
+            "resposta": {
+              "numerica": {
+                "valor": "30",
+                "erros": [
+                  {
+                    "valor": "25,2",
+                    "erro": "e-minuto-como-decimal"
+                  }
+                ]
+              }
+            },
+            "explicacao": "30: em 1 hora são 18 quilômetros e, em 40 minutos, dois terços de hora: 18 ÷ 3 × 2 = 12. Então 18 + 12 = 30."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-cinquenta-minutos",
+            "uso": "verificacao",
+            "enunciado": "Uma ciclista pedala sempre a 18 quilômetros por hora. Quantos quilômetros ela anda em 50 minutos?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "9",
+                    "erro": "e-minuto-como-decimal"
+                  }
+                ]
+              }
+            },
+            "explicacao": "15: a cada 10 minutos são 18 ÷ 6 = 3 quilômetros, e 50 minutos são 5 pedaços: 3 × 5 = 15."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-tempo",
+            "uso": "verificacao",
+            "enunciado": "Uma ciclista pedala sempre a 18 quilômetros por hora. Em quantos minutos ela anda 27 quilômetros?",
+            "resposta": {
+              "numerica": {
+                "valor": "90",
+                "erros": [
+                  {
+                    "valor": "110",
+                    "erro": "e-minuto-como-decimal"
+                  },
+                  {
+                    "valor": "486",
+                    "erro": "e-multiplica-no-tempo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "90: 27 ÷ 18 = 1,5 hora, que são 60 + 30 = 90 minutos."
+          }
+        },
+        {
+          "fala": "Conferindo: ela anda 300 metros por minuto e leva 90 minutos para andar 27 quilômetros."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-padrao",
+            "uso": "variacao",
+            "enunciado": "Um ônibus anda sempre a 60 quilômetros por hora. Quantos quilômetros ele anda em 3 horas e 40 minutos?",
+            "resposta": {
+              "numerica": {
+                "valor": "220",
+                "erros": [
+                  {
+                    "valor": "204",
+                    "erro": "e-minuto-como-decimal"
+                  }
+                ]
+              }
+            },
+            "explicacao": "220: em 3 horas são 60 × 3 = 180 quilômetros e, em 40 minutos, 60 ÷ 3 × 2 = 40. Então 180 + 40 = 220.",
+            "variacao": {
+              "funcao": "Aplicar o método a outra duração",
+              "muda": "a duração: 3 horas e 40 minutos",
+              "permanece": "a velocidade é constante e a hora tem 60 minutos",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-tartaruga",
+            "uso": "variacao",
+            "enunciado": "Uma tartaruga anda sempre 6 metros por minuto. Quantos metros ela anda em 1 hora e meia?",
+            "resposta": {
+              "numerica": {
+                "valor": "540"
+              }
+            },
+            "explicacao": "540: 1 hora e meia são 60 + 30 = 90 minutos, e 6 × 90 = 540 metros.",
+            "variacao": {
+              "funcao": "Trocar a unidade da velocidade: metros por minuto",
+              "muda": "a unidade: metros por minuto, e o tempo em horas",
+              "permanece": "distância é velocidade vezes tempo",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-media",
+            "uso": "variacao",
+            "enunciado": "Duas cidades ficam a 120 quilômetros uma da outra. Um carro foi de uma à outra a 60 quilômetros por hora e voltou, pelo mesmo caminho, a 40 quilômetros por hora. Qual foi a velocidade média na viagem toda, em quilômetros por hora?",
+            "resposta": {
+              "numerica": {
+                "valor": "48",
+                "erros": [
+                  {
+                    "valor": "50",
+                    "erro": "e-media-das-velocidades"
+                  }
+                ]
+              }
+            },
+            "explicacao": "48: a ida levou 120 ÷ 60 = 2 horas e a volta, 120 ÷ 40 = 3 horas. Foram 240 quilômetros em 5 horas: 240 ÷ 5 = 48.",
+            "variacao": {
+              "funcao": "Mostrar que a velocidade média não é a média das velocidades",
+              "muda": "a pergunta: duas velocidades, uma viagem",
+              "permanece": "velocidade média é a distância toda dividida pelo tempo todo",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: a média de 60 e 40 daria 50, mas a volta demora mais. A conta certa dá 48."
+        },
+        {
+          "escrever": "q-var-media"
+        },
+        {
+          "pergunta": {
+            "id": "v-meio-minuto",
+            "uso": "variacao",
+            "enunciado": "Um ônibus anda sempre a 60 quilômetros por hora. Quantos quilômetros ele anda em meio minuto?",
+            "resposta": {
+              "numerica": {
+                "valor": "0,5"
+              }
+            },
+            "explicacao": "0,5: em 1 minuto ele anda 60 ÷ 60 = 1 quilômetro, e meio minuto é a metade: 0,5 quilômetro.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: um tempo menor que 1 minuto",
+              "muda": "o tempo: meio minuto",
+              "permanece": "a velocidade é constante",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: meio minuto é a metade do caminho de 1 minuto, então são 0,5 quilômetro."
+        },
+        {
+          "escrever": "q-var-meio"
+        },
+        {
+          "pergunta": {
+            "id": "v-velocidade",
+            "uso": "variacao",
+            "enunciado": "Uma viagem de 225 quilômetros durou 2 horas e 30 minutos. Qual foi a velocidade média, em quilômetros por hora?",
+            "resposta": {
+              "numerica": {
+                "valor": "90"
+              }
+            },
+            "explicacao": "90: a cada meia hora são 225 ÷ 5 = 45 quilômetros, e em 1 hora são 2 × 45 = 90.",
+            "variacao": {
+              "funcao": "Inverter: a distância e o tempo são dados e a pergunta é a velocidade",
+              "muda": "o que se dá e o que se pede",
+              "permanece": "velocidade é a distância dividida pelo tempo",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Quem anda sempre V quilômetros por hora durante M minutos anda quantos quilômetros?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "V × M"
+                  },
+                  {
+                    "texto": "V × M ÷ 60"
+                  },
+                  {
+                    "texto": "V × M ÷ 100",
+                    "erro": "e-minuto-como-decimal"
+                  },
+                  {
+                    "texto": "V ÷ M × 60"
+                  },
+                  {
+                    "texto": "M ÷ 60"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "V × M ÷ 60: em M minutos são M ÷ 60 horas, e a distância é V vezes isso.",
+            "variacao": {
+              "funcao": "Generalizar para qualquer velocidade e qualquer tempo em minutos",
+              "muda": "os números viram letras: V e M",
+              "permanece": "uma hora tem 60 minutos",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: distância é velocidade vezes tempo, e o tempo é a distância dividida pela velocidade."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Passe horas e minutos para a mesma unidade: uma hora tem 60 minutos."
+        },
+        {
+          "fala": "E na escala 1 para N, cada centímetro do mapa vale N centímetros de verdade."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-uma-hora-e-vinte",
+            "uso": "verificacao",
+            "enunciado": "A 45 quilômetros por hora, quantos quilômetros se andam em 1 hora e 20 minutos?",
+            "resposta": {
+              "numerica": {
+                "valor": "60",
+                "erros": [
+                  {
+                    "valor": "54",
+                    "erro": "e-minuto-como-decimal"
+                  }
+                ]
+              }
+            },
+            "explicacao": "60: em 1 hora são 45 quilômetros e, em 20 minutos, um terço de hora: 45 ÷ 3 = 15. Então 45 + 15 = 60."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-distancia",
+            "uso": "saida",
+            "enunciado": "A 72 quilômetros por hora, quantos quilômetros se andam em 25 minutos?",
+            "resposta": {
+              "numerica": {
+                "valor": "30",
+                "erros": [
+                  {
+                    "valor": "18",
+                    "erro": "e-minuto-como-decimal"
+                  }
+                ]
+              }
+            },
+            "explicacao": "30: são 72 ÷ 60 = 1,2 quilômetro por minuto, e em 25 minutos são 1,2 × 25 = 30."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-tempo",
+            "uso": "saida",
+            "enunciado": "Um carro anda sempre a 80 quilômetros por hora. Em quantos minutos ele anda 100 quilômetros?",
+            "resposta": {
+              "numerica": {
+                "valor": "75",
+                "erros": [
+                  {
+                    "valor": "85",
+                    "erro": "e-minuto-como-decimal"
+                  }
+                ]
+              }
+            },
+            "explicacao": "75: 100 ÷ 80 = 1,25 hora, que é 1 hora e 15 minutos, isto é, 60 + 15 = 75 minutos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-escala",
+            "uso": "saida",
+            "enunciado": "Num mapa de escala 1 para 50.000, duas praças estão a 6 centímetros uma da outra. Quantos quilômetros as separam de verdade?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "300",
+                    "erro": "e-unidade-errada"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: 6 × 50.000 = 300.000 centímetros, e 300.000 ÷ 100.000 = 3 quilômetros."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo das provas. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-trem",
+            "uso": "pratica",
+            "enunciado": "Um trem-bala anda a 300 quilômetros por hora. Em quantos minutos ele percorre 45 quilômetros?",
+            "resposta": {
+              "numerica": {
+                "valor": "9"
+              }
+            },
+            "explicacao": "9: são 300 ÷ 60 = 5 quilômetros por minuto, e 45 ÷ 5 = 9 minutos.",
+            "referencia": "ref-opm-2020-q1",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-ritmo",
+            "uso": "pratica",
+            "enunciado": "A Bia corre 1 quilômetro a cada 5 minutos, sempre no mesmo ritmo. Qual é a velocidade dela, em quilômetros por hora?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "12: uma hora tem 60 minutos, e 60 ÷ 5 = 12 quilômetros.",
+            "referencia": "ref-opm-2021-q3",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-volta",
+            "uso": "pratica",
+            "enunciado": "O Caio foi de carro até a praia em 30 minutos, a 100 quilômetros por hora. Na volta, pelo mesmo caminho, levou 50 minutos. Qual foi a velocidade na volta, em quilômetros por hora?",
+            "resposta": {
+              "numerica": {
+                "valor": "60"
+              }
+            },
+            "explicacao": "60: na ida, meia hora a 100 dá 100 ÷ 2 = 50 quilômetros. Na volta, 50 quilômetros em 50 minutos são 1 quilômetro por minuto, isto é, 60 por hora.",
+            "referencia": "ref-obm-2007-n1-q18",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

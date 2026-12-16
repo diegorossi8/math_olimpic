@@ -1,0 +1,18 @@
+{
+  "descricao": "sem item não padrão (v1 só `padrao`)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/3/passos/1/pergunta/variacao/categorias",
+      "valor": [
+        "padrao"
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "variacao-cobertura",
+      "caminho": "etapas[3]"
+    }
+  ]
+}

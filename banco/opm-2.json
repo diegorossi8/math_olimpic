@@ -1,0 +1,719 @@
+{
+  "versao_formato": 1,
+  "id": "opm-2",
+  "titulo": "Simulado 2 – OPM, 6º e 7º anos",
+  "simulado": "opm",
+  "questoes": [
+    {
+      "id": "opm-2-q1",
+      "estilo": "opm",
+      "topico": "tabelas-graficos-e-media",
+      "valor": 2,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2021,
+        "questao": 1,
+        "observacao": "Só a estrutura: uma tabela com as quantidades de três tipos de prêmio de cada participante; cada tipo vale um peso, a pontuação é a soma ponderada, e classificar pela pontuação dividida por outra coluna da tabela muda o vencedor."
+      },
+      "enunciado": "No concurso de leitura da escola, cada livro lido por uma turma rende pontos à turma, de acordo com a espessura do livro: 3 pontos por livro fino, 5 por livro médio e 9 por livro grosso. Vence o concurso a turma que tiver mais pontos por aluno, isto é, o total de pontos da turma dividido pelo número de alunos dela. A tabela mostra os livros lidos e o número de alunos de três turmas, e as frases a seguir dizem o mesmo em palavras: o 6º A leu 24 livros finos, 3 médios e 25 grossos e tem 24 alunos; o 6º B leu 25 livros finos, 24 médios e 29 grossos e tem 24 alunos; o 6º C leu 3 livros finos, 24 médios e 29 grossos e tem 15 alunos.",
+      "figura": "Turma  Finos  Médios  Grossos  Alunos\n6º A      24       3       25      24\n6º B      25      24       29      24\n6º C       3      24       29      15",
+      "erros_previstos": [
+        {
+          "id": "e-fica-com-o-total",
+          "tipo": "conceito",
+          "descricao": "Responde 19: escolhe a turma de maior total de pontos, o 6º B, e dá os pontos por aluno dela.",
+          "origem": "Compara o total de pontos de cada turma, e não os pontos divididos pelo número de alunos.",
+          "reacao": "Compare as opções pela grandeza que a regra manda usar, e não pela mais fácil de ver."
+        },
+        {
+          "id": "e-menor-e-melhor",
+          "tipo": "leitura",
+          "descricao": "Responde 13: escolhe a turma com menos pontos por aluno, o 6º A.",
+          "origem": "Leva para este concurso a regra de outras classificações, em que o menor valor é o melhor.",
+          "reacao": "Antes de escolher o vencedor, releia se o melhor valor é o maior ou o menor."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quantos pontos por aluno tem a turma vencedora?",
+              "resposta": {
+                "numerica": {
+                  "valor": "26",
+                  "unidade": "pontos",
+                  "erros": [
+                    {
+                      "valor": "19",
+                      "erro": "e-fica-com-o-total"
+                    },
+                    {
+                      "valor": "13",
+                      "erro": "e-menor-e-melhor"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 26.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-contas",
+                  "tipo": "justificativa",
+                  "descricao": "Calcula os pontos de cada turma (312, 456 e 390) e os pontos por aluno (13, 19 e 26), e conclui que vence o 6º C, que não tem o maior total.",
+                  "pontos": 1,
+                  "erro": "e-fica-com-o-total"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Pontos de cada turma: no 6º A, 24 × 3 + 3 × 5 + 25 × 9 = 312; no 6º B, 25 × 3 + 24 × 5 + 29 × 9 = 456; no 6º C, 3 × 3 + 24 × 5 + 29 × 9 = 390.",
+        "(a) Pontos por aluno: 312 ÷ 24 = 13, 456 ÷ 24 = 19 e 390 ÷ 15 = 26. Vence o 6º C, com 26 pontos por aluno, mesmo sem ter o maior total de pontos (o maior é o do 6º B, 456)."
+      ],
+      "ideia": "Quando a classificação usa uma razão, calcule a razão de cada linha antes de comparar: o maior total pode não ter a maior razão."
+    },
+    {
+      "id": "opm-2-q2",
+      "estilo": "opm",
+      "topico": "equacoes-e-balancas",
+      "valor": 2,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2022,
+        "questao": 3,
+        "observacao": "Só a estrutura: carros vão de um ponto a outro por dois caminhos, cada um com um trecho de tempo fixo e outro cujo tempo cresce com o número de carros; os motoristas se dividem até os dois caminhos levarem o mesmo tempo, e a divisão sai de igualar os dois tempos."
+      },
+      "enunciado": "Toda manhã, 480 carros por hora saem do bairro Alto e vão para o Centro, e cada carro usa um de dois caminhos. Pela ponte, o carro enfrenta primeiro uma estrada de 15 minutos e depois a ponte, onde leva 1 minuto para cada 25 carros que passam por ela naquela hora, de forma proporcional (por exemplo, se passam 50 carros por hora pela ponte, cada carro leva 2 minutos nela). Pelo túnel, o carro passa primeiro pelo túnel, onde leva 1 minuto para cada 20 carros que passam por ele naquela hora, também de forma proporcional, e depois por uma avenida de 18 minutos. Depois de algumas manhãs, cada motorista já escolhe o caminho mais rápido, e a divisão se acomoda num ponto em que trocar de caminho não economiza nenhum minuto: os dois caminhos levam o mesmo tempo.",
+      "erros_previstos": [
+        {
+          "id": "e-divide-ao-meio",
+          "tipo": "conceito",
+          "descricao": "Responde 240: divide os 480 carros igualmente entre a ponte e o túnel.",
+          "origem": "Acha que os dois tempos só ficam iguais quando os dois caminhos recebem quantidades iguais.",
+          "reacao": "Divisão igual não garante resultado igual: compare as duas contas completas."
+        },
+        {
+          "id": "e-troca-os-caminhos",
+          "tipo": "leitura",
+          "descricao": "Responde 180: dá a quantidade que passa pelo túnel, e não a que passa pela ponte.",
+          "origem": "Acha as duas quantidades e responde a do caminho que a pergunta não pediu.",
+          "reacao": "Depois de achar todas as partes, releia qual delas a pergunta pede."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quantos carros por hora passam pela ponte?",
+              "resposta": {
+                "numerica": {
+                  "valor": "300",
+                  "unidade": "carros",
+                  "erros": [
+                    {
+                      "valor": "240",
+                      "erro": "e-divide-ao-meio"
+                    },
+                    {
+                      "valor": "180",
+                      "erro": "e-troca-os-caminhos"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 300.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-iguala",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra que, com 300 carros por hora na ponte e 180 no túnel, os dois caminhos levam 27 minutos (15 + 12 e 9 + 18), ou chega a 300 igualando os dois tempos, e que essa é a única divisão com tempos iguais.",
+                  "pontos": 1,
+                  "erro": "e-divide-ao-meio"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Imagine os 480 carros pelo túnel: ele levaria 480 ÷ 20 + 18 = 42 minutos, e a ponte, vazia, levaria 15 minutos: o túnel levaria 42 − 15 = 27 minutos a mais.",
+        "(a) Cada carro que passa do túnel para a ponte tira 1/20 de minuto do tempo do túnel e põe 1/25 de minuto no tempo da ponte, e a diferença diminui 1/20 + 1/25 = 9/100 de minuto. Para zerar os 27 minutos de diferença são necessários 27 ÷ 9/100 = 300 carros: pela ponte passam 300 carros por hora, e pelo túnel, 480 − 300 = 180.",
+        "(a) Conferência: com 300 carros a ponte leva 15 + 12 = 27 minutos, e com 180 carros o túnel leva 9 + 18 = 27 minutos, tempos iguais. Qualquer outra divisão deixa um caminho mais lento que o outro, pois cada carro que muda de caminho aumenta um tempo e diminui o outro."
+      ],
+      "ideia": "Com dois tempos que dependem da divisão, compare-os quando todos vão por um lado e veja quanto cada carro que troca de lado reduz a diferença."
+    },
+    {
+      "id": "opm-2-q3",
+      "estilo": "opm",
+      "topico": "divisao-e-restos",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2020,
+        "questao": 4,
+        "observacao": "Só a estrutura: cartões numerados postos em fila somando sempre o mesmo número e tirando o total quando a conta passa dele; o número de uma posição sai do resto da divisão, e o pulo e o total não podem ter divisor comum para todos os cartões aparecerem."
+      },
+      "enunciado": "Rômulo tem 15 cartões, numerados de 1 a 15, e quer empilhá-los seguindo uma regra. O cartão de cima da pilha é o de número 2. Para achar o cartão seguinte, ele soma 4 ao número do cartão atual; se o resultado passar de 15, desconta 15 desse resultado, e o cartão seguinte é o que tem o número obtido. Por exemplo, depois do cartão 14 vem o cartão 3, pois 14 + 4 = 18 e 18 − 15 = 3. Os cinco cartões de cima são os de números 2, 6, 10, 14 e 3, e a regra faz os 15 cartões aparecerem, um de cada vez. O cartão de cima é o 1º da pilha, o seguinte é o 2º, e assim por diante.",
+      "erros_previstos": [
+        {
+          "id": "e-tira-so-uma-vez",
+          "tipo": "execucao",
+          "descricao": "Responde 35: soma 12 vezes 4 ao 2, chega a 50 e desconta 15 uma só vez.",
+          "origem": "Faz a conta toda de uma vez, mas desconta 15 uma única vez, embora o total passe de 15 várias vezes.",
+          "reacao": "Quando a regra manda descontar, confira se o resultado já voltou ao intervalo permitido."
+        },
+        {
+          "id": "e-conta-13-pulos",
+          "tipo": "leitura",
+          "descricao": "Responde 9: soma 13 vezes 4 ao 2, chega a 54 e desconta 45.",
+          "origem": "Conta 13 somas, uma a mais que o necessário, pois o 1º cartão não tem soma nenhuma antes dele.",
+          "reacao": "Conte quantos passos separam o ponto de partida da posição pedida."
+        },
+        {
+          "id": "e-tenta-um-comeco",
+          "tipo": "estrategia",
+          "descricao": "Não prova: testa um ou dois cartões de cima, vê um número se repetir e conclui que vale para todos os cartões de cima.",
+          "origem": "Confunde conferir alguns casos com mostrar que vale para todos.",
+          "reacao": "Alguns testes não provam nada: procure um argumento que sirva para qualquer começo."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Qual é o número do 13º cartão, contando de cima?",
+              "resposta": {
+                "numerica": {
+                  "valor": "5",
+                  "erros": [
+                    {
+                      "valor": "35",
+                      "erro": "e-tira-so-uma-vez"
+                    },
+                    {
+                      "valor": "9",
+                      "erro": "e-conta-13-pulos"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 5.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-resto",
+                  "tipo": "justificativa",
+                  "descricao": "Conta 12 somas de 4 do 1º ao 13º cartão (2 + 48 = 50) e desconta 15 três vezes (50 − 45 = 5), ou lista os 13 primeiros cartões e chega ao 5.",
+                  "pontos": 1,
+                  "erro": "e-conta-13-pulos"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Agora Rômulo tem 18 cartões, numerados de 1 a 18, e segue a mesma regra, somando 4 e descontando 18 quando o resultado passa de 18. Ele só consegue montar uma pilha completa se os 18 primeiros cartões dela tiverem números todos diferentes. Explique por que, comece Rômulo pelo cartão que for, algum número volta a aparecer entre os 18 primeiros cartões da pilha.",
+              "criterios": [
+                {
+                  "id": "b-paridade",
+                  "tipo": "justificativa",
+                  "descricao": "Percebe que somar 4 e descontar 18 não mudam se o número é par ou ímpar, então todos os cartões da pilha têm a paridade do cartão de cima e os 9 cartões da outra paridade nunca entram, e 18 cartões com só 9 números possíveis repetem algum; o argumento vale para qualquer cartão de cima, e não só para um teste.",
+                  "pontos": 1,
+                  "erro": "e-tenta-um-comeco"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) O cartão de cima é o 1º, então do 1º ao 13º cartão são 13 − 1 = 12 somas de 4, e 2 + 12 × 4 = 50. Cada vez que a soma passa de 15, desconta-se 15; de 50 saem três descontos, 50 − 45 = 5, e o resultado fica entre 1 e 15. O 13º cartão é o de número 5.",
+        "(a) Conferindo, os 13 primeiros cartões da pilha são 2, 6, 10, 14, 3, 7, 11, 15, 4, 8, 12, 1 e 5.",
+        "(b) Somar 4 não muda se um número é par ou ímpar, e descontar 18, que é par, também não muda. Então todos os cartões da pilha têm a mesma paridade do cartão de cima.",
+        "(b) Entre 1 e 18 há 9 números pares e 9 ímpares, então os 9 números da outra paridade nunca aparecem. Os 18 primeiros cartões da pilha só podem usar esses 9 números, então algum número volta a aparecer (de fato, o 10º cartão repete o 1º, pois 9 × 4 = 36 = 2 × 18), qualquer que seja o cartão de cima, e a pilha não pode ter os 18 cartões."
+      ],
+      "ideia": "A posição de um cartão vem de contar as somas e descontar o total quantas vezes for preciso; um passo que preserva a paridade nunca alcança a outra paridade."
+    },
+    {
+      "id": "opm-2-q4",
+      "estilo": "opm",
+      "topico": "figuras-e-angulos",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2023,
+        "questao": 4,
+        "observacao": "Só a estrutura: quadrados construídos por fora sobre os lados de um quadrilátero; os centros desses quadrados formam um quadrado, o que se prova somando ângulos nos vértices e usando as diagonais dos quadrados."
+      },
+      "enunciado": "ABCD é um retângulo em que o lado AB mede 6 centímetros e o lado BC mede 2 centímetros; o vértice A fica embaixo, à esquerda; o B, embaixo, à direita; o C, em cima, à direita; e o D, em cima, à esquerda. Sobre cada lado do retângulo, por fora dele, desenha-se o quadrado que tem esse lado como um dos lados dele. Os pontos M, N, R e S são os centros dos quadrados desenhados sobre AB, BC, CD e DA, nessa ordem; o centro de um quadrado é o ponto que fica no meio dele, a mesma distância dos quatro vértices. O ângulo MBN é o ângulo de vértice B formado pelos segmentos BM e BN. Fatos que podem ser usados: (1) cada ângulo de um retângulo ou de um quadrado é reto e mede 90 graus; (2) as diagonais de um quadrado passam pelo centro dele, têm o mesmo comprimento, cortam-se ao meio e formam entre si ângulo reto; (3) cada diagonal de um quadrado divide ao meio o ângulo reto de cada uma de suas pontas, formando dois ângulos de 45 graus.",
+      "erros_previstos": [
+        {
+          "id": "e-so-o-retangulo",
+          "tipo": "conceito",
+          "descricao": "Responde 90: dá só o ângulo reto do retângulo em B, sem contar o que os quadrados acrescentam.",
+          "origem": "Olha para o retângulo em B e esquece que o ângulo pedido também passa pelos dois quadrados.",
+          "reacao": "Releia quais figuras tocam o vértice do ângulo pedido."
+        },
+        {
+          "id": "e-esquece-um-quadrado",
+          "tipo": "execucao",
+          "descricao": "Responde 135: soma o ângulo reto do retângulo e 45 graus de um só quadrado.",
+          "origem": "Soma o ângulo reto e a parte de um quadrado, e esquece a parte do outro quadrado.",
+          "reacao": "Some todas as partes do ângulo, uma de cada lado, sem esquecer nenhuma."
+        },
+        {
+          "id": "e-mede-no-desenho",
+          "tipo": "verificacao",
+          "descricao": "Não prova: desenha o caso e mede os ângulos de MNRS, ou só diz que parecem retos.",
+          "origem": "Confunde ver que o ângulo parece reto no desenho com mostrar que ele é reto.",
+          "reacao": "O desenho só sugere: justifique com os fatos dados, e não com a régua."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quanto mede o ângulo MBN?",
+              "resposta": {
+                "numerica": {
+                  "valor": "180",
+                  "unidade": "graus",
+                  "erros": [
+                    {
+                      "valor": "90",
+                      "erro": "e-so-o-retangulo"
+                    },
+                    {
+                      "valor": "135",
+                      "erro": "e-esquece-um-quadrado"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 180.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-soma",
+                  "tipo": "justificativa",
+                  "descricao": "Divide o ângulo MBN em três partes, MBA = 45 graus (diagonal do quadrado de AB), ABC = 90 graus e CBN = 45 graus (diagonal do quadrado de BC), e soma 45 + 90 + 45 = 180 graus: M, B e N estão alinhados.",
+                  "pontos": 1,
+                  "erro": "e-esquece-um-quadrado"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Mostre que os quatro ângulos do quadrilátero MNRS são retos.",
+              "criterios": [
+                {
+                  "id": "b-diagonais",
+                  "tipo": "justificativa",
+                  "descricao": "Usa o item (a): a reta MN passa por B e a reta NR passa por C, então o ângulo MNR é o ângulo BNC entre as duas diagonais do quadrado de BC, que é reto; o mesmo vale em R, S e M, com os quadrados de CD, DA e AB; não basta medir na figura.",
+                  "pontos": 1,
+                  "erro": "e-mede-no-desenho"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) No quadrado de AB, a diagonal que sai de B passa pelo centro M e divide ao meio o ângulo reto do quadrado em B: o ângulo MBA mede 45 graus. No quadrado de BC, do mesmo modo, o ângulo CBN mede 45 graus.",
+        "(a) O ângulo ABC, do retângulo, mede 90 graus. Em B, os ângulos MBA, ABC e CBN ficam um ao lado do outro, então MBN = 45 + 90 + 45 = 180 graus: M, B e N estão numa mesma reta, com B entre M e N.",
+        "(b) Pelo item (a), a reta MN passa por B; do mesmo modo, a reta NR passa por C. Então o ângulo MNR é o ângulo BNC, formado por duas diagonais do quadrado de BC (N é o centro dele), e as diagonais de um quadrado formam ângulo reto. Logo o ângulo MNR é reto.",
+        "(b) O mesmo raciocínio vale em R, em S e em M, com os quadrados de CD, DA e AB: os quatro ângulos de MNRS são retos."
+      ],
+      "ideia": "A diagonal de um quadrado divide o ângulo reto ao meio; somar as partes em volta de um vértice mostra que dois centros ficam alinhados com ele."
+    },
+    {
+      "id": "opm-2-q5",
+      "estilo": "opm",
+      "topico": "figuras-e-angulos",
+      "valor": 3,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2022,
+        "questao": 5,
+        "observacao": "Só a estrutura: um quadrado inclinado e triângulos retângulos formados com retas paralelas aos lados de baixo; os ângulos mostram que os triângulos são iguais, e as medidas passam de um triângulo para o outro."
+      },
+      "enunciado": "Fausto apoia um quadro quadrado ABCD numa prateleira reta, e só o vértice A encosta na prateleira. O vértice B fica acima da prateleira, à direita de A; o D fica acima da prateleira, à esquerda de A; e o C é o vértice mais alto. O ângulo BAP, entre o lado AB e a prateleira, mede 34 graus, em que P é o ponto da prateleira bem embaixo de B. O ponto Q da prateleira fica bem embaixo de D. \"Bem embaixo\" quer dizer que BP e DQ são perpendiculares à prateleira. Fatos que podem ser usados: (1) a soma dos três ângulos de um triângulo é 180 graus, e os ângulos que ficam de um mesmo lado de uma reta, em volta de um ponto dela, também somam 180 graus; (2) cada ângulo de um quadrado mede 90 graus; (3) dois triângulos retângulos que têm o lado maior (o que fica de frente para o ângulo reto) com a mesma medida e os mesmos ângulos são iguais, e os lados que ficam de frente para ângulos iguais medem o mesmo.",
+      "erros_previstos": [
+        {
+          "id": "e-acha-iguais",
+          "tipo": "conceito",
+          "descricao": "Responde 34: acha que os lados AB e AD fazem o mesmo ângulo com a prateleira.",
+          "origem": "Supõe que, por serem lados do mesmo quadrado, AB e AD fazem ângulos iguais com a prateleira.",
+          "reacao": "Lados diferentes de uma figura podem fazer ângulos diferentes com uma reta: confira a conta."
+        },
+        {
+          "id": "e-esquece-o-angulo-reto",
+          "tipo": "execucao",
+          "descricao": "Responde 146: calcula 180 − 34, sem separar o ângulo reto do quadro em A.",
+          "origem": "Acha que o ângulo DAQ completa o de 34 graus até 180, e esquece o ângulo reto entre eles.",
+          "reacao": "Em volta de um ponto da reta, confira todos os ângulos que cabem, sem pular nenhum."
+        },
+        {
+          "id": "e-um-angulo-so",
+          "tipo": "conceito",
+          "descricao": "Não conclui: diz que os triângulos são iguais só porque os dois têm um ângulo reto.",
+          "origem": "Acha que um único ângulo igual basta para dois triângulos retângulos serem iguais.",
+          "reacao": "Um só ângulo igual não basta: confira também os outros dados dos triângulos."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Quanto mede o ângulo DAQ, entre o lado AD e a prateleira?",
+              "resposta": {
+                "numerica": {
+                  "valor": "56",
+                  "unidade": "graus",
+                  "erros": [
+                    {
+                      "valor": "34",
+                      "erro": "e-acha-iguais"
+                    },
+                    {
+                      "valor": "146",
+                      "erro": "e-esquece-o-angulo-reto"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 56.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-reta",
+                  "tipo": "justificativa",
+                  "descricao": "Em A, do lado de cima da prateleira, usa BAP = 34 graus, o ângulo reto BAD e o ângulo DAQ, que somam 180 graus: DAQ = 180 − 90 − 34 = 56 graus.",
+                  "pontos": 1,
+                  "erro": "e-esquece-o-angulo-reto"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Mostre que AP mede o mesmo que DQ.",
+              "criterios": [
+                {
+                  "id": "b-triangulos",
+                  "tipo": "justificativa",
+                  "descricao": "Calcula o ângulo em B do triângulo APB (180 − 90 − 34 = 56 graus), igual a DAQ, e conclui que APB e DQA são triângulos retângulos com o lado maior igual (AB = AD) e os mesmos ângulos, logo iguais; AP e DQ ficam de frente para os ângulos de 56 graus e medem o mesmo. O ângulo reto sozinho não basta.",
+                  "pontos": 1,
+                  "erro": "e-um-angulo-so"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Em A, do lado de cima da prateleira, ficam três ângulos lado a lado: BAP, de 34 graus, o ângulo reto BAD, do quadro, e o ângulo DAQ. Eles somam 180 graus, então DAQ = 180 − 90 − 34 = 56 graus.",
+        "(b) No triângulo APB, o ângulo em P é reto e o ângulo em A mede 34 graus, então o ângulo em B mede 180 − 90 − 34 = 56 graus, o mesmo de DAQ. Os triângulos APB e DQA são retângulos (em P e em Q), têm o lado maior igual, AB = AD, e os mesmos ângulos (90, 34 e 56 graus), então são iguais.",
+        "(b) Em APB, o lado AP fica de frente para o ângulo de 56 graus, o de B; em DQA, o lado DQ fica de frente para o ângulo de 56 graus, o de A. Em triângulos iguais, lados de frente para ângulos iguais medem o mesmo: AP = DQ."
+      ],
+      "ideia": "Dois triângulos retângulos com o lado maior igual e os mesmos ângulos são iguais, e dessa igualdade vêm as medidas iguais dos lados."
+    },
+    {
+      "id": "opm-2-q6",
+      "estilo": "opm",
+      "topico": "fracoes",
+      "valor": 4,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2021,
+        "questao": 6,
+        "observacao": "Só a estrutura: escrever duas vezes seguidas os algarismos do numerador e os do denominador é multiplicar cada um por 11, 101 ou 1001, conforme o número de algarismos; comparar a fração nova com a antiga é multiplicar pela fração desses fatores."
+      },
+      "enunciado": "Celeste inventou um jeito de fazer uma fração \"gêmea\": escreve o numerador duas vezes, lado a lado, e faz o mesmo com o denominador. A gêmea de 27/38, por exemplo, é 2727/3838, que vale o mesmo que 27/38; e a gêmea de 4/13 é 44/1313.",
+      "erros_previstos": [
+        {
+          "id": "e-gemea-e-igual",
+          "tipo": "conceito",
+          "descricao": "Responde 1: acha que a gêmea é sempre igual à fração, como no exemplo de 27/38.",
+          "origem": "Generaliza o exemplo em que o numerador e o denominador têm o mesmo número de algarismos.",
+          "reacao": "Um exemplo que funciona não vale para todos: refaça a conta com o caso pedido."
+        },
+        {
+          "id": "e-inverte-os-fatores",
+          "tipo": "execucao",
+          "descricao": "Responde 101/11: escreve os fatores de cima para baixo ao contrário.",
+          "origem": "Põe o fator do denominador sobre o fator do numerador, o contrário do que leva da fração à gêmea.",
+          "reacao": "Escreva a conta com os fatores na ordem certa e confira multiplicando de volta."
+        },
+        {
+          "id": "e-so-olha-o-numerador",
+          "tipo": "conceito",
+          "descricao": "Responde 81: conta todo numerador múltiplo de 11 com cada um dos 9 denominadores.",
+          "origem": "Vê o fator 101/11 e acha que basta o numerador ser múltiplo de 11, sem olhar o que o denominador exige.",
+          "reacao": "Confira também o que o denominador exige antes de contar."
+        },
+        {
+          "id": "e-conta-os-valores",
+          "tipo": "leitura",
+          "descricao": "Responde 9: conta os números inteiros diferentes que as gêmeas dão, e não as frações.",
+          "origem": "Lê a pergunta como \"quantos valores inteiros\", e não como \"quantas frações\".",
+          "reacao": "Releia o que a pergunta manda contar e como os casos de mesmo valor entram na conta."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Por qual fração é preciso multiplicar 4/13 para obter a gêmea dela?",
+              "resposta": {
+                "numerica": {
+                  "valor": "11/101",
+                  "erros": [
+                    {
+                      "valor": "1",
+                      "erro": "e-gemea-e-igual"
+                    },
+                    {
+                      "valor": "101/11",
+                      "erro": "e-inverte-os-fatores"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 11/101.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-fatores",
+                  "tipo": "justificativa",
+                  "descricao": "Escreve 44 = 4 × 11 e 1313 = 13 × 101, nota que os fatores são diferentes (o numerador tem um algarismo e o denominador tem dois) e conclui que 44/1313 = 4/13 × 11/101.",
+                  "pontos": 1,
+                  "erro": "e-gemea-e-igual"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Quantas frações com numerador de dois algarismos e denominador de um algarismo têm a gêmea igual a um número inteiro? Frações escritas de jeitos diferentes contam separadas, mesmo que valham o mesmo número: 33/3 e 11/1, por exemplo, são duas frações.",
+              "resposta": {
+                "numerica": {
+                  "valor": "23",
+                  "erros": [
+                    {
+                      "valor": "81",
+                      "erro": "e-so-olha-o-numerador"
+                    },
+                    {
+                      "valor": "9",
+                      "erro": "e-conta-os-valores"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 23.",
+                  "pontos": 1
+                },
+                {
+                  "id": "b-divisor",
+                  "tipo": "justificativa",
+                  "descricao": "Vê que a gêmea é a fração vezes 101/11 e que 101 não ajuda a dividir o denominador, então a gêmea só é inteira se o numerador for múltiplo de 11 vezes o denominador; conta por denominador (9 + 4 + 3 + 2 + 1 + 1 + 1 + 1 + 1) e chega a 23.",
+                  "pontos": 1,
+                  "erro": "e-so-olha-o-numerador"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Escrever o numerador 4 duas vezes dá 44 = 4 × 11, e escrever o denominador 13 duas vezes dá 1313 = 13 × 101. Então 44/1313 = (4 × 11)/(13 × 101) = 4/13 × 11/101: a fração pela qual se multiplica 4/13 é 11/101. Ela não é 1 porque o numerador tem um algarismo e o denominador tem dois.",
+        "(b) Numa fração de numerador com dois algarismos e denominador com um, a gêmea tem o numerador multiplicado por 101 e o denominador multiplicado por 11, então a gêmea é a fração vezes 101/11. Ela é inteira quando 11 vezes o denominador divide o numerador vezes 101. Como 101 não é múltiplo de 2, 3, 5, 7 nem 11, os únicos primos que podem aparecer em 11 vezes um denominador de 1 a 9, o que 11 vezes o denominador exige tem de vir do numerador: ele tem de ser múltiplo de 11 vezes o denominador.",
+        "(b) Denominador 1: os múltiplos de 11 de dois algarismos, de 11 a 99, dão 9 frações. Denominador 2: os múltiplos de 22 (22, 44, 66 e 88) dão 4. Denominador 3: 33, 66 e 99 dão 3. Denominador 4: 44 e 88 dão 2. Denominadores 5, 6, 7, 8 e 9: 55, 66, 77, 88 e 99, uma fração para cada. Ao todo, 9 + 4 + 3 + 2 + 1 + 1 + 1 + 1 + 1 = 23 frações."
+      ],
+      "ideia": "Repetir os algarismos multiplica o numerador e o denominador por 11 ou por 101, conforme o número de algarismos de cada um."
+    },
+    {
+      "id": "opm-2-q7",
+      "estilo": "opm",
+      "topico": "logica-e-deducao",
+      "valor": 5,
+      "referencia": {
+        "id": "ref",
+        "prova": "OPM",
+        "nivel": "Categoria do 6º ano",
+        "ano": 2020,
+        "questao": 7,
+        "observacao": "Só a estrutura: um quadro de números percorrido inteiro, sempre de uma casa para uma vizinha, em que cada número é o resultado de uma conta com os dois anteriores; os cantos e os números que nenhuma conta com os vizinhos produz decidem o papel de cada número e o caminho."
+      },
+      "enunciado": "Valter inventou um jogo num quadro de 3 linhas e 5 colunas, com um número em cada casa. Da esquerda para a direita, a linha de cima tem 31, 13, 18, 12 e 30; a linha do meio tem 5, 4, 41, 10 e 6; a linha de baixo tem 45, 9, 51, 15 e 36. A largada é o 9, na linha de baixo, 2ª coluna. O jogador desenha um percurso que começa na largada, visita cada uma das 15 casas exatamente uma vez e vai sempre de uma casa para uma casa vizinha (duas casas são vizinhas quando têm um lado ou um canto em comum). Os números do percurso, na ordem em que ele passa por eles, obedecem a esta regra: o 1º e o 2º fazem uma conta de adição, subtração, multiplicação ou divisão, com o 1º antes do sinal e o 2º depois dele, e o resultado, que tem de ser inteiro e positivo, é o 3º; o 3º e o 4º fazem a conta seguinte, cujo resultado é o 5º; e assim até o 15º. Em cada conta, o 2º número é o parceiro, e o número que sai da conta é o resultado; a largada não é parceiro nem resultado. Só existe um percurso que cumpre a regra.",
+      "figura": " 31  13  18  12  30\n  5   4  41  10   6\n 45 [ 9] 51  15  36",
+      "erros_previstos": [
+        {
+          "id": "e-o-maior-fecha",
+          "tipo": "estrategia",
+          "descricao": "Responde 51: acha que o percurso termina no maior número do quadro.",
+          "origem": "Supõe que a última conta tem de dar o maior número do quadro.",
+          "reacao": "Confira o percurso inteiro contra a regra, e não só o fim que parece natural."
+        },
+        {
+          "id": "e-largada-e-resultado",
+          "tipo": "leitura",
+          "descricao": "Responde 261: soma também a largada, 9, aos sete resultados.",
+          "origem": "Conta a largada como se fosse um resultado.",
+          "reacao": "Releia quais números a pergunta manda somar."
+        },
+        {
+          "id": "e-soma-os-parceiros",
+          "tipo": "leitura",
+          "descricao": "Responde 65: soma os sete parceiros, em vez dos sete resultados.",
+          "origem": "Confunde o 2º número de cada conta com o número que sai da conta.",
+          "reacao": "Confira se está somando o papel certo em cada conta."
+        },
+        {
+          "id": "e-testa-uma-conta",
+          "tipo": "estrategia",
+          "descricao": "Não prova: testa só uma das quatro contas, ou só uma das vizinhas, e conclui.",
+          "origem": "Confunde testar uma conta com mostrar que nenhuma serve.",
+          "reacao": "Para mostrar que nada serve, cubra todos os casos, e não só um."
+        }
+      ],
+      "gabarito": {
+        "discursiva": {
+          "itens": [
+            {
+              "id": "a",
+              "enunciado": "Qual é o último número do percurso?",
+              "resposta": {
+                "numerica": {
+                  "valor": "31",
+                  "erros": [
+                    {
+                      "valor": "51",
+                      "erro": "e-o-maior-fecha"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "a-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 31.",
+                  "pontos": 1
+                },
+                {
+                  "id": "a-caminho",
+                  "tipo": "justificativa",
+                  "descricao": "Mostra o percurso inteiro com as sete contas, 9 × 5 = 45, 45 − 4 = 41, 41 + 10 = 51, 51 − 15 = 36, 36 − 6 = 30, 30 − 12 = 18 e 18 + 13 = 31, e conclui que o último número é 31.",
+                  "pontos": 1,
+                  "erro": "e-o-maior-fecha"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "enunciado": "Qual é a soma dos sete resultados?",
+              "resposta": {
+                "numerica": {
+                  "valor": "252",
+                  "erros": [
+                    {
+                      "valor": "261",
+                      "erro": "e-largada-e-resultado"
+                    },
+                    {
+                      "valor": "65",
+                      "erro": "e-soma-os-parceiros"
+                    }
+                  ]
+                }
+              },
+              "criterios": [
+                {
+                  "id": "b-resposta",
+                  "tipo": "resposta",
+                  "descricao": "Responde 252.",
+                  "pontos": 1
+                },
+                {
+                  "id": "b-papeis",
+                  "tipo": "justificativa",
+                  "descricao": "Identifica os sete resultados (45, 41, 51, 36, 30, 18 e 31), sem a largada, e os soma: 252.",
+                  "pontos": 1,
+                  "erro": "e-largada-e-resultado"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "enunciado": "Mostre que o 31 não pode ser parceiro.",
+              "criterios": [
+                {
+                  "id": "c-canto",
+                  "tipo": "justificativa",
+                  "descricao": "Nota que o 31 está num canto e só tem três vizinhas, 13, 5 e 4; se fosse parceiro, o número antes dele e o resultado seriam duas dessas vizinhas; faz as quatro contas com 31 em segundo lugar para cada vizinha que vem antes e vê que nenhum resultado é uma das vizinhas.",
+                  "pontos": 1,
+                  "erro": "e-testa-uma-conta"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "solucao": [
+        "(a) Um percurso que cumpre a regra, a partir da largada 9, é: 9 × 5 = 45, 45 − 4 = 41, 41 + 10 = 51, 51 − 15 = 36, 36 − 6 = 30, 30 − 12 = 18 e 18 + 13 = 31. Cada resultado fica vizinho do parceiro da conta e é o 1º número da conta seguinte; o percurso passa pelas 15 casas, uma vez cada, e termina no 31. Para achá-lo, parta do item (c): como o 31 não é parceiro, ele só pode aparecer como resultado.",
+        "(b) Os resultados são os números que saem das contas: 45, 41, 51, 36, 30, 18 e 31. A largada, 9, não é resultado. A soma é 45 + 41 + 51 + 36 + 30 + 18 + 31 = 252.",
+        "(c) O 31 está num canto do quadro, e as vizinhas dele são 13, 5 e 4. Se o 31 fosse parceiro, ele seria o 2º número de uma conta em que o 1º número e o resultado seriam duas dessas vizinhas, em alguma ordem. Conferindo as contas com cada vizinha antes do 31: 13 + 31 = 44, 13 − 31 = −18, 13 × 31 = 403; 5 + 31 = 36, 5 − 31 = −26, 5 × 31 = 155; 4 + 31 = 35, 4 − 31 = −27, 4 × 31 = 124. Nenhuma divisão por 31 dá número inteiro, e nenhum resultado é 13, 5 ou 4. Então o 31 não pode ser parceiro."
+      ],
+      "ideia": "Ver que um número não pode ser parceiro diz qual é o papel dele no percurso e ajuda a montá-lo."
+    }
+  ]
+}

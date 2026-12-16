@@ -1,0 +1,801 @@
+{
+  "versao_formato": 1,
+  "id": "area-do-triangulo",
+  "titulo": "Área do triângulo: a metade de um retângulo",
+  "topico": "Áreas por decomposição: a área do triângulo como metade de um retângulo",
+  "plano": {
+    "ponto_central": "Todo triângulo é a metade de um retângulo de mesma base e mesma altura: área = base × altura ÷ 2; a altura vai da ponta até a reta da base, em ângulo reto, e pode cair fora do triângulo",
+    "ponto_dificil": "Esquecer de dividir por 2; usar o lado inclinado como altura; no triângulo com a altura de fora, usar como base o segmento até o pé da altura; no caminho inverso, dividir a área pela base sem dobrar",
+    "ponto_chave": "Desenhar o retângulo em volta; cortar pela altura ou completar e tirar o que sobra",
+    "pre_requisito": "Aula perimetro-e-area (área de retângulos e de quadradinhos)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2019-n1-q4",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "fase": 1,
+      "questao": 4,
+      "observacao": "Só a estrutura: uma figura de quadrados iguais tem uma parte pintada feita de quadrados inteiros e de metades de quadrado; da área da parte pintada acha-se a de cada quadrado e a da outra parte. Aqui é uma janela de 2 fileiras de 3 vidros, com três metades e um vidro inteiro cobertos, e pede-se o que fica sem adesivo"
+    },
+    {
+      "id": "ref-obm-2025-n1-q2",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "questao": 2,
+      "observacao": "Só a estrutura: a área de um quadrilátero sai dos quatro triângulos que as diagonais formam. Aqui é um losango de diagonais 12 e 8, e pede-se só a área"
+    },
+    {
+      "id": "ref-obmep-2019-n1-q11",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "fase": 1,
+      "questao": 11,
+      "observacao": "Só a estrutura: um quadrado dividido em dois triângulos e um quadrilátero por dois segmentos; uma relação entre as áreas dos triângulos dá o que falta. Aqui são duas cercas do mesmo canto de um terreno de 12 por 8, e a relação é \"6 a mais\""
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-sem-metade",
+      "tipo": "conceito",
+      "descricao": "Multiplica base por altura e não divide por 2: 28 em vez de 14",
+      "origem": "Esquece que o triângulo é só metade do retângulo em volta",
+      "reacao": "Falta dividir por 2: a figura ocupa só metade do retângulo em volta."
+    },
+    {
+      "id": "e-lado-inclinado",
+      "tipo": "leitura",
+      "descricao": "Usa o lado inclinado no lugar da altura: 15 em vez de 12",
+      "origem": "Confunde a altura, que fica em pé, com um lado do triângulo",
+      "reacao": "A altura fica em pé, em ângulo reto com a base; o lado inclinado é mais comprido."
+    },
+    {
+      "id": "e-base-com-a-parte-de-fora",
+      "tipo": "execucao",
+      "descricao": "Usa como base o segmento até o pé da altura: 25 em vez de 15",
+      "origem": "Toma a base do triângulo grande, que inclui o pedaço de fora",
+      "reacao": "A base é só o lado do triângulo; o pedaço até o pé da altura fica de fora."
+    },
+    {
+      "id": "e-inverso-sem-dobro",
+      "tipo": "execucao",
+      "descricao": "No caminho inverso, divide a área pela base sem dobrar: 8 em vez de 16",
+      "origem": "Esquece que base vezes altura é o dobro da área",
+      "reacao": "Para voltar da área, dobre antes: base vezes altura é o dobro da área."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "base 8, altura 6 (pé a 3 da ponta)"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "24 centímetros quadrados"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "24 × 2 = 48; 48 ÷ 12 = 4"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "7 × 6 ÷ 2 = 21; 21 − 9 = 12"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-cortar",
+            "texto": "3 × 6 ÷ 2 = 9; 5 × 6 ÷ 2 = 15; 9 + 15 = 24"
+          },
+          {
+            "id": "q-completar",
+            "texto": "8 × 6 = 48; 48 − 9 − 15 = 24"
+          },
+          {
+            "id": "q-formula",
+            "texto": "8 × 6 ÷ 2 = 24"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "lado inclinado não é altura"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-inclinado",
+            "texto": "base 6, lados 5, altura 4: 6 × 4 ÷ 2"
+          },
+          {
+            "id": "q-var-quina",
+            "texto": "canto reto: a altura é um lado"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "triângulo = metade do retângulo: B × H ÷ 2"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "altura: em pé, da ponta à reta da base"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-3-vezes-6",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 3 × 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "18"
+              }
+            },
+            "explicacao": "18: 3 × 6 = 18."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-5-vezes-6",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 5 × 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "30"
+              }
+            },
+            "explicacao": "30: 5 × 6 = 30."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-30-por-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 30 ÷ 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "15: 30 ÷ 2 = 15, porque 2 × 15 = 30."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem já, já, dentro de um triângulo."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é a área do triângulo. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "A base é um lado do triângulo, o de baixo. A altura desce da ponta de cima até a reta da base."
+        },
+        {
+          "fala": "Ela desce em ângulo reto, o canto de uma folha. O pé da altura é onde ela toca a reta da base."
+        },
+        {
+          "fala": "Um triângulo tem base de 8 centímetros. A ponta de cima fica 6 centímetros acima da base."
+        },
+        {
+          "fala": "Ela está bem em cima do ponto da base que fica a 3 centímetros da ponta esquerda."
+        },
+        {
+          "fala": "Qual é a área do triângulo?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe o triângulo no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: cortar pela altura. Ela divide o triângulo em dois, cada um com um canto reto."
+        },
+        {
+          "fala": "O da esquerda tem base 3 e altura 6. Ele é metade de um retângulo: 3 × 6 = 18, e 18 ÷ 2 = 9."
+        },
+        {
+          "fala": "O da direita tem base 8 − 3 = 5. Metade de 5 × 6 = 30 é 30 ÷ 2 = 15."
+        },
+        {
+          "fala": "Somando os dois pedaços: 9 + 15 = 24 centímetros quadrados."
+        },
+        {
+          "escrever": "q-cortar"
+        },
+        {
+          "fala": "Segundo jeito: completar o retângulo. Em volta do triângulo cabe um retângulo de 8 por 6."
+        },
+        {
+          "fala": "Ele tem 8 × 6 = 48. Fora do triângulo sobram dois pedaços: o de 9 e o de 15."
+        },
+        {
+          "fala": "Então 48 − 9 − 15 = 24, que é exatamente a metade do retângulo."
+        },
+        {
+          "escrever": "q-completar"
+        },
+        {
+          "fala": "Terceiro jeito: a fórmula. Área é base vezes altura dividido por 2."
+        },
+        {
+          "fala": "Aqui, 8 × 6 ÷ 2 = 24 centímetros quadrados. Por isso o triângulo é metade de um retângulo."
+        },
+        {
+          "fala": "Diagonal liga dois cantos não vizinhos. Num retângulo, ela o corta em dois triângulos iguais."
+        },
+        {
+          "escrever": "q-formula"
+        },
+        {
+          "fala": "Cuidado: o lado inclinado não é a altura. A altura fica em pé, em ângulo reto com a base."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Os três jeitos deram a mesma área: 24 centímetros quadrados."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "E o caminho de volta: um triângulo de 24 centímetros quadrados, com base 12. Qual é a altura?"
+        },
+        {
+          "fala": "Base vezes altura é o dobro da área. Dobrando, 24 × 2 = 48, e 48 ÷ 12 = 4 de altura."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo: base de 4 e a ponta 6 acima de um ponto 3 à direita do fim da base."
+        },
+        {
+          "fala": "Aqui a altura cai fora do triângulo: ela desce até a reta que continua a base."
+        },
+        {
+          "fala": "O retângulo em volta tem 7 × 6 = 42, e o triângulo grande, até o pé da altura, é 42 ÷ 2 = 21."
+        },
+        {
+          "fala": "Tirando o de fora, 3 × 6 ÷ 2 = 9, sobram 21 − 9 = 12. É o mesmo que 4 × 6 ÷ 2 = 12."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, num problema novo: um terreno em forma de triângulo."
+        },
+        {
+          "fala": "A base mede 10 metros. A ponta de cima fica 4 metros acima de um ponto da base."
+        },
+        {
+          "fala": "Esse ponto está a 7 metros da ponta esquerda da base."
+        },
+        {
+          "pergunta": {
+            "id": "ex-esquerda",
+            "uso": "verificacao",
+            "enunciado": "Um terreno triangular tem base de 10 metros. A ponta de cima fica 4 metros acima do ponto da base que está a 7 metros da ponta esquerda. A altura corta o terreno em dois. Qual é a área, em metros quadrados, do pedaço da esquerda?",
+            "resposta": {
+              "numerica": {
+                "valor": "14",
+                "erros": [
+                  {
+                    "valor": "28",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "14: o pedaço da esquerda é metade de um retângulo de 7 por 4; 7 × 4 = 28 e 28 ÷ 2 = 14."
+          }
+        },
+        {
+          "fala": "Agora, o retângulo que envolve o terreno inteiro."
+        },
+        {
+          "pergunta": {
+            "id": "ex-fora-direita",
+            "uso": "verificacao",
+            "enunciado": "Um terreno triangular tem base de 10 metros, e a ponta de cima fica 4 metros acima do ponto da base a 7 metros da ponta esquerda. O retângulo de 10 por 4 em volta dele tem dois pedaços de fora. Qual é a área, em metros quadrados, do pedaço de fora que fica à direita?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: o pedaço da direita é metade de um retângulo de 3 por 4, porque 10 − 7 = 3; 3 × 4 = 12 e 12 ÷ 2 = 6."
+          }
+        },
+        {
+          "fala": "Agora o terreno todo."
+        },
+        {
+          "pergunta": {
+            "id": "ex-area",
+            "uso": "verificacao",
+            "enunciado": "Um terreno triangular tem base de 10 metros, e a ponta de cima fica 4 metros acima do ponto da base a 7 metros da ponta esquerda. Qual é a área do terreno, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "40",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20: o retângulo em volta tem 10 × 4 = 40, e o terreno é a metade dele, 40 ÷ 2 = 20."
+          }
+        },
+        {
+          "fala": "E o caminho de volta, com outro terreno."
+        },
+        {
+          "pergunta": {
+            "id": "ex-altura",
+            "uso": "verificacao",
+            "enunciado": "Outro terreno triangular tem a mesma base, de 10 metros, e área de 80 metros quadrados. Qual é a altura dele, em metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "16",
+                "erros": [
+                  {
+                    "valor": "8",
+                    "erro": "e-inverso-sem-dobro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "16: base vezes altura é o dobro da área, 80 × 2 = 160, e 160 ÷ 10 = 16."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, outros números."
+        },
+        {
+          "pergunta": {
+            "id": "v-base-9",
+            "uso": "variacao",
+            "enunciado": "Um triângulo tem base de 9 centímetros e altura de 6 centímetros. Qual é a área, em centímetros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "27",
+                "erros": [
+                  {
+                    "valor": "54",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "27: 9 × 6 = 54 e 54 ÷ 2 = 27.",
+            "variacao": {
+              "funcao": "Aplicar base × altura ÷ 2 com outros números",
+              "muda": "as medidas: base 9 e altura 6",
+              "permanece": "a área é base × altura ÷ 2",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o triângulo fica deitado de lado."
+        },
+        {
+          "pergunta": {
+            "id": "v-deitado",
+            "uso": "variacao",
+            "enunciado": "Um triângulo está deitado: um dos lados fica em pé, com 8 metros, e serve de base. A ponta oposta fica 7 metros à direita dele. Qual é a área, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "28",
+                "erros": [
+                  {
+                    "valor": "56",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "28: a base é o lado em pé, de 8, e a altura é a distância 7 até a ponta; 8 × 7 = 56 e 56 ÷ 2 = 28.",
+            "variacao": {
+              "funcao": "Ver que a base pode ser um lado em pé",
+              "muda": "a posição: o triângulo está deitado de lado",
+              "permanece": "a altura continua em ângulo reto com a base",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o enunciado traz um lado inclinado entre os dados."
+        },
+        {
+          "pergunta": {
+            "id": "v-lado-inclinado",
+            "uso": "variacao",
+            "enunciado": "Um triângulo tem base de 6 centímetros, e cada um dos outros dois lados mede 5 centímetros. A altura dele mede 4 centímetros. Qual é a área, em centímetros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "15",
+                    "erro": "e-lado-inclinado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "12: a altura é 4, e não o lado de 5; 6 × 4 = 24 e 24 ÷ 2 = 12.",
+            "variacao": {
+              "funcao": "Achar um dado que não serve como altura",
+              "muda": "o enunciado traz também os lados inclinados",
+              "permanece": "área = base × altura ÷ 2, com a altura em pé",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-inclinado"
+        },
+        {
+          "fala": "Agora a ponta de cima fica sobre o fim da base."
+        },
+        {
+          "pergunta": {
+            "id": "v-quina",
+            "uso": "variacao",
+            "enunciado": "Um triângulo tem base de 12 metros. A ponta de cima fica 5 metros acima do fim da base, bem em cima dele: o canto é reto. Qual é a área, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "30",
+                "erros": [
+                  {
+                    "valor": "60",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "30: com o canto reto, a altura é o próprio lado de 5; 12 × 5 = 60 e 60 ÷ 2 = 30.",
+            "variacao": {
+              "funcao": "Ver o caso em que a altura é um dos lados",
+              "muda": "a ponta fica sobre o fim da base: canto reto",
+              "permanece": "área = base × altura ÷ 2",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-quina"
+        },
+        {
+          "fala": "Agora o caminho inverso: você sabe a área e a altura e descobre a base."
+        },
+        {
+          "pergunta": {
+            "id": "v-base",
+            "uso": "variacao",
+            "enunciado": "Um triângulo tem área de 44 metros quadrados e altura de 4 metros. Qual é a base, em metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "22",
+                "erros": [
+                  {
+                    "valor": "11",
+                    "erro": "e-inverso-sem-dobro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "22: base vezes altura é o dobro da área, 44 × 2 = 88, e 88 ÷ 4 = 22.",
+            "variacao": {
+              "funcao": "Inverter: dada a área, achar a base",
+              "muda": "o que se pede: a base, e não a área",
+              "permanece": "base × altura é o dobro da área",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Num triângulo de base B e altura H, a área é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "B + H"
+                  },
+                  {
+                    "texto": "B × H ÷ 2"
+                  },
+                  {
+                    "texto": "B × H",
+                    "erro": "e-sem-metade"
+                  },
+                  {
+                    "texto": "B × H ÷ 4"
+                  },
+                  {
+                    "texto": "2 × (B + H)"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "B × H ÷ 2: o triângulo é a metade do retângulo de base B e altura H.",
+            "variacao": {
+              "funcao": "Generalizar a área do triângulo",
+              "muda": "os números viram letras",
+              "permanece": "o triângulo é metade do retângulo com a mesma base e a mesma altura",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: todo triângulo é a metade de um retângulo com a mesma base e a mesma altura."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "A altura fica em pé, da ponta até a reta da base, e pode cair fora do triângulo."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-base-14",
+            "uso": "verificacao",
+            "enunciado": "Um triângulo tem base de 14 centímetros e altura de 9 centímetros. Qual é a área, em centímetros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "63",
+                "erros": [
+                  {
+                    "valor": "126",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "63: 14 × 9 = 126 e 126 ÷ 2 = 63."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-base-6",
+            "uso": "saida",
+            "enunciado": "Um triângulo tem base de 6 metros e altura de 7 metros. Qual é a área, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "21",
+                "erros": [
+                  {
+                    "valor": "42",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "21: 6 × 7 = 42 e 42 ÷ 2 = 21."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-obtuso",
+            "uso": "saida",
+            "enunciado": "Um triângulo tem base de 6 metros. A ponta de cima fica 5 metros acima de um ponto da reta da base, a 4 metros à direita do fim dela. Qual é a área, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "25",
+                    "erro": "e-base-com-a-parte-de-fora"
+                  }
+                ]
+              }
+            },
+            "explicacao": "15: o triângulo grande, até o pé da altura, é 10 × 5 ÷ 2 = 25; tirando o pedaço de fora, 4 × 5 ÷ 2 = 10, sobram 15."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-altura",
+            "uso": "saida",
+            "enunciado": "Um triângulo tem área de 35 metros quadrados e base de 7 metros. Qual é a altura, em metros?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-inverso-sem-dobro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "10: base vezes altura é o dobro da área, 35 × 2 = 70, e 70 ÷ 7 = 10."
+          }
+        },
+        {
+          "fala": "Agora, três problemas de prova. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-janela",
+            "uso": "pratica",
+            "enunciado": "Uma janela tem 6 vidros retangulares iguais, em 2 fileiras de 3. Adesivos cobrem metade de cada vidro de cima, cortados pela diagonal, e também o vidro do meio de baixo, inteiro. Os adesivos juntos têm 300 centímetros quadrados. Quantos centímetros quadrados de vidro ficam sem adesivo?",
+            "resposta": {
+              "numerica": {
+                "valor": "420",
+                "erros": [
+                  {
+                    "valor": "150",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "420: os adesivos são 5 metades de vidro; cada metade tem 300 ÷ 5 = 60, e o vidro, 120; 6 × 120 = 720, e 720 − 300 = 420.",
+            "referencia": "ref-obmep-2019-n1-q4",
+            "nivel": "base"
+          }
+        },
+        {
+          "fala": "Losango é uma figura de quatro lados iguais, com forma de diamante."
+        },
+        {
+          "pergunta": {
+            "id": "p-ladrilho",
+            "uso": "pratica",
+            "enunciado": "Um ladrilho tem a forma de um losango, de quatro lados iguais. As duas diagonais dele se cruzam no meio, em ângulo reto, e medem 12 e 8 centímetros. Qual é a área do ladrilho, em centímetros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "48",
+                "erros": [
+                  {
+                    "valor": "96",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "48: o losango é metade do retângulo de 12 por 8 que o envolve; 12 × 8 = 96 e 96 ÷ 2 = 48.",
+            "referencia": "ref-obm-2025-n1-q2",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-terreno",
+            "uso": "pratica",
+            "enunciado": "Um terreno retangular de 12 por 8 metros é dividido por duas cercas retas que saem do canto de baixo, à esquerda. Uma vai até o lado direito, num ponto a 3 metros do canto de baixo desse lado; a outra vai até um ponto do lado de cima. O pedaço junto ao lado esquerdo tem 6 metros quadrados a mais que o pedaço junto ao lado de baixo. Qual é a área do pedaço do meio, em metros quadrados?",
+            "resposta": {
+              "numerica": {
+                "valor": "54",
+                "erros": [
+                  {
+                    "valor": "18",
+                    "erro": "e-sem-metade"
+                  }
+                ]
+              }
+            },
+            "explicacao": "54: o pedaço de baixo é metade de 12 por 3, isto é, 18; o da esquerda tem 18 + 6 = 24; o terreno tem 12 × 8 = 96, e 96 − 18 − 24 = 54.",
+            "referencia": "ref-obmep-2019-n1-q11",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

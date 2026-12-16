@@ -1,0 +1,16 @@
+{
+  "descricao": "resposta errada dentro da tolerância do gabarito",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/etapas/1/passos/2/pergunta/resposta/numerica/tolerancia",
+      "valor": "3"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "resposta-numerica",
+      "caminho": "etapas[1].passos[2].pergunta.resposta.numerica.erros[0].valor"
+    }
+  ]
+}

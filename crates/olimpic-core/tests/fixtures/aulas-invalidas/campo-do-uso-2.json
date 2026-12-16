@@ -1,0 +1,20 @@
+{
+  "descricao": "categorias vazias",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/3/passos/1/pergunta/variacao/categorias",
+      "valor": []
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "campo-do-uso",
+      "caminho": "etapas[3].passos[1].pergunta.variacao.categorias"
+    },
+    {
+      "regra": "variacao-cobertura",
+      "caminho": "etapas[3]"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "fase numa prova de fase única",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/fontes/1/fase",
+      "valor": 1
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "prova-invalida",
+      "caminho": "fontes[1].fase"
+    }
+  ]
+}

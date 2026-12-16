@@ -1,0 +1,22 @@
+{
+  "descricao": "referência declarada e nunca usada",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/referencias/-",
+      "valor": {
+        "id": "ref-sobra",
+        "prova": "OBM",
+        "nivel": "Nível 1",
+        "ano": 2020,
+        "observacao": "o"
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-sem-uso",
+      "caminho": "referencias[1]"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "descricao": "âncora que não escreve o problema no quadro",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/etapas/1/passos/1"
+    },
+    {
+      "op": "inserir",
+      "caminho": "/etapas/2/passos/0",
+      "valor": {
+        "escrever": "q-ancora-1"
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "etapa-sem-quadro",
+      "caminho": "etapas[1]"
+    }
+  ]
+}

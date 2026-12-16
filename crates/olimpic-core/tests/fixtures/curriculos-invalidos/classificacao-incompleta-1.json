@@ -1,0 +1,15 @@
+{
+  "descricao": "uma questão da OPM sem classificação",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/classificacao/7"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "classificacao-incompleta",
+      "caminho": "fontes[3].questoes"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "descricao": "sem as práticas p2 e p3: faltam base e variacao",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/etapas/5/passos/5"
+    },
+    {
+      "op": "remover",
+      "caminho": "/etapas/5/passos/4"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "pratica-niveis",
+      "caminho": "etapas[5]"
+    },
+    {
+      "regra": "pratica-niveis",
+      "caminho": "etapas[5]"
+    }
+  ]
+}

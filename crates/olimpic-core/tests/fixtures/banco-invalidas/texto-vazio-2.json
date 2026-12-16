@@ -1,0 +1,16 @@
+{
+  "descricao": "ideia vazia",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/ideia",
+      "valor": ""
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "questoes[0].ideia"
+    }
+  ]
+}

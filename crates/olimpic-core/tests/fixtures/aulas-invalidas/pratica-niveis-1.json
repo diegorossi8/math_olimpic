@@ -1,0 +1,16 @@
+{
+  "descricao": "a tarefa não tem nível extensao (p1 passa a base)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/5/passos/3/pergunta/nivel",
+      "valor": "base"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "pratica-niveis",
+      "caminho": "etapas[5]"
+    }
+  ]
+}

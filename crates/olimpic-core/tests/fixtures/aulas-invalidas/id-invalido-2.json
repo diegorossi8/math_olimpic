@@ -1,0 +1,16 @@
+{
+  "descricao": "id da aula em maiúsculas",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/id",
+      "valor": "Soma"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "id-invalido",
+      "caminho": "id"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "pergunta sem explicação",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/etapas/5/passos/0/pergunta/explicacao",
+      "valor": ""
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "texto-vazio",
+      "caminho": "etapas[5].passos[0].pergunta.explicacao"
+    }
+  ]
+}

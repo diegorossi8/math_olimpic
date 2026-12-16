@@ -1,0 +1,775 @@
+{
+  "versao_formato": 1,
+  "id": "listagem-organizada",
+  "titulo": "Listar em ordem: sem repetir e sem esquecer",
+  "topico": "Contagem por listagem: listagem organizada",
+  "plano": {
+    "ponto_central": "Para contar poucas possibilidades, liste numa ordem fixa (fixe o primeiro, varie o resto, do menor para o maior) e pare quando a ordem acaba; antes de começar, decida se a ordem importa (1 + 2 + 9 e 2 + 1 + 9 são o mesmo jeito?) e se o zero pode vir na frente",
+    "ponto_dificil": "Repetir casos só trocando a ordem; contar 014 como número de três algarismos; esquecer o caso da ponta (o 400, ou nenhuma ficha de 7 pontos); parar a lista antes do fim",
+    "ponto_chave": "Uma tabela com uma coluna por escolha e linhas em ordem crescente, conferida pelo padrão da lista (5, 4, 3, 2, 1) e pelas bordas",
+    "pre_requisito": "Valor posicional e soma dos algarismos (aulas anteriores)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2025-n1-q1",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questao": 1,
+      "observacao": "Só a estrutura: juntar um valor exato com duas peças de valores diferentes; listar pela quantidade das peças maiores, de zero até o máximo. Aqui as peças são fichas de jogo, e o total só fecha para algumas quantidades"
+    },
+    {
+      "id": "ref-canguru-2024-e-q6",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2024,
+      "questao": 6,
+      "observacao": "Só a estrutura: três preços inteiros e diferentes com soma dada; listar os trios em ordem crescente"
+    },
+    {
+      "id": "ref-obm-2023-n1-q4",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "questao": 4,
+      "observacao": "Só a estrutura: contar os números de um intervalo que seguem uma regra de comparação entre algarismos vizinhos, fixando os primeiros algarismos e listando os seguintes. Aqui a regra é outra (o do meio maior que os dois lados) e o intervalo tem duas centenas"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-repete-trocando-a-ordem",
+      "tipo": "conceito",
+      "descricao": "Conta 1 + 2 + 7 e 2 + 1 + 7 como jeitos diferentes, ou trata os dois 1 de 2, 1, 1 como diferentes: 6 em vez de 3",
+      "origem": "Lista todas as ordens sem perguntar se a ordem muda o jeito",
+      "reacao": "Você contou o mesmo caso mais de uma vez. Tire da lista o que fica igual."
+    },
+    {
+      "id": "e-zero-na-frente",
+      "tipo": "conceito",
+      "descricao": "Aceita 014 como número de três algarismos: 21 em vez de 15 para soma 5",
+      "origem": "Escreve algarismos nas três casas sem ver que o primeiro não pode ser 0",
+      "reacao": "Zero na frente não conta: 07 é só o 7. Tire da lista os que começam com 0."
+    },
+    {
+      "id": "e-esquece-a-borda",
+      "tipo": "execucao",
+      "descricao": "Esquece o caso da ponta da lista: o 400 (9 em vez de 10) ou o caso sem fichas de 7 pontos (2 em vez de 3)",
+      "origem": "Para a lista no último caso que lembra, sem testar o primeiro e o último",
+      "reacao": "Falta um caso da ponta da lista. Veja o primeiro e o último casos possíveis."
+    },
+    {
+      "id": "e-para-cedo",
+      "tipo": "verificacao",
+      "descricao": "Para a lista antes do fim: 20 em vez de 21 números de soma 6, ou só os montanha de 200 a 299: 42 em vez de 81",
+      "origem": "Não confere se a lista já cobriu todas as centenas ou todo o intervalo",
+      "reacao": "Sua lista parou antes do fim. Continue até o último caso possível."
+    },
+    {
+      "id": "e-ignora-uma-regra",
+      "tipo": "leitura",
+      "descricao": "Esquece uma condição do enunciado, como preços diferentes: 12 em vez de 7",
+      "origem": "Lê o enunciado de uma vez e guarda só parte das condições",
+      "reacao": "Releia o enunciado: alguma condição ficou de fora da sua lista."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "três algarismos, soma 5: quantos?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "15 números"
+          },
+          {
+            "id": "q-extremos",
+            "texto": "menor 104; maior 500"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "12 como soma de três números, sem ordem: 12 jeitos"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-centena",
+            "texto": "centena 1, 2, 3, 4, 5: 5 + 4 + 3 + 2 + 1 = 15"
+          },
+          {
+            "id": "q-formatos",
+            "texto": "500 | 410 | 320 | 311 | 221: 1 + 4 + 4 + 3 + 3 = 15"
+          },
+          {
+            "id": "q-bordas",
+            "texto": "a lista por centena cai de 1 em 1: 5, 4, 3, 2, 1"
+          },
+          {
+            "id": "q-zero",
+            "texto": "sem 0 na frente: 014 não vale (com ele seriam 21)"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-ordem",
+            "texto": "10 = 1 + 1 + 8 = 1 + 2 + 7 = ... → 8 jeitos"
+          },
+          {
+            "id": "q-var-28",
+            "texto": "maior soma 9 + 9 + 9 = 27 → soma 28: nenhum"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "fixe o primeiro, varie o resto, em ordem crescente; pare quando a ordem acaba"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "antes de contar: a ordem importa? o zero pode vir na frente? confira pelas bordas"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-dois-soma-3",
+            "uso": "verificacao",
+            "enunciado": "Quantos pares de algarismos somam 3, podendo o primeiro ser 0 (como 0 e 3, ou 1 e 2)?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "4: são 0 e 3, 1 e 2, 2 e 1, 3 e 0."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-pares-soma-4",
+            "uso": "verificacao",
+            "enunciado": "Quantos pares de algarismos somam 4, podendo o primeiro ser 0 (como 0 e 4, ou 1 e 3)?",
+            "resposta": {
+              "numerica": {
+                "valor": "5"
+              }
+            },
+            "explicacao": "5: são 0 e 4, 1 e 3, 2 e 2, 3 e 1, 4 e 0."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-soma-1-a-5",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 1 + 2 + 3 + 4 + 5?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "1 + 2 + 3 + 4 + 5 = 15: 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10 e 10 + 5 = 15."
+          }
+        },
+        {
+          "fala": "Guarde 4, 5 e 15: a lista de hoje usa essas peças."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é contar listando, sem repetir e sem esquecer. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Quantos números de três algarismos têm a soma dos algarismos igual a 5?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, faça a lista no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: fixo a centena e listo em ordem. Com centena 1, os outros dois somam 4."
+        },
+        {
+          "fala": "Saem 104, 113, 122, 131 e 140: cinco números. Com a centena 2, os outros dois somam 3: são 4."
+        },
+        {
+          "fala": "Com a centena 3, são 3 números. Com a 4, são 2. Com a 5, só o 500."
+        },
+        {
+          "fala": "Somando as listas: 5 + 4 + 3 + 2 + 1 = 15 números."
+        },
+        {
+          "escrever": "q-centena"
+        },
+        {
+          "fala": "Segundo jeito: olho quais algarismos aparecem. Podem ser 5, 0 e 0: só o 500."
+        },
+        {
+          "fala": "Com 4, 1 e 0 saem 410, 401, 140 e 104. Com 3, 2 e 0 saem outros 4 números."
+        },
+        {
+          "fala": "Com 3, 1 e 1 saem 311, 131 e 113. Com 2, 2 e 1 saem 221, 212 e 122."
+        },
+        {
+          "fala": "Somando os grupos: 1 + 4 + 4 + 3 + 3 = 15. Os dois jeitos deram o mesmo total."
+        },
+        {
+          "escrever": "q-formatos"
+        },
+        {
+          "fala": "Terceiro jeito: conferir pelas bordas. O menor número é 104 e o maior é 500."
+        },
+        {
+          "escrever": "q-extremos"
+        },
+        {
+          "fala": "E a lista por centena cai de 1 em 1: 5, 4, 3, 2, 1. Assim vejo que não falta caso."
+        },
+        {
+          "escrever": "q-bordas"
+        },
+        {
+          "fala": "Cuidado com o zero na frente: 014 não tem três algarismos. Se valesse, seriam 21."
+        },
+        {
+          "escrever": "q-zero"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Segundo exemplo: de quantos jeitos escrever 12 como soma de três números positivos?"
+        },
+        {
+          "fala": "A ordem não importa: 1 + 2 + 9 e 2 + 1 + 9 são o mesmo jeito. Listo do menor ao maior."
+        },
+        {
+          "fala": "Começando com 1: 1 + 1 + 10, 1 + 2 + 9, 1 + 3 + 8, 1 + 4 + 7 e 1 + 5 + 6."
+        },
+        {
+          "fala": "Começando com 2: 2 + 2 + 8, 2 + 3 + 7, 2 + 4 + 6 e 2 + 5 + 5."
+        },
+        {
+          "fala": "Com 3: 3 + 3 + 6 e 3 + 4 + 5. Com 4: só 4 + 4 + 4. São 12 jeitos."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema: números de três algarismos com soma 4."
+        },
+        {
+          "pergunta": {
+            "id": "ex-comeca-com-2",
+            "uso": "verificacao",
+            "enunciado": "Considere os números de três algarismos com soma dos algarismos 4. Quantos deles começam com 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-esquece-a-borda"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: com a centena 2, os outros dois somam 2, e saem 202, 211 e 220."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-total",
+            "uso": "verificacao",
+            "enunciado": "Quantos números de três algarismos têm soma dos algarismos 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "15",
+                    "erro": "e-zero-na-frente"
+                  },
+                  {
+                    "valor": "9",
+                    "erro": "e-esquece-a-borda"
+                  }
+                ]
+              }
+            },
+            "explicacao": "10: com a centena 1 são 4, com a 2 são 3, com a 3 são 2 e com a 4 é 1, e 4 + 3 + 2 + 1 = 10."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-formato-211",
+            "uso": "verificacao",
+            "enunciado": "Quantos números de três algarismos usam exatamente os algarismos 2, 1 e 1?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-repete-trocando-a-ordem"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: são 112, 121 e 211. Os dois 1 são iguais, então trocá-los não cria outro número."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-menor",
+            "uso": "verificacao",
+            "enunciado": "Qual é o menor número de três algarismos com soma dos algarismos 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "103",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-zero-na-frente"
+                  }
+                ]
+              }
+            },
+            "explicacao": "103: o primeiro algarismo é pelo menos 1 e o resto soma 3; o menor resto é 03, e dá 103."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-soma-6",
+            "uso": "variacao",
+            "enunciado": "Quantos números de três algarismos têm soma dos algarismos 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "21",
+                "erros": [
+                  {
+                    "valor": "28",
+                    "erro": "e-zero-na-frente"
+                  },
+                  {
+                    "valor": "20",
+                    "erro": "e-para-cedo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "21: a centena 1 dá 6 números, a 2 dá 5, a 3 dá 4, a 4 dá 3, a 5 dá 2 e a 6 dá 1.",
+            "variacao": {
+              "funcao": "Aplicar a lista por centena a outra soma",
+              "muda": "a soma (4 vira 6)",
+              "permanece": "fixar a centena e listar em ordem",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora a ordem das parcelas deixa de importar. Pense em como listar sem repetir."
+        },
+        {
+          "pergunta": {
+            "id": "v-dez-em-tres",
+            "uso": "variacao",
+            "enunciado": "De quantos jeitos dá para escrever 10 como soma de três números inteiros positivos, sem importar a ordem?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "36",
+                    "erro": "e-repete-trocando-a-ordem"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8: 1 + 1 + 8, 1 + 2 + 7, 1 + 3 + 6, 1 + 4 + 5, 2 + 2 + 6, 2 + 3 + 5, 2 + 4 + 4 e 3 + 3 + 4.",
+            "variacao": {
+              "funcao": "Contar somas em que a ordem não importa",
+              "muda": "de números com algarismos para parcelas sem ordem",
+              "permanece": "listar do menor para o maior",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-ordem"
+        },
+        {
+          "fala": "Agora uma soma bem mais alta. Confira se ela é possível."
+        },
+        {
+          "pergunta": {
+            "id": "v-soma-28",
+            "uso": "variacao",
+            "enunciado": "Quantos números de três algarismos têm soma dos algarismos 28?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "1"
+                  },
+                  {
+                    "texto": "Nenhum: a maior soma é 9 + 9 + 9 = 27"
+                  },
+                  {
+                    "texto": "3"
+                  },
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "10"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Nenhum: a maior soma é 9 + 9 + 9 = 27, e 28 passa disso.",
+            "variacao": {
+              "funcao": "Mostrar que a soma pedida é impossível",
+              "muda": "a soma sobe para além do máximo",
+              "permanece": "olhar o maior valor que os algarismos permitem",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-28"
+        },
+        {
+          "fala": "Agora uma soma que fica na ponta de tudo o que é possível."
+        },
+        {
+          "pergunta": {
+            "id": "v-soma-27",
+            "uso": "variacao",
+            "enunciado": "Quantos números de três algarismos têm soma dos algarismos 27?",
+            "resposta": {
+              "numerica": {
+                "valor": "1"
+              }
+            },
+            "explicacao": "1: só o 999, porque 9 + 9 + 9 = 27 e qualquer algarismo menor tira da soma.",
+            "variacao": {
+              "funcao": "Ver o caso da ponta da lista",
+              "muda": "a soma é a maior possível",
+              "permanece": "olhar o primeiro e o último caso",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho de volta: dado quantos números existem, você acha a soma."
+        },
+        {
+          "pergunta": {
+            "id": "v-menor-soma-com-10",
+            "uso": "variacao",
+            "enunciado": "Para qual soma dos algarismos existem exatamente 10 números de três algarismos? Dê a menor soma.",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "4: a soma 4 tem 10 números (4 + 3 + 2 + 1), e as somas 1, 2 e 3 têm 1, 3 e 6.",
+            "variacao": {
+              "funcao": "Inverter: dado o total, achar a soma",
+              "muda": "o que se pede (de contar para achar a soma)",
+              "permanece": "listar por centena",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral para qualquer soma de 1 a 9."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Para uma soma S de 1 a 9, quantos números de três algarismos têm soma dos algarismos S?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "S × S"
+                  },
+                  {
+                    "texto": "S + 1"
+                  },
+                  {
+                    "texto": "A soma dos números de 1 até S"
+                  },
+                  {
+                    "texto": "3 × S"
+                  },
+                  {
+                    "texto": "A soma dos números de 1 até o número seguinte a S",
+                    "erro": "e-zero-na-frente"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "A soma dos números de 1 até S: a centena 1 dá S números, a 2 dá S − 1, e assim até a centena S, que dá 1.",
+            "variacao": {
+              "funcao": "Generalizar a contagem por centena",
+              "muda": "a soma vira qualquer S de 1 a 9",
+              "permanece": "fixar a centena e somar as listas",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: fixe o primeiro, varie o resto e liste do menor para o maior, até a ordem acabar."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Antes de contar, pergunte: a ordem importa? O zero pode vir na frente? Confira pelas bordas."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-soma-2",
+            "uso": "verificacao",
+            "enunciado": "Quantos números de três algarismos têm soma dos algarismos 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-zero-na-frente"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: são 101, 110 e 200. Com o zero na frente haveria também 002, 011 e 020, que não valem."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-soma-7",
+            "uso": "saida",
+            "enunciado": "Quantos números de três algarismos têm soma dos algarismos 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "28",
+                "erros": [
+                  {
+                    "valor": "36",
+                    "erro": "e-zero-na-frente"
+                  }
+                ]
+              }
+            },
+            "explicacao": "28: a centena 1 dá 7 números, a 2 dá 6, e assim até a centena 7, que dá 1: 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-nove-em-tres",
+            "uso": "saida",
+            "enunciado": "De quantos jeitos dá para escrever 9 como soma de três números inteiros positivos, sem importar a ordem?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "28",
+                    "erro": "e-repete-trocando-a-ordem"
+                  }
+                ]
+              }
+            },
+            "explicacao": "7: 1 + 1 + 7, 1 + 2 + 6, 1 + 3 + 5, 1 + 4 + 4, 2 + 2 + 5, 2 + 3 + 4 e 3 + 3 + 3."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-moedas",
+            "uso": "saida",
+            "enunciado": "Com moedas de 10 e de 25 centavos, de quantos jeitos dá para formar exatamente 1 real?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-esquece-a-borda"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: 4 moedas de 25, ou 2 de 25 e 5 de 10, ou 10 moedas de 10. Não esqueça o caso sem moedas de 25."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP, do Canguru e da OBM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-fichas",
+            "uso": "pratica",
+            "enunciado": "Num jogo da escola, a Rita tem muitas fichas de 4 pontos e de 7 pontos. De quantos jeitos ela pode juntar exatamente 60 pontos, usando só essas fichas?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-esquece-a-borda"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: com 0, 4 ou 8 fichas de 7 pontos sobram 60, 32 ou 4 pontos, e as fichas de 4 completam com 15, 8 ou 1 fichas.",
+            "referencia": "ref-obmep-2025-n1-q1",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-tres-precos",
+            "uso": "pratica",
+            "enunciado": "A Sol pagou 12 reais por três brinquedos de preços diferentes, todos com um número inteiro de reais. Quantas listas de três preços são possíveis, sem importar a ordem?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-ignora-uma-regra"
+                  }
+                ]
+              }
+            },
+            "explicacao": "7: 1, 2 e 9; 1, 3 e 8; 1, 4 e 7; 1, 5 e 6; 2, 3 e 7; 2, 4 e 6; 3, 4 e 5. Preços iguais não valem.",
+            "referencia": "ref-canguru-2024-e-q6",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-montanha",
+            "uso": "pratica",
+            "enunciado": "Um número de três algarismos é montanha quando o algarismo do meio é maior que o da centena e maior que o da unidade. Por exemplo, 372 é montanha, mas 327 não é. Quantos números montanha há de 200 a 399?",
+            "resposta": {
+              "numerica": {
+                "valor": "81",
+                "erros": [
+                  {
+                    "valor": "42",
+                    "erro": "e-para-cedo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "81: com a centena 2, o do meio vai de 3 a 9 e a unidade tem tantas opções quanto ele, 42 no total; com a 3, o do meio vai de 4 a 9, 39. 42 + 39 = 81.",
+            "referencia": "ref-obm-2023-n1-q4",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

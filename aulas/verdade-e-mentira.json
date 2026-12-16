@@ -1,0 +1,956 @@
+{
+  "versao_formato": 1,
+  "id": "verdade-e-mentira",
+  "titulo": "Verdade e mentira: supor um caso e testar",
+  "topico": "Lógica e dedução: verdade e mentira",
+  "plano": {
+    "ponto_central": "Quando não se sabe quem mente, suponha um caso de cada vez, conte as frases verdadeiras e fique só com o caso que obedece à condição",
+    "ponto_dificil": "Avaliar cada frase naquele caso (o culpado também pode dizer a verdade) e conferir todos os casos antes de responder",
+    "ponto_chave": "Duas frases que se contradizem têm exatamente uma verdadeira; se só uma frase é verdadeira, todas as outras são mentira",
+    "pre_requisito": "Ler frases com 'não'; uma frase e o seu contrário não valem juntas; contar casos"
+  },
+  "referencias": [
+    {
+      "id": "ref-canguru-2023-e-q20",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2023,
+      "questao": 20,
+      "observacao": "Só a estrutura: cinco relógios, um certo, um adiantado e um atrasado na mesma quantidade e dois parados; supor cada um como o certo e testar"
+    },
+    {
+      "id": "ref-obmep-2019-n1-q18",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "fase": 1,
+      "questao": 18,
+      "observacao": "Só a estrutura: uma fila de três em que se conhece o primeiro e o último, mas não o do meio; separar os dois casos do meio e ver o que vale nos dois"
+    },
+    {
+      "id": "ref-obmep-2025-n1-q20",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questao": 20,
+      "observacao": "Só a estrutura: pessoas em fila, cada uma diz uma de duas frases sobre quem ganhou, e só uma diz a verdade; descobrir onde o vencedor pode estar"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-acredita-em-quem-acusa",
+      "tipo": "estrategia",
+      "descricao": "Aceita a primeira acusação sem testar: diz que foi o Caio só porque a Bia o acusou, e eram 3 verdades",
+      "origem": "Acha que quem acusa fala a verdade e não testa os outros suspeitos",
+      "reacao": "Uma acusação pode ser mentira. Teste cada suspeito e conte as frases verdadeiras."
+    },
+    {
+      "id": "e-troca-condicao",
+      "tipo": "leitura",
+      "descricao": "Lê \"só um diz a verdade\" como \"só um mente\": responde o Caio (3 verdades) no lugar do Edu (1 verdade)",
+      "origem": "Lê depressa e confunde verdades com mentiras na condição do problema",
+      "reacao": "Releia a condição: é só um que diz a verdade, ou só um que mente? Conte a certa."
+    },
+    {
+      "id": "e-culpado-mente",
+      "tipo": "conceito",
+      "descricao": "Acha que o culpado sempre mente: conta 2 frases falsas onde havia 1, porque conta a do culpado como falsa",
+      "origem": "Mistura ser culpado com mentir: o culpado pode dizer uma frase verdadeira",
+      "reacao": "O culpado também pode falar a verdade. Avalie a frase dele no caso, como as outras."
+    },
+    {
+      "id": "e-para-no-primeiro",
+      "tipo": "verificacao",
+      "descricao": "Para no primeiro caso que parece servir e não confere os outros: responde só a primeira criança, sem testar se a sexta também serve",
+      "origem": "Não testa todos os casos antes de responder",
+      "reacao": "Confira todos os casos antes de responder: um que serve não prova que os outros servem."
+    },
+    {
+      "id": "e-frase-sobre-si",
+      "tipo": "conceito",
+      "descricao": "Esquece que \"Não fui eu\" e \"Eu sou mentiroso\" falam de quem diz a frase: acha que o culpado diz a verdade ao negar",
+      "origem": "Lê a frase como se fosse de outra pessoa, e não de quem a diz",
+      "reacao": "Veja quem diz a frase: ela fala de quem fala. Teste com essa pessoa."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-problema",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "Bia: foi o Caio. Caio: foi o Davi."
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "Davi: o Caio mente. Edu: não fui eu. Só um diz a verdade."
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "Fábio: nós dois mentimos"
+          },
+          {
+            "id": "q-exemplo-3",
+            "texto": "Fábio mente → Gil diz a verdade"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-supor-culpado",
+            "texto": "verdades: Bia 2, Caio 3, Davi 2, Edu 1 → Edu"
+          },
+          {
+            "id": "q-supor-verdade",
+            "texto": "só o Davi diz a verdade → foi o Edu"
+          },
+          {
+            "id": "q-contradicao",
+            "texto": "Caio e Davi se contradizem: uma verdade → Bia e Edu mentem → Edu"
+          },
+          {
+            "id": "q-resposta",
+            "texto": "Os três jeitos dão o mesmo culpado: o Edu"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-so-um-mente",
+            "texto": "só um mente → Caio"
+          },
+          {
+            "id": "q-var-todos-mentem",
+            "texto": "todos mentem: impossível"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "suponha um caso, conte as verdades, fique com o que bate"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "duas frases que se contradizem: exatamente uma é verdadeira"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três perguntas."
+        },
+        {
+          "pergunta": {
+            "id": "r-quatro-casos",
+            "uso": "verificacao",
+            "enunciado": "Há 4 suspeitos e um só culpado. Quantos casos você precisa testar?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "4 casos: um para cada suspeito. Em cada caso, você conta as frases verdadeiras."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-tres-falsas",
+            "uso": "verificacao",
+            "enunciado": "Quatro frases, e só uma é verdadeira. Quantas são falsas?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "1",
+                    "erro": "e-troca-condicao"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4 − 1 = 3 frases falsas: as que sobram quando se tira a única verdadeira."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-nao-fui-eu",
+            "uso": "verificacao",
+            "enunciado": "O culpado diz: \"Não fui eu.\" Essa frase é verdadeira ou falsa?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Verdadeira",
+                    "erro": "e-frase-sobre-si"
+                  },
+                  {
+                    "texto": "Falsa"
+                  },
+                  {
+                    "texto": "Depende de quem ouviu"
+                  },
+                  {
+                    "texto": "Verdadeira só se ele for mentiroso"
+                  },
+                  {
+                    "texto": "Nenhuma das duas"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Falsa: o culpado é quem fala, então dizer que não foi ele não é verdade."
+          }
+        },
+        {
+          "fala": "Guarde 4 casos, 3 frases falsas e o culpado que nega: são as peças do problema de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é verdade e mentira: sem saber quem mente, a gente supõe um caso e testa."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Alguém comeu o bolo. A Bia diz: \"Foi o Caio.\" O Caio diz: \"Foi o Davi.\""
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "O Davi diz: \"O Caio está mentindo.\" O Edu diz: \"Não fui eu.\" Só um deles diz a verdade."
+        },
+        {
+          "fala": "Quem comeu o bolo? Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, use o rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: supor o culpado. Para cada suspeito, conto as frases verdadeiras."
+        },
+        {
+          "fala": "Se foi a Bia, só o Davi e o Edu dizem a verdade: 2 frases. Se foi o Caio, são 3."
+        },
+        {
+          "fala": "Se foi o Davi, são 2. Se foi o Edu, só o Davi diz a verdade: 1 frase."
+        },
+        {
+          "fala": "Bia 2, Caio 3, Davi 2, Edu 1. Só o Edu dá 1 frase verdadeira, então foi o Edu."
+        },
+        {
+          "escrever": "q-supor-culpado"
+        },
+        {
+          "fala": "Segundo jeito: supor quem diz a verdade. Se só a Bia diz a verdade, foi o Caio."
+        },
+        {
+          "fala": "Mas aí o Edu também diz a verdade, e já seriam duas verdades. Esse caso não serve."
+        },
+        {
+          "fala": "Se só o Caio diz a verdade, foi o Davi, e o Edu também diz a verdade. Também não serve."
+        },
+        {
+          "fala": "Se só o Davi diz a verdade, o Caio mente: não foi o Davi. A Bia mente: não foi o Caio."
+        },
+        {
+          "fala": "O Edu mente, então foi o Edu. Esse caso serve: só o Davi diz a verdade."
+        },
+        {
+          "fala": "E se só o Edu diz a verdade? O Davi mente, então o Caio diz a verdade. Não serve."
+        },
+        {
+          "escrever": "q-supor-verdade"
+        },
+        {
+          "fala": "Terceiro jeito: frases que se contradizem. O Davi diz que o Caio mente."
+        },
+        {
+          "fala": "Então uma das duas é verdadeira: ou o Caio diz a verdade, ou ele mente e o Davi acerta."
+        },
+        {
+          "fala": "Essa já é a única verdade. A Bia e o Edu mentem, e o Edu mentir quer dizer que foi ele."
+        },
+        {
+          "escrever": "q-contradicao"
+        },
+        {
+          "fala": "Os três jeitos dão o mesmo culpado. Importa testar, e não acreditar na primeira acusação."
+        },
+        {
+          "escrever": "q-resposta"
+        },
+        {
+          "fala": "Agora o contrário. E se só um mentisse? O culpado teria 3 frases verdadeiras: o Caio."
+        },
+        {
+          "fala": "Pela contradição: a única mentira é do Caio ou do Davi."
+        },
+        {
+          "fala": "Então a Bia diz a verdade, e foi o Caio."
+        },
+        {
+          "fala": "Segundo exemplo, numa ilha: cada morador sempre diz a verdade ou sempre mente."
+        },
+        {
+          "fala": "O Fábio diz, falando dele e do Gil: \"Nós dois somos mentirosos.\""
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Se o Fábio dissesse a verdade, seria mentiroso, e isso é impossível. Então ele mente."
+        },
+        {
+          "fala": "A frase dele é falsa: os dois não são mentirosos. Logo o Gil diz a verdade."
+        },
+        {
+          "escrever": "q-exemplo-3"
+        },
+        {
+          "fala": "Agora é a sua vez, num problema novo: o vaso quebrado."
+        },
+        {
+          "pergunta": {
+            "id": "ex-par-contrario",
+            "uso": "verificacao",
+            "enunciado": "Um vaso quebrou, e foi um destes quatro: Lara, Nino, Rita ou Tito. Lara diz: \"Foi a Rita.\" Nino diz: \"Foi o Tito.\" Rita diz: \"O Nino está mentindo.\" Tito diz: \"Não foi a Lara.\" Quais duas frases se contradizem: quando uma é verdadeira, a outra é falsa, seja quem for o culpado?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "A da Lara e a do Nino"
+                  },
+                  {
+                    "texto": "A do Nino e a da Rita"
+                  },
+                  {
+                    "texto": "A da Lara e a do Tito"
+                  },
+                  {
+                    "texto": "A da Rita e a do Tito"
+                  },
+                  {
+                    "texto": "A do Nino e a do Tito"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "A do Nino e a da Rita: se o Nino diz a verdade, a Rita erra ao dizer que ele mente, e vice-versa."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-falsas-se-fosse-a-rita",
+            "uso": "verificacao",
+            "enunciado": "Um vaso quebrou, e foi um destes quatro: Lara, Nino, Rita ou Tito. Lara diz: \"Foi a Rita.\" Nino diz: \"Foi o Tito.\" Rita diz: \"O Nino está mentindo.\" Tito diz: \"Não foi a Lara.\" Suponha que foi a Rita. Quantas frases seriam falsas?",
+            "resposta": {
+              "numerica": {
+                "valor": "1",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-culpado-mente"
+                  },
+                  {
+                    "valor": "3",
+                    "erro": "e-troca-condicao"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Com a Rita culpada, só a frase do Nino é falsa: 1 frase. As outras 3 são verdadeiras, até a da Rita."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-quem-quebrou",
+            "uso": "verificacao",
+            "enunciado": "Um vaso quebrou, e foi um destes quatro: Lara, Nino, Rita ou Tito. Lara diz: \"Foi a Rita.\" Nino diz: \"Foi o Tito.\" Rita diz: \"O Nino está mentindo.\" Tito diz: \"Não foi a Lara.\" Só um deles diz a verdade. Quem quebrou o vaso?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O Tito",
+                    "erro": "e-acredita-em-quem-acusa"
+                  },
+                  {
+                    "texto": "A Lara"
+                  },
+                  {
+                    "texto": "O Nino"
+                  },
+                  {
+                    "texto": "A Rita",
+                    "erro": "e-troca-condicao"
+                  },
+                  {
+                    "texto": "Não dá para saber"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "A Lara quebrou o vaso: com ela culpada, só a frase da Rita é verdadeira. Com os outros há 2 ou 3."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-so-um-mente",
+            "uso": "verificacao",
+            "enunciado": "Um vaso quebrou, e foi um destes quatro: Lara, Nino, Rita ou Tito. Lara diz: \"Foi a Rita.\" Nino diz: \"Foi o Tito.\" Rita diz: \"O Nino está mentindo.\" Tito diz: \"Não foi a Lara.\" Suponha que só um deles mente e os outros três dizem a verdade. Quem quebrou o vaso?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "A Lara",
+                    "erro": "e-troca-condicao"
+                  },
+                  {
+                    "texto": "O Nino"
+                  },
+                  {
+                    "texto": "A Rita"
+                  },
+                  {
+                    "texto": "O Tito"
+                  },
+                  {
+                    "texto": "Nenhum: é impossível"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "A Rita quebrou o vaso: só com ela são 3 frases verdadeiras e 1 falsa, a do Nino."
+          }
+        },
+        {
+          "fala": "Conferindo o vaso: com 1 verdade foi a Lara, e com 3 verdades foi a Rita."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-outra-historia",
+            "uso": "variacao",
+            "enunciado": "Sumiu um livro, e foi um destes quatro: Olga, Paulo, Sara ou Ulisses. Olga diz: \"O Paulo está mentindo.\" Paulo diz: \"Foi a Sara.\" Sara diz: \"Não fui eu.\" Ulisses diz: \"Foi o Paulo.\" Só um deles diz a verdade. Quem pegou o livro?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "A Olga"
+                  },
+                  {
+                    "texto": "O Paulo",
+                    "erro": "e-troca-condicao"
+                  },
+                  {
+                    "texto": "A Sara"
+                  },
+                  {
+                    "texto": "O Ulisses"
+                  },
+                  {
+                    "texto": "Nenhum: é impossível"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "A Sara pegou o livro: com ela culpada, só a frase do Paulo é verdadeira.",
+            "variacao": {
+              "funcao": "Aplicar o teste de casos a outra história",
+              "muda": "a história (um livro sumiu) e as frases",
+              "permanece": "só um diz a verdade e o teste de cada suspeito",
+              "categorias": [
+                "padrao",
+                "mudanca_de_contexto"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-ilha",
+            "uso": "variacao",
+            "enunciado": "Numa ilha, cada morador sempre diz a verdade ou sempre mente. O Hugo diz: \"O Ivo é mentiroso.\" O Ivo diz: \"Nós dois somos do mesmo tipo.\" Quem diz a verdade?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O Hugo mente e o Ivo diz a verdade"
+                  },
+                  {
+                    "texto": "Os dois dizem a verdade"
+                  },
+                  {
+                    "texto": "O Hugo diz a verdade e o Ivo mente"
+                  },
+                  {
+                    "texto": "Os dois mentem"
+                  },
+                  {
+                    "texto": "Nenhum: não há resposta"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "O Hugo diz a verdade e o Ivo mente: só essa combinação deixa cada frase certa para quem a diz.",
+            "variacao": {
+              "funcao": "Testar as quatro combinações de quem diz a verdade",
+              "muda": "o cenário: não há culpado, e sim verazes e mentirosos",
+              "permanece": "supor um caso e conferir a frase de cada um",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-todos-mentem",
+            "uso": "variacao",
+            "enunciado": "Alguém comeu o bolo, e foi um destes quatro: Bia, Caio, Davi ou Edu. Bia diz: \"Foi o Caio.\" Caio diz: \"Foi o Davi.\" Davi diz: \"O Caio está mentindo.\" Edu diz: \"Não fui eu.\" Suponha que todos mentem. Quem comeu o bolo?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O Edu"
+                  },
+                  {
+                    "texto": "O Caio"
+                  },
+                  {
+                    "texto": "A Bia"
+                  },
+                  {
+                    "texto": "O Davi"
+                  },
+                  {
+                    "texto": "Nenhum: o Caio e o Davi não podem mentir juntos"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Nenhum: o Caio e o Davi não podem mentir juntos, pois uma das duas frases é sempre verdadeira.",
+            "variacao": {
+              "funcao": "Mostrar que um caso é impossível",
+              "muda": "a condição: todos mentem, e não só um diz a verdade",
+              "permanece": "a história do bolo e as quatro frases",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: o Caio e o Davi se contradizem e nunca mentem juntos. Por isso é impossível."
+        },
+        {
+          "escrever": "q-var-todos-mentem"
+        },
+        {
+          "pergunta": {
+            "id": "v-duas-verdades",
+            "uso": "variacao",
+            "enunciado": "Alguém comeu o bolo, e foi um destes quatro: Bia, Caio, Davi ou Edu. Bia diz: \"Foi o Caio.\" Caio diz: \"Foi o Davi.\" Davi diz: \"O Caio está mentindo.\" Edu diz: \"Não fui eu.\" Agora exatamente dois deles dizem a verdade. Quem comeu o bolo?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "A Bia",
+                    "erro": "e-para-no-primeiro"
+                  },
+                  {
+                    "texto": "O Davi"
+                  },
+                  {
+                    "texto": "O Caio"
+                  },
+                  {
+                    "texto": "Não dá para saber: pode ter sido a Bia ou o Davi"
+                  },
+                  {
+                    "texto": "Nenhum: é impossível"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Não dá para saber: pode ter sido a Bia ou o Davi, pois os dois casos deixam 2 frases verdadeiras.",
+            "variacao": {
+              "funcao": "Conferir todos os casos quando mais de um serve",
+              "muda": "a condição: exatamente dois dizem a verdade",
+              "permanece": "a história do bolo e as quatro frases",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-para-ser-o-caio",
+            "uso": "variacao",
+            "enunciado": "Alguém comeu o bolo, e foi um destes quatro: Bia, Caio, Davi ou Edu. Bia diz: \"Foi o Caio.\" Caio diz: \"Foi o Davi.\" Davi diz: \"O Caio está mentindo.\" Edu diz: \"Não fui eu.\" Quantas frases teriam de ser verdadeiras para o culpado ser o Caio?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "1",
+                    "erro": "e-troca-condicao"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Com o Caio culpado, só a frase dele é falsa, então 3 frases são verdadeiras. Nenhum outro culpado dá 3.",
+            "variacao": {
+              "funcao": "Inverter: dado o culpado, achar quantas verdades",
+              "muda": "o que se pede: a quantidade de verdades, e o culpado passa a ser dado",
+              "permanece": "a história do bolo e as quatro frases",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: com o Caio culpado, são 3 verdades. Por isso, se só um mente, o culpado é o Caio."
+        },
+        {
+          "escrever": "q-var-so-um-mente"
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Quando uma frase diz que outra frase é mentira, quantas das duas são verdadeiras?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "As duas"
+                  },
+                  {
+                    "texto": "Nenhuma"
+                  },
+                  {
+                    "texto": "Exatamente uma"
+                  },
+                  {
+                    "texto": "Pelo menos uma, talvez as duas"
+                  },
+                  {
+                    "texto": "Depende de quem é o culpado"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Exatamente uma: se a primeira é verdadeira, a outra é falsa; se a primeira é falsa, a outra é verdadeira.",
+            "variacao": {
+              "funcao": "Generalizar a regra das frases que se contradizem",
+              "muda": "o contexto: qualquer par de frases em que uma chama a outra de mentira",
+              "permanece": "a ideia de testar a frase nos dois casos",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        },
+        {
+          "fala": "Em toda variação o caminho é o mesmo: supor, contar as verdades e conferir os casos."
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: quando ninguém sabe quem mente, suponha um caso e conte as verdades."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Duas frases que se contradizem têm exatamente uma verdadeira. E confira todos os casos."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-tres-suspeitos",
+            "uso": "verificacao",
+            "enunciado": "Um desenho sumiu da parede, e foi um destes três: Duda, Enzo ou Juca. Duda diz: \"Fui eu.\" Enzo diz: \"Não fui eu.\" Juca diz: \"Foi a Duda.\" Só um deles diz a verdade. Quem foi?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "A Duda",
+                    "erro": "e-acredita-em-quem-acusa"
+                  },
+                  {
+                    "texto": "O Enzo"
+                  },
+                  {
+                    "texto": "O Juca"
+                  },
+                  {
+                    "texto": "Nenhum: é impossível"
+                  },
+                  {
+                    "texto": "Não dá para saber"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "O Juca é o culpado: com ele, só a frase do Enzo é verdadeira. Com a Duda são 3, e com o Enzo, nenhuma."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-quem-apagou",
+            "uso": "saida",
+            "enunciado": "Alguém apagou o quadro, e foi um destes quatro: Rafa, Sol, Téo ou Vivi. Rafa diz: \"Não foi o Téo.\" Sol diz: \"Foi a Vivi.\" Téo diz: \"A Sol está mentindo.\" Vivi diz: \"Foi o Rafa.\" Só um deles diz a verdade. Quem apagou o quadro?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O Rafa",
+                    "erro": "e-troca-condicao"
+                  },
+                  {
+                    "texto": "A Sol"
+                  },
+                  {
+                    "texto": "O Téo"
+                  },
+                  {
+                    "texto": "A Vivi",
+                    "erro": "e-acredita-em-quem-acusa"
+                  },
+                  {
+                    "texto": "Nenhum: é impossível",
+                    "erro": "e-culpado-mente"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "O Téo apagou o quadro: com ele, só a frase dele é verdadeira. Com os outros há 2 ou 3 verdades."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-se-fosse-o-rafa",
+            "uso": "saida",
+            "enunciado": "Alguém apagou o quadro, e foi um destes quatro: Rafa, Sol, Téo ou Vivi. Rafa diz: \"Não foi o Téo.\" Sol diz: \"Foi a Vivi.\" Téo diz: \"A Sol está mentindo.\" Vivi diz: \"Foi o Rafa.\" Se tivesse sido o Rafa, quantas frases seriam verdadeiras?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-culpado-mente"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Com o Rafa culpado, são verdadeiras as frases do Rafa, do Téo e da Vivi: 3 frases."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-eu-minto",
+            "uso": "saida",
+            "enunciado": "Numa ilha, cada morador sempre diz a verdade ou sempre mente. Quem pode dizer: \"Eu sou mentiroso.\"?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Só os mentirosos",
+                    "erro": "e-frase-sobre-si"
+                  },
+                  {
+                    "texto": "Só os que dizem a verdade"
+                  },
+                  {
+                    "texto": "Todos os moradores"
+                  },
+                  {
+                    "texto": "Metade dos moradores"
+                  },
+                  {
+                    "texto": "Nenhum morador da ilha"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Nenhum morador da ilha diz isso: um veraz estaria mentindo, e um mentiroso estaria dizendo a verdade."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-relogios",
+            "uso": "pratica",
+            "enunciado": "Cinco relógios de uma oficina marcam 3 horas, 4 horas, 5 horas, 9 horas e 11 horas. Um está certo, um está 1 hora adiantado, um está 1 hora atrasado e dois estão parados. Que horas são?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-para-no-primeiro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Se o certo marca 4 horas, o adiantado marca 5 e o atrasado marca 3, e os três estão na lista. Só o 4 serve.",
+            "referencia": "ref-canguru-2023-e-q20",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-potes",
+            "uso": "pratica",
+            "enunciado": "Cinco potes estão em fila. O primeiro tem tampa e o quinto não tem. Dos outros três potes não se sabe nada. O que é certo?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O pote do meio tem tampa",
+                    "erro": "e-para-no-primeiro"
+                  },
+                  {
+                    "texto": "Exatamente um pote com tampa está logo antes de um pote sem tampa"
+                  },
+                  {
+                    "texto": "Pelo menos um pote com tampa está logo antes de um pote sem tampa"
+                  },
+                  {
+                    "texto": "Há pelo menos dois potes com tampa"
+                  },
+                  {
+                    "texto": "Os três potes do meio são iguais"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Pelo menos um pote com tampa está logo antes de um pote sem tampa: indo do primeiro ao quinto, a tampa acaba em algum ponto.",
+            "referencia": "ref-obmep-2019-n1-q18",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-moeda-na-fila",
+            "uso": "pratica",
+            "enunciado": "Seis crianças estão em fila, e uma delas esconde uma moeda. Cada criança diz uma destas frases: \"Não estou com a moeda\" ou \"A moeda está com alguém do meu lado\". Só uma das seis diz a verdade. Com quem pode estar a moeda?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Só com a primeira criança",
+                    "erro": "e-para-no-primeiro"
+                  },
+                  {
+                    "texto": "Com uma das quatro crianças do meio"
+                  },
+                  {
+                    "texto": "Com uma das duas crianças das pontas"
+                  },
+                  {
+                    "texto": "Só com a terceira criança"
+                  },
+                  {
+                    "texto": "Com a primeira, a terceira ou a sexta criança"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Com uma das duas crianças das pontas, a primeira ou a sexta: quem está ao lado da moeda sempre diz a verdade, e só pode haver um vizinho.",
+            "referencia": "ref-obmep-2025-n1-q20",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

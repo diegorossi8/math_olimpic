@@ -1,0 +1,735 @@
+{
+  "versao_formato": 1,
+  "id": "tabelas-e-media",
+  "titulo": "Tabelas e média: dividir igualmente",
+  "topico": "Tabelas, gráficos e média: ler dados, calcular a média e igualar quantidades",
+  "plano": {
+    "ponto_central": "A média é a soma dividida pela quantidade. É o valor que cada um teria se tudo fosse juntado e dividido igualmente. Por isso a soma é média × quantidade. Numa tabela, primeiro se acha a linha e a coluna, depois se faz a conta",
+    "ponto_dificil": "Esquecer o zero na quantidade (150 ÷ 4); dar a soma em vez da média; fazer a média das médias de grupos de tamanhos diferentes; na meta, dar a soma inteira sem tirar o que já se tem",
+    "ponto_chave": "Igualar (tirar dos maiores e dar aos menores); chutar um valor e corrigir pelo que sobra ou falta; a soma é média × quantidade",
+    "pre_requisito": "A aula numeros-decimais e somar e dividir (bloco 1)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2023-n1-q2",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 1,
+      "questao": 2,
+      "observacao": "Só a estrutura: uma tabela de preços de produtos em lojas diferentes; acha-se o preço na linha e na coluna certas antes de somar. Na questão, duas pessoas compram calça e camisa em três lojas, e pede-se a diferença dos gastos. Na aula, duas cantinas, e uma pessoa escolhe a mais barata para cada item"
+    },
+    {
+      "id": "ref-canguru-2025-e-q10",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2025,
+      "questao": 10,
+      "observacao": "Só a estrutura: quantidades diferentes juntadas e repartidas igualmente; cada um fica com a média, o total dividido pelo número de pessoas. Na questão, biscoitos em três pratos e uma bandeja que sobra, e pede-se quanto um ganha. Na aula, quatro amigos, e pede-se o que um deles tinha antes (o caminho inverso)"
+    },
+    {
+      "id": "ref-opm-2022-q1",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2022,
+      "questao": 1,
+      "observacao": "Só a estrutura: média de pontos por jogo (pontos ÷ jogos) com jogos que ainda faltam; quantos pontos os jogos que faltam podem somar. Na questão, times de um campeonato, com a média de três temporadas e a maior e a menor média possíveis. Na aula, o menor número de vitórias para chegar a uma média"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-esquece-o-zero",
+      "tipo": "execucao",
+      "descricao": "Não conta o zero na quantidade que divide (ex.: 37,5 em vez de 30 para 28, 45, 0, 37 e 40)",
+      "origem": "Acha que uma rodada ou um dia sem nada não entra na média",
+      "reacao": "O zero também é um resultado: conte-o na quantidade que divide a soma."
+    },
+    {
+      "id": "e-soma-sem-dividir",
+      "tipo": "execucao",
+      "descricao": "Dá a soma em vez da média (ex.: 150 em vez de 30)",
+      "origem": "Para depois de somar e não divide pela quantidade",
+      "reacao": "Essa é a soma; a média é a soma dividida pela quantidade."
+    },
+    {
+      "id": "e-media-das-medias",
+      "tipo": "conceito",
+      "descricao": "Faz a média das médias de grupos de tamanhos diferentes (ex.: 7,5 em vez de 8 para 10 alunos com média 6 e 20 com média 9)",
+      "origem": "Acha que cada grupo conta igual, não importa o tamanho",
+      "reacao": "Grupos de tamanhos diferentes pesam diferente: some tudo e divida pelo total."
+    },
+    {
+      "id": "e-meta-sem-tirar",
+      "tipo": "conceito",
+      "descricao": "Dá a soma que a média pede, sem tirar o que já se tem (ex.: 192 em vez de 42)",
+      "origem": "Acha que a soma pedida é a resposta, e esquece o que já foi somado",
+      "reacao": "Essa é a soma que a média pede: tire dela o que já se tem."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "pontos: 12, 0, 15, 9, 14"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "média 10"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "média 11 em 6: 66 − 50 = 16"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "10 com 7 e 30 com 9: 340 ÷ 40 = 8,5"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-soma",
+            "texto": "27 + 23 = 50; 50 ÷ 5 = 10"
+          },
+          {
+            "id": "q-igualar",
+            "texto": "sobram 2 + 5 + 4 = 11; faltam 10 + 1 = 11"
+          },
+          {
+            "id": "q-chute",
+            "texto": "chute 12: faltam 10; 10 ÷ 5 = 2; 12 − 2 = 10"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "o zero conta: 50 ÷ 4 não"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-grupos",
+            "texto": "média de grupos ≠ média das médias"
+          },
+          {
+            "id": "q-var-limite",
+            "texto": "média 9 em 4 provas: a menor é 36 − 30 = 6"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "média = soma ÷ quantidade (o zero conta)"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "soma = média × quantidade"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-12-mais-15",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 12 + 15?",
+            "resposta": {
+              "numerica": {
+                "valor": "27"
+              }
+            },
+            "explicacao": "27: 12 + 15 = 27, porque 12 + 10 = 22 e 22 + 5 = 27."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-9-mais-14",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 9 + 14?",
+            "resposta": {
+              "numerica": {
+                "valor": "23"
+              }
+            },
+            "explicacao": "23: 9 + 14 = 23, porque 10 + 14 = 24 e 24 − 1 = 23."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-15-menos-12",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 15 − 12?",
+            "resposta": {
+              "numerica": {
+                "valor": "3"
+              }
+            },
+            "explicacao": "3: 15 − 12 = 3, porque 12 + 3 = 15."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem num jogo de cinco rodadas."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o problema é um jogo de cinco rodadas. A Lia fez 12, 0, 15, 9 e 14 pontos."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O problema: qual foi a média de pontos por rodada?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe uma barra para cada rodada."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Média é o valor que cada rodada teria, se os pontos fossem juntados e repartidos igualmente."
+        },
+        {
+          "fala": "Primeiro jeito: soma ÷ quantidade. Some tudo: 12 + 15 = 27 e 9 + 14 = 23."
+        },
+        {
+          "fala": "27 + 23 = 50 pontos. O zero também é uma rodada: são 5, e 50 ÷ 5 = 10."
+        },
+        {
+          "escrever": "q-soma"
+        },
+        {
+          "fala": "Segundo jeito: igualar. Tira-se dos maiores e dá-se aos menores. Vamos testar o 10."
+        },
+        {
+          "fala": "Acima de 10 sobram 2 + 5 + 4 = 11 pontos: as rodadas de 12, 15 e 14."
+        },
+        {
+          "fala": "Abaixo de 10 faltam 10 + 1 = 11. O que sobra cobre o que falta, e todas ficam com 10."
+        },
+        {
+          "escrever": "q-igualar"
+        },
+        {
+          "fala": "Terceiro jeito: chutar e corrigir. Chute 12 de média."
+        },
+        {
+          "fala": "Acima de 12 sobram 3 + 2 = 5. Abaixo, faltam 12 + 3 = 15."
+        },
+        {
+          "fala": "No total faltam 15 − 5 = 10 pontos. Repartidos em 5 rodadas, 10 ÷ 5 = 2 para cada."
+        },
+        {
+          "fala": "O chute passou 2 da média. Então a média é 12 − 2 = 10."
+        },
+        {
+          "escrever": "q-chute"
+        },
+        {
+          "fala": "Os três jeitos dão média 10."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Cuidado: a rodada com zero conta. 50 ÷ 4 = 12,5 está errado."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Os pontos da Lia são uma tabela: na linha da 3ª rodada estão 15 pontos."
+        },
+        {
+          "fala": "Ache a linha certa e só depois faça a conta."
+        },
+        {
+          "fala": "Agora a meta. Para a média de 6 rodadas ser 11, a soma tem de ser 11 × 6 = 66."
+        },
+        {
+          "fala": "Já são 50 pontos, então a 6ª rodada precisa de 66 − 50 = 16."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo: uma turma de 10 alunos teve média 7, e outra, de 30 alunos, média 9."
+        },
+        {
+          "fala": "Os pontos somam 10 × 7 = 70 e 30 × 9 = 270. São 340 pontos para 40 alunos."
+        },
+        {
+          "fala": "A média de todos é 340 ÷ 40 = 8,5, e não 8, a média de 7 e 9."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema. Use os jeitos que vimos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-media",
+            "uso": "verificacao",
+            "enunciado": "Numa semana, uma família gastou na rega do jardim 28 litros na segunda, 45 na terça, 0 na quarta, que choveu, 37 na quinta e 40 na sexta. Qual foi a média de litros por dia nesses cinco dias?",
+            "resposta": {
+              "numerica": {
+                "valor": "30",
+                "erros": [
+                  {
+                    "valor": "37,5",
+                    "erro": "e-esquece-o-zero"
+                  },
+                  {
+                    "valor": "150",
+                    "erro": "e-soma-sem-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "30: 28 + 45 + 0 + 37 + 40 = 150 litros, e 150 ÷ 5 = 30."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-acima",
+            "uso": "verificacao",
+            "enunciado": "Numa semana, uma família gastou na rega do jardim 28 litros na segunda, 45 na terça, 0 na quarta, que choveu, 37 na quinta e 40 na sexta. Quantos litros a terça passou da média desses cinco dias?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "15: a média é 30 litros, e a terça gastou 45 − 30 = 15 litros a mais."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-chute",
+            "uso": "verificacao",
+            "enunciado": "Numa semana, uma família gastou na rega do jardim 28 litros na segunda, 45 na terça, 0 na quarta, que choveu, 37 na quinta e 40 na sexta. Se a família tivesse gastado 35 litros em cada um dos cinco dias, quantos litros a mais do que gastou de verdade teriam sido gastos no total?",
+            "resposta": {
+              "numerica": {
+                "valor": "25"
+              }
+            },
+            "explicacao": "25: 35 × 5 = 175 litros no chute, de verdade foram 150, e 175 − 150 = 25 litros a mais."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-meta",
+            "uso": "verificacao",
+            "enunciado": "Numa semana, uma família gastou na rega do jardim 28 litros na segunda, 45 na terça, 0 na quarta, que choveu, 37 na quinta e 40 na sexta. Quantos litros a família precisa gastar no sábado para a média dos seis dias ser 32?",
+            "resposta": {
+              "numerica": {
+                "valor": "42",
+                "erros": [
+                  {
+                    "valor": "192",
+                    "erro": "e-meta-sem-tirar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "42: para a média de 6 dias ser 32, a soma é 32 × 6 = 192, e 192 − 150 = 42 litros."
+          }
+        },
+        {
+          "fala": "Conferindo: a média dos cinco dias é 30 litros, e no sábado são 42 litros."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-padrao",
+            "uso": "variacao",
+            "enunciado": "Em cinco rodadas, o Caio fez 7, 11, 5, 12 e 10 pontos. Qual foi a média de pontos por rodada?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "45",
+                    "erro": "e-soma-sem-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "9: 7 + 11 + 5 + 12 + 10 = 45, e 45 ÷ 5 = 9.",
+            "variacao": {
+              "funcao": "Aplicar o método a outros pontos",
+              "muda": "os pontos de cada rodada",
+              "permanece": "média é a soma dividida pela quantidade",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-decimal",
+            "uso": "variacao",
+            "enunciado": "Em quatro rodadas, o Caio fez 7, 8, 8 e 10 pontos. Qual foi a média de pontos por rodada?",
+            "resposta": {
+              "numerica": {
+                "valor": "8,25",
+                "erros": [
+                  {
+                    "valor": "33",
+                    "erro": "e-soma-sem-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8,25: 7 + 8 + 8 + 10 = 33, e 33 ÷ 4 = 8,25.",
+            "variacao": {
+              "funcao": "Dar uma média que não é inteira",
+              "muda": "os números: a média tem vírgula e não é nenhum dos pontos",
+              "permanece": "média é a soma dividida pela quantidade",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-grupos",
+            "uso": "variacao",
+            "enunciado": "Na turma A, os 10 alunos tiveram média 6 numa prova. Na turma B, os 20 alunos tiveram média 9. Qual foi a média dos 30 alunos juntos?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "7,5",
+                    "erro": "e-media-das-medias"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8: os pontos somam 10 × 6 = 60 e 20 × 9 = 180, e 240 ÷ 30 = 8.",
+            "variacao": {
+              "funcao": "Mostrar que a média de grupos de tamanhos diferentes não é a média das médias",
+              "muda": "a pergunta: duas médias de grupos diferentes",
+              "permanece": "média é a soma de tudo dividida pelo total",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: a turma B tem mais alunos, então conta mais. A média fica perto de 9, e não de 6."
+        },
+        {
+          "escrever": "q-var-grupos"
+        },
+        {
+          "pergunta": {
+            "id": "v-menor-nota",
+            "uso": "variacao",
+            "enunciado": "Nas 4 provas do bimestre, com notas inteiras de 0 a 10, a Bia teve média 9. Qual é a menor nota que ela pode ter tirado?",
+            "resposta": {
+              "numerica": {
+                "valor": "6"
+              }
+            },
+            "explicacao": "6: a soma é 9 × 4 = 36, e as outras três notas valem no máximo 10 + 10 + 10 = 30, então a menor é 36 − 30 = 6.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: as outras notas no máximo",
+              "muda": "a pergunta: o menor valor possível",
+              "permanece": "a soma é a média vezes a quantidade",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: para a menor nota ser a menor possível, as outras ficam no máximo, 10."
+        },
+        {
+          "escrever": "q-var-limite"
+        },
+        {
+          "pergunta": {
+            "id": "v-quinto",
+            "uso": "variacao",
+            "enunciado": "A média de cinco números é 12. Quatro deles são 10, 15, 8 e 14. Qual é o quinto?",
+            "resposta": {
+              "numerica": {
+                "valor": "13",
+                "erros": [
+                  {
+                    "valor": "60",
+                    "erro": "e-meta-sem-tirar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "13: a soma é 12 × 5 = 60, os quatro somam 10 + 15 + 8 + 14 = 47, e 60 − 47 = 13.",
+            "variacao": {
+              "funcao": "Inverter: a média é dada e a pergunta é um dos números",
+              "muda": "o que se dá e o que se pede",
+              "permanece": "a soma é a média vezes a quantidade",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Se N números têm média M, quanto é a soma deles?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "N + M"
+                  },
+                  {
+                    "texto": "M ÷ N"
+                  },
+                  {
+                    "texto": "N × M"
+                  },
+                  {
+                    "texto": "M"
+                  },
+                  {
+                    "texto": "N × M ÷ 2"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "N × M: a média é a soma ÷ N, então a soma é N vezes M.",
+            "variacao": {
+              "funcao": "Generalizar para qualquer quantidade de números e qualquer média",
+              "muda": "os números viram letras: N e M",
+              "permanece": "a soma é a média vezes a quantidade",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: média é a soma dividida pela quantidade, e o zero conta."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Ao contrário: a soma é a média vezes a quantidade."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-quatro-amigos",
+            "uso": "verificacao",
+            "enunciado": "Quatro amigos fizeram 4, 0, 8 e 12 pontos. Qual foi a média de pontos?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "8",
+                    "erro": "e-esquece-o-zero"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: 4 + 0 + 8 + 12 = 24, e 24 ÷ 4 = 6."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-gols",
+            "uso": "saida",
+            "enunciado": "Em 5 jogos, um time fez 3, 1, 0, 5 e 1 gols. Qual foi a média de gols por jogo?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "2,5",
+                    "erro": "e-esquece-o-zero"
+                  },
+                  {
+                    "valor": "10",
+                    "erro": "e-soma-sem-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "2: 3 + 1 + 0 + 5 + 1 = 10, e 10 ÷ 5 = 2."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-meta",
+            "uso": "saida",
+            "enunciado": "Nos 3 primeiros jogos, um time fez média de 7 pontos por jogo. Quantos pontos ele precisa fazer no 4º jogo para a média dos 4 jogos ser 8?",
+            "resposta": {
+              "numerica": {
+                "valor": "11",
+                "erros": [
+                  {
+                    "valor": "32",
+                    "erro": "e-meta-sem-tirar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "11: nos 3 jogos são 7 × 3 = 21 pontos, nos 4 jogos têm de ser 8 × 4 = 32, e 32 − 21 = 11."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-grupos",
+            "uso": "saida",
+            "enunciado": "Numa sala, os 6 meninos têm média de altura de 150 centímetros, e as 4 meninas, de 140. Qual é a média de altura da sala, em centímetros?",
+            "resposta": {
+              "numerica": {
+                "valor": "146",
+                "erros": [
+                  {
+                    "valor": "145",
+                    "erro": "e-media-das-medias"
+                  }
+                ]
+              }
+            },
+            "explicacao": "146: as alturas somam 6 × 150 = 900 e 4 × 140 = 560, e 1.460 ÷ 10 = 146."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo das provas. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-cantinas",
+            "uso": "pratica",
+            "enunciado": "Na cantina Norte, o suco custa 6 reais e o lanche, 9. Na cantina Sul, o suco custa 5 reais e o lanche, 11. O Davi comprou um suco e dois lanches, cada coisa na cantina onde ela é mais barata. Quanto ele gastou, em reais?",
+            "resposta": {
+              "numerica": {
+                "valor": "23"
+              }
+            },
+            "explicacao": "23: o suco mais barato é o da Sul, 5 reais, e o lanche mais barato é o da Norte, 9 reais. Então 5 + 9 + 9 = 23.",
+            "referencia": "ref-obmep-2023-n1-q2",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-figurinhas",
+            "uso": "pratica",
+            "enunciado": "Quatro amigos juntaram as figurinhas e as repartiram igualmente, e cada um ficou com 10. Antes, três deles tinham 6, 13 e 7. Quantas figurinhas tinha o quarto?",
+            "resposta": {
+              "numerica": {
+                "valor": "14"
+              }
+            },
+            "explicacao": "14: as figurinhas somam 10 × 4 = 40, os três tinham 6 + 13 + 7 = 26, e 40 − 26 = 14.",
+            "referencia": "ref-canguru-2025-e-q10",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-campeonato",
+            "uso": "pratica",
+            "enunciado": "Num campeonato, a vitória vale 3 pontos, o empate 1 e a derrota 0. Um time somou 22 pontos em 16 jogos e ainda tem 4 jogos. Para terminar os 20 jogos com média de pelo menos 1,5 ponto por jogo, de quantas vitórias, no mínimo, ele precisa?",
+            "resposta": {
+              "numerica": {
+                "valor": "2"
+              }
+            },
+            "explicacao": "2: 20 jogos a 1,5 ponto pedem 1,5 × 20 = 30 pontos, e faltam 30 − 22 = 8. Com 2 vitórias e 2 empates são 6 + 2 = 8, e com 1 vitória não chega.",
+            "referencia": "ref-opm-2022-q1",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

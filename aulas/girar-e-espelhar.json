@@ -1,0 +1,821 @@
+{
+  "versao_formato": 1,
+  "id": "girar-e-espelhar",
+  "titulo": "Girar, espelhar e dobrar no quadriculado",
+  "topico": "Simetria e transformações: meia-volta, quarto de volta, espelho e dobra",
+  "plano": {
+    "ponto_central": "Girar, espelhar e dobrar mudam as casas de lugar, mas não a forma: numa folha quadriculada numerada em ordem, a meia-volta leva o número K para o lugar do total mais 1 menos K, espelhar troca só um dos dois sentidos, a meia-volta é dois espelhos seguidos e dobrar é espelhar pela linha da dobra",
+    "ponto_dificil": "Trocar a meia-volta por um espelho; girar o quarto de volta para o lado errado; esquecer o mais 1; achar que repetir o mesmo giro desfaz; na dobra, esquecer que cada dobra dobra também as camadas já dobradas",
+    "ponto_chave": "Seguir uma casa de canto e uma linha inteira; na meia-volta, os pares somam o total mais 1",
+    "pre_requisito": "Quarto de volta, meia-volta e sentido dos ponteiros (aula de ângulos numa volta, do bloco de geometria I)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2019-n1-q5",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "fase": 1,
+      "questao": 5,
+      "observacao": "Só a estrutura: um teclado numérico girado meia-volta; apertar as teclas pelas posições de costume dá outros números, e cada número vira o que forma par com ele. Aqui o painel tem outra forma e se pede o que sai em três posições, sem montar uma senha inteira"
+    },
+    {
+      "id": "ref-canguru-2023-e-q22",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2023,
+      "questao": 22,
+      "observacao": "Só a estrutura: duas máquinas, uma gira a folha um quarto de volta no sentido dos ponteiros e a outra carimba num lugar fixo, e acha-se a ordem das máquinas que dá o resultado pedido. Aqui o carimbo é um ponto e o cartão começa em branco"
+    },
+    {
+      "id": "ref-canguru-2022-e-q14",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2022,
+      "questao": 14,
+      "observacao": "Só a estrutura: uma folha quadriculada numerada é dobrada duas vezes ao meio e furada, e o furo atravessa as casas que as dobras põem juntas. Aqui as dobras vêm em outra ordem e se pede a soma dos números furados"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-espelho-por-giro",
+      "tipo": "conceito",
+      "descricao": "Troca a meia-volta por um espelho, só da esquerda para a direita: 9 em vez de 19",
+      "origem": "Acha que virar a folha de cabeça para baixo é o mesmo que espelhá-la de um lado só",
+      "reacao": "Meia-volta troca em cima com embaixo e esquerda com direita, as duas coisas."
+    },
+    {
+      "id": "e-sentido-trocado",
+      "tipo": "execucao",
+      "descricao": "Gira o quarto de volta no sentido contrário: 5 em vez de 21",
+      "origem": "Gira para o lado errado, sem pensar no sentido dos ponteiros do relógio",
+      "reacao": "No sentido dos ponteiros, o que está em cima vai para a direita."
+    },
+    {
+      "id": "e-sem-o-mais-um",
+      "tipo": "execucao",
+      "descricao": "Usa o total menos o número, sem o mais 1: 18 em vez de 19",
+      "origem": "Esquece que o primeiro número troca com o último, e que por isso os pares somam o total mais 1",
+      "reacao": "Os pares da meia-volta somam o total mais 1, como o 1 e o último."
+    },
+    {
+      "id": "e-giro-desfaz",
+      "tipo": "conceito",
+      "descricao": "Acha que repetir o mesmo quarto de volta desfaz o giro: \"No canto de cima, à esquerda\"",
+      "origem": "Confunde o quarto de volta com a meia-volta, que é a que se desfaz sozinha",
+      "reacao": "Só a meia-volta se desfaz sozinha; dois quartos de volta fazem uma meia-volta."
+    },
+    {
+      "id": "e-uma-camada",
+      "tipo": "conceito",
+      "descricao": "Na dobra, espelha por uma dobra só: 3 + 4 = 7 em vez de 50",
+      "origem": "Esquece que a segunda dobra também dobra as camadas que a primeira já juntou",
+      "reacao": "Cada dobra dobra as camadas já dobradas: com duas dobras, o furo passa por 4 casas."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "4 por 4, de 1 a 16: meia-volta. No lugar do 6?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "o 11"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "e o 6 vai para o lugar do 11"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "3 por 3, quarto de volta: o 7 vai ao canto de cima"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-linha",
+            "texto": "2ª linha, 2ª coluna → 3ª linha, 3ª coluna"
+          },
+          {
+            "id": "q-soma",
+            "texto": "4 × 4 = 16; 16 + 1 = 17; 17 − 6 = 11"
+          },
+          {
+            "id": "q-espelhos",
+            "texto": "cima e baixo, depois lados: 6 → 10 → 11"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "só os lados: 6 → 7, não é meia-volta"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-retangulo",
+            "texto": "2 por 6: os pares somam 13"
+          },
+          {
+            "id": "q-var-quartos",
+            "texto": "dois quartos = meia-volta"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "meia-volta: os pares somam total + 1; = dois espelhos"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "quarto de volta: siga um canto; 4 quartos dão a volta"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-4-vezes-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 4 × 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "16"
+              }
+            },
+            "explicacao": "16: 4 × 4 = 16, quatro vezes o 4."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-16-mais-1",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 16 + 1?",
+            "resposta": {
+              "numerica": {
+                "valor": "17"
+              }
+            },
+            "explicacao": "17: depois do 16 vem o 17."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-9-mais-1",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 9 + 1?",
+            "resposta": {
+              "numerica": {
+                "valor": "10"
+              }
+            },
+            "explicacao": "10: depois do 9 vem o 10."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem já, já, numa folha quadriculada."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é o que acontece com os números de uma folha quadriculada ao girar e espelhar."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Uma folha quadriculada de 4 por 4 tem as casas numeradas de 1 a 16, da esquerda para a direita."
+        },
+        {
+          "fala": "A numeração começa pela linha de cima: o 1 ao 4 nela, o 5 ao 8 na segunda, e assim por diante."
+        },
+        {
+          "fala": "Você gira a folha meia-volta sobre a mesa. Que número fica agora na casa onde estava o 6?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe a folha no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: linha e coluna. O 6 está na 2ª linha e na 2ª coluna."
+        },
+        {
+          "fala": "Na meia-volta, a 2ª linha de cima troca com a 2ª de baixo, que é a 3ª. Com as colunas é igual."
+        },
+        {
+          "fala": "No lugar do 6 fica o número da 3ª linha e 3ª coluna: o 11."
+        },
+        {
+          "escrever": "q-linha"
+        },
+        {
+          "fala": "Segundo jeito: a soma constante. A meia-volta troca o 1 com o 16, o 2 com o 15, e assim por diante."
+        },
+        {
+          "fala": "São 4 × 4 = 16 casas, e cada par soma 16 + 1 = 17. No lugar do 6 fica 17 − 6 = 11."
+        },
+        {
+          "escrever": "q-soma"
+        },
+        {
+          "fala": "Terceiro jeito: dois espelhos. Espelhar de cima para baixo põe no lugar do 6 o 10."
+        },
+        {
+          "fala": "Depois, espelhar da esquerda para a direita troca o 10 que ficou ali pelo 11. Então 6 → 10 → 11."
+        },
+        {
+          "escrever": "q-espelhos"
+        },
+        {
+          "fala": "Cuidado: só o espelho da esquerda para a direita poria o 7 no lugar do 6. Espelho não é meia-volta."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora o caminho inverso: para onde foi o 6? Para o lugar do 11, e a meia-volta desfaz a si mesma."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo: o quarto de volta no sentido dos ponteiros. A folha é de 3 por 3, com 1 a 9."
+        },
+        {
+          "fala": "A linha de cima, 1, 2 e 3, vai para a coluna da direita, de cima para baixo."
+        },
+        {
+          "fala": "O 7, do canto de baixo à esquerda, vai para o canto de cima à esquerda."
+        },
+        {
+          "fala": "Aqui não há soma fixa, como 9 + 1 = 10 na meia-volta: siga um canto."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com uma folha de 5 por 5, com 1 a 25, linha por linha a partir da de cima."
+        },
+        {
+          "pergunta": {
+            "id": "ex-sete",
+            "uso": "verificacao",
+            "enunciado": "Na folha de 5 por 5, numerada de 1 a 25, linha por linha, depois de uma meia-volta, que número fica no lugar onde estava o 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "19",
+                "erros": [
+                  {
+                    "valor": "18",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "9",
+                    "erro": "e-espelho-por-giro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "19: os pares da meia-volta somam 25 + 1 = 26, e no lugar do 7 fica 26 − 7 = 19."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-quatro",
+            "uso": "verificacao",
+            "enunciado": "Na folha de 5 por 5, numerada de 1 a 25, linha por linha, depois de uma meia-volta, que número fica no lugar do 4, que está na primeira linha e na quarta coluna?",
+            "resposta": {
+              "numerica": {
+                "valor": "22",
+                "erros": [
+                  {
+                    "valor": "21",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "2",
+                    "erro": "e-espelho-por-giro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "22: no lugar do 4, na 1ª linha e 4ª coluna, fica o número que estava na 5ª linha e 2ª coluna, o 22."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-quarto",
+            "uso": "verificacao",
+            "enunciado": "Na folha de 5 por 5, numerada de 1 a 25, linha por linha, você dá um quarto de volta no sentido dos ponteiros. Que número fica no canto de cima, à esquerda?",
+            "resposta": {
+              "numerica": {
+                "valor": "21",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-sentido-trocado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "21: no quarto de volta no sentido dos ponteiros, o canto de baixo à esquerda vai para o de cima à esquerda, e lá estava o 21."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-inverso",
+            "uso": "verificacao",
+            "enunciado": "Na folha de 5 por 5, numerada de 1 a 25, linha por linha, depois de uma meia-volta, o 3 fica numa casa. Que número estava nessa casa antes?",
+            "resposta": {
+              "numerica": {
+                "valor": "23",
+                "erros": [
+                  {
+                    "valor": "22",
+                    "erro": "e-sem-o-mais-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "23: a meia-volta se desfaz sozinha, e os pares somam 26, então o número que estava na casa do 3 é 26 − 3 = 23."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, uma folha maior. A meia-volta é a mesma."
+        },
+        {
+          "pergunta": {
+            "id": "v-seis",
+            "uso": "variacao",
+            "enunciado": "Numa folha de 6 por 6, com as casas numeradas de 1 a 36, linha por linha, depois de uma meia-volta, que número fica no lugar do 10?",
+            "resposta": {
+              "numerica": {
+                "valor": "27",
+                "erros": [
+                  {
+                    "valor": "26",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "9",
+                    "erro": "e-espelho-por-giro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "27: os pares da meia-volta somam 36 + 1 = 37, então no lugar do 10 fica 37 − 10 = 27.",
+            "variacao": {
+              "funcao": "Usar a meia-volta numa folha maior",
+              "muda": "o tamanho da folha",
+              "permanece": "os pares somam o total mais 1",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora a folha não é quadrada: tem 2 linhas e 6 colunas."
+        },
+        {
+          "pergunta": {
+            "id": "v-retangulo",
+            "uso": "variacao",
+            "enunciado": "Uma folha de 2 linhas e 6 colunas tem as casas numeradas de 1 a 12, linha por linha. Depois de uma meia-volta, que número fica no lugar do 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "8",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "3",
+                    "erro": "e-espelho-por-giro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "9: os pares da meia-volta somam 12 + 1 = 13, então no lugar do 4 fica 13 − 4 = 9.",
+            "variacao": {
+              "funcao": "Usar a meia-volta numa folha retangular",
+              "muda": "a folha não é quadrada",
+              "permanece": "os pares somam o total mais 1",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-retangulo"
+        },
+        {
+          "fala": "Agora dois quartos de volta seguidos, no mesmo sentido. Siga o canto onde está o 1."
+        },
+        {
+          "pergunta": {
+            "id": "v-dois-quartos",
+            "uso": "variacao",
+            "enunciado": "Na folha de 4 por 4, numerada de 1 a 16 linha por linha, você dá um quarto de volta no sentido dos ponteiros e depois mais um, no mesmo sentido. Onde fica o 1?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "No canto de cima, à esquerda",
+                    "erro": "e-giro-desfaz"
+                  },
+                  {
+                    "texto": "No canto de cima, à direita"
+                  },
+                  {
+                    "texto": "No canto de baixo, à direita"
+                  },
+                  {
+                    "texto": "No canto de baixo, à esquerda"
+                  },
+                  {
+                    "texto": "No meio da folha"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "No canto de baixo, à direita: dois quartos de volta fazem uma meia-volta, e o 1, do canto de cima à esquerda, vai para o canto oposto.",
+            "variacao": {
+              "funcao": "Compor dois quartos de volta",
+              "muda": "dois giros seguidos, e não um",
+              "permanece": "o sentido dos ponteiros",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-quartos"
+        },
+        {
+          "fala": "Agora uma casa especial: ache o número que não sai do lugar na meia-volta."
+        },
+        {
+          "pergunta": {
+            "id": "v-fixo",
+            "uso": "variacao",
+            "enunciado": "Na folha de 5 por 5, com as casas numeradas de 1 a 25, linha por linha, que número não sai do lugar na meia-volta?",
+            "resposta": {
+              "numerica": {
+                "valor": "13"
+              }
+            },
+            "explicacao": "13: os pares somam 26, e só o 13 forma par com ele mesmo, porque 26 ÷ 2 = 13.",
+            "variacao": {
+              "funcao": "Achar a casa que a meia-volta não move",
+              "muda": "o que se pede: o número que fica",
+              "permanece": "os pares somam o total mais 1",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho de volta: dado o que aconteceu, ache o tamanho da folha."
+        },
+        {
+          "pergunta": {
+            "id": "v-quantas-casas",
+            "uso": "variacao",
+            "enunciado": "Uma folha retangular foi numerada de 1 até o fim, linha por linha. Depois de uma meia-volta, o 21 ficou no lugar onde estava o 4. Quantas casas tem a folha?",
+            "resposta": {
+              "numerica": {
+                "valor": "24",
+                "erros": [
+                  {
+                    "valor": "25",
+                    "erro": "e-sem-o-mais-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "24: os pares da meia-volta somam 21 + 4 = 25, que é o total mais 1, então a folha tem 25 − 1 = 24 casas.",
+            "variacao": {
+              "funcao": "Achar o total pelos números que trocam",
+              "muda": "o que se pede: o total de casas",
+              "permanece": "os pares somam o total mais 1",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Numa folha de L linhas e C colunas, numerada de 1 a L × C, linha por linha, depois de uma meia-volta, no lugar do número K fica o número",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "L × C − K",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "texto": "C + 1 − K"
+                  },
+                  {
+                    "texto": "L × C + 1 − K"
+                  },
+                  {
+                    "texto": "K + L × C ÷ 2"
+                  },
+                  {
+                    "texto": "L + C − K"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "L × C + 1 − K: os pares da meia-volta somam o total mais 1, e o total de casas é L × C.",
+            "variacao": {
+              "funcao": "Generalizar a meia-volta",
+              "muda": "os números viram letras",
+              "permanece": "os pares somam o total mais 1",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: na meia-volta, os pares somam o total mais 1. E a meia-volta é dois espelhos."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "No quarto de volta, siga um canto. Quatro quartos de volta dão a volta inteira."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-catorze",
+            "uso": "verificacao",
+            "enunciado": "Na folha de 4 por 4, numerada de 1 a 16 linha por linha, depois de uma meia-volta, que número fica no lugar do 14?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "15",
+                    "erro": "e-espelho-por-giro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3: os pares somam 16 + 1 = 17, então no lugar do 14 fica 17 − 14 = 3."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-dois",
+            "uso": "saida",
+            "enunciado": "Uma folha de 3 linhas e 5 colunas tem as casas numeradas de 1 a 15, linha por linha. Depois de uma meia-volta, que número fica no lugar do 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "14",
+                "erros": [
+                  {
+                    "valor": "13",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "valor": "4",
+                    "erro": "e-espelho-por-giro"
+                  }
+                ]
+              }
+            },
+            "explicacao": "14: os pares somam 15 + 1 = 16, então no lugar do 2 fica 16 − 2 = 14."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-espelho",
+            "uso": "saida",
+            "enunciado": "Na folha de 4 por 4, numerada de 1 a 16 linha por linha, espelhando da esquerda para a direita, que número fica no lugar do 5?",
+            "resposta": {
+              "numerica": {
+                "valor": "8"
+              }
+            },
+            "explicacao": "8: no espelho da esquerda para a direita, o 5 é o primeiro da 2ª linha e troca com o último dela, o 8."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-quarto",
+            "uso": "saida",
+            "enunciado": "Numa folha de 3 por 3, com as casas numeradas de 1 a 9 linha por linha, depois de um quarto de volta no sentido dos ponteiros, que número fica no meio da linha de cima?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-sentido-trocado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: no quarto de volta no sentido dos ponteiros, o meio da linha de cima recebe o meio da coluna da esquerda, o 4."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-painel",
+            "uso": "pratica",
+            "enunciado": "O painel de um cofre tem 12 botões em 3 fileiras de 4, numerados de 1 a 12: 1 a 4 na fileira de cima, 5 a 8 na do meio e 9 a 12 na de baixo. O painel foi instalado de cabeça para baixo, uma meia-volta. Sem perceber, a Rita apertou os botões nos lugares onde costumam ficar o 2, o 7 e o 11, nessa ordem. Que números ela apertou?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "3, 6 e 10",
+                    "erro": "e-espelho-por-giro"
+                  },
+                  {
+                    "texto": "10, 5 e 1",
+                    "erro": "e-sem-o-mais-um"
+                  },
+                  {
+                    "texto": "11, 6 e 2"
+                  },
+                  {
+                    "texto": "10, 7 e 3"
+                  },
+                  {
+                    "texto": "2, 7 e 11"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "11, 6 e 2: a meia-volta troca cada número pelo que soma 13 com ele, e 13 − 2 = 11, 13 − 7 = 6 e 13 − 11 = 2.",
+            "referencia": "ref-obmep-2019-n1-q5",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-maquinas",
+            "uso": "pratica",
+            "enunciado": "Um cartão quadrado em branco passa por máquinas, uma de cada vez. A máquina G gira o cartão um quarto de volta no sentido dos ponteiros; a máquina C carimba um ponto no canto de cima, à esquerda. Que sequência de máquinas deixa o cartão com pontos só nos dois cantos da direita?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "G, C, G, C"
+                  },
+                  {
+                    "texto": "C, G, C, G, G",
+                    "erro": "e-sentido-trocado"
+                  },
+                  {
+                    "texto": "C, G, C, G"
+                  },
+                  {
+                    "texto": "C, C, G, G"
+                  },
+                  {
+                    "texto": "C, G, G, C"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "C, G, C, G: o primeiro C põe um ponto, a máquina G o leva à direita, o segundo C põe outro e o último G leva os dois à direita.",
+            "referencia": "ref-canguru-2023-e-q22",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-dobra",
+            "uso": "pratica",
+            "enunciado": "Uma folha de 4 linhas e 6 colunas tem as casas numeradas de 1 a 24, linha por linha, a partir da de cima. Você dobra a folha ao meio, trazendo a metade da direita sobre a da esquerda; depois dobra de novo ao meio, trazendo a metade de baixo sobre a de cima. Então faz um furo que atravessa todas as camadas, na casa do canto de cima que fica junto da primeira dobra. Qual é a soma dos números das casas furadas?",
+            "resposta": {
+              "numerica": {
+                "valor": "50",
+                "erros": [
+                  {
+                    "valor": "7",
+                    "erro": "e-uma-camada"
+                  },
+                  {
+                    "valor": "24",
+                    "erro": "e-uma-camada"
+                  }
+                ]
+              }
+            },
+            "explicacao": "50: o furo passa pelas casas 3, 4, 21 e 22, e 3 + 4 + 21 + 22 = 50.",
+            "referencia": "ref-canguru-2022-e-q14",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

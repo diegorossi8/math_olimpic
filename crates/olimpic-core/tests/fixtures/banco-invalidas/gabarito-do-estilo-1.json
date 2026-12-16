@@ -1,0 +1,26 @@
+{
+  "descricao": "gabarito objetivo num estilo discursivo",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/estilo",
+      "valor": "obmep-f2"
+    },
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/valor",
+      "valor": 20
+    },
+    {
+      "op": "trocar",
+      "caminho": "/questoes/0/referencia/fase",
+      "valor": 2
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "gabarito-do-estilo",
+      "caminho": "questoes[0].gabarito"
+    }
+  ]
+}

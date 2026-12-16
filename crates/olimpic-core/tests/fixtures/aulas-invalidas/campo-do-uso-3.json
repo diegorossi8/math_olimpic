@@ -1,0 +1,19 @@
+{
+  "descricao": "prática sem `nivel` (o nível extensao fica descoberto: colateral pratica-niveis)",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/etapas/5/passos/3/pergunta/nivel"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "campo-do-uso",
+      "caminho": "etapas[5].passos[3].pergunta"
+    },
+    {
+      "regra": "pratica-niveis",
+      "caminho": "etapas[5]"
+    }
+  ]
+}

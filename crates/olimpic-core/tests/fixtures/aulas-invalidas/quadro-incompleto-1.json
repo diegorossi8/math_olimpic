@@ -1,0 +1,19 @@
+{
+  "descricao": "entrada planejada e nunca escrita",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/quadro/regioes/1/entradas/-",
+      "valor": {
+        "id": "q-metodo-3",
+        "texto": "x"
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "quadro-incompleto",
+      "caminho": "quadro.regioes[1].entradas[2]"
+    }
+  ]
+}

@@ -1,0 +1,792 @@
+{
+  "versao_formato": 1,
+  "id": "de-tras-para-frente",
+  "titulo": "De trás para frente: desfazer do último passo ao primeiro",
+  "topico": "De trás para frente",
+  "plano": {
+    "ponto_central": "Quando se conhece o fim de uma história de contas, desfaça os passos do último para o primeiro, cada um com a operação contrária (somar desfaz-se tirando; multiplicar, dividindo)",
+    "ponto_dificil": "Começar pelo último passo, e não pelo primeiro; usar a operação contrária, e não a mesma; não pular passo",
+    "ponto_chave": "Escrever a cadeia com setas e, embaixo, a cadeia de volta; no fim, conferir indo para a frente",
+    "pre_requisito": "As quatro operações; dobro e metade; operação inversa"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2025-n1-q10",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questao": 10,
+      "observacao": "Só a estrutura: dois valores dados em relação a um terceiro, com 'a mais' e 'a menos'; conhecido um deles, voltar ao valor de referência e depois ir ao pedido"
+    },
+    {
+      "id": "ref-obmep-2022-n1-q20",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 1,
+      "questao": 20,
+      "observacao": "Só a estrutura: uma máquina com uma tecla que multiplica e outra que apaga o algarismo das unidades; dada a sequência de teclas e o resultado, contar os números de partida desfazendo de trás para frente, com várias possibilidades em cada passo"
+    },
+    {
+      "id": "ref-canguru-2022-e-q9",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2022,
+      "questao": 9,
+      "observacao": "Só a estrutura: carros numa fila e três ultrapassagens descritas em sequência; na aula o caminho é o inverso: dada a ordem final, desfazer as ultrapassagens da última para a primeira"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-ordem-de-frente",
+      "tipo": "estrategia",
+      "descricao": "Desfaz os passos na mesma ordem em que foram feitos, começando pelo primeiro (ex.: 38,5 em vez de 21)",
+      "origem": "Acha que desfazer é refazer a história na mesma ordem, só trocando as operações",
+      "reacao": "Comece pelo último passo, e não pelo primeiro. Desfaça de trás para frente."
+    },
+    {
+      "id": "e-mesma-operacao",
+      "tipo": "conceito",
+      "descricao": "Repete a operação em vez de usar a contrária (ex.: tira 9 quando devia somar 9)",
+      "origem": "Não liga desfazer uma operação a usar a contrária",
+      "reacao": "Você repetiu a operação. Para desfazer, use a contrária: se somou, tire; se multiplicou, divida."
+    },
+    {
+      "id": "e-esquece-um-passo",
+      "tipo": "execucao",
+      "descricao": "Pula um passo ao voltar, ou para um passo antes (ex.: 7 em vez de 21)",
+      "origem": "Perde a conta de quantos passos a história tem e para antes de chegar ao ponto pedido",
+      "reacao": "Faltou um passo. Conte os passos da história e desfaça todos, até o número que a pergunta pede."
+    },
+    {
+      "id": "e-referencia-errada",
+      "tipo": "leitura",
+      "descricao": "Em 'a mais que' e 'a menos que', usa como base a referência errada (ex.: 31 − 4 = 27)",
+      "origem": "Não vê que cada valor é medido contra uma referência, e não contra o anterior",
+      "reacao": "Cada 'a mais' e 'a menos' é medido contra uma referência. Veja qual é a de cada um."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "número → × 4 → + 6 → ÷ 2 → − 9 → 18"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "pensou no 12"
+          },
+          {
+            "id": "q-frente",
+            "texto": "com 20: 20 × 4 + 6 = 86; 86 ÷ 2 = 43; 43 − 9 = 34"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "metade e R$ 5,00; sobrou R$ 15,00 → (15 + 5) × 2 = 40"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Dois jeitos e um cuidado",
+        "entradas": [
+          {
+            "id": "q-desfazer",
+            "texto": "18 + 9 = 27; 27 × 2 = 54; 54 − 6 = 48; 48 ÷ 4 = 12"
+          },
+          {
+            "id": "q-conferir",
+            "texto": "12 × 4 = 48; 48 + 6 = 54; 54 ÷ 2 = 27; 27 − 9 = 18"
+          },
+          {
+            "id": "q-testar",
+            "texto": "10 dá 14; 1 a mais no número dá 2 a mais no fim → 12"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "ordem errada: 15 × 2 + 5 = 35, e não 40"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-metade",
+            "texto": "R$ 3,00 → (3 + 2) × 2 = 10 → (10 + 2) × 2 = 24"
+          },
+          {
+            "id": "q-var-nao-da",
+            "texto": "50 − 3 = 47 não se divide por 4"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "desfaça do último passo para o primeiro"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "operação contrária; confira indo para a frente"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-18-mais-9",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 18 + 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "27"
+              }
+            },
+            "explicacao": "18 + 9 = 27."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-27-vezes-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 27 × 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "54"
+              }
+            },
+            "explicacao": "27 × 2 = 54, porque 27 + 27 = 54."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-48-por-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 48 ÷ 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "48 ÷ 4 = 12, porque 12 × 4 = 48."
+          }
+        },
+        {
+          "fala": "Guarde 27, 54 e 12: são as peças do problema de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o problema é uma história de contas. A Bia pensou num número e fez quatro passos."
+        },
+        {
+          "fala": "Multiplicou por 4, somou 6, dividiu por 2 e tirou 9. No fim, deu 18."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O problema: em que número a Bia pensou?"
+        },
+        {
+          "fala": "Vou resolver de dois jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, escreva a cadeia de contas no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: desfazer de trás para frente. O último passo foi tirar 9, então somo 9."
+        },
+        {
+          "fala": "18 + 9 = 27. Antes, ela dividiu por 2, então multiplico: 27 × 2 = 54."
+        },
+        {
+          "fala": "Antes, somou 6, então tiro: 54 − 6 = 48. Antes, multiplicou por 4, então divido: 48 ÷ 4 = 12."
+        },
+        {
+          "escrever": "q-desfazer"
+        },
+        {
+          "fala": "Conferindo indo para a frente: 12 × 4 = 48, 48 + 6 = 54, 54 ÷ 2 = 27, 27 − 9 = 18."
+        },
+        {
+          "escrever": "q-conferir"
+        },
+        {
+          "fala": "Segundo jeito: testar e ajustar. Com 10: 10 × 4 + 6 = 46, 46 ÷ 2 = 23, 23 − 9 = 14."
+        },
+        {
+          "fala": "Faltam 4 para o 18. Cada 1 a mais no número dá 2 a mais no fim, então 10 + 2 = 12."
+        },
+        {
+          "escrever": "q-testar"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora, indo para a frente: e se ela pensasse no 20? 20 × 4 + 6 = 86."
+        },
+        {
+          "fala": "Depois, 86 ÷ 2 = 43, e 43 − 9 = 34."
+        },
+        {
+          "escrever": "q-frente"
+        },
+        {
+          "fala": "Segundo exemplo, com dinheiro: o Caio gastou metade num livro e depois R$ 5,00 num lanche."
+        },
+        {
+          "fala": "Sobraram R$ 15,00. De trás para frente: 15 + 5 = 20, e 20 × 2 = 40."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Na ordem errada, 15 × 2 + 5 = 35 dá outro número. Comece sempre pelo último passo."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Agora é a sua vez, com outra história de contas. Use os jeitos que vimos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-primeiro-passo",
+            "uso": "verificacao",
+            "enunciado": "O Téo pensou num número, dividiu por 3, somou 8, multiplicou por 2 e tirou 5. Deu 25. Qual é o primeiro passo para desfazer?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Multiplicar 25 por 3",
+                    "erro": "e-ordem-de-frente"
+                  },
+                  {
+                    "texto": "Tirar 5 de 25",
+                    "erro": "e-mesma-operacao"
+                  },
+                  {
+                    "texto": "Somar 5 ao 25"
+                  },
+                  {
+                    "texto": "Dividir 25 por 2"
+                  },
+                  {
+                    "texto": "Somar 8 ao 25"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Somar 5 ao 25: o último passo foi tirar 5, e desfazer é somar. Os outros passos vêm depois, de trás para frente."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-numero",
+            "uso": "verificacao",
+            "enunciado": "O Téo pensou num número, dividiu por 3, somou 8, multiplicou por 2 e tirou 5. Deu 25. Em que número o Téo pensou?",
+            "resposta": {
+              "numerica": {
+                "valor": "21",
+                "erros": [
+                  {
+                    "valor": "38,5",
+                    "erro": "e-ordem-de-frente"
+                  },
+                  {
+                    "valor": "7",
+                    "erro": "e-esquece-um-passo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "De trás para frente: 25 + 5 = 30, 30 ÷ 2 = 15, 15 − 8 = 7 e 7 × 3 = 21."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-testar",
+            "uso": "verificacao",
+            "enunciado": "O Téo pensou num número, dividiu por 3, somou 8, multiplicou por 2 e tirou 5. Se ele tivesse pensado no 30, que resultado sairia?",
+            "resposta": {
+              "numerica": {
+                "valor": "31"
+              }
+            },
+            "explicacao": "30 ÷ 3 = 10, 10 + 8 = 18, 18 × 2 = 36 e 36 − 5 = 31."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-antes-de-dobrar",
+            "uso": "verificacao",
+            "enunciado": "O Téo pensou num número, dividiu por 3, somou 8, multiplicou por 2 e tirou 5. Deu 25. Que número o Téo tinha logo antes de multiplicar por 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "30",
+                    "erro": "e-esquece-um-passo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Ele pensou no 21: 21 ÷ 3 = 7 e 7 + 8 = 15. Antes de multiplicar por 2 ele tinha 15."
+          }
+        },
+        {
+          "fala": "Conferindo: o Téo pensou no 21, e antes de dobrar ele tinha 15."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-outra-conta",
+            "uso": "variacao",
+            "enunciado": "Pensou num número, somou 4, multiplicou por 5 e tirou 10. Deu 65. Em que número pensou?",
+            "resposta": {
+              "numerica": {
+                "valor": "11",
+                "erros": [
+                  {
+                    "valor": "15",
+                    "erro": "e-esquece-um-passo"
+                  },
+                  {
+                    "valor": "279",
+                    "erro": "e-mesma-operacao"
+                  }
+                ]
+              }
+            },
+            "explicacao": "De trás para frente: 65 + 10 = 75, 75 ÷ 5 = 15 e 15 − 4 = 11.",
+            "variacao": {
+              "funcao": "Aplicar o método a outra história, com três passos",
+              "muda": "as operações e os números",
+              "permanece": "desfazer do último passo ao primeiro com a operação contrária",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-metade-e-mais",
+            "uso": "variacao",
+            "enunciado": "A Lia gastou metade do dinheiro e mais R$ 2,00 num presente. Depois gastou metade do que sobrou e mais R$ 2,00 num lanche. Ficou com R$ 3,00. Quantos reais ela tinha?",
+            "resposta": {
+              "numerica": {
+                "valor": "24",
+                "erros": [
+                  {
+                    "valor": "18",
+                    "erro": "e-ordem-de-frente"
+                  }
+                ]
+              }
+            },
+            "explicacao": "De trás para frente, cada gasto: soma 2 e dobra. 3 + 2 = 5 e 5 × 2 = 10; depois 10 + 2 = 12 e 12 × 2 = 24.",
+            "variacao": {
+              "funcao": "Usar um passo que junta duas operações: metade e mais um valor",
+              "muda": "o passo: metade do dinheiro e mais R$ 2,00, repetido duas vezes",
+              "permanece": "desfazer de trás para frente, e dentro de cada gasto também",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: dentro de cada gasto também se desfaz de trás para frente: soma 2, depois dobra."
+        },
+        {
+          "escrever": "q-var-metade"
+        },
+        {
+          "pergunta": {
+            "id": "v-nao-da",
+            "uso": "variacao",
+            "enunciado": "Pensou num número inteiro, multiplicou por 4 e somou 3. Deu 50. Em que número pensou?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "47",
+                    "erro": "e-esquece-um-passo"
+                  },
+                  {
+                    "texto": "12"
+                  },
+                  {
+                    "texto": "Nenhum: 50 − 3 = 47 não se divide por 4"
+                  },
+                  {
+                    "texto": "13"
+                  },
+                  {
+                    "texto": "11"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum: 50 − 3 = 47 não se divide por 4. De trás para frente, tira-se 3 e depois divide-se por 4, e 47 não é múltiplo de 4.",
+            "variacao": {
+              "funcao": "Dar um resultado que nenhum número inteiro produz",
+              "muda": "o resultado: 50, que não volta a um inteiro",
+              "permanece": "desfazer de trás para frente",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: ao voltar, 50 − 3 = 47 não se divide por 4, então não há número inteiro."
+        },
+        {
+          "escrever": "q-var-nao-da"
+        },
+        {
+          "pergunta": {
+            "id": "v-volta-igual",
+            "uso": "variacao",
+            "enunciado": "Pensou num número, somou 6, dividiu por 2 e tirou 3. Para que número pensado o resultado é o próprio número?",
+            "resposta": {
+              "numerica": {
+                "valor": "0"
+              }
+            },
+            "explicacao": "Com o 0: 0 + 6 = 6, 6 ÷ 2 = 3 e 3 − 3 = 0. O resultado volta ao próprio número.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: o resultado é igual ao número de partida",
+              "muda": "a pergunta: quando o fim é igual ao começo",
+              "permanece": "a mesma história de passos",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-por-quanto",
+            "uso": "variacao",
+            "enunciado": "A Bia pensou no 7, multiplicou por um número, somou 5 e deu 40. Por quanto ela multiplicou?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "35",
+                    "erro": "e-esquece-um-passo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "De trás para frente: 40 − 5 = 35, e 35 ÷ 7 = 5. Ela multiplicou por 5.",
+            "variacao": {
+              "funcao": "Inverter: o número de partida é dado e a pergunta é o fator",
+              "muda": "o que se dá e o que se pede",
+              "permanece": "desfazer de trás para frente",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Para desfazer \"multiplicar por K e depois somar M\", faça",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Divida por K e depois tire M",
+                    "erro": "e-ordem-de-frente"
+                  },
+                  {
+                    "texto": "Some M e depois multiplique por K",
+                    "erro": "e-mesma-operacao"
+                  },
+                  {
+                    "texto": "Tire M e depois divida por K"
+                  },
+                  {
+                    "texto": "Tire M e depois multiplique por K"
+                  },
+                  {
+                    "texto": "Divida por M e depois tire K"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Tire M e depois divida por K: o último passo foi somar M, então tire M. Antes foi multiplicar por K, então divida por K.",
+            "variacao": {
+              "funcao": "Generalizar para qualquer multiplicação seguida de soma",
+              "muda": "os números viram letras: K e M",
+              "permanece": "desfazer na ordem contrária, com a operação contrária",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: desfaça do último passo para o primeiro."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Use a operação contrária: somar desfaz-se tirando, e multiplicar, dividindo."
+        },
+        {
+          "fala": "No fim, confira indo para a frente."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-tirou-e-triplicou",
+            "uso": "verificacao",
+            "enunciado": "Pensou num número, tirou 4 e multiplicou por 3. Deu 30. Em que número pensou?",
+            "resposta": {
+              "numerica": {
+                "valor": "14",
+                "erros": [
+                  {
+                    "valor": "10",
+                    "erro": "e-esquece-um-passo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "De trás para frente: 30 ÷ 3 = 10 e 10 + 4 = 14."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-pensou",
+            "uso": "saida",
+            "enunciado": "Pensou num número, dividiu por 2, somou 9 e multiplicou por 3. Deu 60. Em que número pensou?",
+            "resposta": {
+              "numerica": {
+                "valor": "22",
+                "erros": [
+                  {
+                    "valor": "37",
+                    "erro": "e-ordem-de-frente"
+                  },
+                  {
+                    "valor": "11",
+                    "erro": "e-esquece-um-passo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "De trás para frente: 60 ÷ 3 = 20, 20 − 9 = 11 e 11 × 2 = 22."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-gastou",
+            "uso": "saida",
+            "enunciado": "Gastou R$ 8,00 e depois metade do que sobrou. Ficou com R$ 12,00. Quantos reais tinha?",
+            "resposta": {
+              "numerica": {
+                "valor": "32",
+                "erros": [
+                  {
+                    "valor": "40",
+                    "erro": "e-ordem-de-frente"
+                  }
+                ]
+              }
+            },
+            "explicacao": "De trás para frente: 12 × 2 = 24 e 24 + 8 = 32."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-primeira-operacao",
+            "uso": "saida",
+            "enunciado": "Alguém somou 3, dividiu por 5 e tirou 2. Para achar o número do começo, a primeira operação é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Tirar 3",
+                    "erro": "e-ordem-de-frente"
+                  },
+                  {
+                    "texto": "Tirar 2",
+                    "erro": "e-mesma-operacao"
+                  },
+                  {
+                    "texto": "Multiplicar por 5"
+                  },
+                  {
+                    "texto": "Dividir por 5"
+                  },
+                  {
+                    "texto": "Somar 2"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Somar 2: o último passo foi tirar 2, e a operação contrária é somar. Ao voltar, essa é a primeira operação."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-precos",
+            "uso": "pratica",
+            "enunciado": "Numa loja, o preço de sábado foi R$ 6,00 maior que o de sexta. O de domingo foi R$ 4,00 menor que o de sexta. No sábado custou R$ 31,00. Quantos reais custou no domingo?",
+            "resposta": {
+              "numerica": {
+                "valor": "21",
+                "erros": [
+                  {
+                    "valor": "27",
+                    "erro": "e-referencia-errada"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Sexta custou 31 − 6 = 25. Domingo custou 4 a menos que sexta: 25 − 4 = 21.",
+            "referencia": "ref-obmep-2025-n1-q10",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-botoes",
+            "uso": "pratica",
+            "enunciado": "Uma máquina tem dois botões. O botão Dobra multiplica o número por 2. O botão Corta apaga o último algarismo do número (se o número tem um só algarismo, nada acontece). Apertando Dobra, Corta e Corta, nessa ordem, apareceu 3. Quantos números de partida dão esse resultado?",
+            "resposta": {
+              "numerica": {
+                "valor": "55"
+              }
+            },
+            "explicacao": "Voltando, o 3 vem de 3, 30 a 39 ou 300 a 399. Depois do Dobra o número é par, e o 3 é ímpar: sai. Pela metade: 15 a 19 e 150 a 199. São 55 números.",
+            "referencia": "ref-obmep-2022-n1-q20",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-ultrapassagens",
+            "uso": "pratica",
+            "enunciado": "Cinco corredores numa pista. Houve três ultrapassagens, nesta ordem: o último passou os dois da frente dele; depois, o segundo passou o primeiro; por fim, o último passou o da frente. No fim, a ordem era Gil, Caio, Davi, Nina e Hugo, do primeiro ao último. Quem era o último no começo?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O Hugo",
+                    "erro": "e-ordem-de-frente"
+                  },
+                  {
+                    "texto": "A Nina"
+                  },
+                  {
+                    "texto": "O Davi"
+                  },
+                  {
+                    "texto": "O Caio"
+                  },
+                  {
+                    "texto": "O Gil"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "O Davi: desfazendo da última ultrapassagem para a primeira, a ordem do começo era Caio, Gil, Hugo, Nina e Davi, e o último era o Davi.",
+            "referencia": "ref-canguru-2022-e-q9",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

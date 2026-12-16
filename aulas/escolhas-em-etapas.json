@@ -1,0 +1,790 @@
+{
+  "versao_formato": 1,
+  "id": "escolhas-em-etapas",
+  "titulo": "Princípio multiplicativo: escolhas em etapas",
+  "topico": "Princípio multiplicativo: escolhas em etapas",
+  "plano": {
+    "ponto_central": "Se uma escolha se faz em etapas e cada etapa tem sempre o mesmo número de opções, não importa o que veio antes, o total é o produto das opções de cada etapa",
+    "ponto_dificil": "Somar em vez de multiplicar; esquecer uma etapa; esquecer que não levar nada também é uma opção; repetir quando o enunciado não deixa",
+    "ponto_chave": "Desenhar uma casa para cada etapa, escrever nela o número de opções e conferir com uma árvore pequena",
+    "pre_requisito": "Listar em ordem e contar caminhos com a árvore (aulas listagem-organizada e arvores-e-caminhos)"
+  },
+  "referencias": [
+    {
+      "id": "ref-canguru-2022-e-q15",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2022,
+      "questao": 15,
+      "observacao": "Só a estrutura: a posição de uma pessoa numa grade de linhas iguais; contar as linhas e as colunas pelos dois lados dela, sem esquecer a própria pessoa, e multiplicar. Aqui a posição vem contada a partir das pontas (quinto de baixo e terceiro de cima), e não por quantos há na frente e atrás"
+    },
+    {
+      "id": "ref-obmep-2025-n1-q13",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questao": 13,
+      "observacao": "Só a estrutura: escolher ingredientes de uma lista, cada um entra ou não, com um ingrediente obrigatório, um proibido e um número mínimo de ingredientes"
+    },
+    {
+      "id": "ref-opm-2020-q3",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2020,
+      "questao": 3,
+      "observacao": "Só a estrutura: placas com letras e algarismos em posições fixas; contar multiplicando as opções de cada posição, também com restrições numa posição"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-soma-em-vez-de-multiplicar",
+      "tipo": "conceito",
+      "descricao": "Soma as opções das etapas em vez de multiplicar: 3 + 4 + 2 = 9, ou 5 + 3 + 2 = 10",
+      "origem": "Confunde escolhas que se combinam com opções que se juntam numa lista só",
+      "reacao": "As etapas se combinam: multiplique as opções, e não some."
+    },
+    {
+      "id": "e-esquece-uma-etapa",
+      "tipo": "execucao",
+      "descricao": "Deixa uma etapa de fora: 3 × 4 = 12 sem o suco, ou 676 sem os algarismos",
+      "origem": "Para de multiplicar antes de olhar todas as escolhas do enunciado",
+      "reacao": "Falta uma etapa na sua conta. Releia o enunciado e conte as escolhas uma a uma."
+    },
+    {
+      "id": "e-esquece-a-opcao-nenhum",
+      "tipo": "leitura",
+      "descricao": "Quando a etapa pode ficar de fora, não conta o caso sem nada: 30 em vez de 45",
+      "origem": "Conta só os itens que existem, sem a opção de não levar nenhum",
+      "reacao": "Ficar sem nada também é uma opção: conte esse caso na etapa."
+    },
+    {
+      "id": "e-repete-quando-nao-pode",
+      "tipo": "conceito",
+      "descricao": "Deixa repetir quando o enunciado proíbe: 4 × 4 × 4 = 64 em vez de 24",
+      "origem": "Usa o mesmo número de opções em todas as etapas, sem tirar o item já usado",
+      "reacao": "O enunciado proíbe repetir: depois de usar um item, ele sai das opções."
+    },
+    {
+      "id": "e-zero-na-frente",
+      "tipo": "conceito",
+      "descricao": "Deixa o 0 na dezena de um número de dois algarismos: 5 × 5 = 25 em vez de 20",
+      "origem": "Conta todos os algarismos na primeira casa, sem ver que ela não pode ser 0",
+      "reacao": "O zero não pode ser o primeiro algarismo. Conte as opções da primeira casa sem ele."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "3 pães, 4 recheios, 2 sucos: quantos lanches?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "24 lanches"
+          },
+          {
+            "id": "q-opcional",
+            "texto": "suco opcional: 3 × 4 × 3 = 36"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "1, 2, 3, 4 podendo repetir: 4 × 4 × 4 = 64"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-arvore",
+            "texto": "3 galhos → 12 pontas → 24 pontas"
+          },
+          {
+            "id": "q-tabela",
+            "texto": "3 linhas × 4 colunas = 12 casas; 12 × 2 = 24"
+          },
+          {
+            "id": "q-casas",
+            "texto": "pão, recheio, suco: 3 × 4 × 2 = 24"
+          },
+          {
+            "id": "q-soma-errada",
+            "texto": "3 + 4 + 2 = 9 conta os itens do cardápio, e não os lanches"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-sem-repetir",
+            "texto": "sem repetir: 4 × 3 × 2 = 24"
+          },
+          {
+            "id": "q-var-5-e-7",
+            "texto": "3 diferentes só com 5 e 7: nenhum"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "etapas independentes: multiplique as opções de cada etapa"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "pode ficar de fora = mais uma opção; sem repetir, cada etapa tem uma opção a menos"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-3-vezes-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 3 × 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "3 × 4 = 12: 4 + 4 + 4."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-12-vezes-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 12 × 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "36"
+              }
+            },
+            "explicacao": "12 × 3 = 36: 10 × 3 = 30 e 2 × 3 = 6."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-4-vezes-4-vezes-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 4 × 4 × 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "64"
+              }
+            },
+            "explicacao": "4 × 4 × 4 = 64: 4 × 4 = 16 e 16 × 4 = 64."
+          }
+        },
+        {
+          "fala": "Guarde 12, 36 e 64: elas vão aparecer nas contas de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é escolher em etapas e multiplicar as opções. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Uma lanchonete monta lanches com 1 pão, 1 recheio e 1 suco. Há 3 pães, 4 recheios e 2 sucos."
+        },
+        {
+          "fala": "Quantos lanches diferentes dá para montar?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe a árvore no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: a árvore. Do pão saem 3 galhos, um para cada tipo."
+        },
+        {
+          "fala": "De cada pão saem 4 galhos de recheio: 12 pontas. De cada ponta saem 2 de suco: 24."
+        },
+        {
+          "escrever": "q-arvore"
+        },
+        {
+          "fala": "Segundo jeito: a tabela. Os pães ficam nas linhas e os recheios nas colunas."
+        },
+        {
+          "fala": "São 3 × 4 = 12 casas. Cada casa tem 2 sucos possíveis: 12 × 2 = 24."
+        },
+        {
+          "escrever": "q-tabela"
+        },
+        {
+          "fala": "Terceiro jeito: uma casa para cada etapa, com o número de opções dentro: pão, recheio e suco."
+        },
+        {
+          "fala": "Multiplico as casas: 3 × 4 × 2 = 24 lanches."
+        },
+        {
+          "escrever": "q-casas"
+        },
+        {
+          "fala": "Cuidado: 3 + 4 + 2 = 9 conta os itens do cardápio, e não os lanches."
+        },
+        {
+          "escrever": "q-soma-errada"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "E se o suco puder ficar de fora? A etapa do suco passa a ter 3 opções: 2 sabores ou sem suco."
+        },
+        {
+          "fala": "Então são 3 × 4 × 3 = 36 lanches. Ficar sem nada também é uma escolha."
+        },
+        {
+          "escrever": "q-opcional"
+        },
+        {
+          "fala": "Segundo exemplo: números de três algarismos só com 1, 2, 3 e 4, podendo repetir."
+        },
+        {
+          "fala": "Cada casa tem 4 opções: 4 × 4 × 4 = 64 números."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema: uma loja de roupas."
+        },
+        {
+          "fala": "Ela tem 5 camisetas, 3 bermudas e 2 bonés. Um conjunto tem uma peça de cada."
+        },
+        {
+          "pergunta": {
+            "id": "ex-camiseta-e-bermuda",
+            "uso": "verificacao",
+            "enunciado": "Quantos pares de camiseta e bermuda dá para formar?",
+            "resposta": {
+              "numerica": {
+                "valor": "15",
+                "erros": [
+                  {
+                    "valor": "8",
+                    "erro": "e-soma-em-vez-de-multiplicar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "15: são 5 camisetas e, para cada uma, 3 bermudas: 5 × 3 = 15."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-fixada",
+            "uso": "verificacao",
+            "enunciado": "Escolhida uma das camisetas, quantos conjuntos têm essa camiseta?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-soma-em-vez-de-multiplicar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: com a camiseta fixa, sobram 3 bermudas e 2 bonés, e 3 × 2 = 6."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-conjuntos",
+            "uso": "verificacao",
+            "enunciado": "Quantos conjuntos, com uma camiseta, uma bermuda e um boné, a loja consegue montar?",
+            "resposta": {
+              "numerica": {
+                "valor": "30",
+                "erros": [
+                  {
+                    "valor": "10",
+                    "erro": "e-soma-em-vez-de-multiplicar"
+                  },
+                  {
+                    "valor": "15",
+                    "erro": "e-esquece-uma-etapa"
+                  }
+                ]
+              }
+            },
+            "explicacao": "30: 5 × 3 × 2 = 30, uma casa para cada peça."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-bone-opcional",
+            "uso": "verificacao",
+            "enunciado": "E se o conjunto puder ficar sem boné? Quantos conjuntos há?",
+            "resposta": {
+              "numerica": {
+                "valor": "45",
+                "erros": [
+                  {
+                    "valor": "30",
+                    "erro": "e-esquece-a-opcao-nenhum"
+                  }
+                ]
+              }
+            },
+            "explicacao": "45: o boné passa a ter 3 opções (2 bonés ou sem boné), e 5 × 3 × 3 = 45."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Agora o problema tem quatro etapas: duas de letras e duas de algarismos."
+        },
+        {
+          "pergunta": {
+            "id": "v-placas",
+            "uso": "variacao",
+            "enunciado": "Um código tem 2 letras (de 26 possíveis) e depois 2 algarismos (de 0 a 9), podendo repetir. Quantos códigos existem?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "72",
+                    "erro": "e-soma-em-vez-de-multiplicar"
+                  },
+                  {
+                    "texto": "676",
+                    "erro": "e-esquece-uma-etapa"
+                  },
+                  {
+                    "texto": "67.600"
+                  },
+                  {
+                    "texto": "6.760",
+                    "erro": "e-esquece-uma-etapa"
+                  },
+                  {
+                    "texto": "62.500"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "67.600: 26 × 26 × 10 × 10 = 67.600, uma casa para cada letra e para cada algarismo.",
+            "variacao": {
+              "funcao": "Multiplicar quatro etapas",
+              "muda": "o número de etapas (de 3 para 4) e os tamanhos",
+              "permanece": "uma casa para cada etapa",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o algarismo não pode se repetir. Pense no que muda em cada etapa."
+        },
+        {
+          "pergunta": {
+            "id": "v-sem-repetir",
+            "uso": "variacao",
+            "enunciado": "Quantos números de três algarismos dá para formar com 1, 2, 3 e 4, sem repetir algarismo?",
+            "resposta": {
+              "numerica": {
+                "valor": "24",
+                "erros": [
+                  {
+                    "valor": "64",
+                    "erro": "e-repete-quando-nao-pode"
+                  }
+                ]
+              }
+            },
+            "explicacao": "24: a primeira casa tem 4 opções, a segunda 3 e a terceira 2, e 4 × 3 × 2 = 24.",
+            "variacao": {
+              "funcao": "Tirar a repetição",
+              "muda": "o enunciado proíbe repetir",
+              "permanece": "uma casa para cada etapa",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-sem-repetir"
+        },
+        {
+          "fala": "Agora só há dois algarismos para formar números de três. Confira se dá."
+        },
+        {
+          "pergunta": {
+            "id": "v-cinco-e-sete",
+            "uso": "variacao",
+            "enunciado": "Quantos números de três algarismos diferentes dá para formar só com os algarismos 5 e 7?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "2"
+                  },
+                  {
+                    "texto": "4"
+                  },
+                  {
+                    "texto": "Nenhum: com só 2 algarismos não dá para ter 3 diferentes"
+                  },
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "8",
+                    "erro": "e-repete-quando-nao-pode"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum: com só 2 algarismos não dá para ter 3 diferentes, porque a terceira casa fica sem opção.",
+            "variacao": {
+              "funcao": "Mostrar que não há como formar o número",
+              "muda": "há menos algarismos do que casas",
+              "permanece": "não repetir",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-5-e-7"
+        },
+        {
+          "fala": "Agora uma etapa deixa de ter escolha: a lanchonete só tem 1 tipo de pão."
+        },
+        {
+          "pergunta": {
+            "id": "v-um-pao",
+            "uso": "variacao",
+            "enunciado": "Se a lanchonete só tiver 1 tipo de pão, com os mesmos 4 recheios e 2 sucos, quantos lanches dá para montar?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "7",
+                    "erro": "e-soma-em-vez-de-multiplicar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8: a etapa do pão tem 1 opção, e 1 × 4 × 2 = 8.",
+            "variacao": {
+              "funcao": "Ver o caso de uma etapa com uma opção só",
+              "muda": "o pão tem 1 tipo",
+              "permanece": "multiplicar as opções",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho de volta: dado o total de lanches, você acha o número de recheios."
+        },
+        {
+          "pergunta": {
+            "id": "v-quantos-recheios",
+            "uso": "variacao",
+            "enunciado": "Com 3 tipos de pão e 2 sabores de suco, quantos tipos de recheio são precisos para haver 42 lanches?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "37",
+                    "erro": "e-soma-em-vez-de-multiplicar"
+                  },
+                  {
+                    "valor": "14",
+                    "erro": "e-esquece-uma-etapa"
+                  }
+                ]
+              }
+            },
+            "explicacao": "7: pão e suco dão 3 × 2 = 6 combinações, e 42 ÷ 6 = 7 recheios.",
+            "variacao": {
+              "funcao": "Inverter: dado o total, achar o número de opções",
+              "muda": "o que se pede (de contar para achar as opções)",
+              "permanece": "multiplicar as opções",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral, com letras no lugar dos números."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Com P opções na primeira etapa, R na segunda e N na terceira, sempre as mesmas, quantas escolhas diferentes existem no total?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "P + R + N",
+                    "erro": "e-soma-em-vez-de-multiplicar"
+                  },
+                  {
+                    "texto": "P × R",
+                    "erro": "e-esquece-uma-etapa"
+                  },
+                  {
+                    "texto": "P × R × N"
+                  },
+                  {
+                    "texto": "P × R + N",
+                    "erro": "e-soma-em-vez-de-multiplicar"
+                  },
+                  {
+                    "texto": "P × R × N − 1"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "P × R × N: cada etapa multiplica as opções, e o total é o produto de todas.",
+            "variacao": {
+              "funcao": "Generalizar a regra do produto",
+              "muda": "os números viram letras",
+              "permanece": "multiplicar as opções de cada etapa",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: se as etapas são independentes, multiplique as opções de cada etapa."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Ficar de fora é mais uma opção. E, sem repetir, cada etapa tem uma opção a menos."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-cardapio",
+            "uso": "verificacao",
+            "enunciado": "Um cardápio tem 4 entradas, 5 pratos e 3 sobremesas. Quantas refeições dá para montar, com uma de cada?",
+            "resposta": {
+              "numerica": {
+                "valor": "60",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-soma-em-vez-de-multiplicar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "60: 4 × 5 × 3 = 60, uma casa para cada parte da refeição."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-roupas",
+            "uso": "saida",
+            "enunciado": "Uma loja tem 6 blusas, 2 calças e 3 pares de tênis. Quantas combinações há, com uma peça de cada?",
+            "resposta": {
+              "numerica": {
+                "valor": "36",
+                "erros": [
+                  {
+                    "valor": "11",
+                    "erro": "e-soma-em-vez-de-multiplicar"
+                  }
+                ]
+              }
+            },
+            "explicacao": "36: 6 × 2 × 3 = 36."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-pares",
+            "uso": "saida",
+            "enunciado": "Quantos números de dois algarismos têm os dois algarismos pares?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "25",
+                    "erro": "e-zero-na-frente"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20: a dezena tem 4 opções (2, 4, 6 ou 8, sem o 0) e a unidade tem 5, e 4 × 5 = 20."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-sorvete",
+            "uso": "saida",
+            "enunciado": "Um sorvete leva 1 sabor (5 sabores), cobertura (3 tipos, ou sem cobertura) e vem na casquinha ou no copinho. Quantos pedidos diferentes existem?",
+            "resposta": {
+              "numerica": {
+                "valor": "40",
+                "erros": [
+                  {
+                    "valor": "30",
+                    "erro": "e-esquece-a-opcao-nenhum"
+                  }
+                ]
+              }
+            },
+            "explicacao": "40: o sabor tem 5 opções, a cobertura tem 3 + 1 (sem cobertura) = 4 e o recipiente tem 2, e 5 × 4 × 2 = 40."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo do Canguru, da OBMEP e da OPM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-predio",
+            "uso": "pratica",
+            "enunciado": "Num prédio, todos os andares têm o mesmo número de apartamentos, e todos estão ocupados. O apartamento da Lia fica no quinto andar contando de baixo e no terceiro contando de cima. No andar dela, é o quarto apartamento contando da esquerda e o sexto contando da direita. Quantos apartamentos há no prédio?",
+            "resposta": {
+              "numerica": {
+                "valor": "63"
+              }
+            },
+            "explicacao": "63: o andar da Lia entra nas duas contagens, então são 5 + 3 − 1 = 7 andares, de 4 + 6 − 1 = 9 apartamentos cada, e 7 × 9 = 63.",
+            "referencia": "ref-canguru-2022-e-q15",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-sanduiche",
+            "uso": "pratica",
+            "enunciado": "Um sanduíche pode levar ou não cada um de 6 itens: alface, tomate, queijo, ovo, milho e cebola. O Caio quer sempre queijo, nunca ovo, e pelo menos 3 itens no total. Quantos sanduíches diferentes ele pode pedir?",
+            "resposta": {
+              "numerica": {
+                "valor": "11"
+              }
+            },
+            "explicacao": "11: o queijo entra e o ovo sai; os outros 4 itens dão 16 jeitos, e o mínimo pede ao menos 2 deles: 16 − 1 (nenhum) − 4 (só um) = 11.",
+            "referencia": "ref-obmep-2025-n1-q13",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-codigos",
+            "uso": "pratica",
+            "enunciado": "Um código tem 2 letras escolhidas entre B, C, D, F e G (podem repetir) e depois 2 algarismos. Quantos códigos têm os dois algarismos ímpares?",
+            "resposta": {
+              "numerica": {
+                "valor": "625",
+                "erros": [
+                  {
+                    "valor": "20",
+                    "erro": "e-soma-em-vez-de-multiplicar"
+                  },
+                  {
+                    "valor": "125",
+                    "erro": "e-esquece-uma-etapa"
+                  }
+                ]
+              }
+            },
+            "explicacao": "625: cada uma das 2 letras tem 5 opções e cada um dos 2 algarismos ímpares (1, 3, 5, 7 ou 9) também tem 5, e 5 × 5 × 5 × 5 = 625.",
+            "referencia": "ref-opm-2020-q3",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

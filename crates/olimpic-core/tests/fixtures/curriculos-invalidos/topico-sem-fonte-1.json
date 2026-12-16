@@ -1,0 +1,15 @@
+{
+  "descricao": "tópico sem questão classificada e sem evidência",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/topicos/2/evidencias"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "topico-sem-fonte",
+      "caminho": "topicos[2]"
+    }
+  ]
+}

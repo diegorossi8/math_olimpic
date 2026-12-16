@@ -1,0 +1,829 @@
+{
+  "versao_formato": 1,
+  "id": "estimativa-e-limites",
+  "titulo": "Estimar e cercar: o menor e o maior total",
+  "topico": "Operações e cálculo esperto: estimativa e limites",
+  "plano": {
+    "ponto_central": "Quando não dá para saber o valor exato, cerque-o: monte o menor e o maior caso permitidos; só o que fica entre eles pode ser a resposta",
+    "ponto_dificil": "Respeitar as condições: se exatamente 3 caixas têm 3, as outras não podem ter 3, e o menor caso usa 4",
+    "ponto_chave": "Montar de propósito os dois extremos, como na suposição: tudo no mínimo permitido, depois tudo no máximo permitido",
+    "pre_requisito": "Multiplicar e somar de cabeça até 100; arredondar e ler condições como 'exatamente' e 'pelo menos'"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2023-n1-q14",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 1,
+      "questao": 14,
+      "observacao": "Só a estrutura: quantidade por grupo entre um mínimo e um máximo, com quantos grupos têm exatamente o mínimo e o máximo; qual total é possível"
+    },
+    {
+      "id": "ref-canguru-2025-e-q2",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2025,
+      "questao": 2,
+      "observacao": "Só a estrutura: quatro algarismos dados para as caixas de uma conta com somas e uma subtração; a ordem que dá o maior resultado"
+    },
+    {
+      "id": "ref-canguru-2026-e-q2",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2026,
+      "questao": 2,
+      "observacao": "Só a estrutura: montar conjuntos iguais com objetos de um estoque; o objeto mais escasso limita"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-condicao-mal-lida",
+      "tipo": "leitura",
+      "descricao": "Ignora \"exatamente\" ou lê \"pelo menos\" como \"exatamente\": usa o mesmo limite nas outras caixas (12, 32 ou 45)",
+      "origem": "Lê depressa e não marca as condições do enunciado",
+      "reacao": "Releia as condições: com exatamente 2 caixas de 8, as outras não podem ter 8."
+    },
+    {
+      "id": "e-extremo-trocado",
+      "tipo": "estrategia",
+      "descricao": "Monta o extremo errado: o maior caso onde se pedia o menor (27 no lugar de 17) ou usa o limite sem descontar",
+      "origem": "Não marca antes qual extremo o problema pede",
+      "reacao": "Veja o que pede: o menor total usa o mínimo permitido; o maior total usa o máximo."
+    },
+    {
+      "id": "e-estimativa-como-resposta",
+      "tipo": "verificacao",
+      "descricao": "Responde a estimativa redonda (1.000) em vez do valor que cumpre todas as condições (1.029)",
+      "origem": "Para na estimativa e não confere o último algarismo",
+      "reacao": "A estimativa só cerca a resposta. Confira o último algarismo para achar o valor exato."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "10 caixas, de 3 a 8 bombons cada"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "exatamente 2 com 8 e exatamente 3 com 3"
+          },
+          {
+            "id": "q-inversa",
+            "texto": "total 60: as outras têm 7; total 45: 4"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "6 sacos, de 1 a 5 balas: de 10 a 25"
+          }
+        ]
+      },
+      {
+        "id": "q-cercar",
+        "titulo": "Cercar",
+        "entradas": [
+          {
+            "id": "q-menor",
+            "texto": "menor: 25 + 5 × 4 = 45"
+          },
+          {
+            "id": "q-maior",
+            "texto": "maior: 25 + 5 × 7 = 60"
+          },
+          {
+            "id": "q-entre",
+            "texto": "de 45 a 60: 16 totais"
+          },
+          {
+            "id": "q-estimar",
+            "texto": "51 × 19: entre 950 e 1.020 → 969"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-pelo-menos",
+            "texto": "pelo menos 3 com 3: menor total 40"
+          },
+          {
+            "id": "q-var-impossivel",
+            "texto": "62 passa de 60: impossível"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "menor caso: tudo no mínimo permitido"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "maior caso: tudo no máximo permitido"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-fixas",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 2 × 8 + 3 × 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "25"
+              }
+            },
+            "explicacao": "2 × 8 = 16 e 3 × 3 = 9. Então 16 + 9 = 25."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-5-vezes-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 5 × 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "20"
+              }
+            },
+            "explicacao": "5 × 4 = 20: cinco grupos de 4."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-5-vezes-7",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 5 × 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "35"
+              }
+            },
+            "explicacao": "5 × 7 = 35: 5 × 7 é a metade de 10 × 7 = 70."
+          }
+        },
+        {
+          "fala": "Guarde 25, 20 e 35: são as peças do problema de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é estimar e cercar: quando não dá para saber o valor exato, a gente fecha o cerco."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Uma loja tem 10 caixas de bombons, e cada caixa tem de 3 a 8 bombons."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Exatamente 2 caixas têm 8 bombons e exatamente 3 têm 3. Quantos bombons a loja pode ter?"
+        },
+        {
+          "fala": "Vou resolver mostrando o menor e o maior total. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, faça as contas no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro, o que já está decidido: 2 caixas de 8 e 3 caixas de 3."
+        },
+        {
+          "fala": "2 × 8 + 3 × 3 = 16 + 9 = 25 bombons. Sobram 5 caixas para descobrir."
+        },
+        {
+          "fala": "Exatamente 2 têm 8 e exatamente 3 têm 3, então as outras 5 não podem ter nem 8 nem 3."
+        },
+        {
+          "fala": "Cada uma das outras 5 tem de 4 a 7 bombons. Agora monto os dois extremos."
+        },
+        {
+          "fala": "Menor caso: todas as outras com o mínimo permitido, que é 4. Total: 25 + 5 × 4 = 45."
+        },
+        {
+          "escrever": "q-menor"
+        },
+        {
+          "fala": "Maior caso: todas as outras com o máximo permitido, que é 7. Total: 25 + 5 × 7 = 60."
+        },
+        {
+          "escrever": "q-maior"
+        },
+        {
+          "fala": "Trocando um bombom por vez, o total sobe de 1 em 1. Servem todos os totais de 45 a 60."
+        },
+        {
+          "fala": "Quantos são? 60 − 45 + 1 = 16 totais. Conte o 45 também: são 16, e não 15."
+        },
+        {
+          "escrever": "q-entre"
+        },
+        {
+          "fala": "Agora o contrário: se o total é 60, quanto tem cada uma das outras 5 caixas?"
+        },
+        {
+          "fala": "Elas somam 60 − 25 = 35, que é 5 × 7: só pode ser 7 em cada uma. Com 45, cada uma tem 4."
+        },
+        {
+          "escrever": "q-inversa"
+        },
+        {
+          "fala": "Cercar também ajuda nas contas. Veja 51 × 19: troco por 50 × 19 = 950, que é menor."
+        },
+        {
+          "fala": "E por 51 × 20 = 1.020, que é maior. O resultado está entre 950 e 1.020."
+        },
+        {
+          "fala": "Falta o último algarismo: 1 × 9 termina em 9. Entre 869, 969, 1.069 e 9.690, só 969 serve."
+        },
+        {
+          "escrever": "q-estimar"
+        },
+        {
+          "fala": "Segundo exemplo: 6 sacos com de 1 a 5 balas cada um, e exatamente 1 saco com 5."
+        },
+        {
+          "fala": "Os outros 5 têm de 1 a 4. Menor: 5 + 5 × 1 = 10. Maior: 5 + 5 × 4 = 25."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez: um álbum de 8 páginas, com de 1 a 5 figurinhas em cada página."
+        },
+        {
+          "pergunta": {
+            "id": "ex-menor",
+            "uso": "verificacao",
+            "enunciado": "Um álbum tem 8 páginas, e cada página tem de 1 a 5 figurinhas. Exatamente 1 página tem 5 figurinhas e exatamente 2 páginas têm 1. Qual é o menor total de figurinhas?",
+            "resposta": {
+              "numerica": {
+                "valor": "17",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-condicao-mal-lida"
+                  },
+                  {
+                    "valor": "27",
+                    "erro": "e-extremo-trocado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5 + 2 × 1 = 7. As outras 5 páginas têm no mínimo 2: 7 + 5 × 2 = 17."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-maior",
+            "uso": "verificacao",
+            "enunciado": "No mesmo álbum, qual é o maior total de figurinhas?",
+            "resposta": {
+              "numerica": {
+                "valor": "27",
+                "erros": [
+                  {
+                    "valor": "32",
+                    "erro": "e-condicao-mal-lida"
+                  },
+                  {
+                    "valor": "17",
+                    "erro": "e-extremo-trocado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "As outras 5 páginas têm no máximo 4: 7 + 5 × 4 = 27."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-qual-pode",
+            "uso": "verificacao",
+            "enunciado": "No mesmo álbum, qual destes totais de figurinhas é possível?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "12",
+                    "erro": "e-condicao-mal-lida"
+                  },
+                  {
+                    "texto": "16"
+                  },
+                  {
+                    "texto": "24"
+                  },
+                  {
+                    "texto": "28"
+                  },
+                  {
+                    "texto": "32",
+                    "erro": "e-condicao-mal-lida"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Os totais possíveis vão de 17 a 27, e só 24 está nessa faixa."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-estimar",
+            "uso": "verificacao",
+            "enunciado": "Qual destes números é o resultado de 49 × 21? Ele fica entre 49 × 20 e 50 × 21.",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "929"
+                  },
+                  {
+                    "texto": "1.000",
+                    "erro": "e-estimativa-como-resposta"
+                  },
+                  {
+                    "texto": "1.021"
+                  },
+                  {
+                    "texto": "1.029"
+                  },
+                  {
+                    "texto": "1.129"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "49 × 21 fica entre 980 e 1.050 e termina em 9, pois 9 × 1 = 9. Só 1.029 serve."
+          }
+        },
+        {
+          "fala": "Conferindo o álbum: de 17 a 27 figurinhas, e 24 está no meio."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-livros",
+            "uso": "variacao",
+            "enunciado": "Numa turma de 20 alunos, cada um leu de 1 a 4 livros no semestre. Exatamente 3 alunos leram 4 livros e exatamente 5 leram 1. Qual é o maior total de livros lidos?",
+            "resposta": {
+              "numerica": {
+                "valor": "53",
+                "erros": [
+                  {
+                    "valor": "65",
+                    "erro": "e-condicao-mal-lida"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3 × 4 + 5 × 1 = 17. Os outros 12 leram no máximo 3: 17 + 12 × 3 = 53.",
+            "variacao": {
+              "funcao": "Aplicar o cerco a outro contexto e a números maiores",
+              "muda": "a história (livros lidos) e os números (20 alunos, de 1 a 4)",
+              "permanece": "fixar o que é exato e dar o máximo permitido ao resto",
+              "categorias": [
+                "padrao",
+                "mudanca_de_contexto"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-pelo-menos",
+            "uso": "variacao",
+            "enunciado": "Uma loja tem 10 caixas com de 3 a 8 bombons cada. Exatamente 2 caixas têm 8 bombons e pelo menos 3 caixas têm 3. Qual é o menor total de bombons?",
+            "resposta": {
+              "numerica": {
+                "valor": "40",
+                "erros": [
+                  {
+                    "valor": "45",
+                    "erro": "e-condicao-mal-lida"
+                  }
+                ]
+              }
+            },
+            "explicacao": "\"Pelo menos 3\" deixa as outras 8 virarem 3 também: 2 × 8 + 8 × 3 = 40.",
+            "variacao": {
+              "funcao": "Trocar \"exatamente\" por \"pelo menos\" e ver que o menor caso muda",
+              "muda": "a condição das caixas de 3 (de exatamente 3 para pelo menos 3)",
+              "permanece": "as 10 caixas, os limites de 3 a 8 e as 2 caixas de 8",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: com \"pelo menos\", o menor caso usa o 3 também nas outras caixas."
+        },
+        {
+          "escrever": "q-var-pelo-menos"
+        },
+        {
+          "pergunta": {
+            "id": "v-total-impossivel",
+            "uso": "variacao",
+            "enunciado": "Na loja do problema-âncora (10 caixas de 3 a 8 bombons, exatamente 2 com 8 e exatamente 3 com 3), qual destes totais é impossível?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "45"
+                  },
+                  {
+                    "texto": "50"
+                  },
+                  {
+                    "texto": "55"
+                  },
+                  {
+                    "texto": "60"
+                  },
+                  {
+                    "texto": "62"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "O total vai de 45 a 60. O 62 passa do máximo, então é impossível.",
+            "variacao": {
+              "funcao": "Usar o cerco para mostrar que um total não existe",
+              "muda": "a pergunta: qual total não pode acontecer",
+              "permanece": "a loja, as condições e o intervalo de 45 a 60",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: ficar fora do intervalo basta para o total ser impossível."
+        },
+        {
+          "escrever": "q-var-impossivel"
+        },
+        {
+          "pergunta": {
+            "id": "v-total-maximo",
+            "uso": "variacao",
+            "enunciado": "No álbum de 8 páginas, com de 1 a 5 figurinhas por página, exatamente 1 página tem 5 e exatamente 2 têm 1. O total é 27. Quantas figurinhas tem cada uma das outras 5 páginas?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-extremo-trocado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "27 − 7 = 20 e 20 ÷ 5 = 4: todas as outras estão no máximo, que é 4.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: o total no extremo obriga todas as outras",
+              "muda": "o que se dá: o total (27, o maior) e o que se pede: a quantidade de cada página",
+              "permanece": "o álbum e as condições de exatamente",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-quantas-com-8",
+            "uso": "variacao",
+            "enunciado": "Uma loja tem 10 caixas com de 3 a 8 bombons cada. Exatamente 3 caixas têm 3 bombons e um número fixo de caixas tem 8. Com essas contagens, o menor total possível é 41. Quantas caixas têm 8 bombons?",
+            "resposta": {
+              "numerica": {
+                "valor": "1"
+              }
+            },
+            "explicacao": "Com k caixas de 8, o menor total é 9 + 8 × k + (7 − k) × 4 = 37 + 4 × k. Para 41, k = 1.",
+            "variacao": {
+              "funcao": "Inverter: dado o menor total, achar quantas caixas têm 8",
+              "muda": "o que se pede: a quantidade de caixas de 8, e o menor total passa a ser dado",
+              "permanece": "as 10 caixas e os limites de 3 a 8",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-n-caixas",
+            "uso": "variacao",
+            "enunciado": "Uma loja tem n caixas (n é 5 ou mais), cada uma com de 3 a 8 bombons. Exatamente 2 têm 8 e exatamente 3 têm 3. Qual conta dá o maior total?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "25 + 4 × (n − 5)",
+                    "erro": "e-extremo-trocado"
+                  },
+                  {
+                    "texto": "25 + 7 × (n − 5)"
+                  },
+                  {
+                    "texto": "25 + 8 × (n − 5)",
+                    "erro": "e-condicao-mal-lida"
+                  },
+                  {
+                    "texto": "7 × n"
+                  },
+                  {
+                    "texto": "8 × n",
+                    "erro": "e-condicao-mal-lida"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Os 25 dos fixos mais as n − 5 outras no máximo 7: 25 + 7 × (n − 5).",
+            "variacao": {
+              "funcao": "Generalizar o maior caso para qualquer número de caixas",
+              "muda": "o número de caixas (10 vira n)",
+              "permanece": "as condições e a ideia de dar o máximo às outras",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        },
+        {
+          "fala": "Para qualquer n, o maior total é 25 mais 7 para cada caixa que sobra."
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: para cercar, monte de propósito os dois extremos."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "No menor caso, tudo no mínimo permitido. No maior caso, tudo no máximo permitido."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-8-caixas",
+            "uso": "verificacao",
+            "enunciado": "Uma estante tem 8 caixas, cada uma com de 2 a 6 clipes, e exatamente 1 caixa tem 6. Qual é o maior total de clipes?",
+            "resposta": {
+              "numerica": {
+                "valor": "41",
+                "erros": [
+                  {
+                    "valor": "48",
+                    "erro": "e-condicao-mal-lida"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6 + 7 × 5 = 41: as outras 7 caixas têm no máximo 5."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-potes-menor",
+            "uso": "saida",
+            "enunciado": "Uma loja tem 12 potes com de 2 a 9 balas cada um. Exatamente 4 potes têm 9 balas e exatamente 2 têm 2. Qual é o menor total de balas?",
+            "resposta": {
+              "numerica": {
+                "valor": "58",
+                "erros": [
+                  {
+                    "valor": "52",
+                    "erro": "e-condicao-mal-lida"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4 × 9 + 2 × 2 = 40. Os outros 6 têm no mínimo 3: 40 + 6 × 3 = 58."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-potes-possivel",
+            "uso": "saida",
+            "enunciado": "Na mesma loja, qual destes totais de balas é possível?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "52",
+                    "erro": "e-condicao-mal-lida"
+                  },
+                  {
+                    "texto": "56"
+                  },
+                  {
+                    "texto": "70"
+                  },
+                  {
+                    "texto": "89"
+                  },
+                  {
+                    "texto": "94",
+                    "erro": "e-condicao-mal-lida"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Os totais possíveis vão de 58 a 88, e só 70 está nessa faixa."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-31-vezes-29",
+            "uso": "saida",
+            "enunciado": "Qual destes números é o resultado de 31 × 29?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "839"
+                  },
+                  {
+                    "texto": "891"
+                  },
+                  {
+                    "texto": "899"
+                  },
+                  {
+                    "texto": "900",
+                    "erro": "e-estimativa-como-resposta"
+                  },
+                  {
+                    "texto": "999"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "31 × 29 fica entre 870 e 930 e termina em 9, pois 1 × 9 = 9. Só 899 serve."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-gols",
+            "uso": "pratica",
+            "enunciado": "Em um torneio, 9 times marcaram de 1 a 7 gols cada um. Exatamente 2 times marcaram 7 gols e exatamente 1 time marcou 1 gol. Qual destes totais de gols é possível?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "20"
+                  },
+                  {
+                    "texto": "26"
+                  },
+                  {
+                    "texto": "40"
+                  },
+                  {
+                    "texto": "52"
+                  },
+                  {
+                    "texto": "63",
+                    "erro": "e-condicao-mal-lida"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Os totais possíveis vão de 27 a 51, e só 40 está nessa faixa.",
+            "referencia": "ref-obmep-2023-n1-q14",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-maior-conta",
+            "uso": "pratica",
+            "enunciado": "Use os números 1, 4, 6 e 9, cada um uma vez, nesta conta: primeiro número mais segundo, menos terceiro, mais quarto. Qual é o maior resultado possível?",
+            "resposta": {
+              "numerica": {
+                "valor": "18",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-extremo-trocado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O número que se subtrai deve ser o menor: 4 + 6 + 9 − 1 = 18.",
+            "referencia": "ref-canguru-2025-e-q2",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-kits",
+            "uso": "pratica",
+            "enunciado": "Um sanduíche leva 1 pão, 2 fatias de queijo e 3 rodelas de tomate. A cozinha tem 9 pães, 16 fatias de queijo e 20 rodelas de tomate. Quantos sanduíches completos dá para fazer?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "9",
+                    "erro": "e-extremo-trocado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os pães dão 9, o queijo dá 16 ÷ 2 = 8 e o tomate, 20 ÷ 3 = 6 inteiros. Vale o menor: 6.",
+            "referencia": "ref-canguru-2026-e-q2",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

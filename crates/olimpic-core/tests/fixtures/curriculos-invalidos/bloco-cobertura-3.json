@@ -1,0 +1,16 @@
+{
+  "descricao": "tópico em dois blocos",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/blocos/1/topicos/-",
+      "valor": "topico-a"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "bloco-cobertura",
+      "caminho": "blocos[1].topicos[1]"
+    }
+  ]
+}

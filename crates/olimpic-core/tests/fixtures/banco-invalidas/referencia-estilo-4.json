@@ -1,0 +1,15 @@
+{
+  "descricao": "OBMEP sem fase",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/questoes/0/referencia/fase"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-estilo",
+      "caminho": "questoes[0].referencia.fase"
+    }
+  ]
+}

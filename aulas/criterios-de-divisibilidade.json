@@ -1,0 +1,801 @@
+{
+  "versao_formato": 1,
+  "id": "criterios-de-divisibilidade",
+  "titulo": "Critérios de divisibilidade: o que os algarismos contam",
+  "topico": "Múltiplos e divisores: critérios de divisibilidade",
+  "plano": {
+    "ponto_central": "Para 2, 5 e 10 olhe o último algarismo; para 4, os dois últimos; para 3 e 9, a soma dos algarismos; para 6, par e múltiplo de 3",
+    "ponto_dificil": "Julgar o 3 e o 9 pelo último algarismo (13 não é múltiplo de 3), usar a soma para o 4 e parar no primeiro algarismo que serve, sem testar todos",
+    "ponto_chave": "10, 100 e 1.000 são 9, 99 e 999 mais 1; por isso um número e a soma dos seus algarismos deixam o mesmo resto na divisão por 9 e por 3",
+    "pre_requisito": "Tabuada do 3, do 4 e do 9, valor posicional e divisão com resto"
+  },
+  "referencias": [
+    {
+      "id": "ref-opm-2023-q2",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2023,
+      "questao": 2,
+      "observacao": "Só a estrutura: um número menos a soma dos seus algarismos é múltiplo de 9, porque 10 − 1, 100 − 1 e 1.000 − 1 são; daí o resto na divisão por 9 sai da soma dos algarismos"
+    },
+    {
+      "id": "ref-obmep-2023-n1-f2-q4",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 2,
+      "questao": 4,
+      "observacao": "Só a estrutura: somas de três números de três algarismos iguais, com parcelas diferentes; toda soma é 111 vezes a soma dos algarismos usados, e isso decide os resultados possíveis"
+    },
+    {
+      "id": "ref-obm-2025-n1-q4",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "questao": 4,
+      "observacao": "Só a estrutura: somar um número com o formado trocando a ordem dos seus algarismos e decidir quando a soma é múltipla de um número; a soma é 11 vezes a soma dos algarismos"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-ultimo-algarismo",
+      "tipo": "conceito",
+      "descricao": "Decide só pelo último algarismo: dá resto 4 para 5.284 na divisão por 9, ou acha 5.314 múltiplo de 4 porque termina em 4",
+      "origem": "Generaliza o critério do 2 e do 5 para o 3, o 4 e o 9, sem ver que a soma dos algarismos é que conta",
+      "reacao": "Só o último algarismo decide para o 2, o 5 e o 10. Para os outros, olhe mais algarismos."
+    },
+    {
+      "id": "e-soma-para-o-4",
+      "tipo": "conceito",
+      "descricao": "Usa a soma dos algarismos para o 4: 3.126 tem soma 12, e ele diz que é múltiplo de 4",
+      "origem": "Mistura os critérios: a soma serve ao 3 e ao 9, e o 4 olha os dois últimos algarismos",
+      "reacao": "A soma vale para o 3 e o 9. Para o 4, olhe os dois últimos algarismos."
+    },
+    {
+      "id": "e-esquece-um-caso",
+      "tipo": "verificacao",
+      "descricao": "Acha um algarismo que serve e não testa os outros: só o 0 em 8 B 1, ou só o 0 em 1 8 B 6 para o 3",
+      "origem": "Para no primeiro que deu certo, sem percorrer todos os algarismos de 0 a 9",
+      "reacao": "Você parou cedo, e o enunciado pede quantos. Teste todas as possibilidades."
+    },
+    {
+      "id": "e-multiplo-errado",
+      "tipo": "execucao",
+      "descricao": "Completa a soma até um múltiplo de 3 quando o problema pedia 9: B = 0 em 1 8 B 6",
+      "origem": "Chega ao primeiro múltiplo de 3 depois da soma e esquece de qual múltiplo se trata",
+      "reacao": "Você parou em um múltiplo de 3, mas o pedido era outro. Confira o divisor pedido."
+    },
+    {
+      "id": "e-6-sem-o-2",
+      "tipo": "conceito",
+      "descricao": "Para o 6, confere só o 3 e esquece que o número tem de ser par: 4 algarismos em 5 1 B",
+      "origem": "Acha que o 6 é como o 3: esquece que ele junta o critério do 2 e o do 3",
+      "reacao": "Para o 6 são dois testes: o número tem de ser par e múltiplo de 3."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "3D72 é múltiplo de 9: D = ?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "3 + 7 + 2 = 12 → 18 → D = 6"
+          },
+          {
+            "id": "q-de-3",
+            "texto": "múltiplo de 3: D = 0, 3, 6 ou 9"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "53B múltiplo de 4: 32 ou 36 → B = 2 ou 6"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-soma",
+            "texto": "12 + D = 18"
+          },
+          {
+            "id": "q-lista",
+            "texto": "D de 0 a 9: somas de 12 a 21; só 18 serve"
+          },
+          {
+            "id": "q-noves",
+            "texto": "3.672 = 3 × 999 + 6 × 99 + 7 × 9 + 18"
+          },
+          {
+            "id": "q-conferir",
+            "texto": "3.672 ÷ 9 = 408"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-6",
+            "texto": "6: par e múltiplo de 3"
+          },
+          {
+            "id": "q-var-23",
+            "texto": "23 termina em 3 e não é múltiplo de 3"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "2, 5 e 10: o último algarismo; 4: os dois últimos"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "3 e 9: a soma dos algarismos; 6: par e múltiplo de 3"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-3-mais-7-mais-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 3 + 7 + 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "3 + 7 = 10 e 10 + 2 = 12."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-proximo-multiplo-de-9",
+            "uso": "verificacao",
+            "enunciado": "Qual é o menor múltiplo de 9 maior que 12?",
+            "resposta": {
+              "numerica": {
+                "valor": "18"
+              }
+            },
+            "explicacao": "Os múltiplos de 9 são 9, 18, 27 e assim por diante: o primeiro acima de 12 é 18."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-18-menos-12",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 18 − 12?",
+            "resposta": {
+              "numerica": {
+                "valor": "6"
+              }
+            },
+            "explicacao": "18 − 12 = 6, porque 12 + 6 = 18."
+          }
+        },
+        {
+          "fala": "Guarde 12, 18 e 6: vamos usá-los já já."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é divisibilidade: saber se um número é múltiplo de outro olhando os algarismos."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O número de quatro algarismos 3 D 7 2 é múltiplo de 9. O D é um algarismo que não conhecemos."
+        },
+        {
+          "fala": "Qual algarismo é o D? Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, arme as contas no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: some os algarismos. Soma múltipla de 9, número múltiplo de 9."
+        },
+        {
+          "fala": "Os algarismos que conhecemos somam 3 + 7 + 2 = 12. Com o D, a soma tem de ser múltiplo de 9."
+        },
+        {
+          "fala": "O múltiplo de 9 depois de 12 é 18. O seguinte, 27, pediria D = 15, que não é algarismo."
+        },
+        {
+          "fala": "Então D = 18 − 12 = 6, e o número é 3.672."
+        },
+        {
+          "escrever": "q-soma"
+        },
+        {
+          "fala": "Segundo jeito: testar a lista. O D vai de 0 a 9, e a soma vai de 12 até 21."
+        },
+        {
+          "fala": "Nessa lista de somas, só o 18 é múltiplo de 9. Ele aparece quando D vale 6: a mesma resposta."
+        },
+        {
+          "escrever": "q-lista"
+        },
+        {
+          "fala": "Terceiro jeito: por que a soma funciona. 3.672 = 3 × 999 + 6 × 99 + 7 × 9 + 18."
+        },
+        {
+          "fala": "As três primeiras parcelas são múltiplos de 9. Então tudo depende da última, a soma 18."
+        },
+        {
+          "fala": "Conferindo: 3.672 ÷ 9 = 408, sem resto. O resto de um número por 9 é o resto da soma."
+        },
+        {
+          "escrever": "q-noves"
+        },
+        {
+          "escrever": "q-conferir"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora outro divisor. Se o 3 D 7 2 fosse múltiplo de 3, a soma 12 + D teria de ser múltipla de 3."
+        },
+        {
+          "fala": "Servem D = 0, 3, 6 ou 9: são 4 algarismos. O 3 usa a mesma soma, só muda o múltiplo."
+        },
+        {
+          "escrever": "q-de-3"
+        },
+        {
+          "fala": "Segundo exemplo: o critério do 4. Olhe só os dois últimos algarismos, porque 100 é múltiplo de 4."
+        },
+        {
+          "fala": "Em 5 3 B, o número formado pelos dois últimos algarismos, 3 B, tem de ser múltiplo de 4."
+        },
+        {
+          "fala": "32 e 36 são múltiplos de 4. Então B = 2 ou B = 6."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro problema: o número 1 8 B 6."
+        },
+        {
+          "pergunta": {
+            "id": "ex-multiplo-de-9",
+            "uso": "verificacao",
+            "enunciado": "Qual algarismo B faz 1 8 B 6 ser múltiplo de 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "0",
+                    "erro": "e-multiplo-errado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "1 + 8 + 6 = 15, e o próximo múltiplo de 9 é 18: B = 18 − 15 = 3. Confere: 1.836 ÷ 9 = 204."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-quantos-de-3",
+            "uso": "verificacao",
+            "enunciado": "Quantos algarismos B fazem 1 8 B 6 ser múltiplo de 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "1",
+                    "erro": "e-esquece-um-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A soma 15 + B tem de ser múltipla de 3: 15, 18, 21 ou 24. Servem B = 0, 3, 6 e 9: são 4 algarismos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-resto",
+            "uso": "verificacao",
+            "enunciado": "Qual é o resto de 5.284 na divisão por 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "1",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-ultimo-algarismo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5 + 2 + 8 + 4 = 19, e 19 deixa resto 1 na divisão por 9. O resto de 5.284 também é 1."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-multiplo-de-4",
+            "uso": "verificacao",
+            "enunciado": "Quantos algarismos B fazem 1 8 B 6 ser múltiplo de 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-soma-para-o-4"
+                  },
+                  {
+                    "valor": "1",
+                    "erro": "e-esquece-um-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os dois últimos algarismos formam B 6: 16, 36, 56, 76 e 96 são múltiplos de 4. São 5 algarismos."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-multiplo-de-9",
+            "uso": "variacao",
+            "enunciado": "Qual algarismo B faz 6 B 3 5 ser múltiplo de 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "1",
+                    "erro": "e-multiplo-errado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6 + 3 + 5 = 14 e o próximo múltiplo de 9 é 18: B = 18 − 14 = 4. Confere: 6.435 ÷ 9 = 715.",
+            "variacao": {
+              "funcao": "Fixar o método da soma com o algarismo escondido no meio",
+              "muda": "o número e a posição do B",
+              "permanece": "somar os algarismos e chegar ao próximo múltiplo de 9",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o múltiplo é 6. Lembre: ele junta dois critérios, o do 2 e o do 3."
+        },
+        {
+          "pergunta": {
+            "id": "v-multiplo-de-6",
+            "uso": "variacao",
+            "enunciado": "Quantos algarismos B fazem 5 1 B ser múltiplo de 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-6-sem-o-2"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Tem de ser par e ter soma múltipla de 3: com 9 + B, B = 0, 3, 6 ou 9, e só 0 e 6 são pares. São 2.",
+            "variacao": {
+              "funcao": "Combinar dois critérios no mesmo número",
+              "muda": "o divisor (9 vira 6)",
+              "permanece": "testar todos os algarismos de 0 a 9",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-6"
+        },
+        {
+          "fala": "Uma colega disse uma regra que parece boa. Mostre com um número que ela falha."
+        },
+        {
+          "pergunta": {
+            "id": "v-termina-em-3",
+            "uso": "variacao",
+            "enunciado": "A Lia diz: \"Todo número que termina em 3 é múltiplo de 3.\" Qual número mostra que ela errou?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "33"
+                  },
+                  {
+                    "texto": "63"
+                  },
+                  {
+                    "texto": "123"
+                  },
+                  {
+                    "texto": "23"
+                  },
+                  {
+                    "texto": "93"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "23 termina em 3, mas 2 + 3 = 5 não é múltiplo de 3. Os outros têm soma 6, 9, 6 e 12.",
+            "variacao": {
+              "funcao": "Refutar uma regra com um exemplo que falha",
+              "muda": "a regra a ser testada",
+              "permanece": "o 3 pede a soma dos algarismos, e não o último",
+              "categorias": [
+                "contraexemplo"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-23"
+        },
+        {
+          "fala": "Agora um caso de borda: e se a soma dos algarismos já for um múltiplo de 9?"
+        },
+        {
+          "pergunta": {
+            "id": "v-zero-ou-nove",
+            "uso": "variacao",
+            "enunciado": "Quantos algarismos B fazem 8 B 1 ser múltiplo de 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "1",
+                    "erro": "e-esquece-um-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8 + 1 = 9 já é múltiplo de 9, então B soma 0 ou 9: 801 e 891 servem. São 2 algarismos.",
+            "variacao": {
+              "funcao": "Ver que o 0 e o 9 servem juntos quando a soma já é múltipla",
+              "muda": "o número e o que se pergunta",
+              "permanece": "somar e testar de 0 a 9",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho inverso: em vez de achar o algarismo, ache o menor número."
+        },
+        {
+          "pergunta": {
+            "id": "v-9-e-10",
+            "uso": "variacao",
+            "enunciado": "Qual é o menor número de três algarismos que é múltiplo de 9 e de 10?",
+            "resposta": {
+              "numerica": {
+                "valor": "180",
+                "erros": [
+                  {
+                    "valor": "120",
+                    "erro": "e-multiplo-errado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Múltiplo de 10 termina em 0, e a soma dos algarismos tem de ser múltipla de 9: o menor é 180.",
+            "variacao": {
+              "funcao": "Inverter: dado o critério, achar o número",
+              "muda": "o que se pede (de algarismo para número)",
+              "permanece": "dois critérios juntos",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral por trás de tudo isso."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Na divisão por 9, um número e a soma dos seus algarismos deixam",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O mesmo quociente"
+                  },
+                  {
+                    "texto": "O mesmo resto"
+                  },
+                  {
+                    "texto": "O resto que é o último algarismo",
+                    "erro": "e-ultimo-algarismo"
+                  },
+                  {
+                    "texto": "Restos que somam 9"
+                  },
+                  {
+                    "texto": "Resto 0, sempre"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "O mesmo resto: 10, 100 e 1.000 são 9, 99 e 999 mais 1, então cada algarismo deixa o mesmo resto que ele mesmo.",
+            "variacao": {
+              "funcao": "Generalizar o critério da soma para qualquer número",
+              "muda": "o número vira qualquer número",
+              "permanece": "o mesmo resto na divisão por 9",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: o 2, o 5 e o 10 pedem o último algarismo, e o 4 pede os dois últimos."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "O 3 e o 9 pedem a soma dos algarismos. O 6 pede as duas coisas: par e múltiplo de 3."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-multiplo-de-6",
+            "uso": "verificacao",
+            "enunciado": "Quantos algarismos B fazem 4 7 B ser múltiplo de 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "1",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-6-sem-o-2"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Par e soma 11 + B múltipla de 3: B = 1, 4 ou 7 dão a soma, e só o 4 é par. É 1 algarismo."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-multiplo-de-9",
+            "uso": "saida",
+            "enunciado": "Qual algarismo B faz 3 B 4 6 ser múltiplo de 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-multiplo-errado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "3 + 4 + 6 = 13, e o próximo múltiplo de 9 é 18: B = 18 − 13 = 5. Confere: 3.546 ÷ 9 = 394."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-multiplo-de-4",
+            "uso": "saida",
+            "enunciado": "Qual destes números é múltiplo de 4?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "3.126",
+                    "erro": "e-soma-para-o-4"
+                  },
+                  {
+                    "texto": "5.314",
+                    "erro": "e-ultimo-algarismo"
+                  },
+                  {
+                    "texto": "7.218"
+                  },
+                  {
+                    "texto": "6.132"
+                  },
+                  {
+                    "texto": "2.250"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "6.132: só os dois últimos algarismos contam, e 32 é múltiplo de 4. Já 26, 14, 18 e 50 não são."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-resto",
+            "uso": "saida",
+            "enunciado": "Qual é o resto de 4.444 na divisão por 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-ultimo-algarismo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4 + 4 + 4 + 4 = 16, e 16 deixa resto 7 na divisão por 9. O resto de 4.444 também é 7."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OPM, da OBMEP e da OBM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-resto",
+            "uso": "pratica",
+            "enunciado": "Qual é o resto de 20.262.026 na divisão por 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-ultimo-algarismo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "2 + 0 + 2 + 6 + 2 + 0 + 2 + 6 = 20, e 20 deixa resto 2 na divisão por 9. O resto é 2.",
+            "referencia": "ref-opm-2023-q2",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-repdigitos",
+            "uso": "pratica",
+            "enunciado": "A Bia soma três números de três algarismos iguais, diferentes entre si (como 111 + 444 + 777). Qual destes resultados ela não pode obter?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "1.554"
+                  },
+                  {
+                    "texto": "1.665"
+                  },
+                  {
+                    "texto": "1.776"
+                  },
+                  {
+                    "texto": "1.888"
+                  },
+                  {
+                    "texto": "1.998"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "1.888 não é múltiplo de 111, e toda soma é 111 vezes a soma de três algarismos diferentes.",
+            "referencia": "ref-obmep-2023-n1-f2-q4",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-soma-das-trocas",
+            "uso": "pratica",
+            "enunciado": "Para um número de dois algarismos B C, sem zero, a soma das trocas é B C + C B. Para quantos desses números a soma das trocas é múltiplo de 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "13",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-esquece-um-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "B C + C B = 11 × (B + C), e o 11 não ajuda no 6: B + C tem de ser múltiplo de 6. Soma 6 dá 5 números, soma 12 dá 7 e soma 18 dá o 99: são 13.",
+            "referencia": "ref-obm-2025-n1-q4",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

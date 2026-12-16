@@ -1,0 +1,937 @@
+{
+  "versao_formato": 1,
+  "id": "ciclos-e-calendario",
+  "titulo": "Ciclos e calendário: o resto diz onde você está",
+  "topico": "Divisão e restos: ciclos e calendário",
+  "plano": {
+    "ponto_central": "Num padrão que se repete a cada P itens, a posição N cai no mesmo lugar que o resto de N por P (resto 0 é o último do bloco); no calendário, a semana é um ciclo de 7 e o dia N do mês está N − 1 dias depois do dia 1",
+    "ponto_dificil": "O resto 0 é o fim do bloco e não o começo, contar a partir do dia 1 (o dia 26 está 25 dias depois) e meses de 30 ou 31 dias, que não são semanas inteiras",
+    "ponto_chave": "Numerar o bloco de 1 a P, trocar N pelo resto e conferir num caso pequeno (o dia 8 é o mesmo dia da semana que o dia 1)",
+    "pre_requisito": "Divisão com resto e padrões que se repetem (aula de padrões e sequências)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2019-n1-q10",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "fase": 1,
+      "questao": 10,
+      "observacao": "Só a estrutura: um planeta com semana de poucos dias e ano de meses iguais; aqui se pergunta o primeiro dia do ano a partir do último, andando para trás pelo resto"
+    },
+    {
+      "id": "ref-obmep-2023-n1-q12",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 1,
+      "questao": 12,
+      "observacao": "Só a estrutura: a paridade dos dias de um mesmo dia da semana fixa as datas do mês; aqui, a primeira e a última sexta-feira ímpares num mês de 30 dias, e se pergunta o dia 25"
+    },
+    {
+      "id": "ref-canguru-2025-e-q20",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2025,
+      "questao": 20,
+      "observacao": "Só a estrutura: casas de um calendário cuja soma é dada, e descer uma linha soma 7; aqui são três casas da mesma coluna, e se pergunta o dia da semana em que o mês começa"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-conta-o-primeiro",
+      "tipo": "execucao",
+      "descricao": "Usa o resto de N, e não de N − 1, a partir do dia 1: o dia 26 vira sábado em vez de sexta",
+      "origem": "Conta o dia de partida como um dia que passou",
+      "reacao": "Entre duas datas, conte os dias que passam: o primeiro dia da conta não entra."
+    },
+    {
+      "id": "e-resto-zero-primeiro",
+      "tipo": "conceito",
+      "descricao": "Acha que resto 0 é o começo do bloco: a bandeirinha 200 vira vermelha",
+      "origem": "Confunde \"não sobrou nada\" com \"voltou ao começo\"",
+      "reacao": "Resto 0 quer dizer que o bloco fechou: é o último item, e não o primeiro."
+    },
+    {
+      "id": "e-usa-o-quociente",
+      "tipo": "conceito",
+      "descricao": "Usa o quociente da divisão no lugar do resto: 26 ÷ 7 = 3 leva a quinta-feira",
+      "origem": "Olha a parte da divisão que conta os blocos, e não a que diz o lugar dentro do bloco",
+      "reacao": "Quem diz o lugar é o resto da divisão. O quociente só conta os blocos inteiros."
+    },
+    {
+      "id": "e-so-blocos-completos",
+      "tipo": "estrategia",
+      "descricao": "Conta só as semanas inteiras ou acha que todo dia da semana aparece igual: 4 segundas em 31 dias; 1 de maio também domingo",
+      "origem": "Esquece que os dias que sobram depois das semanas inteiras também caem em algum dia",
+      "reacao": "Os dias que sobram depois das semanas inteiras também contam. Veja onde eles caem."
+    },
+    {
+      "id": "e-ignora-o-tamanho-do-mes",
+      "tipo": "leitura",
+      "descricao": "Não olha quantos dias o mês tem: a quinta sexta-feira no dia 35; março com 30 dias",
+      "origem": "Supõe que o calendário segue sem parar e não confere onde o mês acaba",
+      "reacao": "Confira quantos dias o mês tem: o último dia do mês muda a conta."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "vermelha, azul, verde, amarela, branca, de novo → número 83?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "83 = 16 × 5 + 3 → verde"
+          },
+          {
+            "id": "q-vigesima",
+            "texto": "verde número 20: 3 + 19 × 5 = 98"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "terça + 100 dias: 100 = 14 × 7 + 2 → quinta"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos e um cuidado",
+        "entradas": [
+          {
+            "id": "q-resto",
+            "texto": "resto 3 → terceira cor"
+          },
+          {
+            "id": "q-ultimo",
+            "texto": "80 fecha o bloco (branca) → 81, 82, 83: verde"
+          },
+          {
+            "id": "q-posicoes",
+            "texto": "verdes: 3, 8, 13, ... = 3 + múltiplo de 5"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "resto 0 → último do bloco, e não o primeiro"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-maio",
+            "texto": "31 + 30 = 61 = 8 × 7 + 5 → domingo + 5 = sexta"
+          },
+          {
+            "id": "q-var-200",
+            "texto": "200 = 40 × 5, resto 0 → último do bloco: branca"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "posição N num ciclo de P: o resto de N por P; resto 0 é o último do bloco"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "calendário: o dia N está N − 1 dias depois do dia 1; andar D dias é andar o resto de D por 7"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-16-vezes-5",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 16 × 5?",
+            "resposta": {
+              "numerica": {
+                "valor": "80"
+              }
+            },
+            "explicacao": "16 × 5 = 80, porque 16 × 10 = 160 e a metade de 160 é 80."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-83-menos-80",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 83 − 80?",
+            "resposta": {
+              "numerica": {
+                "valor": "3"
+              }
+            },
+            "explicacao": "83 − 80 = 3, porque 80 + 3 = 83."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-resto-100-por-7",
+            "uso": "verificacao",
+            "enunciado": "Qual é o resto de 100 na divisão por 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "2"
+              }
+            },
+            "explicacao": "2, porque 7 × 14 = 98 e 100 − 98 = 2."
+          }
+        },
+        {
+          "fala": "Guarde 80, 3 e 2: eles vão aparecer nas contas das bandeirinhas e do calendário."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é o resto da divisão em padrões que se repetem."
+        },
+        {
+          "fala": "Numa festa, as bandeirinhas seguem uma ordem."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "A ordem é vermelha, azul, verde, amarela e branca, e depois ela se repete."
+        },
+        {
+          "fala": "Qual é a cor da bandeirinha número 83?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, liste as cores no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: blocos e resto. Cada bloco tem 5 bandeirinhas, uma de cada cor."
+        },
+        {
+          "fala": "83 = 16 × 5 + 3. São 16 blocos inteiros, e sobram 3 bandeirinhas."
+        },
+        {
+          "fala": "Depois de 16 blocos inteiros, a próxima é a terceira cor da ordem: verde."
+        },
+        {
+          "escrever": "q-resto"
+        },
+        {
+          "fala": "Segundo jeito: olhar o fim do bloco. A bandeirinha 80 é múltiplo de 5, então fecha um bloco."
+        },
+        {
+          "fala": "A 80 é branca. Depois vêm a 81, vermelha, a 82, azul, e a 83, verde."
+        },
+        {
+          "escrever": "q-ultimo"
+        },
+        {
+          "fala": "Terceiro jeito: as posições de cada cor. As verdes são as de número 3, 8, 13 e assim por diante."
+        },
+        {
+          "fala": "São 3 mais um múltiplo de 5. Como 83 = 3 + 16 × 5, a número 83 é verde."
+        },
+        {
+          "escrever": "q-posicoes"
+        },
+        {
+          "fala": "Cuidado: quando o resto dá 0, a bandeirinha é a última do bloco, e não a primeira."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Os três jeitos dão verde."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora o contrário: em que posição está a vigésima bandeirinha verde?"
+        },
+        {
+          "fala": "A primeira verde é a 3. Cada verde nova vem 5 depois, então a vigésima é a 3 + 19 × 5 = 98."
+        },
+        {
+          "escrever": "q-vigesima"
+        },
+        {
+          "fala": "Segundo exemplo, no calendário: hoje é terça-feira. Que dia da semana será daqui a 100 dias?"
+        },
+        {
+          "fala": "A semana é um ciclo de 7 dias. 100 = 14 × 7 + 2: são 14 semanas inteiras e mais 2 dias."
+        },
+        {
+          "fala": "As 14 semanas inteiras voltam à terça-feira, e mais 2 dias dão quinta-feira."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Para ir de um dia do mês a outro, conte os dias que passam. Do dia 1 ao dia 8 passam 7 dias."
+        },
+        {
+          "fala": "Agora é a sua vez: num mês de 31 dias, o dia 1 caiu numa segunda-feira."
+        },
+        {
+          "pergunta": {
+            "id": "ex-dia-26",
+            "uso": "verificacao",
+            "enunciado": "Num mês de 31 dias, o dia 1 caiu numa segunda-feira. Que dia da semana é o dia 26?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Sábado",
+                    "erro": "e-conta-o-primeiro"
+                  },
+                  {
+                    "texto": "Sexta-feira"
+                  },
+                  {
+                    "texto": "Quinta-feira",
+                    "erro": "e-usa-o-quociente"
+                  },
+                  {
+                    "texto": "Domingo"
+                  },
+                  {
+                    "texto": "Segunda-feira"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Sexta-feira, porque do dia 1 ao dia 26 passam 25 dias, 25 = 3 × 7 + 4, e 4 dias depois da segunda-feira é sexta-feira."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-segundas",
+            "uso": "verificacao",
+            "enunciado": "Num mês de 31 dias, o dia 1 caiu numa segunda-feira. Quantas segundas-feiras tem esse mês?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-so-blocos-completos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5 segundas-feiras: nos dias 1, 8, 15, 22 e 29. A próxima seria o dia 36, que passa de 31."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-quintas",
+            "uso": "verificacao",
+            "enunciado": "Num mês de 31 dias, o dia 1 caiu numa segunda-feira. Quantas quintas-feiras tem esse mês?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-so-blocos-completos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4 quintas-feiras: nos dias 4, 11, 18 e 25. A próxima seria o dia 32, que passa de 31."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-proximo-mes",
+            "uso": "verificacao",
+            "enunciado": "Num mês de 31 dias, o dia 1 caiu numa segunda-feira. Que dia da semana é o dia 1 do mês seguinte?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Sexta-feira",
+                    "erro": "e-conta-o-primeiro"
+                  },
+                  {
+                    "texto": "Segunda-feira",
+                    "erro": "e-so-blocos-completos"
+                  },
+                  {
+                    "texto": "Quarta-feira"
+                  },
+                  {
+                    "texto": "Quinta-feira"
+                  },
+                  {
+                    "texto": "Domingo"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Quinta-feira, porque até o dia 1 do mês seguinte passam 31 dias, 31 = 4 × 7 + 3, e 3 dias depois da segunda-feira é quinta-feira."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "fala": "Primeiro, a mesma fila de bandeirinhas, com outro número."
+        },
+        {
+          "pergunta": {
+            "id": "v-cor-134",
+            "uso": "variacao",
+            "enunciado": "Na fila de bandeirinhas da festa, a ordem é vermelha, azul, verde, amarela e branca, sempre repetida. Qual é a cor da bandeirinha número 134?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Vermelha",
+                    "erro": "e-usa-o-quociente"
+                  },
+                  {
+                    "texto": "Azul"
+                  },
+                  {
+                    "texto": "Verde"
+                  },
+                  {
+                    "texto": "Amarela"
+                  },
+                  {
+                    "texto": "Branca"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Amarela, porque 134 = 26 × 5 + 4, e a quarta cor da ordem é amarela.",
+            "variacao": {
+              "funcao": "Fixar o resto como posição no ciclo com outro número",
+              "muda": "a posição (83 vira 134)",
+              "permanece": "dividir por 5 e olhar o resto",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o calendário, passando de um mês para o outro."
+        },
+        {
+          "pergunta": {
+            "id": "v-maio",
+            "uso": "variacao",
+            "enunciado": "Num ano em que o dia 1 de março cai num domingo, em que dia da semana cai o dia 1 de maio?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Domingo",
+                    "erro": "e-so-blocos-completos"
+                  },
+                  {
+                    "texto": "Quinta-feira",
+                    "erro": "e-ignora-o-tamanho-do-mes"
+                  },
+                  {
+                    "texto": "Sexta-feira"
+                  },
+                  {
+                    "texto": "Sábado",
+                    "erro": "e-conta-o-primeiro"
+                  },
+                  {
+                    "texto": "Segunda-feira"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Sexta-feira, porque março tem 31 dias e abril tem 30: de 1 de março a 1 de maio passam 61 dias, 61 = 8 × 7 + 5, e 5 dias depois do domingo é sexta-feira.",
+            "variacao": {
+              "funcao": "Somar os dias de dois meses antes de usar o resto",
+              "muda": "o intervalo passa por dois meses de tamanhos diferentes",
+              "permanece": "andar o resto de D por 7",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-maio"
+        },
+        {
+          "fala": "Agora um mês mais curto, e uma data bem mais distante."
+        },
+        {
+          "pergunta": {
+            "id": "v-quinta-sexta",
+            "uso": "variacao",
+            "enunciado": "Num mês de 30 dias, o dia 1 é sábado. Em que dia do mês cai a quinta sexta-feira?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "28"
+                  },
+                  {
+                    "texto": "29"
+                  },
+                  {
+                    "texto": "Nenhum: esse mês só tem 4 sextas-feiras (7, 14, 21 e 28)"
+                  },
+                  {
+                    "texto": "31"
+                  },
+                  {
+                    "texto": "35",
+                    "erro": "e-ignora-o-tamanho-do-mes"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum: esse mês só tem 4 sextas-feiras (7, 14, 21 e 28), e a quinta cairia no dia 35, que passa de 30.",
+            "variacao": {
+              "funcao": "Ver que o fim do mês pode impedir a resposta",
+              "muda": "o mês acaba antes da quinta sexta-feira",
+              "permanece": "contar de 7 em 7 a partir da primeira sexta",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora uma bandeirinha que fecha um bloco."
+        },
+        {
+          "pergunta": {
+            "id": "v-cor-200",
+            "uso": "variacao",
+            "enunciado": "Na fila de bandeirinhas da festa, a ordem é vermelha, azul, verde, amarela e branca, sempre repetida. Qual é a cor da bandeirinha número 200?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Vermelha",
+                    "erro": "e-resto-zero-primeiro"
+                  },
+                  {
+                    "texto": "Azul"
+                  },
+                  {
+                    "texto": "Verde"
+                  },
+                  {
+                    "texto": "Amarela"
+                  },
+                  {
+                    "texto": "Branca"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Branca, porque 200 = 40 × 5 + 0: o resto é 0, e então é a última cor da ordem.",
+            "variacao": {
+              "funcao": "Ver o caso do resto 0",
+              "muda": "a posição é um múltiplo do tamanho do bloco",
+              "permanece": "dividir por 5 e olhar o resto",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-200"
+        },
+        {
+          "fala": "Agora o caminho inverso: você sabe o dia 25 e procura o dia 1."
+        },
+        {
+          "pergunta": {
+            "id": "v-dia-1",
+            "uso": "variacao",
+            "enunciado": "Num mês, o dia 25 é um sábado. Que dia da semana foi o dia 1?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Terça-feira",
+                    "erro": "e-conta-o-primeiro"
+                  },
+                  {
+                    "texto": "Sábado",
+                    "erro": "e-so-blocos-completos"
+                  },
+                  {
+                    "texto": "Quarta-feira"
+                  },
+                  {
+                    "texto": "Quinta-feira"
+                  },
+                  {
+                    "texto": "Domingo"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Quarta-feira, porque do dia 1 ao dia 25 passam 24 dias, 24 = 3 × 7 + 3, e 3 dias antes do sábado é quarta-feira.",
+            "variacao": {
+              "funcao": "Inverter: dado o dia 25, achar o dia 1",
+              "muda": "o dia conhecido é o 25, e o procurado é o 1",
+              "permanece": "os dias que passam são N − 1",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral para qualquer padrão que se repete."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Num padrão que se repete a cada P itens, o item da posição N é igual ao item da posição",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "R, o resto de N por P (e 1 quando o resto é 0)",
+                    "erro": "e-resto-zero-primeiro"
+                  },
+                  {
+                    "texto": "N − 1"
+                  },
+                  {
+                    "texto": "O quociente de N por P",
+                    "erro": "e-usa-o-quociente"
+                  },
+                  {
+                    "texto": "O resto de P por N"
+                  },
+                  {
+                    "texto": "R, o resto de N por P (e P quando o resto é 0)"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "R, o resto de N por P (e P quando o resto é 0), porque cada bloco tem P itens e o resto diz o lugar dentro do último bloco.",
+            "variacao": {
+              "funcao": "Generalizar a posição no ciclo para qualquer padrão",
+              "muda": "o tamanho do bloco vira P e a posição vira N",
+              "permanece": "o resto de N por P diz o lugar no bloco",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: num padrão de P itens, a posição N cai no lugar do resto de N por P."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "No calendário, a semana é um ciclo de 7. Andar D dias é andar o resto de D por 7."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-50-dias",
+            "uso": "verificacao",
+            "enunciado": "Hoje é sábado. Que dia da semana será daqui a 50 dias?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Sábado",
+                    "erro": "e-so-blocos-completos"
+                  },
+                  {
+                    "texto": "Segunda-feira"
+                  },
+                  {
+                    "texto": "Sexta-feira"
+                  },
+                  {
+                    "texto": "Domingo"
+                  },
+                  {
+                    "texto": "Terça-feira"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Domingo, porque 50 = 7 × 7 + 1: as 7 semanas voltam ao sábado, e mais 1 dia dá domingo."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-cor-77",
+            "uso": "saida",
+            "enunciado": "Numa fila de bandeirinhas na ordem roxa, laranja, rosa e cinza, que se repete, qual é a cor da número 77?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Rosa",
+                    "erro": "e-usa-o-quociente"
+                  },
+                  {
+                    "texto": "Cinza"
+                  },
+                  {
+                    "texto": "Roxa"
+                  },
+                  {
+                    "texto": "Laranja"
+                  },
+                  {
+                    "texto": "Branca"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Roxa, porque 77 = 19 × 4 + 1, e a primeira cor da ordem é roxa."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-dia-23",
+            "uso": "saida",
+            "enunciado": "O dia 1 de um mês foi quinta-feira. Que dia da semana é o dia 23?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Sábado",
+                    "erro": "e-conta-o-primeiro"
+                  },
+                  {
+                    "texto": "Sexta-feira"
+                  },
+                  {
+                    "texto": "Quinta-feira",
+                    "erro": "e-so-blocos-completos"
+                  },
+                  {
+                    "texto": "Domingo"
+                  },
+                  {
+                    "texto": "Quarta-feira"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Sexta-feira, porque do dia 1 ao dia 23 passam 22 dias, 22 = 3 × 7 + 1, e 1 dia depois da quinta-feira é sexta-feira."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-sabados",
+            "uso": "saida",
+            "enunciado": "Num mês de 31 dias que começa num sábado, quantos sábados há?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "4",
+                    "erro": "e-so-blocos-completos"
+                  }
+                ]
+              }
+            },
+            "explicacao": "5 sábados: nos dias 1, 8, 15, 22 e 29."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-planeta",
+            "uso": "pratica",
+            "enunciado": "Em Zil, os dias da semana se repetem na ordem Lum, Mar, Nir, Pol, Ras e Tom, e depois de Tom volta Lum. O ano de Zil tem 3 meses de 50 dias, e o último dia de um ano foi Pol. Qual foi o primeiro dia desse ano?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Tom"
+                  },
+                  {
+                    "texto": "Lum"
+                  },
+                  {
+                    "texto": "Pol",
+                    "erro": "e-conta-o-primeiro"
+                  },
+                  {
+                    "texto": "Ras"
+                  },
+                  {
+                    "texto": "Nir"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Ras, porque o ano tem 3 × 50 = 150 dias, do dia 1 ao 150 passam 149 = 24 × 6 + 5, e 5 dias antes de Pol (Nir, Mar, Lum, Tom, Ras) é Ras.",
+            "referencia": "ref-obmep-2019-n1-q10",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-sextas-impares",
+            "uso": "pratica",
+            "enunciado": "Num mês de 30 dias, a primeira e a última sexta-feira caem em dias de número ímpar. Que dia da semana é o dia 25?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Terça-feira",
+                    "erro": "e-conta-o-primeiro"
+                  },
+                  {
+                    "texto": "Segunda-feira"
+                  },
+                  {
+                    "texto": "Quinta-feira"
+                  },
+                  {
+                    "texto": "Domingo"
+                  },
+                  {
+                    "texto": "Sábado"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Segunda-feira, porque com 4 sextas a primeira e a última distam 21 dias e uma é par; com 5, só o dia 1 serve, e 25 − 1 = 24 = 3 × 7 + 3: sexta + 3.",
+            "referencia": "ref-obmep-2023-n1-q12",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-calendario",
+            "uso": "pratica",
+            "enunciado": "Numa folha de calendário, cada linha vai de segunda a domingo. Os dias das casas de quinta-feira da segunda, da terceira e da quarta linha somam 48. Em que dia da semana começou esse mês?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Sábado"
+                  },
+                  {
+                    "texto": "Sexta-feira"
+                  },
+                  {
+                    "texto": "Terça-feira"
+                  },
+                  {
+                    "texto": "Quinta-feira"
+                  },
+                  {
+                    "texto": "Quarta-feira"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Quarta-feira, porque as casas são um dia, mais 7 e mais 14: 48 − 7 − 14 = 27 e 27 ÷ 3 = 9, então 9, 16 e 23; o dia 9 é quinta e o dia 1, quarta.",
+            "referencia": "ref-canguru-2025-e-q20",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

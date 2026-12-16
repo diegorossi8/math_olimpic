@@ -1,0 +1,20 @@
+{
+  "descricao": "questão 1 do Canguru classificada duas vezes (e a 2 fica sem tópico)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/classificacao/3/questao",
+      "valor": 1
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "classificacao-incompleta",
+      "caminho": "classificacao[3].questao"
+    },
+    {
+      "regra": "classificacao-incompleta",
+      "caminho": "fontes[1].questoes"
+    }
+  ]
+}

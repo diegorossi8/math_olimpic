@@ -1,0 +1,15 @@
+{
+  "descricao": "âncora sem referência",
+  "remendos": [
+    {
+      "op": "remover",
+      "caminho": "/etapas/1/passos/2/pergunta/referencia"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "referencia-ausente",
+      "caminho": "etapas[1].passos[2].pergunta"
+    }
+  ]
+}

@@ -1,0 +1,783 @@
+{
+  "versao_formato": 1,
+  "id": "arvores-e-caminhos",
+  "titulo": "Árvores e caminhos: contar passo a passo",
+  "topico": "Contagem por listagem: árvores e caminhos",
+  "plano": {
+    "ponto_central": "Quando a escolha acontece em etapas que dependem das anteriores, desenhe a árvore (cada galho é uma escolha) e conte as pontas; num quadriculado em que só se anda para a direita e para cima, escreva em cada ponto o número de caminhos até ele, que é a soma do número do ponto de baixo com o do ponto da esquerda",
+    "ponto_dificil": "Multiplicar no ponto em vez de somar; esquecer galhos que acabam cedo; contar quadradinhos ou passos no lugar de caminhos; não tirar os caminhos que passam por um ponto proibido",
+    "ponto_chave": "Começar pelas bordas (todas com 1) e preencher os pontos de baixo para cima, conferindo com o código de letras ou com a árvore",
+    "pre_requisito": "Listar em ordem, sem repetir e sem esquecer (aula listagem-organizada)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2019-n1-q12",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2019,
+      "fase": 1,
+      "questao": 12,
+      "observacao": "Só a estrutura: contar os caminhos de menor comprimento num quadriculado com atalhos diagonais, vendo quantos atalhos o melhor caminho usa e onde entram os passos retos que faltam. Aqui só os quarteirões de uma fileira têm atalho e o trajeto vai de baixo para cima"
+    },
+    {
+      "id": "ref-obmep-2023-n1-f2-q5",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2023,
+      "fase": 2,
+      "questao": 5,
+      "observacao": "Só a estrutura: caminhos pelos lados de uma faixa de quadradinhos, andando para a direita, para cima ou para baixo sem repetir; cada caminho vira um código de passar por cima ou por baixo de cada quadradinho"
+    },
+    {
+      "id": "ref-canguru-2023-e-q19",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2023,
+      "questao": 19,
+      "observacao": "Só a estrutura: pessoas entram ou se sentam em ordem, cada uma com uma posição proibida; contar as ordens possíveis pela árvore"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-multiplica-em-vez-de-somar",
+      "tipo": "conceito",
+      "descricao": "No ponto, multiplica os vizinhos em vez de somar: 3 × 3 = 9 em vez de 6, ou 10 × 10 = 100 em vez de 20",
+      "origem": "Confunde juntar caminhos que chegam por lados diferentes com combinar escolhas",
+      "reacao": "Em cada ponto, some o de baixo com o da esquerda. Não multiplique."
+    },
+    {
+      "id": "e-esquece-galho",
+      "tipo": "execucao",
+      "descricao": "Desenha todos os galhos até o fim, ou corta cedo demais: 8 ou 4 disputas em vez de 6",
+      "origem": "Faz todos os galhos do mesmo tamanho, sem ver onde a disputa já acabou",
+      "reacao": "Alguns galhos acabam antes. Pare cada galho na hora certa e conte todas as pontas."
+    },
+    {
+      "id": "e-conta-caminho-bloqueado",
+      "tipo": "verificacao",
+      "descricao": "Não tira os caminhos que passam pelo ponto proibido: 20 em vez de 8, ou 10 em vez de 4",
+      "origem": "Conta todos os caminhos e esquece de conferir cada um contra a regra",
+      "reacao": "Tire os caminhos que passam pelo ponto bloqueado: eles não valem."
+    },
+    {
+      "id": "e-passos-errados",
+      "tipo": "leitura",
+      "descricao": "Conta quadradinhos ou passos no lugar de caminhos: 3 × 3 = 9, 5 × 2 = 10 ou 5 + 2 = 7",
+      "origem": "Troca o que se pede (jeitos de ir) por uma medida do quadriculado",
+      "reacao": "Quadradinhos e passos não são caminhos. Conte os jeitos de chegar ao ponto pedido."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "quadriculado 4 por 2: só D e C"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "15 caminhos"
+          },
+          {
+            "id": "q-ponto",
+            "texto": "até o ponto 2 à direita e 1 acima: DDC, DCD, CDD → 3"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "Mia antes do Léo: Mia primeira → 2; Noa primeira → 1; 2 + 1 = 3 ordens"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-codigo",
+            "texto": "4 letras D e 2 letras C: DDDDCC, DDDCDC, DDDCCD, ... → 15 códigos"
+          },
+          {
+            "id": "q-pontos",
+            "texto": "de baixo para cima: 1, 1, 1, 1, 1 / 1, 2, 3, 4, 5 / 1, 3, 6, 10, 15"
+          },
+          {
+            "id": "q-arvore",
+            "texto": "com D: 3 por 2 = 10; com C: 4 por 1 = 5; 10 + 5 = 15"
+          },
+          {
+            "id": "q-confere",
+            "texto": "os três jeitos dão 15; 4 × 2 = 8 e 4 + 2 = 6 não contam caminhos"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-buraco",
+            "texto": "pelo ponto bloqueado: 2 × 6 = 12; 20 − 12 = 8"
+          },
+          {
+            "id": "q-var-passos",
+            "texto": "3 por 3: todo caminho tem 6 passos"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "árvore: um galho por escolha; conte as pontas, inclusive as que acabam cedo"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "quadriculado: bordas com 1; cada ponto é a soma do de baixo com o da esquerda"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três somas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-3-mais-3",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 3 + 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "6"
+              }
+            },
+            "explicacao": "3 + 3 = 6: é o dobro de 3."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-6-mais-4",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 6 + 4?",
+            "resposta": {
+              "numerica": {
+                "valor": "10"
+              }
+            },
+            "explicacao": "6 + 4 = 10: 6 e mais 4 completam uma dezena."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-10-mais-5",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 10 + 5?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "10 + 5 = 15: uma dezena e mais 5."
+          }
+        },
+        {
+          "fala": "Guarde 6, 10 e 15: vamos somar assim, ponto a ponto."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje vamos contar caminhos e árvores de escolhas. Vamos a um problema."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Uma formiga anda num quadriculado de 4 quadradinhos de largura por 2 de altura."
+        },
+        {
+          "fala": "Ela sai do canto de baixo à esquerda e chega ao canto de cima à direita."
+        },
+        {
+          "fala": "Só pode andar para a direita ou para cima."
+        },
+        {
+          "fala": "Quantos caminhos diferentes ela pode fazer?"
+        },
+        {
+          "fala": "Vou chamar o passo para a direita de D e o passo para cima de C."
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: o código de letras. Cada caminho é uma fila com 4 letras D e 2 letras C."
+        },
+        {
+          "fala": "Por exemplo, D D C D D C. Listando pela posição dos dois C, em ordem, saem 15 códigos."
+        },
+        {
+          "escrever": "q-codigo"
+        },
+        {
+          "fala": "Segundo jeito: escrevo em cada ponto quantos caminhos chegam até ele."
+        },
+        {
+          "fala": "Na linha de baixo e na coluna da esquerda todos os pontos têm 1: só há um jeito de chegar."
+        },
+        {
+          "fala": "Cada outro ponto é a soma do número de baixo com o da esquerda."
+        },
+        {
+          "fala": "Na linha do meio: 1, 2, 3, 4 e 5."
+        },
+        {
+          "fala": "Na linha de cima: 1, 3, 6, 10 e 15. O último ponto tem 15, então são 15 caminhos."
+        },
+        {
+          "escrever": "q-pontos"
+        },
+        {
+          "fala": "Terceiro jeito: a árvore pelo primeiro passo."
+        },
+        {
+          "fala": "Começando com D, sobra um quadriculado de 3 por 2."
+        },
+        {
+          "fala": "Nele há 10 caminhos. Começando com C, sobra um de 4 por 1, com 5 caminhos. 10 + 5 = 15."
+        },
+        {
+          "escrever": "q-arvore"
+        },
+        {
+          "fala": "Cuidado: 4 × 2 = 8 são os quadradinhos, e 4 + 2 = 6 são os passos de cada caminho."
+        },
+        {
+          "fala": "Nenhum dos dois é o número de caminhos. Os três jeitos concordam em 15."
+        },
+        {
+          "escrever": "q-confere"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "E até o ponto 2 à direita e 1 acima? O número daquele ponto é 3: D D C, D C D e C D D."
+        },
+        {
+          "escrever": "q-ponto"
+        },
+        {
+          "fala": "Segundo exemplo, árvore com regra: Mia, Léo e Noa descem no escorregador, um por vez."
+        },
+        {
+          "fala": "A Mia quer descer antes do Léo. Se o Léo for o primeiro, o galho acaba cedo: 0 ordens."
+        },
+        {
+          "fala": "Com a Mia primeiro, a Noa e o Léo vêm em 2 ordens. Com a Noa primeiro, só 1 ordem."
+        },
+        {
+          "fala": "Contando as pontas: 0 + 2 + 1 = 3 ordens."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro quadriculado: 3 quadradinhos de largura por 3 de altura."
+        },
+        {
+          "pergunta": {
+            "id": "ex-ponto-2-2",
+            "uso": "verificacao",
+            "enunciado": "No quadriculado de 3 por 3, saindo do canto de baixo à esquerda e andando só para a direita ou para cima, quantos caminhos chegam ao ponto 2 à direita e 2 acima?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "9",
+                    "erro": "e-multiplica-em-vez-de-somar"
+                  },
+                  {
+                    "valor": "4",
+                    "erro": "e-passos-errados"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: o ponto 2 à direita e 1 acima tem 3, o ponto 1 à direita e 2 acima tem 3, e 3 + 3 = 6."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-total",
+            "uso": "verificacao",
+            "enunciado": "Quantos caminhos vão do canto de baixo à esquerda ao canto de cima à direita do quadriculado de 3 por 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "20",
+                "erros": [
+                  {
+                    "valor": "100",
+                    "erro": "e-multiplica-em-vez-de-somar"
+                  },
+                  {
+                    "valor": "9",
+                    "erro": "e-passos-errados"
+                  }
+                ]
+              }
+            },
+            "explicacao": "20: os dois pontos vizinhos do canto de cima à direita têm 10 cada, e 10 + 10 = 20."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-comeca-com-d",
+            "uso": "verificacao",
+            "enunciado": "Entre os caminhos do quadriculado de 3 por 3, quantos começam com um passo para a direita?",
+            "resposta": {
+              "numerica": {
+                "valor": "10"
+              }
+            },
+            "explicacao": "10: depois do primeiro passo para a direita sobra um quadriculado de 2 por 3, e ele tem 10 caminhos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-codigo",
+            "uso": "verificacao",
+            "enunciado": "Qual destes códigos não é um caminho do canto de baixo à esquerda ao canto de cima à direita do quadriculado de 3 por 3? D é um passo para a direita e C é um passo para cima.",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "D C D C D C"
+                  },
+                  {
+                    "texto": "C C C D D D"
+                  },
+                  {
+                    "texto": "D D C C D D"
+                  },
+                  {
+                    "texto": "D D D C C C"
+                  },
+                  {
+                    "texto": "C D D C C D"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "D D C C D D tem 4 passos para a direita e 2 para cima, e o quadriculado pede 3 e 3."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-5-por-2",
+            "uso": "variacao",
+            "enunciado": "Num quadriculado de 5 por 2, quantos caminhos vão do canto de baixo à esquerda ao canto de cima à direita, só para a direita ou para cima?",
+            "resposta": {
+              "numerica": {
+                "valor": "21",
+                "erros": [
+                  {
+                    "valor": "10",
+                    "erro": "e-passos-errados"
+                  },
+                  {
+                    "valor": "7",
+                    "erro": "e-passos-errados"
+                  }
+                ]
+              }
+            },
+            "explicacao": "21: a linha de cima da tabela de pontos é 1, 3, 6, 10, 15 e 21.",
+            "variacao": {
+              "funcao": "Aplicar a tabela de pontos a outro tamanho",
+              "muda": "o tamanho (3 por 3 vira 5 por 2)",
+              "permanece": "somar o de baixo com o da esquerda",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora um ponto do caminho fica proibido. Pense nos caminhos que passavam por ele."
+        },
+        {
+          "pergunta": {
+            "id": "v-com-buraco",
+            "uso": "variacao",
+            "enunciado": "No quadriculado de 3 por 3, o ponto 1 à direita e 1 acima está bloqueado: a formiga não pode passar por ele. Quantos caminhos sobram?",
+            "resposta": {
+              "numerica": {
+                "valor": "8",
+                "erros": [
+                  {
+                    "valor": "20",
+                    "erro": "e-conta-caminho-bloqueado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "8: sem o bloqueio são 20; passam pelo ponto 2 × 6 = 12 (2 até ele e 6 dele até o canto), e 20 − 12 = 8.",
+            "variacao": {
+              "funcao": "Tirar os caminhos que passam por um ponto proibido",
+              "muda": "um ponto do quadriculado fica bloqueado",
+              "permanece": "contar os caminhos até cada ponto",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-buraco"
+        },
+        {
+          "fala": "Agora o enunciado fixa o número de passos do caminho. Compare com o que você já viu."
+        },
+        {
+          "pergunta": {
+            "id": "v-cinco-passos",
+            "uso": "variacao",
+            "enunciado": "No quadriculado de 3 por 3, quantos caminhos de exatamente 5 passos vão do canto de baixo à esquerda ao canto de cima à direita?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "5"
+                  },
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "10"
+                  },
+                  {
+                    "texto": "Nenhum: todo caminho tem 6 passos, 3 para a direita e 3 para cima"
+                  },
+                  {
+                    "texto": "20"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Nenhum: todo caminho tem 6 passos, 3 para a direita e 3 para cima, e 5 passos não bastam.",
+            "variacao": {
+              "funcao": "Mostrar que o número de passos pedido é impossível",
+              "muda": "o número de passos do caminho é fixado em 5",
+              "permanece": "cada caminho tem passos para a direita e para cima",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-passos"
+        },
+        {
+          "fala": "Agora o quadriculado vira uma faixa estreita, com uma linha só de quadradinhos."
+        },
+        {
+          "pergunta": {
+            "id": "v-faixa",
+            "uso": "variacao",
+            "enunciado": "E num quadriculado de 5 por 1, uma faixa de 5 quadradinhos? Quantos caminhos do canto de baixo à esquerda ao canto de cima à direita?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-passos-errados"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: o único passo para cima pode vir em qualquer um dos 6 lugares do código, e os outros 5 passos são D.",
+            "variacao": {
+              "funcao": "Ver o caso da faixa estreita",
+              "muda": "a altura é 1",
+              "permanece": "contar os lugares do passo para cima",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o caminho de volta: dado quantos caminhos existem, você acha a largura."
+        },
+        {
+          "pergunta": {
+            "id": "v-qual-largura",
+            "uso": "variacao",
+            "enunciado": "Num quadriculado de N por 2 há 28 caminhos do canto de baixo à esquerda ao canto de cima à direita. Quanto vale N?",
+            "resposta": {
+              "numerica": {
+                "valor": "6"
+              }
+            },
+            "explicacao": "6: na linha de cima, a tabela de pontos é 1, 3, 6, 10, 15, 21 e 28, e o 28 é o sétimo ponto, então N vale 6.",
+            "variacao": {
+              "funcao": "Inverter: dado o total, achar a largura",
+              "muda": "o que se pede (de contar caminhos para achar a largura)",
+              "permanece": "a tabela de pontos",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral que vale para qualquer ponto."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Num quadriculado em que só se anda para a direita e para cima, o número de caminhos até um ponto que não está na borda é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O produto dos números do ponto de baixo e do ponto da esquerda",
+                    "erro": "e-multiplica-em-vez-de-somar"
+                  },
+                  {
+                    "texto": "O número de passos até ele",
+                    "erro": "e-passos-errados"
+                  },
+                  {
+                    "texto": "A soma dos números do ponto de baixo e do ponto da esquerda"
+                  },
+                  {
+                    "texto": "O número do ponto de baixo mais 1"
+                  },
+                  {
+                    "texto": "O dobro do número do ponto de baixo"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "A soma dos números do ponto de baixo e do ponto da esquerda: todo caminho chega por baixo ou pela esquerda.",
+            "variacao": {
+              "funcao": "Generalizar a regra de cada ponto",
+              "muda": "o ponto vira qualquer ponto fora das bordas",
+              "permanece": "somar o de baixo com o da esquerda",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: na árvore, cada galho é uma escolha, e você conta as pontas, até as que acabam cedo."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "No quadriculado, as bordas têm 1, e cada ponto é a soma do número de baixo com o da esquerda."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-3-por-2",
+            "uso": "verificacao",
+            "enunciado": "Quantos caminhos há num quadriculado de 3 por 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-passos-errados"
+                  }
+                ]
+              }
+            },
+            "explicacao": "10: a linha de cima da tabela de pontos é 1, 3, 6 e 10."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-4-por-3",
+            "uso": "saida",
+            "enunciado": "Quantos caminhos há num quadriculado de 4 por 3?",
+            "resposta": {
+              "numerica": {
+                "valor": "35",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-passos-errados"
+                  }
+                ]
+              }
+            },
+            "explicacao": "35: a linha de cima da tabela de pontos é 1, 4, 10, 20 e 35."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-disputa",
+            "uso": "saida",
+            "enunciado": "A Lia e o Téo disputam rodadas, e vence quem ganhar 2 rodadas primeiro. De quantos jeitos diferentes a disputa pode acontecer (quem ganhou cada rodada, até acabar)?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "8",
+                    "erro": "e-esquece-galho"
+                  },
+                  {
+                    "valor": "4",
+                    "erro": "e-esquece-galho"
+                  }
+                ]
+              }
+            },
+            "explicacao": "6: um dos dois ganha as duas primeiras (2 jeitos), ou as duas primeiras se dividem (2 jeitos) e a terceira decide (2 jeitos): 2 + 4 = 6."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-3-por-2-com-buraco",
+            "uso": "saida",
+            "enunciado": "No quadriculado de 3 por 2, o ponto 1 à direita e 1 acima está bloqueado. Quantos caminhos do canto de baixo à esquerda ao canto de cima à direita sobram?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "10",
+                    "erro": "e-conta-caminho-bloqueado"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4: sem o bloqueio são 10, e passam pelo ponto 2 × 3 = 6 (2 até ele e 3 dele até o canto). Sobram 4: D D D C C, D D C D C, D D C C D e C C D D D."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-diagonais",
+            "uso": "pratica",
+            "enunciado": "Um robô de entrega anda numa planta de cidade com 4 quarteirões de largura e 3 de altura. As ruas formam uma grade, e só nos quarteirões da fileira de baixo há uma ciclovia na diagonal, do canto de baixo à esquerda ao canto de cima à direita do quarteirão. O robô vai do canto de baixo à esquerda ao canto de cima à direita da planta, sempre para a direita, para cima ou pela ciclovia, e cada trecho conta como um passo. Quantos caminhos têm o menor número de passos?",
+            "resposta": {
+              "numerica": {
+                "valor": "20"
+              }
+            },
+            "explicacao": "20: o menor caminho usa uma só ciclovia. Conforme o quarteirão dela, sobram 10, 6, 3 ou 1 jeitos de ir: 10 + 6 + 3 + 1 = 20.",
+            "referencia": "ref-obmep-2019-n1-q12",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-faixa",
+            "uso": "pratica",
+            "enunciado": "Uma faixa tem 6 quadradinhos lado a lado. Uma formiga vai do canto de baixo à esquerda ao canto de cima à direita andando pelos lados dos quadradinhos, só para a direita, para cima ou para baixo, sem passar duas vezes pelo mesmo ponto; assim, em cada quadradinho ela passa por cima ou por baixo. Quantos caminhos não passam por baixo de dois quadradinhos vizinhos?",
+            "resposta": {
+              "numerica": {
+                "valor": "21"
+              }
+            },
+            "explicacao": "21: cada caminho é um código de 6 lugares, cima ou baixo em cada quadradinho (64 ao todo). Sem dois lugares vizinhos com baixo, sobram 21.",
+            "referencia": "ref-obmep-2023-n1-f2-q5",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-cadeiras",
+            "uso": "pratica",
+            "enunciado": "Quatro cadeiras estão numeradas de 1 a 4. A Bia não senta na 1, o Caio não senta na 2, o Davi não senta na 3 e o Gil não senta na 4. De quantos jeitos os quatro podem sentar, um em cada cadeira?",
+            "resposta": {
+              "numerica": {
+                "valor": "9"
+              }
+            },
+            "explicacao": "9: a Bia tem 3 cadeiras possíveis (2, 3 ou 4) e, para cada uma, os outros três têm 3 jeitos: 3 × 3 = 9.",
+            "referencia": "ref-canguru-2023-e-q19",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

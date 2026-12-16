@@ -1,0 +1,791 @@
+{
+  "versao_formato": 1,
+  "id": "encontro-e-perseguicao",
+  "titulo": "Encontro e perseguição: somar ou tirar velocidades",
+  "topico": "Encontro e perseguição: sentidos opostos somam as velocidades; mesmo sentido tira uma da outra; pista circular",
+  "plano": {
+    "ponto_central": "Quando duas pessoas andam em sentidos opostos, uma indo na direção da outra, a distância entre elas diminui a soma das velocidades a cada minuto. Quando andam no mesmo sentido, a de trás tira a diferença das velocidades a cada minuto. O tempo é a distância ÷ (soma ou diferença). Numa pista circular, a distância é uma volta",
+    "ponto_dificil": "Somar quando é para tirar, e o contrário; medir o ponto de encontro do lugar errado; calcular a vantagem com a velocidade de quem sai depois; dar o tempo quando se pede a distância",
+    "ponto_chave": "Fazer a tabela minuto a minuto; perguntar \"a distância entre elas diminui quanto por minuto?\"; desenhar a reta com as duas casas",
+    "pre_requisito": "A aula escala-e-velocidade: uma velocidade é uma distância por minuto, hora ou segundo"
+  },
+  "referencias": [
+    {
+      "id": "ref-obm-2006-n1-q9",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2006,
+      "fase": 1,
+      "questao": 9,
+      "observacao": "Só a estrutura: duas pessoas partem juntas, em sentidos opostos, numa pista circular, e se cruzam quando, juntas, completam uma volta"
+    },
+    {
+      "id": "ref-obm-2012-n1-q5",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2012,
+      "fase": 1,
+      "questao": 5,
+      "observacao": "Só a estrutura: duas pessoas fazem o mesmo trajeto com velocidades diferentes; a distância que falta a quem chega depois e a velocidade dele dão a diferença de tempo"
+    },
+    {
+      "id": "ref-obm-2008-n1-q20",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2008,
+      "fase": 1,
+      "questao": 20,
+      "observacao": "Só a estrutura: numa corrida com ritmos constantes, as distâncias que os outros dois já andaram quando o primeiro chega dão a razão das velocidades deles"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-soma-ou-tira",
+      "tipo": "conceito",
+      "descricao": "Tira as velocidades no encontro, ou soma na perseguição: com 360 quilômetros e 50 e 70 por hora, faz 360 ÷ 20 = 18 em vez de 360 ÷ 120 = 3",
+      "origem": "Não vê se as duas se aproximam uma da outra (soma) ou vão para o mesmo lado (diferença)",
+      "reacao": "Em sentidos opostos as velocidades se somam; no mesmo sentido, tire uma da outra."
+    },
+    {
+      "id": "e-ponto-trocado",
+      "tipo": "leitura",
+      "descricao": "Mede o ponto de encontro a partir do outro ponto de partida: responde 210, e não 150",
+      "origem": "Acerta a conta, mas conta os quilômetros a partir da estação errada",
+      "reacao": "Essa é a distância até o outro ponto de partida: confira de onde se mede."
+    },
+    {
+      "id": "e-vantagem-errada",
+      "tipo": "execucao",
+      "descricao": "Calcula a vantagem com a velocidade de quem sai depois: 2 × 75 = 150 em vez de 2 × 50 = 100",
+      "origem": "Multiplica o tempo de espera pela velocidade de quem saiu depois, e não de quem saiu antes",
+      "reacao": "A vantagem é o que o da frente andou antes: use a velocidade dele."
+    },
+    {
+      "id": "e-da-o-tempo",
+      "tipo": "leitura",
+      "descricao": "Dá o tempo quando se pede a distância: no encontro dos trens, responde 3 horas em vez de 150 quilômetros",
+      "origem": "Para na conta do tempo e esquece a última pergunta",
+      "reacao": "Esse é o tempo; a pergunta pede a distância: multiplique pela velocidade."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "900 m; 70 e 80 m/min, uma na direção da outra"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "6 minutos"
+          },
+          {
+            "id": "q-inverso",
+            "texto": "Lia: 6 × 70 = 420 m"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "vantagem 5 × 70 = 350; 350 ÷ 50 = 7"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-tabela",
+            "texto": "900, 750, 600, 450, 300, 150, 0"
+          },
+          {
+            "id": "q-soma",
+            "texto": "70 + 80 = 150; 900 ÷ 150 = 6"
+          },
+          {
+            "id": "q-razao",
+            "texto": "7 para 8: 900 ÷ 15 = 60; 7 × 60 = 420; 420 ÷ 70 = 6"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "900 ÷ 10 = 90: não; opostos somam"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-pista",
+            "texto": "pista 400: 90 + 110 = 200; 400 ÷ 200 = 2"
+          },
+          {
+            "id": "q-var-nunca",
+            "texto": "o mais lento atrás: nunca alcança"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "sentidos opostos: some as velocidades; mesmo sentido: tire uma da outra"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "tempo = distância ÷ (soma ou diferença)"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-70-mais-80",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 70 + 80?",
+            "resposta": {
+              "numerica": {
+                "valor": "150"
+              }
+            },
+            "explicacao": "70 + 80 = 70 + 30 + 50 = 150."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-6-vezes-70",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 6 × 70?",
+            "resposta": {
+              "numerica": {
+                "valor": "420"
+              }
+            },
+            "explicacao": "6 × 7 = 42, e 42 × 10 = 420."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-120-menos-70",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 120 − 70?",
+            "resposta": {
+              "numerica": {
+                "valor": "50"
+              }
+            },
+            "explicacao": "120 − 20 = 100 e 100 − 50 = 50."
+          }
+        },
+        {
+          "fala": "Essas contas aparecem já, já, num encontro de duas amigas."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é encontro. A casa da Lia e a casa da Bia ficam a 900 metros uma da outra."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "As duas saem ao mesmo tempo, uma indo na direção da outra."
+        },
+        {
+          "fala": "A Lia anda 70 metros por minuto, e a Bia, 80. Em quantos minutos elas se encontram?"
+        },
+        {
+          "fala": "Velocidade é quanto se anda a cada minuto, hora ou segundo: a da Lia é 70 metros por minuto."
+        },
+        {
+          "fala": "Quando duas pessoas vão uma na direção da outra, elas andam em sentidos opostos."
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, faça uma tabela no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: a tabela, minuto a minuto. No começo, a distância entre elas é 900."
+        },
+        {
+          "fala": "Depois de 1 minuto, 750; depois de 2 minutos, 600; depois de 3 minutos, 450."
+        },
+        {
+          "fala": "Depois de 4 minutos, 300; depois de 5 minutos, 150; depois de 6 minutos, 0. São 6 minutos."
+        },
+        {
+          "escrever": "q-tabela"
+        },
+        {
+          "fala": "Segundo jeito: a soma das velocidades. Elas andam 70 e 80, então se aproximam 70 + 80 = 150."
+        },
+        {
+          "fala": "Cada minuto tira 150 metros dos 900. O número de minutos é 900 ÷ 150 = 6."
+        },
+        {
+          "escrever": "q-soma"
+        },
+        {
+          "fala": "Terceiro jeito: as velocidades 70 e 80 são 7 para 8. A Lia anda 7 metros para cada 8 da Bia."
+        },
+        {
+          "fala": "Em cada 7 + 8 = 15 metros que as duas andam juntas, 7 são da Lia. Cabem 900 ÷ 15 = 60 vezes."
+        },
+        {
+          "fala": "Então a Lia anda 7 × 60 = 420 metros. Como ela anda 70 por minuto, 420 ÷ 70 = 6 minutos."
+        },
+        {
+          "escrever": "q-razao"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Cuidado: em sentidos opostos, não se tira uma velocidade da outra. 900 ÷ 10 = 90 está errado."
+        },
+        {
+          "fala": "Tirar uma da outra serve em outro caso, que vem logo adiante."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Agora, onde elas se encontram? A Lia anda 6 × 70 = 420 metros, a partir da casa dela."
+        },
+        {
+          "fala": "Conferindo: a Bia anda 6 × 80 = 480 metros, e 420 + 480 = 900. As duas distâncias fecham os 900."
+        },
+        {
+          "escrever": "q-inverso"
+        },
+        {
+          "fala": "Segundo exemplo: as duas pessoas vão para o mesmo lado, uma atrás da outra."
+        },
+        {
+          "fala": "Isso é andar no mesmo sentido."
+        },
+        {
+          "fala": "A Lia sai de casa a 70 metros por minuto."
+        },
+        {
+          "fala": "O irmão sai 5 minutos depois, pelo mesmo caminho, a 120."
+        },
+        {
+          "fala": "Quando o irmão sai, a Lia já está à frente: a vantagem dela é 5 × 70 = 350 metros."
+        },
+        {
+          "fala": "A cada minuto, o irmão tira da vantagem 120 − 70 = 50. Ele a alcança em 350 ÷ 50 = 7 minutos."
+        },
+        {
+          "fala": "Alcançar é chegar ao ponto onde a outra está. Esses 7 minutos contam desde a saída do irmão."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Na pista circular, o caminho fecha: quem anda sempre volta ao ponto de partida."
+        },
+        {
+          "fala": "Cada giro é uma volta."
+        },
+        {
+          "fala": "Em sentidos opostos, os dois se encontram quando, juntos, completam uma volta."
+        },
+        {
+          "fala": "No mesmo sentido, o mais rápido alcança o outro quando está uma volta à frente."
+        },
+        {
+          "fala": "Agora é a sua vez, com dois trens. As velocidades são em quilômetros por hora."
+        },
+        {
+          "pergunta": {
+            "id": "ex-por-hora",
+            "uso": "verificacao",
+            "enunciado": "Duas estações ficam a 360 quilômetros. Dois trens saem ao mesmo tempo, um na direção do outro, a 50 e a 70 quilômetros por hora. Quantos quilômetros a distância entre eles diminui a cada hora?",
+            "resposta": {
+              "numerica": {
+                "valor": "120"
+              }
+            },
+            "explicacao": "Em sentidos opostos, a distância diminui 50 + 70 = 120 quilômetros a cada hora."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-tempo",
+            "uso": "verificacao",
+            "enunciado": "Duas estações ficam a 360 quilômetros. Dois trens saem ao mesmo tempo, um na direção do outro, a 50 e a 70 quilômetros por hora. Em quantas horas os trens se cruzam?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "18",
+                    "erro": "e-soma-ou-tira"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A distância diminui 50 + 70 = 120 por hora, e 360 ÷ 120 = 3 horas."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-ponto",
+            "uso": "verificacao",
+            "enunciado": "Duas estações ficam a 360 quilômetros. Dois trens saem ao mesmo tempo, um na direção do outro, a 50 e a 70 quilômetros por hora. A quantos quilômetros da estação do trem mais lento eles se cruzam?",
+            "resposta": {
+              "numerica": {
+                "valor": "150",
+                "erros": [
+                  {
+                    "valor": "210",
+                    "erro": "e-ponto-trocado"
+                  },
+                  {
+                    "valor": "3",
+                    "erro": "e-da-o-tempo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Eles se cruzam depois de 3 horas, e o trem mais lento anda 3 × 50 = 150 quilômetros."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-alcance",
+            "uso": "verificacao",
+            "enunciado": "Um trem de carga sai de uma estação a 50 quilômetros por hora. 2 horas depois, um trem rápido sai da mesma estação, no mesmo sentido, a 75 quilômetros por hora. Em quantas horas, contadas desde a saída do rápido, ele alcança o de carga?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "0,8",
+                    "erro": "e-soma-ou-tira"
+                  },
+                  {
+                    "valor": "6",
+                    "erro": "e-vantagem-errada"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A vantagem do trem de carga é 2 × 50 = 100 quilômetros, e o rápido tira 75 − 50 = 25 por hora: 100 ÷ 25 = 4 horas."
+          }
+        },
+        {
+          "fala": "Conferindo: os trens se cruzam depois de 3 horas."
+        },
+        {
+          "fala": "Isso é a 150 quilômetros da estação do trem mais lento."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-padrao",
+            "uso": "variacao",
+            "enunciado": "Duas casas ficam a 1.050 metros. A Lia e a Bia saem ao mesmo tempo, uma na direção da outra, a 70 e a 80 metros por minuto. Em quantos minutos elas se encontram?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "105",
+                    "erro": "e-soma-ou-tira"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A distância diminui 70 + 80 = 150 por minuto, e 1.050 ÷ 150 = 7 minutos.",
+            "variacao": {
+              "funcao": "Fixar o método com outra distância",
+              "muda": "a distância entre as casas (900 vira 1.050)",
+              "permanece": "as velocidades se somam em sentidos opostos",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-pista",
+            "uso": "variacao",
+            "enunciado": "Numa pista circular de 400 metros, dois corredores saem juntos do mesmo ponto, em sentidos opostos, a 90 e a 110 metros por minuto. Em quantos minutos eles se cruzam pela primeira vez?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "20",
+                    "erro": "e-soma-ou-tira"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Juntos, eles cobrem 90 + 110 = 200 por minuto, e a volta de 400 ÷ 200 = 2 minutos.",
+            "variacao": {
+              "funcao": "Levar o encontro para uma pista circular",
+              "muda": "o caminho: a distância passa a ser uma volta inteira",
+              "permanece": "as velocidades se somam em sentidos opostos",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Na pista, a distância a fechar é a volta inteira."
+        },
+        {
+          "escrever": "q-var-pista"
+        },
+        {
+          "fala": "Agora um item que parece igual aos outros, mas tem uma surpresa. Leia com atenção."
+        },
+        {
+          "pergunta": {
+            "id": "v-nunca",
+            "uso": "variacao",
+            "enunciado": "A Lia está 100 metros à frente do irmão, no mesmo sentido. Ela anda 70 metros por minuto, e ele, 60. Em quantos minutos ele a alcança?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "10"
+                  },
+                  {
+                    "texto": "5"
+                  },
+                  {
+                    "texto": "Nenhum: ele é mais lento e nunca a alcança"
+                  },
+                  {
+                    "texto": "20"
+                  },
+                  {
+                    "texto": "50"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum: ele é mais lento e nunca a alcança. A cada minuto, a distância entre eles cresce 70 − 60 = 10, em vez de diminuir.",
+            "variacao": {
+              "funcao": "Mostrar uma perseguição em que o de trás é mais lento",
+              "muda": "quem é mais rápido: agora é a pessoa da frente",
+              "permanece": "a vantagem de 100 metros e o mesmo sentido",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Quem vai atrás e é mais lento nunca alcança quem vai à frente."
+        },
+        {
+          "escrever": "q-var-nunca"
+        },
+        {
+          "fala": "Um caso especial: as duas amigas andam com a mesma velocidade."
+        },
+        {
+          "pergunta": {
+            "id": "v-meio",
+            "uso": "variacao",
+            "enunciado": "Duas casas ficam a 900 metros. Duas amigas saem ao mesmo tempo, uma na direção da outra, as duas a 75 metros por minuto. A quantos metros da casa da primeira elas se encontram?",
+            "resposta": {
+              "numerica": {
+                "valor": "450",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-da-o-tempo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Com a mesma velocidade, cada uma anda metade do caminho: 900 ÷ 2 = 450 metros. Elas levam 6 minutos, e 6 × 75 = 450.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: as duas velocidades são iguais",
+              "muda": "as velocidades ficam iguais",
+              "permanece": "a distância de 900 metros e o encontro em sentidos opostos",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora ao contrário: conhecendo o tempo do encontro, ache a distância do começo."
+        },
+        {
+          "pergunta": {
+            "id": "v-inversao",
+            "uso": "variacao",
+            "enunciado": "Duas amigas saem ao mesmo tempo, uma na direção da outra, a 60 e a 75 metros por minuto, e se encontram depois de 5 minutos. Quantos metros havia entre elas no começo?",
+            "resposta": {
+              "numerica": {
+                "valor": "675"
+              }
+            },
+            "explicacao": "A cada minuto elas se aproximam 60 + 75 = 135, e em 5 minutos são 5 × 135 = 675 metros.",
+            "variacao": {
+              "funcao": "Inverter: do tempo do encontro, achar a distância inicial",
+              "muda": "o que se dá (o tempo) e o que se pede (a distância)",
+              "permanece": "as velocidades se somam em sentidos opostos",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra para qualquer distância e quaisquer velocidades."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Duas pessoas estão a D metros uma da outra. Elas saem ao mesmo tempo, uma na direção da outra, a P e a Q metros por minuto. Em quantos minutos se encontram?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "D ÷ (P − Q)",
+                    "erro": "e-soma-ou-tira"
+                  },
+                  {
+                    "texto": "D × (P + Q)"
+                  },
+                  {
+                    "texto": "(P + Q) ÷ D"
+                  },
+                  {
+                    "texto": "D ÷ (P + Q)"
+                  },
+                  {
+                    "texto": "D ÷ P + D ÷ Q"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "D ÷ (P + Q): as duas se aproximam P + Q por minuto, e o tempo é a distância dividida por isso.",
+            "variacao": {
+              "funcao": "Generalizar o método para quaisquer distância e velocidades",
+              "muda": "os números viram letras",
+              "permanece": "as velocidades se somam e o tempo é a distância dividida pela soma",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: em sentidos opostos, some as velocidades; no mesmo sentido, tire uma da outra."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "O tempo é a distância dividida pela soma ou pela diferença das velocidades."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-perseguicao",
+            "uso": "verificacao",
+            "enunciado": "Um ciclista está 300 metros à frente de outro, no mesmo sentido. O da frente anda 150 metros por minuto, e o de trás, 250. Em quantos minutos o de trás o alcança?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "0,75",
+                    "erro": "e-soma-ou-tira"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O de trás tira 250 − 150 = 100 por minuto dos 300 de vantagem: 300 ÷ 100 = 3 minutos."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-encontro",
+            "uso": "saida",
+            "enunciado": "Dois amigos estão a 840 metros um do outro. Eles saem ao mesmo tempo, um na direção do outro, a 130 e a 150 metros por minuto. Em quantos minutos se encontram?",
+            "resposta": {
+              "numerica": {
+                "valor": "3",
+                "erros": [
+                  {
+                    "valor": "42",
+                    "erro": "e-soma-ou-tira"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A distância diminui 130 + 150 = 280 por minuto, e 840 ÷ 280 = 3 minutos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-alcance",
+            "uso": "saida",
+            "enunciado": "Um gato está 30 metros à frente de um cachorro, no mesmo sentido. O gato corre 6 metros por segundo, e o cachorro, 9. Em quantos segundos o cachorro alcança o gato?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "2",
+                    "erro": "e-soma-ou-tira"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O cachorro tira 9 − 6 = 3 metros por segundo dos 30 de vantagem: 30 ÷ 3 = 10 segundos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-pista",
+            "uso": "saida",
+            "enunciado": "Numa pista circular de 300 metros, dois amigos saem juntos do mesmo ponto, no mesmo sentido, a 70 e a 130 metros por minuto. Em quantos minutos o mais rápido fica uma volta à frente e passa pelo outro?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "1,5",
+                    "erro": "e-soma-ou-tira"
+                  }
+                ]
+              }
+            },
+            "explicacao": "No mesmo sentido, o mais rápido ganha 130 − 70 = 60 por minuto, e uma volta de 300 ÷ 60 = 5 minutos."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-patinacao",
+            "uso": "pratica",
+            "enunciado": "Uma pista circular de patinação tem 600 metros. A Lia e a Bia saem juntas do mesmo ponto, em sentidos opostos: a Lia a 80 metros por minuto, e a Bia a 70. Quantos metros a Bia terá andado quando as duas se cruzarem pela primeira vez?",
+            "resposta": {
+              "numerica": {
+                "valor": "280"
+              }
+            },
+            "explicacao": "Juntas, elas cobrem 80 + 70 = 150 por minuto: 600 ÷ 150 = 4 minutos. A Bia anda 4 × 70 = 280 metros.",
+            "referencia": "ref-obm-2006-n1-q9",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-espera",
+            "uso": "pratica",
+            "enunciado": "O Rui e o Davi fazem a mesma trilha. O Rui acabou de chegar ao fim, e ainda faltam 900 metros para o Davi, que anda sempre a 75 metros por minuto. Quantos minutos depois do Rui o Davi chega ao fim?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "O Davi anda os 900 metros que faltam a 75 por minuto: 900 ÷ 75 = 12 minutos depois do Rui.",
+            "referencia": "ref-obm-2012-n1-q5",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-corrida",
+            "uso": "pratica",
+            "enunciado": "Numa corrida de 600 metros, a Lia, a Bia e o Caio correm sempre no mesmo ritmo. Quando a Lia cruzou a linha de chegada, a Bia tinha corrido 480 metros, e o Caio, 400. Quantos metros faltavam para o Caio quando a Bia cruzou a linha?",
+            "resposta": {
+              "numerica": {
+                "valor": "100"
+              }
+            },
+            "explicacao": "À Bia faltam 600 − 480 = 120, que é 480 ÷ 4. O Caio corre 400 ÷ 4 = 100 e chega a 400 + 100 = 500. Faltam 600 − 500 = 100.",
+            "referencia": "ref-obm-2008-n1-q20",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

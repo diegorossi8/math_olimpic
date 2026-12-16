@@ -1,0 +1,26 @@
+{
+  "descricao": "item discursivo com resposta de múltipla escolha de 4 alternativas",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/0/resposta",
+      "valor": {
+        "multipla_escolha": {
+          "alternativas": [
+            { "texto": "10" },
+            { "texto": "12" },
+            { "texto": "14" },
+            { "texto": "16" }
+          ],
+          "correta": "B"
+        }
+      }
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "alternativas",
+      "caminho": "questoes[1].gabarito.discursiva.itens[0].resposta.multipla_escolha.alternativas"
+    }
+  ]
+}

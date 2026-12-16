@@ -1,0 +1,20 @@
+{
+  "descricao": "questão 3 numa prova de 2 questões (e a 2 fica sem tópico)",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/classificacao/7/questao",
+      "valor": 3
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "classificacao-incompleta",
+      "caminho": "classificacao[7].questao"
+    },
+    {
+      "regra": "classificacao-incompleta",
+      "caminho": "fontes[3].questoes"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# A vitrine: as telas que o app fotografa (`?vitrine=<id>` no navegador). Um id por linha, nesta ordem; linhas com `#`
+# são comentário. A lista é a de `TelaDaVitrine` (src/vitrine.rs): o teste `vitrine_txt_e_o_enum_batem` falha se uma
+# linha não vira variante ou se uma variante falta aqui. `scripts/smoke-web.sh --capturas` lê este arquivo.
+sala-inicio
+sala-contagem
+aula-quadro
+aula-alternativas
+aula-numerica-erro
+aula-acerto
+aula-rascunho
+aula-caderno
+aula-resumo
+prova-escolha
+prova-capa
+prova-folha
+prova-confirmacao
+prova-resultado
+discursiva-folha
+discursiva-correcao
+treino-capa
+historico
+estudo-trilha
+estudo-revisao
+estudo-prontidao
+estudo-turma
+turma-remover

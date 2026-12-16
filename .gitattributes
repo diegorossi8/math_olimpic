@@ -1,0 +1,11 @@
+# Scripts rodam no Git Bash do Windows: força LF para scripts e textos,
+# senão o bash quebra com CRLF ("\r: command not found").
+* text=auto eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.ttf binary

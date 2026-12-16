@@ -1,0 +1,935 @@
+{
+  "versao_formato": 1,
+  "id": "tabelas-e-ordens",
+  "titulo": "Tabelas, ordens e cores: cruzar as pistas",
+  "topico": "Lógica e dedução: tabelas de possibilidades, ordens e coloração",
+  "plano": {
+    "ponto_central": "Com várias pessoas e várias opções, monte a tabela, marque não no que as pistas proíbem e use que cada linha e cada coluna têm um só sim; em ordens, ponha as pistas numa linha só",
+    "ponto_dificil": "Usar as pistas com \"não... nem...\" por inteiro e lembrar que um sim apaga a linha e a coluna",
+    "ponto_chave": "Procurar a linha ou a coluna com uma casa livre só; quando nenhuma aparece, testar um caso e ver se ele trava",
+    "pre_requisito": "Ler não, nem e ou; antes e depois, maior e menor; tabela de dupla entrada"
+  },
+  "referencias": [
+    {
+      "id": "ref-canguru-2026-e-q16",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2026,
+      "questao": 16,
+      "observacao": "Só a estrutura: três pessoas, três sabores e três quantidades, com pistas de não e uma de tamanho; cruzar as duas tabelas"
+    },
+    {
+      "id": "ref-canguru-2026-e-q19",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2026,
+      "questao": 19,
+      "observacao": "Só a estrutura: cinco pessoas em roda, com pistas de quem está ao lado de quem; descobrir os vizinhos de uma delas"
+    },
+    {
+      "id": "ref-obmep-2022-n1-q19",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 1,
+      "questao": 19,
+      "observacao": "Só a estrutura: três irmãs com quantidades dadas e três irmãos que pegam múltiplos diferentes da irmã; uma comparação entre dois irmãos decide os pares, por casos"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-ignora-pista-negativa",
+      "tipo": "leitura",
+      "descricao": "Esquece uma parte de \"não... nem...\": com \"o Davi não tem gato nem peixe\", deixa 2 opções para ele, e era 1",
+      "origem": "Lê depressa e usa só a primeira parte da pista",
+      "reacao": "Releia a pista inteira: \"não... nem...\" proíbe as duas coisas. Marque as duas casas."
+    },
+    {
+      "id": "e-so-a-linha",
+      "tipo": "execucao",
+      "descricao": "Ao marcar um sim, risca só a linha e deixa a coluna livre: conta 3 casas apagadas, e eram 6 numa tabela de 4 por 4",
+      "origem": "Esquece que a mesma opção não pode ser de duas pessoas",
+      "reacao": "Um sim apaga a linha e também a coluna. Risque os dois."
+    },
+    {
+      "id": "e-para-antes-da-unica",
+      "tipo": "verificacao",
+      "descricao": "Acha uma distribuição que serve e não confere se há outra: com só as pistas 1 e 2 da âncora, responde 1, e eram 6",
+      "origem": "Para no primeiro caso que serve",
+      "reacao": "Um caso que serve não é o único. Confira se há outro antes de responder."
+    },
+    {
+      "id": "e-ordem-invertida",
+      "tipo": "conceito",
+      "descricao": "Troca antes e depois, acima e abaixo, maior e menor: põe a Ana como a mais baixa, e ela é a mais alta",
+      "origem": "Lê a posição ao contrário na hora de montar a linha",
+      "reacao": "Cuidado com o sentido: antes, acima e maior ficam do mesmo lado. Releia a pista."
+    },
+    {
+      "id": "e-chute-sem-caso",
+      "tipo": "estrategia",
+      "descricao": "Preenche na ordem, sem testar se o resto fecha: diz que 3 cores bastam para a pizza, e eram 4",
+      "origem": "Escolhe sem conferir se o restante ainda cabe",
+      "reacao": "Teste se o resto fecha. Um caso que trava mostra que a escolha estava errada."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-problema",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "Lia: não piano, não bateria. Rui: não piano, não violão."
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "Téo: não piano, não flauta. Violão: menina."
+          },
+          {
+            "id": "q-sem-pista-4",
+            "texto": "sem a pista 4: 2 respostas"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "fila: Gil, Caio, Duda, Nina, Hugo"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Dois jeitos",
+        "entradas": [
+          {
+            "id": "q-tabela-1",
+            "texto": "piano: só a Vera → Vera piano"
+          },
+          {
+            "id": "q-tabela-2",
+            "texto": "violão: Lia ou Téo; menina → Lia"
+          },
+          {
+            "id": "q-tabela-3",
+            "texto": "flauta → Rui; bateria → Téo"
+          },
+          {
+            "id": "q-teste",
+            "texto": "Lia flauta → Rui bateria → Téo violão: trava"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-pizza",
+            "texto": "anel de 5 partes: 2 cores não fecham → 4 cores"
+          },
+          {
+            "id": "q-var-sem-piano",
+            "texto": "Vera sem piano: ninguém toca piano"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "tabela: risque os não; linha ou coluna com uma casa livre é sim"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "ordem: ponha tudo numa linha; confira se a resposta é única"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três perguntas."
+        },
+        {
+          "pergunta": {
+            "id": "r-casas-da-tabela",
+            "uso": "verificacao",
+            "enunciado": "Quatro pessoas e quatro instrumentos: quantas casas tem a tabela?",
+            "resposta": {
+              "numerica": {
+                "valor": "16"
+              }
+            },
+            "explicacao": "4 × 4 = 16 casas: 4 linhas, com 4 casas em cada."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-ultima-casa",
+            "uso": "verificacao",
+            "enunciado": "Numa linha da tabela, três casas têm não. A quarta casa é...",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Não, com certeza"
+                  },
+                  {
+                    "texto": "Sim, com certeza"
+                  },
+                  {
+                    "texto": "Pode ser sim ou não"
+                  },
+                  {
+                    "texto": "Fica em branco"
+                  },
+                  {
+                    "texto": "Nenhum: a linha fica vazia"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "Sim, com certeza: cada linha tem um sim, e as outras três casas já são não."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-mais-baixa",
+            "uso": "verificacao",
+            "enunciado": "A Ana é mais alta que a Bia, e a Bia é mais alta que a Cris. Quem é a mais baixa?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "A Ana",
+                    "erro": "e-ordem-invertida"
+                  },
+                  {
+                    "texto": "A Bia"
+                  },
+                  {
+                    "texto": "A Cris"
+                  },
+                  {
+                    "texto": "Não dá para saber"
+                  },
+                  {
+                    "texto": "Nenhum: é impossível"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "A Cris: da mais alta para a mais baixa, a ordem é Ana, Bia e Cris."
+          }
+        },
+        {
+          "fala": "Guarde as 16 casas, o sim da linha e a ordem das alturas: são as peças de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é cruzar pistas: tabelas, ordens e até cores. Vamos montar a tabela."
+        },
+        {
+          "fala": "Lia, Rui, Téo e Vera tocam instrumentos diferentes: piano, violão, flauta e bateria."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Pista 1: a Lia não toca piano nem bateria. Pista 2: o Rui não toca piano nem violão."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Pista 3: o Téo não toca piano nem flauta. Pista 4: quem toca violão é uma menina."
+        },
+        {
+          "fala": "Quem toca o quê? Vou resolver de dois jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, desenhe a tabela no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: a tabela. Pessoas nas linhas, instrumentos nas colunas, um sim por linha."
+        },
+        {
+          "fala": "As pistas 1 a 3 põem 6 não na tabela. Olhe a coluna do piano: só sobra a Vera."
+        },
+        {
+          "fala": "A Vera toca piano. Esse sim apaga o resto da linha da Vera e o resto da coluna do piano."
+        },
+        {
+          "escrever": "q-tabela-1"
+        },
+        {
+          "fala": "O violão fica entre a Lia e o Téo."
+        },
+        {
+          "fala": "A pista 4 diz \"quem toca violão é uma menina\": então é a Lia."
+        },
+        {
+          "escrever": "q-tabela-2"
+        },
+        {
+          "fala": "A flauta só pode ser do Rui, e a bateria fica para o Téo."
+        },
+        {
+          "escrever": "q-tabela-3"
+        },
+        {
+          "fala": "Segundo jeito: testar um caso. Depois do piano, a Lia fica entre violão e flauta."
+        },
+        {
+          "fala": "Vamos testar a flauta para a Lia."
+        },
+        {
+          "fala": "Se a Lia toca flauta, o Rui toca bateria e o Téo, violão."
+        },
+        {
+          "fala": "Mas o violão é de menina: o caso trava."
+        },
+        {
+          "escrever": "q-teste"
+        },
+        {
+          "fala": "Logo a Lia toca violão. Testar um caso e ver que ele trava também resolve o problema."
+        },
+        {
+          "fala": "Agora, sem a pista 4: sobram 2 distribuições, a da resposta e a do caso testado."
+        },
+        {
+          "fala": "A pista 4 é a que escolhe uma. Sempre confira se a resposta é única."
+        },
+        {
+          "escrever": "q-sem-pista-4"
+        },
+        {
+          "fala": "Segundo exemplo, numa ordem: cinco crianças na fila do lanche. O Gil é o primeiro."
+        },
+        {
+          "fala": "O Caio está logo à frente da Duda. A Nina está atrás da Duda. O Hugo está atrás da Nina."
+        },
+        {
+          "fala": "Pondo tudo numa linha: Gil, Caio, Duda, Nina, Hugo. Só há uma ordem possível."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, num problema novo: quatro crianças e quatro esportes."
+        },
+        {
+          "pergunta": {
+            "id": "ex-linha-unica",
+            "uso": "verificacao",
+            "enunciado": "Gabi, Hélio, Ivo e Júlia fazem esportes diferentes: natação, judô, vôlei e xadrez. Pista 1: a Gabi não faz natação nem judô. Pista 2: o Hélio não faz natação, vôlei nem xadrez. Pista 3: o Ivo não faz natação nem xadrez. Pista 4: a Júlia não faz judô nem vôlei. Só pelas pistas, quem já tem o esporte decidido?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Nenhum: ninguém tem uma só opção",
+                    "erro": "e-ignora-pista-negativa"
+                  },
+                  {
+                    "texto": "A Gabi"
+                  },
+                  {
+                    "texto": "O Hélio"
+                  },
+                  {
+                    "texto": "O Ivo"
+                  },
+                  {
+                    "texto": "A Júlia"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "O Hélio: ele só pode fazer judô, porque as outras três casas dele são não."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-teste-de-caso",
+            "uso": "verificacao",
+            "enunciado": "Gabi, Hélio, Ivo e Júlia fazem esportes diferentes: natação, judô, vôlei e xadrez. Pista 1: a Gabi não faz natação nem judô. Pista 2: o Hélio não faz natação, vôlei nem xadrez. Pista 3: o Ivo não faz natação nem xadrez. Pista 4: a Júlia não faz judô nem vôlei. Se a Gabi fizesse vôlei, o que aconteceria?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Nada: a Gabi pode fazer vôlei",
+                    "erro": "e-chute-sem-caso"
+                  },
+                  {
+                    "texto": "A Júlia ficaria sem esporte"
+                  },
+                  {
+                    "texto": "O Hélio ficaria sem esporte"
+                  },
+                  {
+                    "texto": "O Ivo ficaria sem esporte"
+                  },
+                  {
+                    "texto": "Dois fariam xadrez"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "O Ivo ficaria sem esporte: o Hélio só pode fazer judô, e o vôlei já seria da Gabi."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-quem-faz-xadrez",
+            "uso": "verificacao",
+            "enunciado": "Gabi, Hélio, Ivo e Júlia fazem esportes diferentes: natação, judô, vôlei e xadrez. Pista 1: a Gabi não faz natação nem judô. Pista 2: o Hélio não faz natação, vôlei nem xadrez. Pista 3: o Ivo não faz natação nem xadrez. Pista 4: a Júlia não faz judô nem vôlei. Quem faz xadrez?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "A Júlia"
+                  },
+                  {
+                    "texto": "O Ivo"
+                  },
+                  {
+                    "texto": "A Gabi"
+                  },
+                  {
+                    "texto": "O Hélio"
+                  },
+                  {
+                    "texto": "Nenhum: ninguém pode"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "A Gabi faz xadrez: o Hélio fica com o judô, o Ivo com o vôlei e a Júlia com a natação."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-terceiro-na-corrida",
+            "uso": "verificacao",
+            "enunciado": "Numa corrida, a Rita chegou antes da Sol, o Téo chegou logo depois da Rita e o Uri chegou depois da Sol. Quem chegou em terceiro?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O Téo",
+                    "erro": "e-ordem-invertida"
+                  },
+                  {
+                    "texto": "A Rita"
+                  },
+                  {
+                    "texto": "O Uri"
+                  },
+                  {
+                    "texto": "A Sol"
+                  },
+                  {
+                    "texto": "Não dá para saber"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "A Sol: a ordem de chegada é Rita, Téo, Sol e Uri, então a terceira foi a Sol."
+          }
+        },
+        {
+          "fala": "Conferindo: a tabela decide o Hélio logo de cara, e o resto sai por eliminação."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-violao-de-menino",
+            "uso": "variacao",
+            "enunciado": "Lia, Rui, Téo e Vera tocam instrumentos diferentes: piano, violão, flauta e bateria. Pista 1: a Lia não toca piano nem bateria. Pista 2: o Rui não toca piano nem violão. Pista 3: o Téo não toca piano nem flauta. Pista 4: quem toca violão é um menino. Quem toca bateria?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O Téo"
+                  },
+                  {
+                    "texto": "A Lia"
+                  },
+                  {
+                    "texto": "O Rui"
+                  },
+                  {
+                    "texto": "A Vera"
+                  },
+                  {
+                    "texto": "Nenhum: as pistas se contradizem"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "O Rui toca bateria: com violão de menino, a Lia toca flauta, o Rui bateria, o Téo violão e a Vera piano.",
+            "variacao": {
+              "funcao": "Trocar uma pista e refazer a tabela",
+              "muda": "a pista 4 (violão de menina vira violão de menino)",
+              "permanece": "as pistas 1 a 3 e o jeito de montar a tabela",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-pizza",
+            "uso": "variacao",
+            "enunciado": "O desenho de uma pizza tem um círculo no meio e, em volta dele, um anel dividido em 5 partes. O círculo toca as 5 partes, e cada parte do anel toca as duas vizinhas. Partes que se tocam têm cores diferentes. Qual é o menor número de cores?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-chute-sem-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4 cores: o centro usa uma cor só dele, e o anel de 5 partes precisa de 3, porque 2 cores não fecham a volta.",
+            "variacao": {
+              "funcao": "Usar a tabela de cores possíveis na coloração mínima",
+              "muda": "o problema: pintar regiões em vez de distribuir pessoas",
+              "permanece": "eliminar o que as vizinhanças proíbem e testar casos",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: no anel, duas cores se alternam e a última parte não encaixa. Falta uma terceira."
+        },
+        {
+          "escrever": "q-var-pizza"
+        },
+        {
+          "pergunta": {
+            "id": "v-vera-sem-piano",
+            "uso": "variacao",
+            "enunciado": "Lia, Rui, Téo e Vera tocam instrumentos diferentes: piano, violão, flauta e bateria. Pista 1: a Lia não toca piano nem bateria. Pista 2: o Rui não toca piano nem violão. Pista 3: o Téo não toca piano nem flauta. Pista 4: quem toca violão é uma menina. Pista 5: a Vera não toca piano. Quem toca piano?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "A Lia",
+                    "erro": "e-ignora-pista-negativa"
+                  },
+                  {
+                    "texto": "O Rui"
+                  },
+                  {
+                    "texto": "O Téo"
+                  },
+                  {
+                    "texto": "A Vera"
+                  },
+                  {
+                    "texto": "Nenhum: as pistas se contradizem"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "Nenhum: as pistas se contradizem, porque o piano não pode ser da Lia, do Rui, do Téo nem da Vera.",
+            "variacao": {
+              "funcao": "Mostrar que as pistas não cabem juntas",
+              "muda": "uma pista a mais: a Vera não toca piano",
+              "permanece": "as quatro pistas da âncora",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: a coluna do piano ficou toda com não. Isso mostra a contradição."
+        },
+        {
+          "escrever": "q-var-sem-piano"
+        },
+        {
+          "pergunta": {
+            "id": "v-sem-pistas",
+            "uso": "variacao",
+            "enunciado": "Sem nenhuma pista, de quantos jeitos Lia, Rui, Téo e Vera podem dividir piano, violão, flauta e bateria, um para cada?",
+            "resposta": {
+              "numerica": {
+                "valor": "24",
+                "erros": [
+                  {
+                    "valor": "256",
+                    "erro": "e-so-a-linha"
+                  }
+                ]
+              }
+            },
+            "explicacao": "4 × 3 × 2 × 1 = 24: cada sim apaga uma linha e uma coluna, e a próxima escolha tem uma opção a menos.",
+            "variacao": {
+              "funcao": "Contar tudo quando não há pista",
+              "muda": "o que se dá: nenhuma pista, e se conta as distribuições",
+              "permanece": "as quatro pessoas e os quatro instrumentos",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-qual-pista-falsa",
+            "uso": "variacao",
+            "enunciado": "A resposta da âncora é: Lia violão, Rui flauta, Téo bateria e Vera piano. Qual destas frases é falsa?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O Rui não toca bateria"
+                  },
+                  {
+                    "texto": "A Lia não toca flauta"
+                  },
+                  {
+                    "texto": "Quem toca piano é menina"
+                  },
+                  {
+                    "texto": "O Téo toca flauta ou violão"
+                  },
+                  {
+                    "texto": "A Vera não toca violão"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "\"O Téo toca flauta ou violão\" é falsa: o Téo toca bateria. As outras quatro frases são verdadeiras.",
+            "variacao": {
+              "funcao": "Inverter: dada a resposta, achar a frase que não vale",
+              "muda": "o que se pede: a frase falsa, e a resposta passa a ser dada",
+              "permanece": "a distribuição da âncora",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Numa tabela com n pessoas e n opções, ao marcar um sim, quantas casas viram não?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "n − 1",
+                    "erro": "e-so-a-linha"
+                  },
+                  {
+                    "texto": "2 × n"
+                  },
+                  {
+                    "texto": "2 × (n − 1)"
+                  },
+                  {
+                    "texto": "n × n − 1"
+                  },
+                  {
+                    "texto": "n"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "2 × (n − 1): as outras n − 1 casas da linha e as n − 1 casas da coluna viram não.",
+            "variacao": {
+              "funcao": "Generalizar o sim que apaga a linha e a coluna",
+              "muda": "o tamanho da tabela: n pessoas e n opções",
+              "permanece": "a regra de que cada linha e cada coluna têm um só sim",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        },
+        {
+          "fala": "Para qualquer tamanho, um sim apaga a linha e a coluna, e a tabela encolhe igual."
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: numa tabela, risque os não e procure a linha ou a coluna com uma casa livre."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Numa ordem, ponha tudo numa linha só. E confira sempre se a resposta é única."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-so-duas-pistas",
+            "uso": "verificacao",
+            "enunciado": "Só com as pistas 1 e 2 da âncora (a Lia não toca piano nem bateria, e o Rui não toca piano nem violão), de quantos jeitos Lia, Rui, Téo e Vera podem dividir os quatro instrumentos?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "1",
+                    "erro": "e-para-antes-da-unica"
+                  }
+                ]
+              }
+            },
+            "explicacao": "São 3 jeitos de escolher o instrumento da Lia e do Rui, e 2 jeitos de arrumar os outros dois: 3 × 2 = 6."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-bichos",
+            "uso": "saida",
+            "enunciado": "Caio, Davi e Enzo têm cachorro, gato e peixe, um bicho cada. Pista 1: o Caio não tem gato. Pista 2: o Davi não tem gato nem peixe. Quem tem o peixe?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O Davi",
+                    "erro": "e-ignora-pista-negativa"
+                  },
+                  {
+                    "texto": "O Enzo"
+                  },
+                  {
+                    "texto": "O Caio"
+                  },
+                  {
+                    "texto": "Nenhum: as pistas se contradizem"
+                  },
+                  {
+                    "texto": "Não dá para saber"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "O Caio tem o peixe: o Davi só pode ter o cachorro, e o gato não é do Caio, então o Caio fica com o peixe."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-pilha",
+            "uso": "saida",
+            "enunciado": "Cinco livros estão empilhados. O branco está no topo. O azul está logo acima do verde. O vermelho está abaixo do verde. O preto está acima do azul. Qual livro está no meio da pilha?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O branco"
+                  },
+                  {
+                    "texto": "O preto"
+                  },
+                  {
+                    "texto": "O verde",
+                    "erro": "e-ordem-invertida"
+                  },
+                  {
+                    "texto": "O azul"
+                  },
+                  {
+                    "texto": "O vermelho"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "O azul está no meio: de cima para baixo, a pilha é branco, preto, azul, verde e vermelho."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-sem-morango",
+            "uso": "saida",
+            "enunciado": "Rui, Bel e Gui escolhem sorvetes diferentes: morango, uva e limão. A única pista é que o Rui não quer morango. De quantos jeitos os três podem escolher?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-ignora-pista-negativa"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O Rui tem 2 opções e, para cada uma, sobram 2 jeitos para os outros: 2 × 2 = 4."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP e do Canguru. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-sucos",
+            "uso": "pratica",
+            "enunciado": "Nina, Otto e Pia pediram sucos diferentes: uva, caju e manga. Os copos também são diferentes: pequeno, médio e grande. O suco de caju veio no copo pequeno. O copo do Otto é maior que o da Nina. A Nina não pediu caju nem manga. Qual é o suco do Otto?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Uva",
+                    "erro": "e-ignora-pista-negativa"
+                  },
+                  {
+                    "texto": "Caju",
+                    "erro": "e-ordem-invertida"
+                  },
+                  {
+                    "texto": "Manga"
+                  },
+                  {
+                    "texto": "Nenhum: as pistas se contradizem"
+                  },
+                  {
+                    "texto": "Não dá para saber"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Manga: a Nina pediu uva, o caju é da Pia no copo pequeno, e o Otto, com manga, fica com o copo maior.",
+            "referencia": "ref-canguru-2026-e-q16",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-roda",
+            "uso": "pratica",
+            "enunciado": "Davi, Elis, Fred, Gina e Hana estão sentados em volta de uma mesa redonda. A Elis está ao lado do Davi. O Fred não está ao lado da Elis nem do Davi. Quem são os vizinhos do Fred?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "O Davi e a Elis"
+                  },
+                  {
+                    "texto": "A Elis e a Gina"
+                  },
+                  {
+                    "texto": "A Gina e a Hana"
+                  },
+                  {
+                    "texto": "O Davi e a Hana"
+                  },
+                  {
+                    "texto": "Não dá para saber"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "A Gina e a Hana ficam ao lado do Fred: ele não pode ficar ao lado da Elis nem do Davi.",
+            "referencia": "ref-canguru-2026-e-q19",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-irmaos",
+            "uso": "pratica",
+            "enunciado": "As irmãs Lu, Mia e Nara ganharam 2, 3 e 4 figurinhas, nessa ordem. Cada uma tem um irmão: o Oto ganhou tantas quanto a irmã dele, o Pepe ganhou o triplo da irmã dele e o Quim, o dobro da irmã dele. O Pepe ganhou menos que o Quim. Quantas figurinhas os três irmãos ganharam juntos?",
+            "resposta": {
+              "numerica": {
+                "valor": "17",
+                "erros": [
+                  {
+                    "valor": "19",
+                    "erro": "e-chute-sem-caso"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A irmã do Pepe é a Lu (2 × 3 = 6), a do Quim é a Nara (4 × 2 = 8) e a do Oto é a Mia (3): 3 + 6 + 8 = 17.",
+            "referencia": "ref-obmep-2022-n1-q19",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "dois itens com o mesmo id",
+  "remendos": [
+    {
+      "op": "trocar",
+      "caminho": "/questoes/1/gabarito/discursiva/itens/1/id",
+      "valor": "a"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "id-duplicado",
+      "caminho": "questoes[1].gabarito.discursiva.itens[1].id"
+    }
+  ]
+}

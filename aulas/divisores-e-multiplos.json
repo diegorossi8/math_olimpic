@@ -1,0 +1,766 @@
+{
+  "versao_formato": 1,
+  "id": "divisores-e-multiplos",
+  "titulo": "Divisores aos pares e múltiplos num intervalo",
+  "topico": "Múltiplos e divisores: lista de divisores e múltiplos num intervalo",
+  "plano": {
+    "ponto_central": "Os divisores de um número vêm em pares (o menor e o maior de cada produto), e basta testar até o par se repetir; os múltiplos de um número num intervalo são o último quociente menos o primeiro, mais 1",
+    "ponto_dificil": "Contar pares em vez de divisores, contar duas vezes o par do meio num quadrado (6 × 6), parar de testar antes do meio e esquecer o + 1 ao contar múltiplos",
+    "ponto_chave": "Escrever os divisores em duas colunas, o menor e o maior de cada par, e parar quando o menor vezes ele mesmo passa do número",
+    "pre_requisito": "Tabuada, critérios de divisibilidade (aula anterior) e plantio de árvores (pontas e + 1)"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2024-n1-f2-q4",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 2,
+      "questao": 4,
+      "observacao": "Só a estrutura: círculos ligados recebem números diferentes que têm um divisor comum maior que 1; preencher os círculos para que o maior número escrito seja o menor possível"
+    },
+    {
+      "id": "ref-opm-2022-q4",
+      "prova": "OPM",
+      "nivel": "Categoria do 6º ano",
+      "ano": 2022,
+      "questao": 4,
+      "observacao": "Só a estrutura: escrever um número como soma de três números crescentes, cada um divisor do seguinte; procurar os jeitos testando o primeiro e o segundo"
+    },
+    {
+      "id": "ref-obm-2025-n1-q1",
+      "prova": "OBM",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "questao": 1,
+      "observacao": "Só a estrutura: um número que se soma a um múltiplo fixo e tem de dividir o total; como ele divide a si mesmo, basta que divida o múltiplo fixo, e se contam os divisores no intervalo"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-conta-pares",
+      "tipo": "conceito",
+      "descricao": "Conta os pares e diz que é o número de divisores: 6 para 72, 5 para 48",
+      "origem": "Esquece que cada par traz dois divisores, o menor e o maior",
+      "reacao": "Você contou os pares. Cada par traz dois números, menos o de números iguais."
+    },
+    {
+      "id": "e-esquece-o-1-e-o-numero",
+      "tipo": "execucao",
+      "descricao": "Esquece o 1 ou o próprio número na lista: 8 para 48, 0 para 37, 17 em vez de 18 nas bolinhas",
+      "origem": "Acha que o 1 e o próprio número não valem como divisores",
+      "reacao": "Releia pelas pontas: o 1 e o próprio número também são divisores."
+    },
+    {
+      "id": "e-conta-o-par-duas-vezes",
+      "tipo": "execucao",
+      "descricao": "Num quadrado, conta 6 × 6 como dois divisores: 10 para 36, 8 para 64",
+      "origem": "Trata o par do meio como os outros, que têm dois números diferentes",
+      "reacao": "No par de números iguais, há um divisor só, e não dois."
+    },
+    {
+      "id": "e-esquece-o-mais-1",
+      "tipo": "execucao",
+      "descricao": "Nos múltiplos de um intervalo, faz último menos primeiro e esquece o + 1: 16 em vez de 17",
+      "origem": "Subtrai os quocientes e não vê que os dois extremos também entram na contagem",
+      "reacao": "Os dois extremos entram na contagem. Depois da subtração, some 1."
+    },
+    {
+      "id": "e-para-cedo",
+      "tipo": "verificacao",
+      "descricao": "Para de testar antes do meio e perde o último par: 10 em vez de 12 para 72, ou só P = 1 nas somas",
+      "origem": "Não sabe onde parar e para no primeiro número que lhe parece suficiente",
+      "reacao": "Você parou antes da hora e perdeu o último caso. Siga até o fim da lista."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "72 carteiras em fileiras iguais: quantos jeitos?"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "12 divisores → 12 jeitos"
+          },
+          {
+            "id": "q-pelo-menos-3",
+            "texto": "pelo menos 3 e 3: 3, 4, 6, 8, 9, 12, 18, 24 → 8 jeitos"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "7 × 15 = 105 até 7 × 28 = 196 → 28 − 15 + 1 = 14"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Dois jeitos e um cuidado",
+        "entradas": [
+          {
+            "id": "q-pares",
+            "texto": "1 × 72, 2 × 36, 3 × 24, 4 × 18, 6 × 12, 8 × 9"
+          },
+          {
+            "id": "q-ate-8",
+            "texto": "8 × 8 = 64 cabe; 9 × 9 = 81 passa: teste de 1 a 8"
+          },
+          {
+            "id": "q-cuidado",
+            "texto": "parar no 6 perde 8 × 9: só 10 divisores"
+          },
+          {
+            "id": "q-conferir",
+            "texto": "1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72: 12 divisores"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-quadrado",
+            "texto": "36: 6 × 6 conta uma vez → 9"
+          },
+          {
+            "id": "q-var-primo",
+            "texto": "37: 1 × 37 → 2"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "divisores em pares: pare quando o par se repete; no quadrado, o do meio conta uma vez"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "múltiplos num intervalo: último quociente − primeiro + 1"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, três contas de cabeça. São as peças dele."
+        },
+        {
+          "pergunta": {
+            "id": "r-8-vezes-9",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 8 × 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "72"
+              }
+            },
+            "explicacao": "8 × 9 = 72, porque 8 × 10 = 80 e 80 − 8 = 72."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-72-por-6",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 72 ÷ 6?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "72 ÷ 6 = 12, porque 6 × 12 = 72."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-7-vezes-15",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 7 × 15?",
+            "resposta": {
+              "numerica": {
+                "valor": "105"
+              }
+            },
+            "explicacao": "7 × 15 = 105, porque 7 × 10 = 70, 7 × 5 = 35 e 70 + 35 = 105."
+          }
+        },
+        {
+          "fala": "Guarde 72, 12 e 105: vamos usá-los já já."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o assunto é divisores e múltiplos. Uma professora quer arrumar 72 carteiras em fileiras."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "Todas as fileiras têm o mesmo número de carteiras, sem sobrar nenhuma."
+        },
+        {
+          "fala": "Vale uma fileira só, ou uma carteira em cada fileira. De quantos jeitos ela pode escolher?"
+        },
+        {
+          "fala": "Vou resolver de dois jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, liste os números no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: formar pares. Se 1 × 72 dá 72, então 1 e 72 são um par de divisores."
+        },
+        {
+          "fala": "Os pares são 1 × 72, 2 × 36, 3 × 24, 4 × 18, 6 × 12 e 8 × 9."
+        },
+        {
+          "fala": "São 6 pares, e cada par tem dois divisores. Então 6 × 2 = 12 divisores: são 12 jeitos."
+        },
+        {
+          "escrever": "q-pares"
+        },
+        {
+          "fala": "Segundo jeito: testar só até o meio. Testo 1, 2, 3 e assim por diante, com os critérios."
+        },
+        {
+          "fala": "8 × 8 = 64 ainda cabe em 72, mas 9 × 9 = 81 já passa. Então testo de 1 a 8."
+        },
+        {
+          "fala": "Qualquer divisor maior que 8 já apareceu como par de um menor. Não preciso passar de 8."
+        },
+        {
+          "escrever": "q-ate-8"
+        },
+        {
+          "fala": "Cuidado: quem para no 6 perde o par 8 × 9 e acha 10 divisores, em vez de 12."
+        },
+        {
+          "escrever": "q-cuidado"
+        },
+        {
+          "fala": "Conferindo: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36 e 72. São 12 números, os mesmos 12 jeitos."
+        },
+        {
+          "escrever": "q-conferir"
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora o outro lado do par: no mínimo 3 fileiras e no mínimo 3 carteiras em cada fileira."
+        },
+        {
+          "fala": "Servem 3, 4, 6, 8, 9, 12, 18 e 24 carteiras por fileira: são 8 jeitos. Ficam de fora 1, 2, 36 e 72."
+        },
+        {
+          "escrever": "q-pelo-menos-3"
+        },
+        {
+          "fala": "Segundo exemplo: quantos múltiplos de 7 há de 100 a 200?"
+        },
+        {
+          "fala": "O primeiro é 7 × 15 = 105, e o último é 7 × 28 = 196."
+        },
+        {
+          "fala": "Os quocientes vão de 15 a 28. São 28 − 15 + 1 = 14 múltiplos. O mais 1 é porque o 15 conta."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outro número: o 48."
+        },
+        {
+          "pergunta": {
+            "id": "ex-pares",
+            "uso": "verificacao",
+            "enunciado": "Quantas maneiras há de escrever 48 como produto de dois números, sem contar a ordem?",
+            "resposta": {
+              "numerica": {
+                "valor": "5"
+              }
+            },
+            "explicacao": "1 × 48, 2 × 24, 3 × 16, 4 × 12 e 6 × 8: são 5 pares. Paro em 6, porque 7 × 7 = 49 passa de 48."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-divisores-de-48",
+            "uso": "verificacao",
+            "enunciado": "Quantos divisores tem 48?",
+            "resposta": {
+              "numerica": {
+                "valor": "10",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-conta-pares"
+                  },
+                  {
+                    "valor": "8",
+                    "erro": "e-esquece-o-1-e-o-numero"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os 5 pares têm 2 divisores cada: 5 × 2 = 10. São 1, 2, 3, 4, 6, 8, 12, 16, 24 e 48."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-com-pelo-menos-5",
+            "uso": "verificacao",
+            "enunciado": "Com 48 carteiras, pelo menos 5 fileiras e pelo menos 5 carteiras por fileira: de quantos jeitos?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "1",
+                    "erro": "e-conta-pares"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Servem 6 e 8 carteiras por fileira, que dão 8 e 6 fileiras: são 2 jeitos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-multiplos-de-6",
+            "uso": "verificacao",
+            "enunciado": "Quantos múltiplos de 6 há de 50 a 150?",
+            "resposta": {
+              "numerica": {
+                "valor": "17",
+                "erros": [
+                  {
+                    "valor": "16",
+                    "erro": "e-esquece-o-mais-1"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O primeiro é 6 × 9 = 54 e o último é 6 × 25 = 150: 25 − 9 + 1 = 17 múltiplos."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-divisores-de-90",
+            "uso": "variacao",
+            "enunciado": "Quantos divisores tem 90?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-conta-pares"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os pares de 90 são 1 × 90, 2 × 45, 3 × 30, 5 × 18, 6 × 15 e 9 × 10: são 6 pares e 12 divisores.",
+            "variacao": {
+              "funcao": "Fixar o método dos pares com outro número",
+              "muda": "o número (48 vira 90)",
+              "permanece": "formar pares e multiplicar por 2",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora o 36, que é um quadrado perfeito. Veja o que muda no par do meio."
+        },
+        {
+          "pergunta": {
+            "id": "v-quadrado",
+            "uso": "variacao",
+            "enunciado": "Quantos divisores tem 36?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "10",
+                    "erro": "e-conta-o-par-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os pares são 1 × 36, 2 × 18, 3 × 12, 4 × 9 e 6 × 6. O 6 × 6 dá um divisor só: 4 × 2 + 1 = 9.",
+            "variacao": {
+              "funcao": "Ver o que muda quando o par do meio tem dois números iguais",
+              "muda": "o número vira um quadrado perfeito",
+              "permanece": "formar pares até o par se repetir",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-quadrado"
+        },
+        {
+          "fala": "Agora o contexto muda: as carteiras vão para 5 fileiras iguais."
+        },
+        {
+          "pergunta": {
+            "id": "v-cinco-fileiras",
+            "uso": "variacao",
+            "enunciado": "Com 72 carteiras em 5 fileiras iguais, quantas carteiras ficam em cada fileira?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "12"
+                  },
+                  {
+                    "texto": "13"
+                  },
+                  {
+                    "texto": "Nenhum número: 72 não termina em 0 nem em 5"
+                  },
+                  {
+                    "texto": "14"
+                  },
+                  {
+                    "texto": "15"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Nenhum número: 72 não termina em 0 nem em 5, então não é múltiplo de 5 e não dá para repartir em 5 fileiras iguais.",
+            "variacao": {
+              "funcao": "Ver que nem todo total divide em fileiras iguais",
+              "muda": "o número de fileiras vira 5",
+              "permanece": "o total 72 e a ideia de dividir sem sobra",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Agora um número com poucos pares: o 37."
+        },
+        {
+          "pergunta": {
+            "id": "v-primo",
+            "uso": "variacao",
+            "enunciado": "Com 37 carteiras, de quantos jeitos dá para escolher o número de carteiras por fileira?",
+            "resposta": {
+              "numerica": {
+                "valor": "2",
+                "erros": [
+                  {
+                    "valor": "0",
+                    "erro": "e-esquece-o-1-e-o-numero"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Só existe o par 1 × 37: servem 1 e 37 carteiras por fileira, então são 2 jeitos.",
+            "variacao": {
+              "funcao": "Ver o menor número possível de divisores",
+              "muda": "o total vira 37, que só tem um par",
+              "permanece": "listar os pares",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "escrever": "q-var-primo"
+        },
+        {
+          "fala": "Agora o caminho inverso: dado o número de divisores, ache o número."
+        },
+        {
+          "pergunta": {
+            "id": "v-seis-divisores",
+            "uso": "variacao",
+            "enunciado": "Qual é o menor número que tem exatamente 6 divisores?",
+            "resposta": {
+              "numerica": {
+                "valor": "12"
+              }
+            },
+            "explicacao": "12 tem 1, 2, 3, 4, 6 e 12: seis divisores. Nenhum número de 1 a 11 tem exatamente seis.",
+            "variacao": {
+              "funcao": "Inverter: dado o número de divisores, achar o número",
+              "muda": "o que se pede (de contar divisores para achar o número)",
+              "permanece": "divisores em pares",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Por fim, a regra geral sobre quantos divisores um número tem."
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "Quando N não é um quadrado perfeito, o número de divisores de N é",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Ímpar"
+                  },
+                  {
+                    "texto": "Sempre 2"
+                  },
+                  {
+                    "texto": "Par"
+                  },
+                  {
+                    "texto": "Igual a N ÷ 2"
+                  },
+                  {
+                    "texto": "Múltiplo de 4"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "Par, porque cada divisor tem um par diferente dele. Só num quadrado perfeito um divisor é par de si mesmo.",
+            "variacao": {
+              "funcao": "Generalizar o que os pares dizem sobre a quantidade de divisores",
+              "muda": "o número vira qualquer número não quadrado",
+              "permanece": "divisores em pares",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: os divisores vêm em pares. Pare de testar quando o par se repete."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Múltiplos num intervalo: último quociente menos primeiro quociente, mais 1."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-divisores-de-100",
+            "uso": "verificacao",
+            "enunciado": "Quantos divisores tem 100?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "10",
+                    "erro": "e-conta-o-par-duas-vezes"
+                  },
+                  {
+                    "valor": "5",
+                    "erro": "e-conta-pares"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os pares são 1 × 100, 2 × 50, 4 × 25, 5 × 20 e 10 × 10. O 10 × 10 conta uma vez: 4 × 2 + 1 = 9."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-divisores-de-84",
+            "uso": "saida",
+            "enunciado": "Quantos divisores tem 84?",
+            "resposta": {
+              "numerica": {
+                "valor": "12",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-conta-pares"
+                  },
+                  {
+                    "valor": "10",
+                    "erro": "e-para-cedo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os pares de 84 são 1 × 84, 2 × 42, 3 × 28, 4 × 21, 6 × 14 e 7 × 12: 6 pares e 12 divisores."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-multiplos-de-8",
+            "uso": "saida",
+            "enunciado": "Quantos múltiplos de 8 há de 30 a 130?",
+            "resposta": {
+              "numerica": {
+                "valor": "13",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-esquece-o-mais-1"
+                  }
+                ]
+              }
+            },
+            "explicacao": "O primeiro é 8 × 4 = 32 e o último é 8 × 16 = 128: 16 − 4 + 1 = 13 múltiplos."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-64-mudas",
+            "uso": "saida",
+            "enunciado": "Uma horta terá 64 mudas em fileiras iguais, sem sobrar. De quantos jeitos dá para escolher o número de mudas por fileira?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "8",
+                    "erro": "e-conta-o-par-duas-vezes"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os pares são 1 × 64, 2 × 32, 4 × 16 e 8 × 8. O 8 × 8 conta uma vez: 3 × 2 + 1 = 7 jeitos."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo da OBMEP, da OPM e da OBM. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-liga",
+            "uso": "pratica",
+            "enunciado": "Numa fila de três casas, a primeira tem o número 3 e a última tem o número 5. Na casa do meio vai um número diferente desses, que tem um divisor comum maior que 1 com cada vizinho. Qual é o menor número possível?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "O número do meio tem de ter um divisor comum com o 3 e outro com o 5, então é múltiplo de 3 e de 5. O menor é 15.",
+            "referencia": "ref-obmep-2024-n1-f2-q4",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-encadeado",
+            "uso": "pratica",
+            "enunciado": "De quantos jeitos dá para escrever 21 como P + Q + R, com P < Q < R, P divisor de Q e Q divisor de R?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-para-cedo"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os jeitos são 1 + 2 + 18, 1 + 4 + 16, 1 + 5 + 15 e 3 + 6 + 12: são 4. Quem testa só P = 1 perde o último.",
+            "referencia": "ref-opm-2022-q4",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-monte-de-bolinhas",
+            "uso": "pratica",
+            "enunciado": "A Rita tem um monte de 240 bolinhas. Para cada número n de 1 a 99, ela junta n bolinhas ao monte e tenta repartir o total em grupos de n bolinhas, sem sobrar nenhuma. Para quantos valores de n isso dá certo?",
+            "resposta": {
+              "numerica": {
+                "valor": "18",
+                "erros": [
+                  {
+                    "valor": "17",
+                    "erro": "e-esquece-o-1-e-o-numero"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Só serve n que divide 240. Eles são 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 24, 30, 40, 48, 60 e 80: são 18 valores.",
+            "referencia": "ref-obm-2025-n1-q1",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "descricao": "campo desconhecido na área",
+  "remendos": [
+    {
+      "op": "inserir",
+      "caminho": "/areas/0/cor",
+      "valor": "azul"
+    }
+  ],
+  "esperado": [
+    {
+      "regra": "json",
+      "caminho": "areas[0].cor"
+    }
+  ]
+}

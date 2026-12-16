@@ -1,0 +1,800 @@
+{
+  "versao_formato": 1,
+  "id": "contas-armadas",
+  "titulo": "Contas armadas com algarismos escondidos",
+  "topico": "Sistema decimal e algarismos: contas armadas com letras",
+  "plano": {
+    "ponto_central": "Numa conta armada com algarismos escondidos, vá coluna por coluna, das unidades para a esquerda, usando o vai-um de cada coluna; um número B C vale 10 × B + C",
+    "ponto_dificil": "Lembrar do vai-um que entra em cada coluna e do que sai dela; numa soma de duas parcelas ele é no máximo 1",
+    "ponto_chave": "O algarismo a mais do resultado só pode ser o vai-um, e B C + C B = 11 × (B + C)",
+    "pre_requisito": "Armar soma e subtração com vai-um e empréstimo; dezena e unidade"
+  },
+  "referencias": [
+    {
+      "id": "ref-obmep-2025-n1-q14",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2025,
+      "fase": 1,
+      "questao": 14,
+      "observacao": "Só a estrutura: soma armada com letras, algarismos distintos e não nulos; pede a soma das letras"
+    },
+    {
+      "id": "ref-canguru-2024-e-q17",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2024,
+      "questao": 17,
+      "observacao": "Só a estrutura: três números com algarismos apagados e a soma conhecida; pede a soma dos apagados"
+    },
+    {
+      "id": "ref-obmep-2024-n1-q10",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2024,
+      "fase": 1,
+      "questao": 10,
+      "observacao": "Só a estrutura: cinco algarismos distribuídos numa divisão exata de um número de dois algarismos por outro; pede o quociente"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-esquece-vai-um",
+      "tipo": "execucao",
+      "descricao": "Esquece o vai-um (ou o empréstimo) ao passar de uma coluna para a seguinte",
+      "origem": "Trata cada coluna sozinha, sem olhar o que veio da coluna ao lado",
+      "reacao": "O que sobra de uma coluna vira o vai-um da próxima. Confira a conta toda, coluna por coluna."
+    },
+    {
+      "id": "e-subtrai-ao-contrario",
+      "tipo": "execucao",
+      "descricao": "Em cada coluna faz o maior menos o menor, sem emprestar",
+      "origem": "Não percebe que o algarismo de cima é menor e que falta emprestar",
+      "reacao": "Se o de cima é menor, empreste 1 da coluna vizinha. Maior menos menor muda o resultado."
+    },
+    {
+      "id": "e-valor-da-casa",
+      "tipo": "conceito",
+      "descricao": "Lê B C como B + C, sem dar à dezena o seu valor",
+      "origem": "Trata o algarismo da dezena como se fosse unidade",
+      "reacao": "B C vale 10 × B + C: o algarismo da dezena vale dez vezes mais."
+    },
+    {
+      "id": "e-desfaz-errado",
+      "tipo": "estrategia",
+      "descricao": "Desfaz a soma somando de novo: 105 + 38 no lugar de 105 − 38",
+      "origem": "Confunde a operação inversa com a própria operação",
+      "reacao": "Desfazer uma soma é subtrair. Confira: o número mais a parcela tem de dar o total."
+    },
+    {
+      "id": "e-ignora-condicao",
+      "tipo": "leitura",
+      "descricao": "Esquece que letras diferentes são algarismos diferentes e usa B = C = 9",
+      "origem": "Não relê o enunciado depois de achar uma conta que fecha",
+      "reacao": "Releia o enunciado: letras diferentes são algarismos diferentes."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-problema",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "BC + CB = DBD"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "letras diferentes, algarismos diferentes"
+          },
+          {
+            "id": "q-conferir",
+            "texto": "121 − 92 = 29"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "6B + C7 = 145: B = 8, C = 7"
+          }
+        ]
+      },
+      {
+        "id": "q-colunas",
+        "titulo": "Coluna por coluna",
+        "entradas": [
+          {
+            "id": "q-maior-ordem",
+            "texto": "menos de 200: D = 1"
+          },
+          {
+            "id": "q-unidades",
+            "texto": "C + B = 11, vai 1"
+          },
+          {
+            "id": "q-dezenas",
+            "texto": "11 + 1 = 12: B = 2, C = 9"
+          },
+          {
+            "id": "q-valor",
+            "texto": "BC + CB = 11 × (B + C)"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-emprestimo",
+            "texto": "o empréstimo é o vai-um da subtração"
+          },
+          {
+            "id": "q-var-impossivel",
+            "texto": "150 não é múltiplo de 11"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "BC = 10 × B + C"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "vai-um: no máximo 1 com duas parcelas"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas."
+        },
+        {
+          "pergunta": {
+            "id": "r-8-mais-7",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 8 + 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "15"
+              }
+            },
+            "explicacao": "8 + 7 = 15: escreve 5 e vai 1."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-1-6-9",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 1 + 6 + 9?",
+            "resposta": {
+              "numerica": {
+                "valor": "16"
+              }
+            },
+            "explicacao": "1 + 6 = 7 e 7 + 9 = 16."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-quarenta-e-sete",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 10 × 4 + 7?",
+            "resposta": {
+              "numerica": {
+                "valor": "47"
+              }
+            },
+            "explicacao": "10 × 4 = 40 e 40 + 7 = 47: assim lemos um número de dois algarismos."
+          }
+        },
+        {
+          "fala": "Guarde: 8 + 7 deu 15, e o 1 que sobrou é o vai-um."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje vamos descobrir algarismos escondidos numa conta armada."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O problema: B C + C B = D B D. Quais são esses números?"
+        },
+        {
+          "fala": "As letras são algarismos, e letras diferentes são algarismos diferentes."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Vou resolver coluna por coluna. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, arme a conta no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Vamos por partes. Primeiro, a ordem maior: duas parcelas de 2 algarismos somam menos de 200."
+        },
+        {
+          "fala": "Então o resultado D B D tem 3 algarismos e começa com 1: D = 1."
+        },
+        {
+          "escrever": "q-maior-ordem"
+        },
+        {
+          "fala": "Agora as unidades. C + B tem de terminar em 1, e dois algarismos somam no máximo 18."
+        },
+        {
+          "fala": "Então C + B = 11: escreve 1 e vai 1 para as dezenas."
+        },
+        {
+          "escrever": "q-unidades"
+        },
+        {
+          "fala": "Dezenas: B + C + 1 = 11 + 1 = 12. Escreve 2 e vai 1 para as centenas."
+        },
+        {
+          "fala": "O 2 escrito é o B e o 1 que vai é o D: B = 2. Então C = 11 − 2 = 9."
+        },
+        {
+          "escrever": "q-dezenas"
+        },
+        {
+          "fala": "Conferindo: 29 + 92 = 121, e a conta fecha."
+        },
+        {
+          "fala": "Segundo jeito: o valor posicional. B C vale 10 × B + C, e C B vale 10 × C + B."
+        },
+        {
+          "fala": "Somando, B C + C B = 11 × B + 11 × C = 11 × (B + C)."
+        },
+        {
+          "fala": "Como 11 × 11 = 121, temos B + C = 11. Com B = 2, sobra C = 9."
+        },
+        {
+          "escrever": "q-valor"
+        },
+        {
+          "fala": "Para conferir, use a conta inversa: 121 − 92 = 29, e 29 é o B C. A conta fecha."
+        },
+        {
+          "escrever": "q-conferir"
+        },
+        {
+          "fala": "Segundo exemplo: 6 B + C 7 = 145. Arme a conta no rascunho."
+        },
+        {
+          "fala": "Unidades: B + 7 termina em 5, então B = 8 e vai 1."
+        },
+        {
+          "fala": "Dezenas: 6 + C + 1 = 14, então C = 7. Confira: 6 + 7 + 1 = 14."
+        },
+        {
+          "fala": "Conferindo: 68 + 77 = 145."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com outra conta: 4 B + C 6 = 103."
+        },
+        {
+          "pergunta": {
+            "id": "ex-unidades",
+            "uso": "verificacao",
+            "enunciado": "Em 4 B + C 6 = 103, quanto vale B?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-subtrai-ao-contrario"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Nas unidades, B + 6 termina em 3: B + 6 = 13, então B = 7 e vai 1."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-dezenas",
+            "uso": "verificacao",
+            "enunciado": "Na mesma conta, 4 B + C 6 = 103, quanto vale C?",
+            "resposta": {
+              "numerica": {
+                "valor": "5",
+                "erros": [
+                  {
+                    "valor": "6",
+                    "erro": "e-esquece-vai-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Dezenas: 4 + C + 1 = 10, então C = 5. O 1 que veio das unidades conta."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-valor",
+            "uso": "verificacao",
+            "enunciado": "Se B C + C B = 154, quanto vale B + C?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "7"
+                  },
+                  {
+                    "texto": "10"
+                  },
+                  {
+                    "texto": "14"
+                  },
+                  {
+                    "texto": "15"
+                  },
+                  {
+                    "texto": "77",
+                    "erro": "e-valor-da-casa"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "B C + C B = 11 × (B + C). Como 11 × 14 = 154, B + C = 14."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-inversa",
+            "uso": "verificacao",
+            "enunciado": "Um número somado com 38 dá 105. Qual é o número?",
+            "resposta": {
+              "numerica": {
+                "valor": "67",
+                "erros": [
+                  {
+                    "valor": "143",
+                    "erro": "e-desfaz-errado"
+                  },
+                  {
+                    "valor": "133",
+                    "erro": "e-subtrai-ao-contrario"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A conta inversa é 105 − 38 = 67. Confira: 67 + 38 = 105."
+          }
+        },
+        {
+          "fala": "Conferindo: 47 + 56 = 103, com B = 7 e C = 5."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-5b-c8",
+            "uso": "variacao",
+            "enunciado": "Em 5 B + C 8 = 121, quanto vale C?",
+            "resposta": {
+              "numerica": {
+                "valor": "6",
+                "erros": [
+                  {
+                    "valor": "7",
+                    "erro": "e-esquece-vai-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Unidades: B + 8 = 11, então B = 3 e vai 1. Dezenas: 5 + C + 1 = 12, então C = 6.",
+            "variacao": {
+              "funcao": "Fixar o método coluna por coluna com outra conta de soma",
+              "muda": "os números da conta",
+              "permanece": "o método: unidades, vai-um, dezenas",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-subtracao",
+            "uso": "variacao",
+            "enunciado": "Em 7 B − C 6 = 29, quanto vale C?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-esquece-vai-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Unidades: B − 6 não dá, então empresta 1: 10 + B − 6 = 9 e B = 5. Dezenas: 7 − 1 − C = 2, então C = 4.",
+            "variacao": {
+              "funcao": "Trocar a soma por uma subtração, em que o empréstimo faz o papel do vai-um",
+              "muda": "a operação: de soma para subtração",
+              "permanece": "ir coluna por coluna, da direita para a esquerda",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: o empréstimo da subtração é o vai-um ao contrário."
+        },
+        {
+          "escrever": "q-var-emprestimo"
+        },
+        {
+          "pergunta": {
+            "id": "v-150",
+            "uso": "variacao",
+            "enunciado": "Se B C + C B = 150, quanto vale B + C?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "15"
+                  },
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "75",
+                    "erro": "e-valor-da-casa"
+                  },
+                  {
+                    "texto": "14"
+                  },
+                  {
+                    "texto": "Nenhum: não existem algarismos assim"
+                  }
+                ],
+                "correta": "E"
+              }
+            },
+            "explicacao": "B C + C B = 11 × (B + C), e 150 não é múltiplo de 11: 11 × 13 = 143 e 11 × 14 = 154. Nenhum par serve.",
+            "variacao": {
+              "funcao": "Pedir o impossível: o resultado não é múltiplo de 11",
+              "muda": "o resultado (154 vira 150)",
+              "permanece": "a pergunta e a soma B C + C B",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: antes de procurar algarismos, veja se o resultado pode existir."
+        },
+        {
+          "escrever": "q-var-impossivel"
+        },
+        {
+          "pergunta": {
+            "id": "v-maior-soma",
+            "uso": "variacao",
+            "enunciado": "Qual é o maior valor de B C + C B quando B e C são algarismos diferentes?",
+            "resposta": {
+              "numerica": {
+                "valor": "187",
+                "erros": [
+                  {
+                    "valor": "198",
+                    "erro": "e-ignora-condicao"
+                  }
+                ]
+              }
+            },
+            "explicacao": "11 × (B + C) é maior quando B + C é maior: 9 + 8 = 17 e 11 × 17 = 187. Com B = C = 9 daria 198, mas as letras são diferentes.",
+            "variacao": {
+              "funcao": "Testar o extremo: a maior soma possível com letras diferentes",
+              "muda": "a pergunta: do valor de B + C para o maior resultado",
+              "permanece": "a fórmula 11 × (B + C)",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-de-13",
+            "uso": "variacao",
+            "enunciado": "Se B + C = 13, quanto vale B C + C B?",
+            "resposta": {
+              "numerica": {
+                "valor": "143",
+                "erros": [
+                  {
+                    "valor": "26",
+                    "erro": "e-valor-da-casa"
+                  }
+                ]
+              }
+            },
+            "explicacao": "B C + C B = 11 × (B + C) = 11 × 13 = 143, qualquer que seja o par com B + C = 13.",
+            "variacao": {
+              "funcao": "Inverter: dar a soma B + C e pedir o resultado da conta",
+              "muda": "o que se dá e o que se pede",
+              "permanece": "a fórmula 11 × (B + C)",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-sempre-11",
+            "uso": "variacao",
+            "enunciado": "Para quaisquer algarismos B e C, B C + C B é igual a qual expressão?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "2 × (B + C)",
+                    "erro": "e-valor-da-casa"
+                  },
+                  {
+                    "texto": "10 × (B + C)"
+                  },
+                  {
+                    "texto": "11 × (B + C)"
+                  },
+                  {
+                    "texto": "11 × B + C"
+                  },
+                  {
+                    "texto": "B × C + C × B"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "10 × B + C + 10 × C + B = 11 × B + 11 × C = 11 × (B + C).",
+            "variacao": {
+              "funcao": "Generalizar: o resultado vale para quaisquer B e C",
+              "muda": "B e C viram quaisquer algarismos",
+              "permanece": "o valor posicional de B C",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: B C vale 10 × B + C, e não B + C."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Numa soma de duas parcelas, o vai-um é no máximo 1."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-176",
+            "uso": "verificacao",
+            "enunciado": "Se B C + C B = 176, quanto vale B + C?",
+            "resposta": {
+              "numerica": {
+                "valor": "16",
+                "erros": [
+                  {
+                    "valor": "88",
+                    "erro": "e-valor-da-casa"
+                  }
+                ]
+              }
+            },
+            "explicacao": "11 × (B + C) = 176, então B + C = 176 ÷ 11 = 16."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-3b-c4",
+            "uso": "saida",
+            "enunciado": "Em 3 B + C 4 = 81, quanto vale B?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "3",
+                    "erro": "e-subtrai-ao-contrario"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Unidades: B + 4 termina em 1, então B + 4 = 11 e B = 7. Dezenas: 3 + C + 1 = 8, então C = 4."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-143",
+            "uso": "saida",
+            "enunciado": "Se B C + C B = 143 e C = 4, qual é o número B C?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "49"
+                  },
+                  {
+                    "texto": "13"
+                  },
+                  {
+                    "texto": "94"
+                  },
+                  {
+                    "texto": "71"
+                  },
+                  {
+                    "texto": "104"
+                  }
+                ],
+                "correta": "C"
+              }
+            },
+            "explicacao": "11 × (B + C) = 143, então B + C = 13 e B = 13 − 4 = 9. O número B C é 94."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-mais-58",
+            "uso": "saida",
+            "enunciado": "Um número somado com 58 dá 123. Qual é o número?",
+            "resposta": {
+              "numerica": {
+                "valor": "65",
+                "erros": [
+                  {
+                    "valor": "181",
+                    "erro": "e-desfaz-errado"
+                  },
+                  {
+                    "valor": "135",
+                    "erro": "e-subtrai-ao-contrario"
+                  }
+                ]
+              }
+            },
+            "explicacao": "A conta inversa é 123 − 58 = 65. Confira: 65 + 58 = 123."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo das provas. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-cartoes",
+            "uso": "pratica",
+            "enunciado": "Três cartões têm números que somam 150, mas a tinta apagou três algarismos: 3 B, C 5 e D 2. Quanto é B + C + D?",
+            "resposta": {
+              "numerica": {
+                "valor": "14",
+                "erros": [
+                  {
+                    "valor": "15",
+                    "erro": "e-esquece-vai-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Unidades: B + 5 + 2 = 10, então B = 3 e vai 1. Dezenas: 3 + C + D + 1 = 15, então C + D = 11. Logo B + C + D = 3 + 11 = 14.",
+            "referencia": "ref-canguru-2024-e-q17",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-cinco-letras",
+            "uso": "pratica",
+            "enunciado": "Na conta B C D + F G = 1.040, letras diferentes são algarismos diferentes e nenhum é zero. Quanto é B + C + D + F + G?",
+            "resposta": {
+              "numerica": {
+                "valor": "32",
+                "erros": [
+                  {
+                    "valor": "33",
+                    "erro": "e-esquece-vai-um"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Unidades: D + G = 10 e vai 1. Dezenas: C + F + 1 = 14, então C + F = 13 e vai 1. Centenas: B + 1 = 10, então B = 9. Soma: 9 + 13 + 10 = 32.",
+            "referencia": "ref-obmep-2025-n1-q14",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-divisao",
+            "uso": "pratica",
+            "enunciado": "Use os algarismos 1, 3, 5, 7 e 9, cada um uma vez: dois formam o dividendo, dois formam o divisor e um é o quociente de uma divisão exata. Qual é o quociente?",
+            "resposta": {
+              "numerica": {
+                "valor": "3"
+              }
+            },
+            "explicacao": "O único jeito é 57 ÷ 19 = 3: 19 × 3 = 57, e os cinco algarismos são 5, 7, 1, 9 e 3.",
+            "referencia": "ref-obmep-2024-n1-q10",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}

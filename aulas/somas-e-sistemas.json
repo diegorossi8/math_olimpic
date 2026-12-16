@@ -1,0 +1,823 @@
+{
+  "versao_formato": 1,
+  "id": "somas-e-sistemas",
+  "titulo": "Somas aos pares: juntar tudo e tirar o que falta",
+  "topico": "Equações e balanças: somas aos pares e sistemas pequenos",
+  "plano": {
+    "ponto_central": "Quando se conhecem as somas de dois em dois, some todas: cada objeto entra o mesmo número de vezes, e dividindo acha-se o total; cada objeto é o total menos a soma em que ele não entra",
+    "ponto_dificil": "Lembrar de dividir (cada um entrou duas vezes), tirar do total o par sem o objeto pedido e não achar que os dois do par pesam o mesmo",
+    "ponto_chave": "Comparar duas somas que têm um objeto em comum (a diferença é a diferença dos outros dois) e conferir nas três somas",
+    "pre_requisito": "Somar três números até 100; dividir por 2 e por 3; soma e diferença"
+  },
+  "referencias": [
+    {
+      "id": "ref-canguru-2024-e-q18",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2024,
+      "questao": 18,
+      "observacao": "Só a estrutura: três objetos pesados dois a dois; somar as três pesagens e dividir por 2 dá o peso dos três juntos"
+    },
+    {
+      "id": "ref-canguru-2022-e-q24",
+      "prova": "Canguru de Matemática Brasil",
+      "nivel": "Nível E",
+      "ano": 2022,
+      "questao": 24,
+      "observacao": "Só a estrutura: quadriculado 3 × 3 em que cores iguais escondem números iguais e a soma de cada linha é dada; somar duas linhas para achar a soma de dois valores e depois o valor pedido"
+    },
+    {
+      "id": "ref-obmep-2022-n1-q18",
+      "prova": "OBMEP",
+      "nivel": "Nível 1",
+      "ano": 2022,
+      "fase": 1,
+      "questao": 18,
+      "observacao": "Só a estrutura: um número no centro e quatro em volta; a soma dos quatro de fora é igual à da linha e à da coluna que passam pelo centro; a soma pedida é o dobro do centro"
+    }
+  ],
+  "erros_previstos": [
+    {
+      "id": "e-esquece-de-dividir",
+      "tipo": "conceito",
+      "descricao": "Soma as pesagens e não divide pelo número de vezes que cada item entrou (ex.: 46 em vez de 23)",
+      "origem": "Não percebe que cada item entrou em mais de uma pesagem, então a soma conta cada um várias vezes",
+      "reacao": "Cada item entrou em mais de uma soma. Divida pelo número de somas em que cada um entrou."
+    },
+    {
+      "id": "e-tira-o-par-errado",
+      "tipo": "execucao",
+      "descricao": "Tira do total o par que tem o item pedido (ex.: 23 − 13 = 10 para a azul)",
+      "origem": "Troca o par que não tem o item pedido pelo par que tem",
+      "reacao": "Você tirou um par que tem o item pedido. Tire do total o par que não o tem."
+    },
+    {
+      "id": "e-divide-o-par-ao-meio",
+      "tipo": "conceito",
+      "descricao": "Acha que os dois itens de um par valem o mesmo (ex.: 13 ÷ 2 = 6,5)",
+      "origem": "Supõe que os dois itens de uma pesagem têm o mesmo valor",
+      "reacao": "Os dois itens de um par não valem o mesmo. Use o total para separar um do outro."
+    },
+    {
+      "id": "e-responde-o-total",
+      "tipo": "leitura",
+      "descricao": "Dá um valor certo do problema que não é o pedido: o total, uma soma de dois ou um número do meio do caminho (ex.: 23 para a azul)",
+      "origem": "Acha um valor certo do problema, mas não relê o que foi pedido",
+      "reacao": "Esse valor aparece no caminho, mas a pergunta era outra. Releia o que ela pede antes de responder."
+    }
+  ],
+  "quadro": {
+    "regioes": [
+      {
+        "id": "q-ancora",
+        "titulo": "Problema",
+        "entradas": [
+          {
+            "id": "q-ancora-1",
+            "texto": "azul + verde = 13; verde + roxa = 17; azul + roxa = 16"
+          },
+          {
+            "id": "q-ancora-2",
+            "texto": "azul 6, verde 7, roxa 10"
+          },
+          {
+            "id": "q-total",
+            "texto": "as três juntas: 23 quilos"
+          },
+          {
+            "id": "q-exemplo-2",
+            "texto": "3 estrelas + 3 luas = 48 → estrela + lua = 16 → estrela 6, lua 10"
+          }
+        ]
+      },
+      {
+        "id": "q-jeitos",
+        "titulo": "Três jeitos",
+        "entradas": [
+          {
+            "id": "q-somar",
+            "texto": "13 + 17 + 16 = 46; 46 ÷ 2 = 23"
+          },
+          {
+            "id": "q-tirar-o-par",
+            "texto": "azul 23 − 17 = 6; verde 23 − 16 = 7; roxa 23 − 13 = 10"
+          },
+          {
+            "id": "q-comparar",
+            "texto": "17 − 13 = 4; (16 − 4) ÷ 2 = 6"
+          },
+          {
+            "id": "q-testar",
+            "texto": "azul 5 → verde 8 → roxa 9 → 14: faltam 2"
+          }
+        ]
+      },
+      {
+        "id": "q-variacoes",
+        "titulo": "Variações",
+        "entradas": [
+          {
+            "id": "q-var-duas",
+            "texto": "só duas pesagens: muitas respostas (azul 6, 7, 8, ...)"
+          },
+          {
+            "id": "q-var-iguais",
+            "texto": "14, 14, 14 → cada uma 7"
+          }
+        ]
+      },
+      {
+        "id": "q-sintese",
+        "titulo": "Síntese",
+        "entradas": [
+          {
+            "id": "q-sint-1",
+            "texto": "some todas as pesagens: cada caixa entra duas vezes; divida por 2"
+          },
+          {
+            "id": "q-sint-2",
+            "texto": "uma caixa = total menos a soma em que ela não entra"
+          }
+        ]
+      }
+    ]
+  },
+  "etapas": [
+    {
+      "etapa": "revisao",
+      "minutos": 4,
+      "passos": [
+        {
+          "fala": "Antes do problema de hoje, vamos aquecer com três contas de cabeça."
+        },
+        {
+          "pergunta": {
+            "id": "r-13-17-16",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 13 + 17 + 16?",
+            "resposta": {
+              "numerica": {
+                "valor": "46"
+              }
+            },
+            "explicacao": "13 + 17 = 30 e 30 + 16 = 46."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-46-por-2",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 46 ÷ 2?",
+            "resposta": {
+              "numerica": {
+                "valor": "23"
+              }
+            },
+            "explicacao": "46 ÷ 2 = 23, porque 23 + 23 = 46."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "r-23-menos-17",
+            "uso": "verificacao",
+            "enunciado": "Quanto é 23 − 17?",
+            "resposta": {
+              "numerica": {
+                "valor": "6"
+              }
+            },
+            "explicacao": "23 − 17 = 6, porque 17 + 6 = 23."
+          }
+        },
+        {
+          "fala": "Guarde 46, 23 e 6: são as peças do problema de hoje."
+        }
+      ]
+    },
+    {
+      "etapa": "ancora",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Hoje o problema é de pesagens. Três caixas, uma azul, uma verde e uma roxa, são pesadas duas a duas."
+        },
+        {
+          "fala": "Azul e verde pesam 13 quilos. Verde e roxa, 17 quilos. Azul e roxa, 16 quilos."
+        },
+        {
+          "escrever": "q-ancora-1"
+        },
+        {
+          "fala": "O problema: quanto pesa cada caixa?"
+        },
+        {
+          "fala": "Vou resolver de três jeitos. Só depois vem a sua vez de responder."
+        },
+        {
+          "fala": "Por enquanto, acompanhe e anote. Se quiser, arme as contas no rascunho."
+        }
+      ]
+    },
+    {
+      "etapa": "exploracao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Primeiro jeito: somar tudo. 13 + 17 + 16 = 46."
+        },
+        {
+          "fala": "Cada caixa entrou em duas pesagens, então o 46 conta cada caixa duas vezes."
+        },
+        {
+          "fala": "As três juntas pesam 46 ÷ 2 = 23 quilos."
+        },
+        {
+          "escrever": "q-somar"
+        },
+        {
+          "fala": "A azul é o total menos o par que não tem a azul: 23 − 17 = 6 quilos."
+        },
+        {
+          "fala": "A verde é 23 − 16 = 7 quilos, e a roxa é 23 − 13 = 10 quilos."
+        },
+        {
+          "escrever": "q-tirar-o-par"
+        },
+        {
+          "fala": "Segundo jeito: comparar duas pesagens. Verde e roxa menos azul e verde: 17 − 13 = 4."
+        },
+        {
+          "fala": "Então a roxa pesa 4 quilos a mais que a azul."
+        },
+        {
+          "fala": "Com azul e roxa somando 16, é soma e diferença: (16 − 4) ÷ 2 = 6 para a azul."
+        },
+        {
+          "escrever": "q-comparar"
+        },
+        {
+          "fala": "Terceiro jeito: testar e ajustar. Com a azul em 5, a verde é 8 e a roxa é 9."
+        },
+        {
+          "fala": "Então azul e roxa dão 14, e faltam 2 para os 16."
+        },
+        {
+          "fala": "Cada quilo a mais na azul dá 2 a mais nessa soma. Então a azul é 6."
+        },
+        {
+          "escrever": "q-testar"
+        },
+        {
+          "fala": "Conferindo: 6 + 7 = 13, 7 + 10 = 17 e 6 + 10 = 16."
+        },
+        {
+          "escrever": "q-ancora-2"
+        },
+        {
+          "fala": "Agora a outra quantidade: o total. A pergunta quanto pesam as três juntas sai antes de cada uma."
+        },
+        {
+          "fala": "A resposta já apareceu: 23 quilos."
+        },
+        {
+          "escrever": "q-total"
+        },
+        {
+          "fala": "Segundo exemplo, com figuras que valem números: estrela + estrela + lua = 22."
+        },
+        {
+          "fala": "E lua + lua + estrela = 26. Somando as linhas: 22 + 26 = 48."
+        },
+        {
+          "fala": "São 3 estrelas e 3 luas, então estrela + lua = 48 ÷ 3 = 16."
+        },
+        {
+          "fala": "A estrela vale 22 − 16 = 6, e a lua vale 16 − 6 = 10."
+        },
+        {
+          "escrever": "q-exemplo-2"
+        },
+        {
+          "fala": "Agora é a sua vez, com figurinhas. Use os jeitos que vimos."
+        },
+        {
+          "pergunta": {
+            "id": "ex-total",
+            "uso": "verificacao",
+            "enunciado": "A Bia e o Caio têm juntos 21 figurinhas; o Caio e o Davi, 25; a Bia e o Davi, 18. Quantas figurinhas os três têm juntos?",
+            "resposta": {
+              "numerica": {
+                "valor": "32",
+                "erros": [
+                  {
+                    "valor": "64",
+                    "erro": "e-esquece-de-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Somando as três contagens: 21 + 25 + 18 = 64, e cada um entrou duas vezes. Os três têm 64 ÷ 2 = 32."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-diferenca",
+            "uso": "verificacao",
+            "enunciado": "A Bia e o Caio têm juntos 21 figurinhas; o Caio e o Davi, 25; a Bia e o Davi, 18. Quantas figurinhas o Davi tem a mais que a Bia?",
+            "resposta": {
+              "numerica": {
+                "valor": "4"
+              }
+            },
+            "explicacao": "Comparando Caio e Davi (25) com Bia e Caio (21): o Davi tem 25 − 21 = 4 a mais que a Bia."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-bia",
+            "uso": "verificacao",
+            "enunciado": "A Bia e o Caio têm juntos 21 figurinhas; o Caio e o Davi, 25; a Bia e o Davi, 18. Quantas figurinhas tem a Bia?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "11",
+                    "erro": "e-tira-o-par-errado"
+                  },
+                  {
+                    "valor": "10,5",
+                    "erro": "e-divide-o-par-ao-meio"
+                  },
+                  {
+                    "valor": "32",
+                    "erro": "e-responde-o-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os três têm 32. O par sem a Bia é Caio e Davi, com 25: a Bia tem 32 − 25 = 7."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "ex-testar",
+            "uso": "verificacao",
+            "enunciado": "A Bia e o Caio têm juntos 21 figurinhas; o Caio e o Davi, 25; a Bia e o Davi, 18. Se a Bia tivesse 5 figurinhas, o que daria errado?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "Nada: daria certo"
+                  },
+                  {
+                    "texto": "A Bia e o Davi somariam 14, e não 18"
+                  },
+                  {
+                    "texto": "O Caio e o Davi somariam 21, e não 25"
+                  },
+                  {
+                    "texto": "A Bia e o Caio somariam 19, e não 21"
+                  },
+                  {
+                    "texto": "A Bia e o Davi somariam 18"
+                  }
+                ],
+                "correta": "B"
+              }
+            },
+            "explicacao": "A Bia e o Davi somariam 14, e não 18: com a Bia em 5, o Caio tem 16 e o Davi, 9, então o teste falha e a Bia não tem 5."
+          }
+        },
+        {
+          "fala": "Conferindo: a Bia tem 7, o Caio tem 14 e o Davi tem 11."
+        }
+      ]
+    },
+    {
+      "etapa": "variacao",
+      "minutos": 12,
+      "passos": [
+        {
+          "fala": "Agora vamos mudar uma coisa de cada vez. Em cada item, pense no que mudou e no que ficou igual."
+        },
+        {
+          "pergunta": {
+            "id": "v-sacolas",
+            "uso": "variacao",
+            "enunciado": "Três sacolas são pesadas duas a duas e dão 8, 12 e 14 quilos. Quanto pesa a mais pesada?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "14",
+                    "erro": "e-responde-o-total"
+                  },
+                  {
+                    "valor": "3",
+                    "erro": "e-tira-o-par-errado"
+                  },
+                  {
+                    "valor": "7",
+                    "erro": "e-divide-o-par-ao-meio"
+                  }
+                ]
+              }
+            },
+            "explicacao": "As três juntas pesam (8 + 12 + 14) ÷ 2 = 17. A mais pesada fica fora da menor pesagem: 17 − 8 = 9.",
+            "variacao": {
+              "funcao": "Aplicar o método a três sacolas e pedir a mais pesada",
+              "muda": "os objetos e os números (sacolas: 8, 12 e 14)",
+              "permanece": "somar as pesagens, dividir por 2 e tirar o par sem o objeto",
+              "categorias": [
+                "padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-sol-e-nuvem",
+            "uso": "variacao",
+            "enunciado": "Se sol + sol + nuvem = 19 e nuvem + nuvem + sol = 23, quanto vale a nuvem?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "14",
+                    "erro": "e-responde-o-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Somando as linhas: 3 sóis e 3 nuvens = 42, então sol + nuvem = 14. A nuvem vale 23 − 14 = 9.",
+            "variacao": {
+              "funcao": "Trocar as caixas por figuras e as pesagens por linhas de contas",
+              "muda": "o contexto: figuras que valem números, com dois de um tipo",
+              "permanece": "somar as linhas e tirar a soma que falta",
+              "categorias": [
+                "nao_padrao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-so-duas-pesagens",
+            "uso": "variacao",
+            "enunciado": "Só se sabe que azul e verde pesam 13 quilos e que verde e roxa pesam 17 quilos. Quanto pesa a azul?",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "6"
+                  },
+                  {
+                    "texto": "Nenhum: as pesagens se contradizem"
+                  },
+                  {
+                    "texto": "4"
+                  },
+                  {
+                    "texto": "Não dá para saber: faltam informações"
+                  },
+                  {
+                    "texto": "15"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "Não dá para saber: faltam informações. Com só duas pesagens, a azul pode pesar 6 (verde 7, roxa 10) ou 7 (verde 6, roxa 11).",
+            "variacao": {
+              "funcao": "Tirar a terceira pesagem e ver que o problema fica sem resposta única",
+              "muda": "os dados: só duas pesagens",
+              "permanece": "as duas pesagens que sobraram",
+              "categorias": [
+                "impossibilidade"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: com só duas pesagens, a azul pode pesar 6 quilos, ou 7, ou 8, e todas servem."
+        },
+        {
+          "escrever": "q-var-duas"
+        },
+        {
+          "pergunta": {
+            "id": "v-tres-iguais",
+            "uso": "variacao",
+            "enunciado": "As três pesagens duas a duas dão 14, 14 e 14 quilos. Quanto pesa cada caixa?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "21",
+                    "erro": "e-responde-o-total"
+                  },
+                  {
+                    "valor": "42",
+                    "erro": "e-esquece-de-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "As três juntas pesam (14 + 14 + 14) ÷ 2 = 21. Cada caixa: 21 − 14 = 7, e as três pesam o mesmo.",
+            "variacao": {
+              "funcao": "Testar o caso-limite: as três pesagens são iguais",
+              "muda": "os dados: três pesagens iguais",
+              "permanece": "somar tudo, dividir por 2 e tirar o par",
+              "categorias": [
+                "caso_limite"
+              ],
+              "padrao": "contraste",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "fala": "Repare: com três pesagens iguais, as caixas pesam o mesmo, e cada uma é metade de uma pesagem."
+        },
+        {
+          "escrever": "q-var-iguais"
+        },
+        {
+          "pergunta": {
+            "id": "v-de-volta",
+            "uso": "variacao",
+            "enunciado": "Três caixas pesam 4, 9 e 11 quilos. Pesando duas a duas, quanto dá a soma das três pesagens?",
+            "resposta": {
+              "numerica": {
+                "valor": "48",
+                "erros": [
+                  {
+                    "valor": "24",
+                    "erro": "e-responde-o-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "As pesagens são 4 + 9 = 13, 9 + 11 = 20 e 4 + 11 = 15. Somando: 13 + 20 + 15 = 48, o dobro de 24.",
+            "variacao": {
+              "funcao": "Inverter: dadas as caixas, achar a soma das pesagens",
+              "muda": "o que se dá e o que se pede: as caixas viram dado",
+              "permanece": "cada caixa entra em duas pesagens",
+              "categorias": [
+                "inversao"
+              ],
+              "padrao": "separacao",
+              "formato": "um_problema_muitas_variacoes"
+            }
+          }
+        },
+        {
+          "pergunta": {
+            "id": "v-regra",
+            "uso": "variacao",
+            "enunciado": "As pesagens duas a duas dão S, T e V, e S é a única sem a caixa azul. A azul pesa",
+            "resposta": {
+              "multipla_escolha": {
+                "alternativas": [
+                  {
+                    "texto": "S + T + V − S",
+                    "erro": "e-esquece-de-dividir"
+                  },
+                  {
+                    "texto": "(S + T + V) ÷ 2 − T",
+                    "erro": "e-tira-o-par-errado"
+                  },
+                  {
+                    "texto": "S ÷ 2",
+                    "erro": "e-divide-o-par-ao-meio"
+                  },
+                  {
+                    "texto": "(S + T + V) ÷ 2 − S"
+                  },
+                  {
+                    "texto": "(S + T + V) ÷ 2",
+                    "erro": "e-responde-o-total"
+                  }
+                ],
+                "correta": "D"
+              }
+            },
+            "explicacao": "(S + T + V) ÷ 2 − S: as três juntas pesam (S + T + V) ÷ 2, e a azul é o total menos o par sem ela.",
+            "variacao": {
+              "funcao": "Generalizar para três pesagens quaisquer",
+              "muda": "os números viram letras",
+              "permanece": "o total é a soma das pesagens dividida por 2, e a caixa é o total menos o par sem ela",
+              "categorias": [
+                "generalizacao"
+              ],
+              "padrao": "generalizacao",
+              "formato": "muitos_problemas_uma_solucao"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "sintese",
+      "minutos": 3,
+      "passos": [
+        {
+          "fala": "Resumindo: some todas as pesagens. Cada caixa entra duas vezes, então divida por 2."
+        },
+        {
+          "escrever": "q-sint-1"
+        },
+        {
+          "fala": "Uma caixa é o total menos a soma em que ela não entra."
+        },
+        {
+          "escrever": "q-sint-2"
+        },
+        {
+          "pergunta": {
+            "id": "sv-mais-leve",
+            "uso": "verificacao",
+            "enunciado": "Três pacotes são pesados dois a dois e dão 10, 14 e 16 quilos. Quanto pesa o mais leve?",
+            "resposta": {
+              "numerica": {
+                "valor": "4",
+                "erros": [
+                  {
+                    "valor": "5",
+                    "erro": "e-divide-o-par-ao-meio"
+                  },
+                  {
+                    "valor": "10",
+                    "erro": "e-tira-o-par-errado"
+                  },
+                  {
+                    "valor": "20",
+                    "erro": "e-responde-o-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os três juntos pesam (10 + 14 + 16) ÷ 2 = 20. O mais leve fica fora da maior pesagem: 20 − 16 = 4."
+          }
+        }
+      ]
+    },
+    {
+      "etapa": "pratica_individual",
+      "minutos": 8,
+      "passos": [
+        {
+          "fala": "Agora é com você, sem ajuda: três itens de saída e depois três problemas de prova."
+        },
+        {
+          "pergunta": {
+            "id": "s-tres-precos",
+            "uso": "saida",
+            "enunciado": "Um suco e um pão custam R$ 9,00; um pão e um bolo, R$ 11,00; um suco e um bolo, R$ 12,00. Quantos reais custa o bolo?",
+            "resposta": {
+              "numerica": {
+                "valor": "7",
+                "erros": [
+                  {
+                    "valor": "16",
+                    "erro": "e-responde-o-total"
+                  },
+                  {
+                    "valor": "5",
+                    "erro": "e-tira-o-par-errado"
+                  },
+                  {
+                    "valor": "6",
+                    "erro": "e-divide-o-par-ao-meio"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Os três custam (9 + 11 + 12) ÷ 2 = 16. O bolo é o total menos o par sem ele: 16 − 9 = 7."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-lua-e-sol",
+            "uso": "saida",
+            "enunciado": "Se lua + lua + sol = 17 e sol + sol + lua = 22, quanto vale o sol?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "13",
+                    "erro": "e-responde-o-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Somando as linhas: 3 luas e 3 sóis = 39, então lua + sol = 13. O sol vale 22 − 13 = 9."
+          }
+        },
+        {
+          "pergunta": {
+            "id": "s-quatro-caixas",
+            "uso": "saida",
+            "enunciado": "Quatro caixas são pesadas três a três e dão 15, 16, 18 e 20 quilos. Quanto pesam as quatro juntas?",
+            "resposta": {
+              "numerica": {
+                "valor": "23",
+                "erros": [
+                  {
+                    "valor": "69",
+                    "erro": "e-esquece-de-dividir"
+                  },
+                  {
+                    "valor": "34,5",
+                    "erro": "e-esquece-de-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Cada caixa entrou em 3 pesagens: 15 + 16 + 18 + 20 = 69, e 69 ÷ 3 = 23."
+          }
+        },
+        {
+          "fala": "Agora, três problemas no estilo do Canguru e da OBMEP. Use o jeito que quiser e confira."
+        },
+        {
+          "pergunta": {
+            "id": "p-brinquedos",
+            "uso": "pratica",
+            "enunciado": "Três brinquedos são pesados dois a dois e dão 350, 270 e 300 gramas. Quanto pesam os três juntos?",
+            "resposta": {
+              "numerica": {
+                "valor": "460",
+                "erros": [
+                  {
+                    "valor": "920",
+                    "erro": "e-esquece-de-dividir"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Somando as pesagens: 350 + 270 + 300 = 920, e cada brinquedo entrou duas vezes. Os três pesam 920 ÷ 2 = 460.",
+            "referencia": "ref-canguru-2024-e-q18",
+            "nivel": "base"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-tabuleiro",
+            "uso": "pratica",
+            "enunciado": "Num quadriculado de 3 linhas e 3 colunas, figuras iguais escondem números iguais. A linha 1 tem quadrado, círculo e quadrado, e a soma é 17. A linha 2 tem estrela, quadrado e círculo, e a soma é 21. A linha 3 tem círculo, círculo e quadrado, e a soma é 19. Qual número está escondido na estrela?",
+            "resposta": {
+              "numerica": {
+                "valor": "9",
+                "erros": [
+                  {
+                    "valor": "12",
+                    "erro": "e-responde-o-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Somando as linhas 1 e 3: 3 círculos e 3 quadrados = 36, então círculo + quadrado = 12. A estrela é 21 − 12 = 9.",
+            "referencia": "ref-canguru-2022-e-q24",
+            "nivel": "variacao"
+          }
+        },
+        {
+          "pergunta": {
+            "id": "p-cruz-de-somas",
+            "uso": "pratica",
+            "enunciado": "Numa cruz de 5 casas, a casa do meio tem 28. Nas outras quatro escrevem-se números de modo que a soma das quatro de fora, a soma da coluna do meio (3 casas) e a soma da linha do meio (3 casas) são iguais. Quanto é a soma das quatro de fora?",
+            "resposta": {
+              "numerica": {
+                "valor": "56",
+                "erros": [
+                  {
+                    "valor": "28",
+                    "erro": "e-responde-o-total"
+                  }
+                ]
+              }
+            },
+            "explicacao": "Como cima + baixo + 28 é igual à soma de fora, esquerda + direita = 28. Do mesmo jeito, cima + baixo = 28. Fora: 28 + 28 = 56.",
+            "referencia": "ref-obmep-2022-n1-q18",
+            "nivel": "extensao"
+          }
+        },
+        {
+          "fala": "Fim da aula! Os erros de hoje vão para o caderno: revemos amanhã, em uma semana e em um mês."
+        }
+      ]
+    }
+  ]
+}
